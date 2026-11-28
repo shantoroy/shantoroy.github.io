@@ -2,17 +2,17 @@
  "date": "2026-11-28",
  "aisec": [
   "Swiss authorities confirmed AI-agent-driven intrusions succeeded in four of five confirmed attacks, including on critical infrastructure operators, showing agentic attacks are now a real-world threat.",
-  "Mitel MiCollab zero-days were exploited before Mitel's advisory in suspected AI-assisted extortion attacks, hinting that AI may be shrinking exploitation timelines.",
-  "Commentary urges current, operational security measures over presentation metrics as attackers move at AI speed; a threat roundup also flags AI server hijacking and malicious extensions."
+  "Accenture suspects attackers used AI help to exploit Mitel MiCollab zero-days before the advisory, in an apparent extortion campaign, hinting at shrinking exploitation timelines.",
+  "A roundup flags AI server hijacking among current threats, and another piece argues teams need current, operational security metrics as attackers move at AI speed."
  ],
  "ai": [
-  "OpenAI fixed a bug that had wrongly discounted GPT-6.2 usage, so users now hit limits 40% faster; Nvidia also paused server shipments to four Southeast Asian countries amid export-control pressure.",
-  "Forty-two state attorneys general are trying to stop Character.AI from selling user chat histories in bankruptcy, highlighting privacy risks of AI conversation data.",
-  "Hugging Face posts cover Nemotron 3.5 Parse, a llama.cpp benchmark dashboard for AMD hardware, multi-agent systems, and video generation on Trainium3 with LTX-2.5."
+  "OpenAI fixed a bug that had wrongly discounted GPT-6.2 usage, so users now hit limits 40% faster; teams should recheck capacity and budgets.",
+  "Forty-two state attorneys general are trying to stop Character.AI from selling user chat histories in bankruptcy, and Nvidia paused server shipments to four Southeast Asian countries.",
+  "Sakana AI's CEO says its Japan-built models target industrial competitiveness, not just national security, while Android's AI-driven widget creation brings vibe coding to everyday phone users."
  ],
  "cyber": [
-  "Actively exploited flaws dominate: Drupal takeover bugs (including an incomplete installer patch), a critical Juniper Session Smart Conductor root-command flaw, and ten CISA KEV additions spanning Mitel, Juniper, Vates and Danfoss.",
-  "Developer-account and supply-chain attacks continue: 1Password reported a GitHub account breach exposing customer data and source code, PolinRider poisoned over 7,600 GitHub repositories, and 13 malicious NuGet packages targeted .NET developers.",
-  "Credential and email theft campaigns persist: GoodGuys fake-interview phishing, Remus and SYS01 browser-extension infostealers targeting Gmail and Outlook, while FIFA disclosed a breach and Iranian actors target Cyprus."
+  "1Password disclosed a breach via a hijacked employee GitHub account that exposed some customer data and source code, though it says vaults were untouched.",
+  "Drupal and Juniper flaws are under active exploitation, and CISA added ten exploited vulnerabilities, including Mitel MiCollab, to its KEV catalog; patch promptly.",
+  "Supply-chain and credential-theft campaigns continue: PolinRider poisoned over 7,600 GitHub repositories, malicious NuGet packages targeted .NET developers, and browser-extension infostealers targeted Gmail and Outlook."
  ]
 }
