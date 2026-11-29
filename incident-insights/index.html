@@ -1,0 +1,149 @@
+---
+layout: null
+title: "Incident Insights"
+permalink: /incident-insights/
+description: "Explore reported security incidents and vendor outages by year."
+---
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Incident Insights | Shanto Roy</title>
+  <meta name="description" content="Explore reported security incidents and vendor outages by year.">
+  <link rel="canonical" href="{{ '/incident-insights/' | absolute_url }}">
+  <link rel="icon" href="/assets/images/sroy.png">
+  <style>
+    :root { --bg:#0b1020; --panel:#151e37; --text:#e6e9f5; --muted:#aab3cd; --border:#303d5c; --accent:#76ddf1; --tile:#25365d; }
+    [data-theme="light"] { --bg:#f6f7fb; --panel:#fff; --text:#12182f; --muted:#576080; --border:#d7deec; --accent:#075e74; --tile:#e5eaf7; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 Inter,system-ui,sans-serif; }
+    a { color:var(--accent); } .wrap { max-width:1200px; margin:auto; padding:0 24px; }
+    header { border-bottom:1px solid var(--border); }
+    header .wrap { display:flex; flex-wrap:wrap; align-items:center; gap:20px; padding-top:16px; padding-bottom:16px; }
+    header strong { margin-right:auto; } nav { display:flex; flex-wrap:wrap; gap:16px; }
+    nav a { text-decoration:none; } main { padding-bottom:60px !important; }
+    h1 { font-size:clamp(2rem,4vw,3rem); margin:40px 0 0; line-height:1.15; }
+    h2 { margin:0 0 12px; font-size:1.35rem; } h3 { margin:0 0 6px; }
+    p { margin:8px 0; } .muted, .meta { color:var(--muted); } .meta { font-size:.9rem; }
+    .toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin:24px 0; }
+    select, button { color:var(--text); background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:8px 12px; font:inherit; }
+    .heatmaps { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+    .panel { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:20px; margin-bottom:22px; }
+    .heatmaps .panel { min-width:0; }
+    .tiles { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); grid-auto-rows:58px; grid-auto-flow:dense; gap:4px; margin-top:16px; }
+    .tile { display:flex; flex-direction:column; justify-content:center; min-width:0; padding:7px; background:var(--tile); border:1px solid var(--border); border-radius:5px; font-size:.8rem; line-height:1.25; overflow-wrap:anywhere; overflow:hidden; }
+    .tile strong { font-size:1rem; } .tile[data-level="2"] { background:#315476; color:#fff; } .tile[data-level="3"] { background:#246c76; color:#fff; } .tile[data-level="4"] { background:#187c68; color:#fff; }
+    ol { padding-left:25px; } li { margin:12px 0; } .incident { border-top:1px solid var(--border); padding:16px 0; }
+    .incident:first-of-type { border:0; } .month { margin-top:28px; } .details { font-size:.9rem; }
+    .warning { color:#f59e0b; } .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+    @media(max-width:760px) { .heatmaps { grid-template-columns:1fr; } .wrap { padding-left:16px; padding-right:16px; } }
+  </style>
+</head>
+<body>
+<header><div class="wrap">
+  <strong><a href="/">shanto.roy</a></strong>
+  <nav aria-label="Main navigation"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/threat-intel/">Threat Intel</a><a href="/ai-sec-hub/">AI/CyberSec Hub</a><a href="/incident-insights/" aria-current="page">Incident Insights</a></nav>
+  <button id="theme" type="button" aria-label="Toggle light or dark theme">Light / dark</button>
+</div></header>
+<main class="wrap">
+  <h1>Incident Insights</h1>
+  <p class="muted">A source-linked view of reported breaches, attacks, and vendor outages.</p>
+  <p class="meta">Selective coverage starts when collection begins; it is not a complete incident database. Multiple reports may describe the same incident. News dates are publication dates; status dates are the dates reports were created. AI-assisted details and significance scores can be wrong: check the sources.</p>
+  <div class="toolbar"><label for="year"><strong>Year</strong></label><select id="year"></select><span id="updated" class="meta" role="status">Loading incident data…</span></div>
+  <p id="warning" class="warning" role="status"></p>
+  <div class="heatmaps">
+    <section class="panel"><h2>Incident types</h2><p class="meta">Tile size and color reflect the number of reports.</p><div id="types" class="tiles" aria-label="Incident type counts"></div><p id="types-empty" class="meta"></p></section>
+    <section class="panel"><h2>Vendors</h2><p class="meta">Affected organizations, as reported; unknowns are included.</p><div id="vendors" class="tiles" aria-label="Vendor counts"></div><p id="vendors-empty" class="meta"></p></section>
+  </div>
+  <section class="panel"><h2>Yearly top 10</h2><p class="meta">Ranked by AI-estimated reported impact and scale (1–10); ties are ordered by date. This is subjective, not a verified severity ranking.</p><ol id="top"></ol><p id="top-empty" class="meta"></p></section>
+  <section class="panel"><h2>Month-by-month incidents</h2><div id="months"></div></section>
+  <section class="panel"><h2>Weekly summaries</h2><p class="meta">Published on Mondays for the preceding UTC week when reports are available.</p>
+    {% assign incident_posts = site.posts | where_exp: "post", "post.categories contains 'Incident-Insights'" %}
+    {% if incident_posts.size > 0 %}
+    <ul>{% for post in incident_posts %}<li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>{% endfor %}</ul>
+    {% else %}<p class="meta">No weekly summaries published yet.</p>{% endif %}
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.documentElement;
+  root.dataset.theme = localStorage.getItem('theme') || 'dark';
+  document.getElementById('theme').addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('theme', root.dataset.theme);
+  });
+  const el = (tag, text, cls) => {
+    const node = document.createElement(tag);
+    if (text != null) node.textContent = text;
+    if (cls) node.className = cls;
+    return node;
+  };
+  const link = item => {
+    const a = el('a', item.title);
+    const url = new URL(item.url);
+    if (url.protocol !== 'https:') throw new Error('Invalid source URL');
+    a.href = url.href; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    return a;
+  };
+  const year = document.getElementById('year');
+  const renderTiles = (id, items, key) => {
+    const container = document.getElementById(id);
+    container.replaceChildren();
+    const counts = new Map();
+    items.forEach(item => counts.set(item[key], (counts.get(item[key]) || 0) + 1));
+    const entries = Array.from(counts).sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    document.getElementById(id + '-empty').textContent = entries.length ? '' : 'No reports for this year.';
+    const max = entries.length ? entries[0][1] : 1;
+    entries.forEach(([name, count]) => {
+      const tile = el('div', null, 'tile');
+      const size = Math.max(2, Math.ceil(4 * Math.sqrt(count / max)));
+      tile.style.gridColumn = `span ${size}`; tile.style.gridRow = `span ${size}`;
+      tile.dataset.level = Math.max(1, Math.ceil(4 * count / max));
+      tile.append(el('span', name), el('strong', String(count)));
+      tile.setAttribute('aria-label', `${name}: ${count} reports`);
+      container.append(tile);
+    });
+  };
+  function render(data) {
+    const items = data.incidents.filter(item => item.date.slice(0,4) === year.value);
+    renderTiles('types', items, 'type'); renderTiles('vendors', items, 'vendor');
+    const top = document.getElementById('top'); top.replaceChildren();
+    const ranked = [...items].sort((a,b) => b.score - a.score || b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
+    ranked.slice(0,10).forEach(item => {
+      const li = el('li'); li.append(link(item), el('span', ` — ${item.vendor} · ${item.type} · ${item.score}/10 · ${item.date}`, 'meta')); top.append(li);
+    });
+    document.getElementById('top-empty').textContent = items.length ? '' : 'No reports for this year.';
+    const months = document.getElementById('months'); months.replaceChildren();
+    if (!items.length) { months.append(el('p', 'No reports for this year.', 'meta')); return; }
+    for (let month = 12; month >= 1; month--) {
+      const selected = items.filter(item => Number(item.date.slice(5,7)) === month).sort((a,b) => b.date.localeCompare(a.date));
+      if (!selected.length) continue;
+      const section = el('section', null, 'month');
+      section.append(el('h3', new Intl.DateTimeFormat('en', {month:'long', timeZone:'UTC'}).format(new Date(Date.UTC(2020,month-1,1)))));
+      selected.forEach(item => {
+        const article = el('article', null, 'incident');
+        const heading = el('h4'); heading.append(link(item));
+        article.append(heading, el('p', `${item.date_label}: ${item.date} · ${item.type} · ${item.source}`, 'meta'),
+          el('p', item.summary), el('p', `Vendor: ${item.vendor} | Attacker: ${item.attacker} | Impact: ${item.impact} | Solution: ${item.solution}`, 'details'));
+        section.append(article);
+      });
+      months.append(section);
+    }
+  }
+  fetch('/assets/data/incident-insights/incidents.json').then(response => {
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return response.json();
+  }).then(data => {
+    const current = String(new Date().getFullYear());
+    const years = new Set([current, ...data.incidents.map(item => item.date.slice(0,4))]);
+    Array.from(years).sort().reverse().forEach(value => { const option = el('option', value); option.value = value; year.append(option); });
+    year.value = current;
+    document.getElementById('updated').textContent = data.updated ? `Updated ${new Date(data.updated).toLocaleString()} · Coverage since ${data.coverage_start}` : 'Collection has not run yet.';
+    document.getElementById('warning').textContent = data.source_failures.length ? `Sources unavailable on the last update: ${data.source_failures.join(', ')}.` : '';
+    year.addEventListener('change', () => render(data)); render(data);
+  }).catch(error => { document.getElementById('updated').textContent = `Unable to load incident data: ${error.message}`; });
+})();
+</script>
+</body>
+</html>
