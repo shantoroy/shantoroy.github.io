@@ -1,18 +1,18 @@
 {
  "date": "2026-11-29",
  "aisec": [
-  "Swiss authorities confirm AI-agent-driven attacks succeeded in four of five confirmed intrusions, including critical infrastructure operators, showing agentic threats are now real and need defender planning.",
-  "GGUF LLM models carrying hidden malware on Hugging Face reportedly reached 2,400 victims, highlighting supply-chain risk when downloading shared model files.",
-  "ThreatsDay roundup flags AI server hijacking alongside exposed NGINX services and 250+ malicious extensions; another piece urges security metrics that stay current against AI-speed attackers."
+  "Swiss authorities confirm AI-agent-driven intrusions succeeded in four of five confirmed attacks, including on critical infrastructure operators, showing agentic attacks are now a real-world threat.",
+  "GGUF LLM models carrying hidden malware on Hugging Face reportedly reached 2,400 victims, highlighting supply-chain risk in downloaded model files.",
+  "Weekly roundup flags AI server hijacking alongside 250+ malicious extensions, while another piece urges security metrics that stay current as attackers move at AI speed."
  ],
  "ai": [
-  "Sakana AI's CEO says its homegrown models aim at Japan's industrial competitiveness, not only national security, reflecting growing sovereign-AI efforts; one post urges limiting AI's impact on programming for EU sovereignty.",
-  "Legal and trust disputes continue: OpenAI countersued Apple over alleged vendor pressure, while Anthropic denies claims that Claude is trained to sabotage work.",
-  "Developer tooling advances: Simon Willison released several Datasette plugin updates, Android adds prompt-built widgets, and one report claims 54% faster LLM token generation without Linux or llama.cpp."
+  "Anthropic denies claims that Claude is trained to sabotage work, while OpenAI countersues Apple over allegedly pressuring vendors, as industry trust and competition disputes intensify.",
+  "Sakana AI's CEO says homegrown Japanese models serve broader industrial goals, while Rocket, an Indian rival to Lovable and Replit, shuts down after a funding round was cancelled.",
+  "Vibe coding spreads to consumers via Android's AI widgets, and Simon Willison ships several Datasette plugin updates, including an MCP release and new chart tools."
  ],
  "cyber": [
-  "An unpatched Cacti zero-day with public proof-of-concept enables remote code execution in four HTTP requests; a critical Linux NFS flaw (NFS2ROOT) allows remote root access, and Drupal warns of an actively exploited takeover bug.",
-  "Supply-chain and trust abuse continues: Q-Dir and DesktopOK official downloads were trojanized, a Microsoft Store app delivered Vinci RAT, and SAP confirmed an incident after suspicious GitHub activity.",
-  "Government targets under pressure: the US Air Force Cloud One platform was reportedly breached, border-control system flaws could disrupt travel, and suspected Vietnam-linked actors spy on Southeast Asian governments."
+  "An unpatched Cacti zero-day with a public proof-of-concept enables remote code execution, and a critical Linux NFS flaw, NFS2ROOT, lets remote attackers gain root.",
+  "Supply-chain and trust abuses persist: official Q-Dir and DesktopOK downloads were trojanized, a Microsoft Store app delivered Vinci RAT, and SAP confirmed an incident after suspicious GitHub activity.",
+  "Drupal warns of an actively exploited site takeover flaw, the US Air Force's Cloud One was reportedly breached, and Vietnam-linked hackers are targeting Southeast Asian governments."
  ]
 }
