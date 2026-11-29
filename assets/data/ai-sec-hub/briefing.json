@@ -1,18 +1,18 @@
 {
- "date": "2026-11-28",
+ "date": "2026-11-29",
  "aisec": [
-  "Swiss authorities confirmed AI-agent-driven intrusions succeeded in four of five confirmed attacks, including on critical infrastructure operators, showing agentic attacks are now a real-world threat.",
-  "Accenture suspects attackers used AI help to exploit Mitel MiCollab zero-days before the advisory, in an apparent extortion campaign, hinting at shrinking exploitation timelines.",
-  "A roundup flags AI server hijacking among current threats, and another piece argues teams need current, operational security metrics as attackers move at AI speed."
+  "Swiss authorities confirm AI-agent-driven attacks succeeded in four of five confirmed intrusions, including critical infrastructure operators, showing agentic threats are now real and need defender planning.",
+  "GGUF LLM models carrying hidden malware on Hugging Face reportedly reached 2,400 victims, highlighting supply-chain risk when downloading shared model files.",
+  "ThreatsDay roundup flags AI server hijacking alongside exposed NGINX services and 250+ malicious extensions; another piece urges security metrics that stay current against AI-speed attackers."
  ],
  "ai": [
-  "OpenAI fixed a bug that had wrongly discounted GPT-6.2 usage, so users now hit limits 40% faster; teams should recheck capacity and budgets.",
-  "Forty-two state attorneys general are trying to stop Character.AI from selling user chat histories in bankruptcy, and Nvidia paused server shipments to four Southeast Asian countries.",
-  "Sakana AI's CEO says its Japan-built models target industrial competitiveness, not just national security, while Android's AI-driven widget creation brings vibe coding to everyday phone users."
+  "Sakana AI's CEO says its homegrown models aim at Japan's industrial competitiveness, not only national security, reflecting growing sovereign-AI efforts; one post urges limiting AI's impact on programming for EU sovereignty.",
+  "Legal and trust disputes continue: OpenAI countersued Apple over alleged vendor pressure, while Anthropic denies claims that Claude is trained to sabotage work.",
+  "Developer tooling advances: Simon Willison released several Datasette plugin updates, Android adds prompt-built widgets, and one report claims 54% faster LLM token generation without Linux or llama.cpp."
  ],
  "cyber": [
-  "1Password disclosed a breach via a hijacked employee GitHub account that exposed some customer data and source code, though it says vaults were untouched.",
-  "Drupal and Juniper flaws are under active exploitation, and CISA added ten exploited vulnerabilities, including Mitel MiCollab, to its KEV catalog; patch promptly.",
-  "Supply-chain and credential-theft campaigns continue: PolinRider poisoned over 7,600 GitHub repositories, malicious NuGet packages targeted .NET developers, and browser-extension infostealers targeted Gmail and Outlook."
+  "An unpatched Cacti zero-day with public proof-of-concept enables remote code execution in four HTTP requests; a critical Linux NFS flaw (NFS2ROOT) allows remote root access, and Drupal warns of an actively exploited takeover bug.",
+  "Supply-chain and trust abuse continues: Q-Dir and DesktopOK official downloads were trojanized, a Microsoft Store app delivered Vinci RAT, and SAP confirmed an incident after suspicious GitHub activity.",
+  "Government targets under pressure: the US Air Force Cloud One platform was reportedly breached, border-control system flaws could disrupt travel, and suspected Vietnam-linked actors spy on Southeast Asian governments."
  ]
 }
