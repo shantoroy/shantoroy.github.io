@@ -1,15 +1,15 @@
 {
- "updated": "2026-11-29 17:11 UTC",
+ "updated": "2026-11-30 09:00 UTC",
  "counts": {
-  "news": 153,
-  "blog": 133,
-  "paper": 188,
-  "community": 66,
+  "news": 159,
+  "blog": 139,
+  "paper": 243,
+  "community": 62,
   "repo": 110
  },
  "tabs": {
-  "aisec": 179,
-  "ai": 451,
-  "cyber": 395
+  "aisec": 200,
+  "ai": 508,
+  "cyber": 422
  }
 }
