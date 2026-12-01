@@ -3,16 +3,23 @@ name: Daily AI Security Digest
 on:
   schedule:
     - cron: "30 13 * * *" # 13:30 UTC daily
+    - cron: "10 16,20 * * *" # retry missing posts
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: daily-ai-security-digest
+  cancel-in-progress: false
 
 jobs:
   digest:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -32,5 +39,10 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add _posts
             git commit -m "Add daily AI security digest"
-            git push
+            for i in 1 2 3; do
+              if git pull --rebase -X theirs && git push; then exit 0; fi
+              sleep 5
+            done
+            echo "Failed to push AI security digest after three attempts" >&2
+            exit 1
           fi

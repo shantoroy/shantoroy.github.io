@@ -4,6 +4,7 @@
 AI and Cybersecurity digests: one Copilot CLI call each over the AI/CyberSec Hub items.
 Threat Intelligence digest: reuses the daily threat-intel report (no AI call), canonical-linked to it.
 """
+import argparse
 import datetime as dt
 import json
 import os
@@ -86,9 +87,14 @@ def hub_digest(tab, cfg):
 def threat_digest():
     path = post_path("threat-intel-digest")
     report = f"threat-intel/reports/daily/{TODAY}.md"
-    if os.path.exists(path) or not os.path.exists(report):
+    if os.path.exists(path):
+        log("threat: post already exists")
         return
-    text = open(report).read()
+    if not os.path.exists(report):
+        log(f"threat: report missing: {report}")
+        return
+    with open(report) as f:
+        text = f.read()
     body = re.sub(r"\A---.*?---\n", "", text, count=1, flags=re.S)
     m = re.search(r'^excerpt:\s*"(.*)"', text, re.M)
     front = fm(layout="single", title=f"Vulnerability Digest – {TODAY.strftime('%B %-d, %Y')}",
@@ -100,11 +106,15 @@ def threat_digest():
 
 
 def main():
-    for tab, cfg in DIGESTS.items():
-        try:
-            hub_digest(tab, cfg)
-        except Exception as exc:
-            log(f"{tab} digest failed: {exc}")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--threat-only", action="store_true", help="publish only the threat intelligence digest")
+    args = parser.parse_args()
+    if not args.threat_only:
+        for tab, cfg in DIGESTS.items():
+            try:
+                hub_digest(tab, cfg)
+            except Exception as exc:
+                log(f"{tab} digest failed: {exc}")
     threat_digest()
 
 
