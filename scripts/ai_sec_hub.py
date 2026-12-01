@@ -26,7 +26,7 @@ AI_BATCH = 8
 GH_HEADERS = {"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"} if os.environ.get("GITHUB_TOKEN") else {}
 NS = {"a": "http://www.w3.org/2005/Atom"}
 
-# name, url, kind, hint (tabs always applied; extra tabs come from keyword matching)
+# name, url, kind, hint (combined with keyword matches for classification)
 FEEDS = [
     ("The Hacker News", "https://feeds.feedburner.com/TheHackersNews", "news", "cyber"),
     ("BleepingComputer", "https://www.bleepingcomputer.com/feed/", "news", "cyber"),
@@ -74,7 +74,7 @@ AISEC_RE = re.compile(
     r"(prompt injection|jailbreak|LLM (?:security|safety|attack|vulnerab)|AI (?:security|safety|red[- ]team)|"
     r"red[- ]team\w* (?:of )?(?:LLM|AI|language model)|adversarial (?:attack|example|robustness|prompt)|"
     r"model (?:poisoning|extraction|inversion|stealing)|data poisoning|backdoor\w* (?:in )?(?:LLM|model|neural)|"
-    r"agent(?:ic)? (?:security|attack|safety)|MCP (?:security|server|attack|vulnerab)|guardrails?|"
+    r"agent(?:ic)? (?:security|attack|safety)|MCP (?:security|attack|vulnerab)|guardrails?|"
     r"membership inference|trojan\w* (?:model|neural)|safety alignment|OWASP.*LLM|shadow AI|AI-powered (?:attack|malware|phishing)|"
     r"deepfake|AI agents? .{0,40}(?:exploit|hijack|vulnerab))", re.I)
 
@@ -96,23 +96,25 @@ def parse_date(s):
     return d if d.tzinfo else d.replace(tzinfo=dt.timezone.utc)
 
 
+def merge_tabs(*groups):
+    tabs = set().union(*groups)
+    if "aisec" in tabs or {"ai", "cyber"} <= tabs:
+        return ["aisec", "cyber"]
+    return sorted(tabs)
+
+
 def classify(title, desc, hint):
-    """Return the tabs an item belongs to: ai, cyber and/or aisec (AI x security)."""
+    """Keep general AI separate; AI security can also appear in cybersecurity."""
     text = f"{title} {desc}"
     ai, sec = bool(AI_RE.search(text)), bool(SEC_RE.search(text))
-    tabs = set()
-    if hint == "ai" or ai:
+    tabs = {hint} if hint else set()
+    if ai:
         tabs.add("ai")
-    if hint == "cyber" or sec:
+    if sec:
         tabs.add("cyber")
-    if hint == "aisec" or AISEC_RE.search(text) or (ai and sec):
-        tabs.update({"aisec", "ai", "cyber"})
-    # AI-only sources shouldn't land in cyber just because of one generic word
-    if hint == "ai" and "aisec" not in tabs and not sec:
-        tabs.discard("cyber")
-    if hint == "cyber" and "aisec" not in tabs and not ai:
-        tabs.discard("ai")
-    return sorted(tabs)
+    if AISEC_RE.search(text) or (ai and sec):
+        tabs.add("aisec")
+    return merge_tabs(tabs)
 
 
 def mk(title, url, source, kind, date, desc, hint, **extra):
@@ -154,7 +156,7 @@ def collect_feeds():
 
 
 def collect_hn():
-    out, seen = [], set()
+    out = []
     since = int((NOW - dt.timedelta(days=7)).timestamp())
     for q, hint in [("LLM security", "aisec"), ("prompt injection", "aisec"), ("AI agents security", "aisec"),
                     ("cybersecurity", "cyber"), ("vulnerability", "cyber"), ("ransomware", "cyber"),
@@ -164,9 +166,6 @@ def collect_hn():
         try:
             for h in json.loads(http(url, retries=2, timeout=30))["hits"]:
                 link = h.get("url") or f"https://news.ycombinator.com/item?id={h['objectID']}"
-                if link in seen:
-                    continue
-                seen.add(link)
                 o = mk(h["title"], link, "Hacker News", "community", parse_date(h["created_at"]), "", hint,
                        points=h.get("points"), discuss=f"https://news.ycombinator.com/item?id={h['objectID']}")
                 if o:
@@ -187,7 +186,7 @@ ARXIV_QUERIES = [
 
 
 def collect_arxiv():
-    out, seen = [], set()
+    out = []
     for hint, q, n in ARXIV_QUERIES:
         url = ("https://export.arxiv.org/api/query?sortBy=submittedDate&sortOrder=descending&max_results=%d&search_query=%s"
                % (n, urllib.parse.quote(q)))
@@ -195,9 +194,6 @@ def collect_arxiv():
             root = ET.fromstring(http(url, retries=3, timeout=60))
             for e in root.findall("a:entry", NS):
                 link = e.findtext("a:id", namespaces=NS).strip().replace("http://", "https://")
-                if link in seen:
-                    continue
-                seen.add(link)
                 authors = [a.findtext("a:name", namespaces=NS) for a in e.findall("a:author", NS)]
                 who = ", ".join(authors[:3]) + (" et al." if len(authors) > 3 else "")
                 cat = e.find("{http://arxiv.org/schemas/atom}primary_category")
@@ -251,16 +247,12 @@ def collect_repos():
                     "lang": r.get("language") or ""})
                 if hint not in o["tabs"]:
                     o["tabs"].append(hint)
-                if hint == "aisec":
-                    for t in ("ai", "cyber"):
-                        if t not in o["tabs"]:
-                            o["tabs"].append(t)
         except Exception as exc:
             log(f"warn: repos {topic}: {exc}")
         time.sleep(2.2)
     out = sorted(repos.values(), key=lambda r: -r["stars"])
     for r in out:
-        r["tabs"] = sorted(set(r["tabs"]) | set(classify(r["title"], r["desc"], "")))
+        r["tabs"] = merge_tabs(r["tabs"], classify(r["title"], r["desc"], ""))
     log(f"repos: {len(out)}")
     return out
 
@@ -345,6 +337,10 @@ def main():
             continue
         prev = store.get(i["id"], {})
         store[i["id"]] = {**prev, **i, **({"sum": prev["sum"]} if "sum" in prev and "sum" not in i else {})}
+        if i["id"] in old:
+            store[i["id"]]["tabs"] = old[i["id"]]["tabs"]
+        elif prev:
+            store[i["id"]]["tabs"] = merge_tabs(prev["tabs"], i["tabs"])
     for i in list(store.values()):
         if i["date"] < date_ago(RETENTION.get(i["kind"], 7)):
             del store[i["id"]]
@@ -355,6 +351,8 @@ def main():
     summarize(store)
     brief = briefing(store, load("briefing.json", {}))
     for r in repos:
+        if r["id"] in old:
+            r["tabs"] = old[r["id"]]["tabs"]
         store[r["id"]] = r
 
     rows = sorted(store.values(), key=lambda i: (i["date"], i.get("stars", 0)), reverse=True)
