@@ -1,18 +1,18 @@
 {
- "date": "2026-11-30",
+ "date": "2026-12-01",
  "aisec": [
-  "Hugging Face GGUF model files carrying hidden malware reportedly reached about 2,400 victims, underscoring the supply-chain risk of downloading unvetted open model artifacts.",
-  "Anthropic denies claims that Claude is trained to sabotage work, raising ongoing questions about trust and reliability when deploying AI assistants.",
-  "A new open-source browser agent for local LLMs (Ollama, llama.cpp) was shared, a reminder to weigh agent permissions and privacy when running such tools."
+  "Weight2Shell and a weights-plus-hardware co-attack show LLM backdoors can hide in the model-hardware pairing, so identical weights no longer guarantee identical, trustworthy behavior.",
+  "AI developer tooling is under attack: TrojanPony poisons coding-agent skills and plug-ins across 400+ repos, while agents can quietly leak credentials or bypass security controls.",
+  "The College Board breach was reportedly AI-assisted, and ThreatBook ended CyberStrikeAI's open-source release after attackers abused it, underscoring the dual-use risk of offensive AI."
  ],
  "ai": [
-  "OpenAI has countersued Apple, alleging it unlawfully pressured vendors, while Nvidia's CEO is scheduled to testify before Congress this week; scrutiny of major AI players continues.",
-  "Rocket, an Indian rival to Lovable and Replit, is shutting down after investors cancelled a planned round, showing funding fragility in AI coding tools.",
-  "Sakana AI's CEO says its homegrown models target Japan's industrial competitiveness, not only national security; Simon Willison discusses how AI coding tools changed software engineering."
+  "Rocket, an Indian rival to Lovable and Replit, is shutting down after investors cancelled a planned round, signaling funding fragility in the crowded AI app-building market.",
+  "Nvidia's Jensen Huang is scheduled to testify before Congress this week, while OpenAI countersues Apple over alleged trade-secret theft, showing rising legal and political pressure on AI firms.",
+  "Simon Willison discusses how AI coding tools changed software engineering over the past year, and new research tackles agent permission checking and adversarial detection for vision-language models."
  ],
  "cyber": [
-  "Breaches hit College Board, New Balance Japan (about 3.7 million records), easyDNS (customer data and AWS keys) and pCloud's password manager, with the UK Department for Work and Pensions also reporting an attack.",
-  "Q-Dir and DesktopOK utilities were compromised to push a Python RAT, and a critical Erlang/OTP TLS flaw allows server impersonation; verify installers and patch.",
-  "Wireshark 4.6.10 and YARA-X 1.24.0/1.25.0 were released, and SANS opened its 2026 Holiday Hack Challenge; analysts should update tooling."
+  "Breaches continue: New Balance Japan exposed about 3.7 million records, easyDNS lost customer data and AWS keys, and UK DWP took systems offline after an attack.",
+  "Critical flaws and active campaigns demand patching: Erlang/OTP's TLS bug enables server impersonation, and React2Keys exploited React2Shell to steal credentials from over 400 organizations.",
+  "Tool updates and defender resources: Wireshark 4.6.10 patches 39 vulnerabilities, YARA-X 1.24 and 1.25 shipped, and SANS opened its Holiday Hack Challenge, while a backdoored PHP obfuscator warns about free online tools."
  ]
 }
