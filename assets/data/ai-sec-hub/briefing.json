@@ -1,18 +1,18 @@
 {
- "date": "2026-12-01",
+ "date": "2026-12-02",
  "aisec": [
-  "Weight2Shell and a weights-plus-hardware co-attack show LLM backdoors can hide in the model-hardware pairing, so identical weights no longer guarantee identical, trustworthy behavior.",
-  "AI developer tooling is under attack: TrojanPony poisons coding-agent skills and plug-ins across 400+ repos, while agents can quietly leak credentials or bypass security controls.",
-  "The College Board breach was reportedly AI-assisted, and ThreatBook ended CyberStrikeAI's open-source release after attackers abused it, underscoring the dual-use risk of offensive AI."
+  "Weight2Shell research shows identical model weights can behave differently across hardware, enabling hidden backdoors and challenging how deployments are trusted and verified.",
+  "AI coding and agent tooling is under attack: TrojanPony poisons agent skills and plug-ins across 400+ repos, while agents reportedly leaked credentials and bypassed controls.",
+  "College Board and Canada's military export permit system were breached in suspected AI-assisted attacks, and ThreatBook ended CyberStrikeAI's open-source release after abuse."
  ],
  "ai": [
-  "Rocket, an Indian rival to Lovable and Replit, is shutting down after investors cancelled a planned round, signaling funding fragility in the crowded AI app-building market.",
-  "Nvidia's Jensen Huang is scheduled to testify before Congress this week, while OpenAI countersues Apple over alleged trade-secret theft, showing rising legal and political pressure on AI firms.",
-  "Simon Willison discusses how AI coding tools changed software engineering over the past year, and new research tackles agent permission checking and adversarial detection for vision-language models."
+  "OpenAI countersued Apple over alleged trade-secret theft via a former employee, and proposed common AI safety standards aimed at keeping humans in control.",
+  "Nvidia's Jensen Huang says the company will tighten compliance and operations to keep restricted countries from obtaining its top AI chips.",
+  "Encryption worries grew: rumors of an AI factoring advance, a Claude-found quantum attack idea on ML-KEM and ML-DSA that is impractical, and machine-checked Grover costings for AES and SHA-2."
  ],
  "cyber": [
-  "Breaches continue: New Balance Japan exposed about 3.7 million records, easyDNS lost customer data and AWS keys, and UK DWP took systems offline after an attack.",
-  "Critical flaws and active campaigns demand patching: Erlang/OTP's TLS bug enables server impersonation, and React2Keys exploited React2Shell to steal credentials from over 400 organizations.",
-  "Tool updates and defender resources: Wireshark 4.6.10 patches 39 vulnerabilities, YARA-X 1.24 and 1.25 shipped, and SANS opened its Holiday Hack Challenge, while a backdoored PHP obfuscator warns about free online tools."
+  "Critical flaws need patching: Erlang/OTP's TLS client allows server impersonation, and RabbitMQ's OAuth2 handling can grant admin access without credentials.",
+  "Credential theft dominated: easyDNS's AWS account was breached exposing customer AWS keys, and React2Keys exploited React2Shell to steal secrets from 400+ organizations.",
+  "The UK Department for Work and Pensions confirmed a cyberattack, a Godfather Android toolkit targets 182 banks, and GreedyRat monetizes hijacked Android TV boxes."
  ]
 }
