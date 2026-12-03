@@ -19,3 +19,10 @@ so a run delayed past midnight UTC does not backfill the previous day's report.
 The workflows also support manual runs from the Actions tab. Run Threat
 Intelligence first when its report is missing; its completion triggers the
 threat digest. A manual Daily Digests run retries all three combined posts.
+
+The hub, threat intelligence, incident insights, and blog digest generators use
+the lightweight `gpt-6-luna` Copilot model. Each model call logs its AI credit
+usage and whether the measurement is complete in the Actions run log; failed
+calls can also consume credits. The source refresh and publishing schedules
+remain unchanged. This reduces model cost but does not enforce a monthly limit:
+monitor GitHub's AI usage and set an additional-usage budget if needed.

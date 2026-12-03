@@ -14,6 +14,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.parse
 import urllib.request
@@ -35,6 +36,7 @@ MIN_CVSS = 7.0             # non-KEV CVEs below this are not stored
 KEV_PAGE_DAYS = 90         # KEV entries added within this window get a detail page
 AI_MAX = int(os.environ.get("AI_MAX", "30"))
 AI_BATCH = 8
+COPILOT_MODEL = "gpt-6-luna"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; shantoroy.com threat-intel bot)"}
 TODAY = dt.datetime.now(dt.timezone.utc).date()
 
@@ -240,15 +242,35 @@ def collect_advisories():
 
 
 # ---------------------------------------------------------------- AI
+def run_copilot(prompt):
+    with tempfile.TemporaryDirectory(prefix="copilot-usage-") as directory:
+        usage_path = os.path.join(directory, "usage.json")
+        try:
+            result = subprocess.run(
+                ["copilot", "-p", prompt, "-s", "--no-ask-user", "--available-tools=",
+                 "--model", COPILOT_MODEL, "--usage-output-file", usage_path],
+                capture_output=True, text=True, timeout=600, check=True,
+            )
+            return result.stdout.strip()
+        finally:
+            try:
+                with open(usage_path) as f:
+                    usage = json.load(f)
+                nano_credits = usage["totalNanoAiu"]
+                if type(nano_credits) is not int or nano_credits < 0:
+                    raise ValueError("invalid AI credit usage")
+                log(f"ai usage: model={COPILOT_MODEL} credits={nano_credits / 1_000_000_000:.6f} "
+                    f"status={usage.get('aiCreditsStatus', 'unknown')}")
+            except (OSError, ValueError, KeyError, TypeError) as exc:
+                log(f"warn: AI credit usage unavailable: {exc}")
+
+
 def ask_ai(prompt, retries=2):
     if os.environ.get("NO_AI"):
         return None
     for i in range(retries):
         try:
-            # Tools are disabled so untrusted feed text cannot trigger any actions
-            r = subprocess.run(["copilot", "-p", prompt, "-s", "--no-ask-user", "--available-tools="],
-                               capture_output=True, text=True, timeout=600, check=True)
-            return r.stdout.strip()
+            return run_copilot(prompt)
         except Exception as exc:
             log(f"ai attempt {i + 1} failed: {exc}")
     return None

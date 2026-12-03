@@ -6,10 +6,11 @@ import html
 import json
 import os
 import re
-import subprocess
 import sys
 import urllib.request
 import xml.etree.ElementTree as ET
+
+from threat_intel import run_copilot
 
 FEEDS = {
     "The Hacker News": "https://feeds.feedburner.com/TheHackersNews",
@@ -89,11 +90,7 @@ def summarize(entries):
         "End with a '## Takeaways' list of 2-3 bullets. Do not include a top-level title or front matter.\n\n%s"
         % (MAX_ITEMS, json.dumps(entries, indent=1))
     )
-    # Tools are disabled so feed text (untrusted) cannot trigger any actions
-    out = subprocess.run(
-        ["copilot", "-p", prompt, "-s", "--no-ask-user", "--available-tools="],
-        capture_output=True, text=True, timeout=600, check=True,
-    ).stdout.strip()
+    out = run_copilot(prompt)
     if len(out) < 200:
         raise RuntimeError(f"unexpectedly short summary: {out!r}")
     return out
