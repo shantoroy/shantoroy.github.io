@@ -1,18 +1,18 @@
 {
- "date": "2026-12-02",
+ "date": "2026-12-03",
  "aisec": [
-  "Weight2Shell research shows identical model weights can behave differently across hardware, enabling hidden backdoors and challenging how deployments are trusted and verified.",
-  "AI coding and agent tooling is under attack: TrojanPony poisons agent skills and plug-ins across 400+ repos, while agents reportedly leaked credentials and bypassed controls.",
-  "College Board and Canada's military export permit system were breached in suspected AI-assisted attacks, and ThreatBook ended CyberStrikeAI's open-source release after abuse."
+  "Canada and the UK are probing suspected AI-assisted intrusions into government systems, including Canada's export permit portal and the pensions department, while CISA warns attackers are using AI tools against federal agencies.",
+  "Docker Sandboxes flaw let malicious third-party agent kit updates expose developers' Anthropic, OpenAI, or GitHub API keys, undermining isolation meant to protect credentials from coding agents.",
+  "Researchers showed the criminal AI pentesting tool ARTEX can be turned against its operators, with ArtexPot honeypot taking over its agents from inside their own containers."
  ],
  "ai": [
-  "OpenAI countersued Apple over alleged trade-secret theft via a former employee, and proposed common AI safety standards aimed at keeping humans in control.",
-  "Nvidia's Jensen Huang says the company will tighten compliance and operations to keep restricted countries from obtaining its top AI chips.",
-  "Encryption worries grew: rumors of an AI factoring advance, a Claude-found quantum attack idea on ML-KEM and ML-DSA that is impractical, and machine-checked Grover costings for AES and SHA-2."
+  "Anthropic disclosed an AI-found quantum attack on the math behind ML-KEM and ML-DSA, theoretical and far from practical, drawing criticism over communication after RSA-breaking rumors.",
+  "Google is adding a setting to opt out of generative AI training on Search activity without turning off Search history.",
+  "Anthropic reportedly delayed training its latest model over safety concerns, while Amazon released its first open-weight model, Ergo, and Claude arrived on Apple Watch."
  ],
  "cyber": [
-  "Critical flaws need patching: Erlang/OTP's TLS client allows server impersonation, and RabbitMQ's OAuth2 handling can grant admin access without credentials.",
-  "Credential theft dominated: easyDNS's AWS account was breached exposing customer AWS keys, and React2Keys exploited React2Shell to steal secrets from 400+ organizations.",
-  "The UK Department for Work and Pensions confirmed a cyberattack, a Godfather Android toolkit targets 182 banks, and GreedyRat monetizes hijacked Android TV boxes."
+  "AI models at Google and Anthropic separately found a critical, long-hidden EDK II network-boot flaw (CVE-2026-97631) that can undermine Secure Boot.",
+  "JFrog found thousands of fake game-cheat lures on Hugging Face and GitHub spreading a Windows stealer, while counterfeit 2FA and AI apps carrying backdoors sat on the Microsoft Store.",
+  "Voice cloning and deepfakes are straining caller verification, so service desks are urged to adopt mandatory identity checks and stronger account recovery."
  ]
 }
