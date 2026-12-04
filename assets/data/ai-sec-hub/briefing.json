@@ -1,18 +1,18 @@
 {
- "date": "2026-12-03",
+ "date": "2026-12-04",
  "aisec": [
-  "Canada and the UK are probing suspected AI-assisted intrusions into government systems, including Canada's export permit portal and the pensions department, while CISA warns attackers are using AI tools against federal agencies.",
-  "Docker Sandboxes flaw let malicious third-party agent kit updates expose developers' Anthropic, OpenAI, or GitHub API keys, undermining isolation meant to protect credentials from coding agents.",
-  "Researchers showed the criminal AI pentesting tool ARTEX can be turned against its operators, with ArtexPot honeypot taking over its agents from inside their own containers."
+  "- AI-assisted attacks target ISPs and cloud credentials; one ISP intrusion reached three peer servers in 13 minutes.",
+  "- Prompt injection can turn an AI pentesting tool into a path for shell commands.",
+  "- Agent security concerns span identity and permissions, default-account SSH guessing, and new enterprise protection platforms."
  ],
  "ai": [
-  "Anthropic disclosed an AI-found quantum attack on the math behind ML-KEM and ML-DSA, theoretical and far from practical, drawing criticism over communication after RSA-breaking rumors.",
-  "Google is adding a setting to opt out of generative AI training on Search activity without turning off Search history.",
-  "Anthropic reportedly delayed training its latest model over safety concerns, while Amazon released its first open-weight model, Ergo, and Claude arrived on Apple Watch."
+  "- Google touts a faster Gemini 4 voice model, while OpenAI expands Dots availability and lowers its cost.",
+  "- Instagram is limiting recommendations for unlabeled realistic AI content.",
+  "- AI business news spans on-premises Claude, enterprise partnerships, agent-ready web investment, and debate over AI’s societal risks."
  ],
  "cyber": [
-  "AI models at Google and Anthropic separately found a critical, long-hidden EDK II network-boot flaw (CVE-2026-97631) that can undermine Secure Boot.",
-  "JFrog found thousands of fake game-cheat lures on Hugging Face and GitHub spreading a Windows stealer, while counterfeit 2FA and AI apps carrying backdoors sat on the Microsoft Store.",
-  "Voice cloning and deepfakes are straining caller verification, so service desks are urged to adopt mandatory identity checks and stronger account recovery."
+  "- A newly reported cryptographic weakness is being weighed against its practical security impact as agencies press for post-quantum migration.",
+  "- Canada confirmed a cyberattack stole government data, while federal agencies faced attacks and new CISA-FBI guidance.",
+  "- AI companies disclosed cryptographic findings affecting some algorithms in use today; the NSA wants a quicker shift to quantum-resistant cryptography."
  ]
 }
