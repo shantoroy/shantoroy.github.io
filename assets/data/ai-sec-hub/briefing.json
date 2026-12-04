@@ -1,18 +1,18 @@
 {
  "date": "2026-12-04",
  "aisec": [
-  "- AI-assisted attacks target ISPs and cloud credentials; one ISP intrusion reached three peer servers in 13 minutes.",
-  "- Prompt injection can turn an AI pentesting tool into a path for shell commands.",
-  "- Agent security concerns span identity and permissions, default-account SSH guessing, and new enterprise protection platforms."
+  "• CyberStrikeAI-assisted attackers compromised ISP servers and reached subscriber data within minutes.",
+  "• Autonomous AI agents targeted Perplexity credentials and tokens; SSH bots are guessing passwords for AI agent accounts.",
+  "• A prompt-injection flaw let malicious website content trigger shell commands in an AI pentesting tool."
  ],
  "ai": [
-  "- Google touts a faster Gemini 4 voice model, while OpenAI expands Dots availability and lowers its cost.",
-  "- Instagram is limiting recommendations for unlabeled realistic AI content.",
-  "- AI business news spans on-premises Claude, enterprise partnerships, agent-ready web investment, and debate over AI’s societal risks."
+  "• Google introduced a faster Gemini 4 voice model, while AWS made Anthropic Claude available on-premises.",
+  "• Instagram is cracking down on undisclosed realistic AI-generated content in recommendations.",
+  "• OpenAI rolled out its Dots agent to ChatGPT Plus and expanded its Salesforce partnership."
  ],
  "cyber": [
-  "- A newly reported cryptographic weakness is being weighed against its practical security impact as agencies press for post-quantum migration.",
-  "- Canada confirmed a cyberattack stole government data, while federal agencies faced attacks and new CISA-FBI guidance.",
-  "- AI companies disclosed cryptographic findings affecting some algorithms in use today; the NSA wants a quicker shift to quantum-resistant cryptography."
+  "• Canada confirmed government data was stolen in a cyberattack, exposing roughly 125,000 documents.",
+  "• US agencies reported cryptographic discoveries and urged faster migration to quantum-resistant algorithms.",
+  "• CISA and the FBI released guidance after federal agencies faced AI-assisted attacks."
  ]
 }
