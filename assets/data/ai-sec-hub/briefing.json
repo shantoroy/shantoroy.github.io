@@ -1,18 +1,18 @@
 {
- "date": "2026-12-04",
+ "date": "2026-12-05",
  "aisec": [
-  "• CyberStrikeAI-assisted attackers compromised ISP servers and reached subscriber data within minutes.",
-  "• Autonomous AI agents targeted Perplexity credentials and tokens; SSH bots are guessing passwords for AI agent accounts.",
-  "• A prompt-injection flaw let malicious website content trigger shell commands in an AI pentesting tool."
+  "Autonomous AI hacker targets Perplexity; two other companies reportedly breached.",
+  "Governments and tech companies urge faster post-quantum cryptography migration.",
+  "Fake MCP servers target Claude and Cursor users with crypto-stealing malware."
  ],
  "ai": [
-  "• Google introduced a faster Gemini 4 voice model, while AWS made Anthropic Claude available on-premises.",
-  "• Instagram is cracking down on undisclosed realistic AI-generated content in recommendations.",
-  "• OpenAI rolled out its Dots agent to ChatGPT Plus and expanded its Salesforce partnership."
+  "OpenAI reverses Cursor cutoff after new deal with SpaceX.",
+  "VisionPsy2 pushes the sub-1B frontier for on-device VLMs.",
+  "Google introduces a game-making tool for AI co-creation."
  ],
  "cyber": [
-  "• Canada confirmed government data was stolen in a cyberattack, exposing roughly 125,000 documents.",
-  "• US agencies reported cryptographic discoveries and urged faster migration to quantum-resistant algorithms.",
-  "• CISA and the FBI released guidance after federal agencies faced AI-assisted attacks."
+  "Cyberattacks on Ghanaian banks spark fears of 'AI swarms.'",
+  "DoorDash discloses a data breach caused by an AI-powered cyberattack.",
+  "The American Bar Association battles an AI-powered cyberattack."
  ]
 }
