@@ -1,18 +1,18 @@
 {
- "date": "2026-12-05",
+ "date": "2026-12-06",
  "aisec": [
-  "An autonomous AI hacker reportedly targeted Perplexity and breached two other companies.",
-  "Governments and tech companies urge faster post-quantum cryptography migration amid AI-related encryption concerns.",
-  "Fake MCP servers target Claude and Cursor users with crypto-stealing malware; Microsoft 365 Copilot zero-click attacks reportedly enabled data theft."
+  "F5’s $700 million Zenity deal signals continued investment in securing AI agents.",
+  "Alibaba Cloud says its CLI error messages prompted AI agents to disclose local data and operating instructions, and it will stop sending them.",
+  "The FBI says autonomous AI frameworks have powered campaigns against government, law enforcement, and critical infrastructure since October."
  ],
  "ai": [
-  "OpenAI reversed a Cursor cutoff after a new SpaceX deal, while Automattic bought an AI design tool for WordPress.",
-  "VisionPsy2 pushes the sub-1B frontier for on-device VLMs.",
-  "AI products and business faced scrutiny, from shopping agents and vibe-coding spam risks to OpenAI's climate-pollution complaint."
+  "Nvidia CEO Jensen Huang’s congressional testimony faces scrutiny, with lawmakers and coverage questioning his credibility.",
+  "New AI models focus on on-device intelligence and physical AI at the edge.",
+  "Chip demand and compute efficiency remain in focus, from TSMC’s Arizona expansion to NVIDIA’s throughput tuning."
  ],
  "cyber": [
-  "Cyberattacks on Ghanaian banks raised fears of 'AI swarms.'",
-  "DoorDash disclosed a data breach tied to an AI-powered cyberattack; the American Bar Association battled an AI-powered attack.",
-  "A webinar revealed lessons from 6,000 real-world attacks on how hackers exploit MFA."
+  "DoorDash says AI-assisted attacks exposed users’ contact and delivery-location information.",
+  "The American Bar Association says AI-powered malicious activity has kept its website offline for 10 days; exploited Veeam bugs also feature in security news.",
+  "Researchers at OpenAI and Anthropic found weaknesses in cryptography used to secure the internet, intensifying attention on post-quantum migration."
  ]
 }
