@@ -1,18 +1,18 @@
 {
  "date": "2026-12-06",
  "aisec": [
-  "F5’s $700 million Zenity deal signals continued investment in securing AI agents.",
-  "Alibaba Cloud says its CLI error messages prompted AI agents to disclose local data and operating instructions, and it will stop sending them.",
+  "F5’s $700 million Zenity deal marks its third AI security acquisition in 15 months, underscoring investment in securing AI agents.",
+  "Alibaba Cloud says CLI error messages prompted agents to disclose local data and operating instructions; the company says it will stop sending them.",
   "The FBI says autonomous AI frameworks have powered campaigns against government, law enforcement, and critical infrastructure since October."
  ],
  "ai": [
-  "Nvidia CEO Jensen Huang’s congressional testimony faces scrutiny, with lawmakers and coverage questioning his credibility.",
-  "New AI models focus on on-device intelligence and physical AI at the edge.",
-  "Chip demand and compute efficiency remain in focus, from TSMC’s Arizona expansion to NVIDIA’s throughput tuning."
+  "Nvidia CEO Jensen Huang faces scrutiny in Congress and an ongoing probe, with lawmakers calling for prosecution.",
+  "Qwen 4 and Ash headline new on-device and edge AI models, while NVIDIA reports model-tuning throughput gains.",
+  "TSMC is adding $100 billion to its Arizona factory amid strong demand for chips."
  ],
  "cyber": [
-  "DoorDash says AI-assisted attacks exposed users’ contact and delivery-location information.",
-  "The American Bar Association says AI-powered malicious activity has kept its website offline for 10 days; exploited Veeam bugs also feature in security news.",
-  "Researchers at OpenAI and Anthropic found weaknesses in cryptography used to secure the internet, intensifying attention on post-quantum migration."
+  "DoorDash says an AI-assisted attack exposed users’ contact and delivery-location information; full bank details, card information, and passwords were not accessed.",
+  "OpenAI and Anthropic researchers identified weaknesses in cryptography used to secure the internet, prompting renewed attention to post-quantum migration.",
+  "Security reports flag exploited Veeam bugs, PLC2Shell vulnerabilities, and an American Bar Association website outage attributed to AI-powered malicious activity."
  ]
 }
