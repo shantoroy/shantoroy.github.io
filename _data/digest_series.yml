@@ -1,0 +1,10 @@
+# Daily digest series shown on the AI/CyberSec Hub; prefix matches each post's permalink.
+- name: AI security news
+  slug: ai-security-digest
+  prefix: /ai-security-digest/
+- name: AI news
+  slug: ai-news-digest
+  prefix: /ai-news-digest/
+- name: Cybersecurity news
+  slug: cybersecurity-digest
+  prefix: /cybersecurity-digest/

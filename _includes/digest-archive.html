@@ -1,0 +1,14 @@
+{%- comment -%} Lists daily digest posts whose URL starts with include.prefix, newest first, grouped by month. {%- endcomment -%}
+{%- assign digests = site.posts | where_exp: "p", "p.url contains include.prefix" -%}
+{%- if digests.size > 0 -%}
+**{{ digests.size }} daily digests** so far; the latest is from {{ digests.first.date | date: "%B %-d, %Y" }}.
+{% assign months = digests | group_by_exp: "p", "p.date | date: '%B %Y'" %}
+{% for month in months %}
+## {{ month.name }}
+
+{% for p in month.items %}- [{{ p.title }}]({{ p.url | relative_url }}) — {{ p.excerpt | strip_html | strip | truncate: 160 }}
+{% endfor %}
+{% endfor %}
+{%- else -%}
+The first digest publishes with the next daily run.
+{%- endif -%}

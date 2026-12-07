@@ -81,7 +81,8 @@ def hub_digest(tab, cfg):
                permalink=f"/{cfg['path']}/{TODAY}/", header={"image": HEADER_IMG, "teaser": HEADER_IMG},
                categories=[cfg["category"]], tags=cfg["tags"], toc=True, toc_label="Table of Contents", toc_icon="package")
     write_post(path, front, "*Auto-generated daily digest from the [AI/CyberSec Hub](/ai-sec-hub/). Summaries are AI-assisted; "
-                            "always check the linked sources.*\n\n" + body)
+                            "always check the linked sources. "
+                            f"[All {cfg['name']}s](/{cfg['path']}/).*\n\n" + body)
 
 
 def threat_digest():

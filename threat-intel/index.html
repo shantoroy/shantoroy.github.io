@@ -2,7 +2,7 @@
 layout: null
 title: "Threat Intelligence Dashboard"
 permalink: /threat-intel/
-description: "Automated daily vulnerability intelligence: CISA KEV, NVD CVEs and security advisories, summarized with AI and searchable."
+description: "Free threat intelligence dashboard for actively exploited vulnerabilities: CISA KEV, critical NVD CVEs and advisories, updated daily with search and reports."
 ---
 {%- assign daily = site.pages | where_exp: "p", "p.report_type == 'daily'" | sort: "report_date" | reverse -%}
 {%- assign weekly = site.pages | where_exp: "p", "p.report_type == 'weekly'" | sort: "report_date" | reverse -%}
@@ -11,8 +11,8 @@ description: "Automated daily vulnerability intelligence: CISA KEV, NVD CVEs and
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Threat Intelligence Dashboard: Daily CISA KEV, CVE &amp; NVD Updates</title>
-  <meta name="description" content="Automated daily vulnerability intelligence: CISA KEV, NVD CVEs and security advisories, summarized with AI and searchable.">
+  <title>Threat Intelligence Dashboard: Daily CISA KEV &amp; CVE Tracker</title>
+  <meta name="description" content="Free threat intelligence dashboard for actively exploited vulnerabilities: CISA KEV, critical NVD CVEs and advisories, updated daily with search and reports.">
   <link rel="canonical" href="{{ '/threat-intel/' | absolute_url }}">
   <meta property="og:title" content="Threat Intelligence Dashboard">
   <meta property="og:description" content="Daily CISA KEV, NVD and advisory intelligence with AI summaries and search.">
@@ -24,7 +24,7 @@ description: "Automated daily vulnerability intelligence: CISA KEV, NVD CVEs and
   <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Threat Intelligence Dashboard: Daily CISA KEV, CVE &amp; NVD Updates">
+  <meta name="twitter:title" content="Threat Intelligence Dashboard: Daily CISA KEV &amp; CVE Tracker">
   <meta name="twitter:image" content="https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg">
   <meta name="theme-color" content="#0b1020">
   <link rel="icon" href="/assets/images/sroy.png">
@@ -87,6 +87,8 @@ description: "Automated daily vulnerability intelligence: CISA KEV, NVD CVEs and
    "url": "https://shantoroy.com/threat-intel/",
    "name": "Threat Intelligence Dashboard",
    "description": "Automated daily vulnerability intelligence: CISA KEV, NVD CVEs and security advisories, summarized with AI and searchable.",
+   "dateModified": "{{ site.time | date_to_xmlschema }}",
+   "about": ["Threat intelligence", "CISA KEV", "Known exploited vulnerabilities", "CVE", "Vulnerability management"],
    "isPartOf": {
     "@id": "https://shantoroy.com/#website"
    },
@@ -100,6 +102,7 @@ description: "Automated daily vulnerability intelligence: CISA KEV, NVD CVEs and
    "name": "Daily vulnerability intelligence: CISA KEV, NVD and security advisories",
    "description": "Machine-readable JSON of tracked CVEs, CISA KEV entries and security advisories with AI-assisted summaries, refreshed daily.",
    "url": "https://shantoroy.com/threat-intel/",
+   "dateModified": "{{ site.time | date_to_xmlschema }}",
    "creator": {
     "@id": "https://shantoroy.com/#person"
    },

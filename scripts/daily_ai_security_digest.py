@@ -128,7 +128,7 @@ toc_label: "Table of Contents"
 toc_icon: "package"
 ---
 
-*Auto-generated daily digest of AI-security headlines. Summaries are AI-assisted; always check the linked sources.*
+*Auto-generated daily digest of AI-security headlines from the [AI/CyberSec Hub](/ai-sec-hub/). Summaries are AI-assisted; always check the linked sources. [All AI Security News Digests](/ai-security-digest/).*
 
 """
     with open(path, "w") as f:

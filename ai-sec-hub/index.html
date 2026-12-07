@@ -2,17 +2,17 @@
 layout: null
 title: "AI & Cybersecurity Hub"
 permalink: /ai-sec-hub/
-description: "One page for AI, cybersecurity and AI-security updates: latest news, blogs, arXiv papers, community posts, GitHub repos and a curated resource directory."
+description: "AI security and cybersecurity news updated through the day: LLM security, prompt injection, AI agents and MCP, red teaming, arXiv papers and a daily briefing."
 ---
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI/CyberSec Hub: Daily AI Security &amp; Cybersecurity News, Papers, Repos</title>
-  <meta name="description" content="One page for AI, cybersecurity and AI-security updates: latest news, blogs, arXiv papers, community posts, GitHub repos and a curated resource directory.">
+  <title>AI Security &amp; Cybersecurity News Today | AI/CyberSec Hub</title>
+  <meta name="description" content="AI security and cybersecurity news updated through the day: LLM security, prompt injection, AI agents and MCP, red teaming, arXiv papers and a daily briefing.">
   <link rel="canonical" href="{{ '/ai-sec-hub/' | absolute_url }}">
-  <meta property="og:title" content="AI & Cybersecurity Hub">
+  <meta property="og:title" content="AI Security &amp; Cybersecurity News Today">
   <meta property="og:description" content="Daily-updated AI, cybersecurity and AI-security news, papers, repos and resources in one page.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{ '/ai-sec-hub/' | absolute_url }}">
@@ -22,7 +22,7 @@ description: "One page for AI, cybersecurity and AI-security updates: latest new
   <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AI/CyberSec Hub: Daily AI Security &amp; Cybersecurity News, Papers, Repos">
+  <meta name="twitter:title" content="AI Security &amp; Cybersecurity News Today | AI/CyberSec Hub">
   <meta name="twitter:image" content="https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg">
   <meta name="theme-color" content="#0b1020">
   <link rel="icon" href="/assets/images/sroy.png">
@@ -85,6 +85,8 @@ description: "One page for AI, cybersecurity and AI-security updates: latest new
    "url": "https://shantoroy.com/ai-sec-hub/",
    "name": "AI/CyberSec Hub",
    "description": "Daily-updated AI, cybersecurity and AI-security news, blogs, arXiv papers, community discussions, GitHub projects and a curated resource directory.",
+   "dateModified": "{{ site.time | date_to_xmlschema }}",
+   "about": ["AI security", "LLM security", "Prompt injection", "Cybersecurity news", "Artificial intelligence news"],
    "isPartOf": {
     "@id": "https://shantoroy.com/#website"
    },
@@ -287,6 +289,10 @@ description: "One page for AI, cybersecurity and AI-security updates: latest new
     .faq details { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
     .faq summary { cursor: pointer; font-weight: 600; } .faq p { color: var(--muted); margin-top: 8px; font-size: .94rem; }
     .faq a { color: var(--accent2); }
+    .digests { padding: 28px 0 0; } .digests h2 { margin-bottom: 8px; } .digests .note { color: var(--muted); font-size: .94rem; margin-bottom: 14px; } .digests a { color: var(--accent2); }
+    .digest-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .digest-grid > div { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; }
+    .digest-grid h3 { font-size: 1rem; margin-bottom: 6px; } .digest-grid li { list-style: none; margin: 4px 0; font-size: .9rem; }
     #static-feed { padding: 20px 24px 40px; } #static-feed h2 { margin: 18px 0 8px; } #static-feed h3 { margin: 16px 0 6px; font-size: 1rem; color: var(--accent2); }
     #static-feed li { margin: 6px 0; font-size: .9rem; color: var(--muted); } #static-feed a { color: var(--text); text-decoration: underline; text-decoration-color: var(--border); }
   </style>
@@ -332,6 +338,17 @@ description: "One page for AI, cybersecurity and AI-security updates: latest new
   <section><div class="wrap">
     <h2>Resource directory</h2>
     <div id="resources"></div>
+  </div></section>
+
+  <section class="digests"><div class="wrap"><h2>Daily news digests</h2>
+    <p class="note">Each day's headlines, summarized and archived. Browse the full archives: <a href="/ai-security-digest/">AI security news</a> · <a href="/ai-news-digest/">AI news</a> · <a href="/cybersecurity-digest/">cybersecurity news</a> · <a href="/threat-intel/reports/">vulnerability reports</a>.</p>
+    <div class="digest-grid">
+{%- for d in site.data.digest_series %}
+      <div><h3><a href="/{{ d.slug }}/">{{ d.name }}</a></h3><ul>
+      {%- assign ds = site.posts | where_exp: "p", "p.url contains d.prefix" -%}
+      {%- for p in ds limit:3 %}<li><a href="{{ p.url | relative_url }}">{{ p.date | date: "%B %-d, %Y" }}</a></li>{% else %}<li>First digest coming soon.</li>{% endfor %}</ul></div>
+{%- endfor %}
+    </div>
   </div></section>
 
   <section class="faq"><div class="wrap"><h2>Frequently asked questions</h2>
