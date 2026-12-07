@@ -258,6 +258,9 @@ description: "AI security and cybersecurity news updated through the day: LLM se
     .tab.on { color: #fff; background: var(--grad); border-color: transparent; box-shadow: var(--shadow); }
     .tab.on small { background: rgba(255,255,255,.25); color: #fff; }
     .tabdesc { color: var(--muted); font-size: .92rem; margin: 10px 2px 0; }
+    .career { display: flex; gap: 14px; align-items: center; margin-top: 14px; padding: 12px 16px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--accent3) 45%, var(--border)); background: color-mix(in srgb, var(--accent3) 10%, var(--card)); transition: .2s; }
+    .career:hover { border-color: var(--accent3); transform: translateY(-1px); }
+    .career > span { font-size: 1.6rem; } .career b { display: block; font-size: .95rem; } .career small { color: var(--muted); font-size: .84rem; }
     .brief { border-left: 3px solid var(--accent2); }
     .brief h2 { font-size: 1.05rem; margin-bottom: 10px; }
     .brief li { position: relative; padding: 5px 0 5px 20px; font-size: .95rem; }
@@ -306,6 +309,7 @@ description: "AI security and cybersecurity news updated through the day: LLM se
     <nav class="links">
       <a href="/" class="keep">Portfolio</a>
       <a href="/threat-intel/">Threat Intel</a>
+      <a href="/ai-sec-hub/career/">Career Lab</a>
       <a href="/blog/" class="keep">Blog</a>
       <button class="icon-btn" id="theme" aria-label="Toggle light/dark theme">☀ Light</button>
     </nav>
@@ -323,6 +327,7 @@ description: "AI security and cybersecurity news updated through the day: LLM se
   <div class="wrap">
     <div class="tabs" id="tabs"></div>
     <p class="tabdesc" id="tabdesc"></p>
+    <a class="career" href="/ai-sec-hub/career/"><span>🧭</span><div><b>Building a career in AI security? Try the Career Lab →</b><small>Map your skills on 50 topics, check readiness for 6 AI security roles, and get a roadmap, project ideas and a daily routine.</small></div></a>
   </div>
 
   <section><div class="wrap">
@@ -363,7 +368,7 @@ description: "AI security and cybersecurity news updated through the day: LLM se
 
 <footer>
   <div class="wrap">
-    <p>Built and automated by <a href="/">Shanto Roy</a> · Also see the <a href="/threat-intel/">Threat Intelligence Dashboard</a> and the <a href="/blog/">blog</a>.</p>
+    <p>Built and automated by <a href="/">Shanto Roy</a> · Also see the <a href="/threat-intel/">Threat Intelligence Dashboard</a>, the <a href="/ai-sec-hub/career/">AI Security Career Lab</a> and the <a href="/blog/">blog</a>.</p>
     <p class="disclaimer">Collected automatically from public RSS feeds, the arXiv, Hacker News, Lobsters and GitHub APIs. Short summaries are AI-generated and may contain mistakes: always verify with the linked source.</p>
   </div>
 </footer>

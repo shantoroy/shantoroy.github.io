@@ -1,0 +1,815 @@
+---
+layout: null
+title: "AI Security Career Lab"
+permalink: /ai-sec-hub/career/
+description: "Free AI security career roadmap: rate your skills on 50 topics, check readiness for 6 AI security roles, then get a transition plan, projects and a routine."
+---
+{%- assign C = site.data.ai_sec_career -%}
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Security Career Roadmap &amp; Skills Assessment | AISec Career Lab</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ '/ai-sec-hub/career/' | absolute_url }}">
+  <meta property="og:title" content="AI Security Career Lab: roadmap, skills assessment and project ideas">
+  <meta property="og:description" content="Rate your AI security skills, see your readiness for AI security roles, and get a roadmap from SRE, security, dev, ML or GRC into AI security.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ '/ai-sec-hub/career/' | absolute_url }}">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+  <meta name="author" content="Shanto Roy">
+  <meta property="og:site_name" content="Shanto Roy">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Security Career Lab: roadmap, skills assessment and project ideas">
+  <meta name="twitter:image" content="https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="icon" href="/assets/images/sroy.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+   "@context": "https://schema.org",
+   "@graph": [
+    {"@type": "WebSite", "@id": "https://shantoroy.com/#website", "url": "https://shantoroy.com/", "name": "Shanto Roy", "publisher": {"@id": "https://shantoroy.com/#person"}, "inLanguage": "en"},
+    {"@type": "Person", "@id": "https://shantoroy.com/#person", "name": "Shanto Roy", "jobTitle": "AI Platform Security Engineer", "url": "https://shantoroy.com/",
+     "sameAs": ["https://www.linkedin.com/in/shanto-roy/", "https://github.com/shantoroy", "https://scholar.google.com/citations?user=OMGYMbwAAAAJ&hl=en"]},
+    {"@type": "WebApplication", "@id": "https://shantoroy.com/ai-sec-hub/career/#app", "name": "AI Security Career Lab", "url": "https://shantoroy.com/ai-sec-hub/career/",
+     "description": "A free skills assessment, role readiness check, transition roadmap, project idea heatmap and learning-time calculator for people building a career in AI security.",
+     "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "isAccessibleForFree": true,
+     "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+     "dateModified": "{{ site.time | date_to_xmlschema }}",
+     "about": ["AI security career", "AI security engineer", "AI red teaming", "LLM security", "Agentic AI security", "AI governance"],
+     "author": {"@id": "https://shantoroy.com/#person"}, "isPartOf": {"@id": "https://shantoroy.com/#website"}, "inLanguage": "en"},
+    {"@type": "BreadcrumbList", "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://shantoroy.com/"},
+      {"@type": "ListItem", "position": 2, "name": "AI/CyberSec Hub", "item": "https://shantoroy.com/ai-sec-hub/"},
+      {"@type": "ListItem", "position": 3, "name": "AI Security Career Lab", "item": "https://shantoroy.com/ai-sec-hub/career/"}]},
+    {"@type": "FAQPage", "mainEntity": [
+      {"@type": "Question", "name": "How do I start a career in AI security?", "acceptedAnswer": {"@type": "Answer", "text": "Start from the security or engineering skills you already have, learn how LLM applications and agents work, then practice attacking and defending them in small public projects. Pick your background in the roadmap section for a phase-by-phase plan."}},
+      {"@type": "Question", "name": "What skills does an AI security engineer need?", "acceptedAnswer": {"@type": "Answer", "text": "Strong security fundamentals, LLM application security (prompt injection, data leakage, output handling), agent and MCP security, guardrails and AI gateways, monitoring and response, and enough ML and engineering to understand and build the systems being secured."}},
+      {"@type": "Question", "name": "Can I move from SRE or DevOps into AI security?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Operations, observability, infrastructure as code and incident response transfer directly to AI platform security: AI gateways, AI telemetry, least privilege for agents and AI incident runbooks. The main gaps are LLM internals and adversarial thinking."}},
+      {"@type": "Question", "name": "How long does it take to become an AI security engineer?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your starting point and how many hours a week you study. The calculator on this page estimates it from your own skill ratings, your target role and your weekly hours. Treat the result as a rough planning number, not a promise."}},
+      {"@type": "Question", "name": "Is my assessment data stored anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "Your ratings, checklists and snapshots are saved only in your own browser's local storage. They are not sent to any server. A share link puts your ratings in the link itself, so share it only with people you want to see them."}}
+    ]}
+   ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b1020; --bg2: #0f1630; --card: rgba(255,255,255,.04); --border: rgba(255,255,255,.09);
+      --text: #e6e9f5; --muted: #99a1be; --accent: #7c8cff; --accent2: #22d3ee; --accent3: #a78bfa;
+      --crit: #f43f5e; --high: #fb923c; --med: #facc15; --ok: #34d399; --l0: #3a4263;
+      --grad: linear-gradient(120deg, var(--accent2), var(--accent) 50%, var(--accent3));
+      --shadow: 0 10px 40px rgba(0,0,0,.35);
+    }
+    [data-theme="light"] {
+      --bg: #f6f7fb; --bg2: #ffffff; --card: #ffffff; --border: rgba(15,22,48,.1);
+      --text: #12182f; --muted: #576080; --accent: #4f5fe8; --accent2: #0891b2; --accent3: #7c3aed;
+      --crit: #e11d48; --high: #ea580c; --med: #ca8a04; --ok: #059669; --l0: #cfd4e6; --shadow: 0 10px 30px rgba(15,22,48,.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; scroll-padding-top: 130px; }
+    body { font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .glow { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background: radial-gradient(600px 400px at 85% 0%, rgba(124,140,255,.16), transparent 60%), radial-gradient(500px 400px at 0% 40%, rgba(34,211,238,.09), transparent 60%); }
+    header.nav { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: color-mix(in srgb, var(--bg) 78%, transparent); border-bottom: 1px solid var(--border); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 12px; }
+    .logo { font-weight: 800; letter-spacing: -.02em; } .logo span { color: var(--accent2); }
+    .links { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+    .links a { padding: 6px 12px; border-radius: 8px; font-size: .9rem; color: var(--muted); transition: .2s; }
+    .links a:hover { color: var(--text); background: var(--card); }
+    .icon-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); height: 36px; padding: 0 12px; border-radius: 10px; cursor: pointer; font: inherit; font-size: .85rem; white-space: nowrap; }
+    .subnav { border-top: 1px solid var(--border); }
+    .subnav .wrap { display: flex; gap: 6px; overflow-x: auto; height: 48px; align-items: center; scrollbar-width: none; }
+    .subnav a { white-space: nowrap; font-size: .84rem; font-weight: 600; color: var(--muted); padding: 5px 12px; border-radius: 999px; border: 1px solid transparent; }
+    .subnav a b { color: var(--accent2); margin-right: 4px; font-family: "JetBrains Mono", monospace; }
+    .subnav a.on, .subnav a:hover { color: var(--text); border-color: var(--border); background: var(--card); }
+    .eyebrow a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+    .eyebrow { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent2); font-weight: 600; }
+    h1 { font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -.03em; line-height: 1.1; font-weight: 800; margin: 10px 0 12px; }
+    h2 { font-size: 1.6rem; letter-spacing: -.02em; margin-bottom: 6px; }
+    h2 .n { font-family: "JetBrains Mono", monospace; color: var(--accent2); font-size: 1rem; margin-right: 8px; vertical-align: middle; }
+    .sub { color: var(--muted); max-width: 780px; margin-bottom: 18px; font-size: .96rem; }
+    .hero { padding-top: 56px; padding-bottom: 16px; }
+    .lede { color: var(--muted); max-width: 760px; font-size: 1.05rem; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
+    .steps div { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; font-size: .9rem; color: var(--muted); }
+    .steps b { display: block; color: var(--text); font-size: .95rem; margin-bottom: 2px; }
+    section { padding: 40px 0 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+    .grid { display: grid; gap: 16px; }
+    .btn { cursor: pointer; font: inherit; font-size: .88rem; font-weight: 600; padding: 9px 16px; border-radius: 11px; border: 1px solid var(--border); background: var(--card); color: var(--text); }
+    .btn:hover { border-color: var(--accent); }
+    .btn.primary { background: var(--grad); color: #fff; border-color: transparent; }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 16px; }
+    .chip { cursor: pointer; font: inherit; font-size: .86rem; font-weight: 600; padding: 8px 15px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--muted); }
+    .chip.on { color: #fff; background: var(--grad); border-color: transparent; }
+    .muted { color: var(--muted); } .small { font-size: .82rem; }
+    .banner { display: none; margin-top: 16px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); font-size: .9rem; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .banner.show { display: flex; }
+
+    /* assessment */
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+    .kpi { text-align: center; padding: 16px; }
+    .kpi b { display: block; font-size: 2rem; font-weight: 800; letter-spacing: -.02em; }
+    .kpi span { font-size: .8rem; color: var(--muted); }
+    #kStrong { font-size: 1.35rem; line-height: 2.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .toolbar .grp { display: flex; gap: 8px; flex-wrap: wrap; }
+    .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: .8rem; color: var(--muted); align-items: center; }
+    .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+    .c0 { background: var(--l0); } .c1 { background: var(--med); } .c2 { background: var(--accent2); } .c3 { background: var(--ok); }
+    .mapwrap { padding: 8px; }
+    #mindmap { width: 100%; max-width: 980px; margin: 0 auto; height: auto; display: block; }
+    #mindmap .edge { fill: none; stroke: var(--border); stroke-width: 1.5; }
+    #mindmap .edge.on { stroke: color-mix(in srgb, var(--accent) 55%, transparent); }
+    #mindmap .leaf { cursor: pointer; stroke-width: 2; transition: r .15s; }
+    #mindmap .leaf:hover, #mindmap .leaf:focus { r: 12; outline: none; stroke: var(--text); }
+    #mindmap .l0 { fill: var(--l0); stroke: var(--l0); } #mindmap .l1 { fill: var(--med); stroke: var(--med); }
+    #mindmap .l2 { fill: var(--accent2); stroke: var(--accent2); } #mindmap .l3 { fill: var(--ok); stroke: var(--ok); }
+    #mindmap .lbl { font-size: 17px; fill: var(--text); cursor: pointer; font-family: Inter, sans-serif; }
+    #mindmap .pill { fill: var(--bg2); stroke-width: 2; }
+    #mindmap .dlbl { font-size: 16px; font-weight: 700; fill: var(--text); font-family: Inter, sans-serif; }
+    #mindmap .core { fill: url(#cg); }
+    #mindmap .ctxt { fill: #fff; font-weight: 800; font-family: Inter, sans-serif; }
+    .dlist { grid-template-columns: repeat(2, 1fr); }
+    .dcard h3 { font-size: 1rem; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+    .dcard h3 span { font-family: "JetBrains Mono", monospace; color: var(--accent2); font-size: .9rem; }
+    .dcard .ddesc { font-size: .84rem; color: var(--muted); margin: 4px 0 8px; }
+    .dbar { height: 6px; border-radius: 99px; background: var(--border); overflow: hidden; margin-bottom: 6px; }
+    .dbar i { display: block; height: 100%; background: var(--grad); transition: width .3s; }
+    .trow { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--border); }
+    .trow:last-child { border-bottom: 0; }
+    .trow b { font-size: .9rem; font-weight: 600; display: block; } .trow small { font-size: .76rem; color: var(--muted); display: block; line-height: 1.35; }
+    .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 9px; overflow: hidden; }
+    .seg button { font: inherit; font-size: .72rem; font-weight: 600; padding: 5px 8px; border: 0; background: transparent; color: var(--muted); cursor: pointer; border-right: 1px solid var(--border); }
+    .seg button:last-child { border-right: 0; }
+    .seg button.on[data-v="0"] { background: var(--l0); color: var(--text); }
+    .seg button.on[data-v="1"] { background: var(--med); color: #1a1400; }
+    .seg button.on[data-v="2"] { background: var(--accent2); color: #001a20; }
+    .seg button.on[data-v="3"] { background: var(--ok); color: #00160e; }
+
+    /* target */
+    .tgt { grid-template-columns: 300px 1fr 1fr; align-items: start; }
+    .gauge { text-align: center; }
+    .gauge svg { width: 200px; height: 200px; }
+    .gauge .rdesc { font-size: .86rem; color: var(--muted); margin-top: 8px; text-align: left; }
+    .radar svg { width: 100%; height: auto; }
+    .radar .gridl { fill: none; stroke: var(--border); } .radar .ax { stroke: var(--border); }
+    .radar .you { fill: color-mix(in srgb, var(--accent2) 30%, transparent); stroke: var(--accent2); stroke-width: 2; }
+    .radar .goal { fill: none; stroke: var(--high); stroke-width: 2; stroke-dasharray: 6 4; }
+    .radar text { font-size: 17px; fill: var(--muted); font-family: Inter, sans-serif; }
+    .gaps h3 { font-size: .85rem; text-transform: uppercase; letter-spacing: .09em; color: var(--accent2); margin-bottom: 10px; }
+    .gap { padding: 10px 0; border-bottom: 1px dashed var(--border); }
+    .gap:last-child { border-bottom: 0; }
+    .gap .gh { display: flex; justify-content: space-between; font-weight: 600; font-size: .93rem; }
+    .gap .gh em { font-style: normal; font-size: .78rem; color: var(--high); font-family: "JetBrains Mono", monospace; }
+    .gap p { font-size: .8rem; color: var(--muted); margin: 2px 0 4px; }
+    .gap a { font-size: .8rem; color: var(--accent2); margin-right: 10px; display: inline-block; }
+    .gap a:hover { text-decoration: underline; }
+
+    /* roadmap */
+    .flow { display: grid; grid-template-columns: 1.1fr repeat(4, 1fr) .9fr; gap: 22px; align-items: stretch; }
+    .node { position: relative; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; font-size: .84rem; }
+    .node::after { content: "→"; position: absolute; right: -19px; top: 50%; transform: translateY(-50%); color: var(--accent2); font-weight: 800; font-size: 1.1rem; }
+    .node:last-child::after { display: none; }
+    .node h4 { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--accent2); margin-bottom: 2px; }
+    .node h5 { font-size: .95rem; margin-bottom: 8px; }
+    .node.start { border-color: color-mix(in srgb, var(--accent2) 50%, var(--border)); }
+    .node.end { border-color: color-mix(in srgb, var(--high) 60%, var(--border)); }
+    .node ul li { margin: 4px 0; line-height: 1.4; }
+    .node .plus li::before { content: "+ "; color: var(--ok); font-weight: 700; }
+    .node .minus li::before { content: "− "; color: var(--high); font-weight: 700; }
+    .node label { display: grid; grid-template-columns: 16px 1fr; align-items: start; gap: 7px; margin: 7px 0; cursor: pointer; line-height: 1.4; }
+    .node input { margin-top: 3px; accent-color: var(--ok); }
+    .node input:checked + span { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--ok); }
+    .node .rb { display: block; width: 100%; text-align: left; margin: 6px 0; font-size: .82rem; padding: 7px 10px; }
+    .pbar { height: 4px; border-radius: 99px; background: var(--border); margin-top: 8px; overflow: hidden; } .pbar i { display: block; height: 100%; background: var(--ok); }
+    .roadmap[hidden] { display: none; }
+
+    /* heatmap */
+    .heat { display: grid; grid-template-columns: 170px repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .heat .hh { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); text-align: center; padding: 4px; font-weight: 600; }
+    .heat .rh { font-size: .85rem; font-weight: 600; display: flex; align-items: center; gap: 6px; padding: 0 4px; }
+    .cell { cursor: pointer; font: inherit; text-align: left; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; color: var(--text); font-size: .82rem; font-weight: 600; line-height: 1.3; min-height: 56px; position: relative; transition: transform .15s; }
+    .cell:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .cell.sel { outline: 2px solid var(--accent2); }
+    .cell .star { position: absolute; top: 4px; right: 7px; font-size: .7rem; color: var(--text); }
+    .hlegend { display: flex; align-items: center; gap: 8px; font-size: .8rem; color: var(--muted); margin: 12px 0; }
+    .hlegend .ramp { width: 160px; height: 10px; border-radius: 99px; background: linear-gradient(90deg, var(--card), var(--high)); border: 1px solid var(--border); }
+    .pdetail h3 { font-size: 1.15rem; margin: 4px 0 6px; }
+    .pdetail .tags { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+    .tag { font-size: .74rem; padding: 2px 9px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
+    .heatgrid { grid-template-columns: 1.6fr 1fr; align-items: start; }
+
+    /* plan */
+    .plan { grid-template-columns: 340px 1fr; align-items: start; }
+    .field { margin-bottom: 16px; } .field label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: 6px; }
+    input[type=range] { width: 100%; accent-color: var(--accent2); }
+    select { font: inherit; color: var(--text); background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; width: 100%; }
+    .big { font-size: 2.2rem; font-weight: 800; letter-spacing: -.02em; }
+    .gantt .gr { display: grid; grid-template-columns: 140px 1fr 70px; gap: 10px; align-items: center; font-size: .82rem; margin: 7px 0; }
+    .gantt .track { position: relative; height: 18px; background: var(--border); border-radius: 6px; }
+    .gantt .track i { position: absolute; top: 0; bottom: 0; border-radius: 6px; background: var(--grad); }
+    .gantt em { font-style: normal; color: var(--muted); text-align: right; font-family: "JetBrains Mono", monospace; font-size: .76rem; }
+    .phasehdr { font-size: .74rem; text-transform: uppercase; letter-spacing: .09em; color: var(--accent2); margin: 14px 0 2px; }
+
+    /* routine */
+    .routine { grid-template-columns: repeat(3, 1fr); }
+    .routine h3 { font-size: 1rem; display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+    .routine h3 small { font-size: .76rem; color: var(--muted); font-weight: 500; }
+    .routine label { display: grid; grid-template-columns: 18px 1fr; align-items: start; gap: 8px; padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: .88rem; cursor: pointer; line-height: 1.4; }
+    .routine label:last-of-type { border-bottom: 0; }
+    .routine input { accent-color: var(--ok); margin-top: 3px; }
+    .routine a { color: var(--accent2); }
+    .streak { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; margin-top: 16px; }
+    .streak .card { flex: 1; min-width: 260px; }
+    #spark { width: 100%; height: 90px; }
+    #spark .ln { fill: none; stroke: var(--accent2); stroke-width: 2.5; } #spark .ar { fill: color-mix(in srgb, var(--accent2) 15%, transparent); }
+    #spark circle { fill: var(--accent2); } #spark text { font-size: 10px; fill: var(--muted); font-family: Inter, sans-serif; }
+
+    /* guide + faq */
+    .guide { grid-template-columns: repeat(2, 1fr); }
+    .guide h3 { font-size: 1rem; margin-bottom: 4px; } .guide p { font-size: .86rem; color: var(--muted); margin-bottom: 6px; }
+    .guide li { font-size: .86rem; margin: 3px 0; } .guide li span { color: var(--muted); }
+    .guide .res a { color: var(--accent2); font-size: .82rem; margin-right: 12px; display: inline-block; }
+    .roles { grid-template-columns: repeat(3, 1fr); }
+    .roles h3 { font-size: .98rem; margin-bottom: 4px; } .roles p { font-size: .85rem; color: var(--muted); }
+    .faq details { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+    .faq summary { cursor: pointer; font-weight: 600; } .faq p { color: var(--muted); margin-top: 8px; font-size: .94rem; }
+    .faq a, .sub a, .lede a { color: var(--accent2); }
+    footer { padding: 40px 0 52px; text-align: center; color: var(--muted); font-size: .84rem; }
+    footer a { color: var(--accent2); }
+    .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--bg2); border: 1px solid var(--accent); padding: 10px 18px; border-radius: 12px; font-size: .9rem; transition: .3s; z-index: 99; box-shadow: var(--shadow); }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 1000px) {
+      .tgt { grid-template-columns: 1fr 1fr; } .tgt .gaps { grid-column: 1 / -1; }
+      .flow { grid-template-columns: 1fr 1fr; } .node::after { display: none; }
+      .routine, .roles { grid-template-columns: 1fr 1fr; }
+      .heatgrid, .plan { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kpi { padding: 12px 8px; } #kStrong { font-size: 1rem; } .steps, .dlist, .tgt, .flow, .routine, .guide, .roles { grid-template-columns: 1fr; }
+      .heat { grid-template-columns: 64px repeat(3, minmax(0, 1fr)); gap: 4px; } .heat .rh { font-size: .68rem; flex-direction: column; align-items: flex-start; gap: 0; word-break: break-word; } .heat .hh { font-size: .62rem; letter-spacing: .02em; } .cell { font-size: .68rem; padding: 6px; overflow-wrap: anywhere; }
+      .links a:not(.keep) { display: none; }
+      .trow { grid-template-columns: 1fr; } .gantt .gr { grid-template-columns: 96px 1fr 58px; }
+    }
+  </style>
+  {% include analytics.html %}
+</head>
+<body>
+<div class="glow"></div>
+<header class="nav">
+  <div class="wrap">
+    <a href="/" class="logo">shanto<span>.</span>roy</a>
+    <nav class="links">
+      <a href="/" class="keep">Portfolio</a>
+      <a href="/ai-sec-hub/" class="keep">← AI/CyberSec Hub</a>
+      <a href="/threat-intel/">Threat Intel</a>
+      <a href="/blog/" class="keep">Blog</a>
+      <button class="icon-btn" id="theme" aria-label="Toggle light/dark theme">☀ Light</button>
+    </nav>
+  </div>
+  <div class="subnav"><div class="wrap" id="subnav">
+    <a href="#assess"><b>1</b>Assess</a>
+    <a href="#target"><b>2</b>Target role</a>
+    <a href="#roadmap"><b>3</b>Roadmap</a>
+    <a href="#projects"><b>4</b>Projects</a>
+    <a href="#plan"><b>5</b>Time plan</a>
+    <a href="#routine"><b>6</b>Routine</a>
+    <a href="#guide">Skill guide</a>
+  </div></div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="eyebrow"><a href="/ai-sec-hub/">AI/CyberSec Hub</a> › Career Lab · Free · No sign-up</div>
+    <h1>AI Security <span class="grad">Career Lab</span></h1>
+    <p class="lede">Find out where you stand in AI security and what to do next. Rate yourself on {{ C.domains.size | times: 5 }} topics, see how ready you are for {{ C.roles.size }} AI security roles, follow a roadmap from your current job, and pick projects that close your biggest gaps.</p>
+    <div class="steps">
+      <div><b>1. Map what you know</b>Click topics on the mind map or rate them in the list. Takes about 5 minutes.</div>
+      <div><b>2. Pick a target</b>Compare yourself with a role, see your top gaps and the resources to close them.</div>
+      <div><b>3. Build and repeat</b>Follow your roadmap, ship projects, keep a daily routine and re-rate every month.</div>
+    </div>
+    <div class="banner" id="shared">👀 You're viewing a shared assessment. Changes won't be saved unless you keep it.
+      <button class="btn primary" id="keepShared">Keep it as mine</button><button class="btn" id="dropShared">Back to my own</button></div>
+  </div>
+
+  <!-- 1. ASSESS -->
+  <section id="assess"><div class="wrap">
+    <h2><span class="n">01</span>Map your AI security knowledge</h2>
+    <p class="sub">Rate each topic honestly: <b>Aware</b> means you can explain it, <b>Practiced</b> means you've done it hands-on, <b>Expert</b> means you could design it or teach it. On the mind map, click a dot to step through the levels. Everything is saved in your browser only.</p>
+    <div class="kpis">
+      <div class="card kpi"><b id="kOverall">0%</b><span>AI security knowledge</span></div>
+      <div class="card kpi"><b id="kReady">0%</b><span>Ready for <span id="kRole">target role</span></span></div>
+      <div class="card kpi"><b id="kRated">0/50</b><span>Topics rated above “New”</span></div>
+      <div class="card kpi"><b id="kStrong">–</b><span>Strongest domain</span></div>
+    </div>
+    <div class="toolbar">
+      <div class="grp">
+        <button class="chip" data-view="map">🕸️ Mind map</button>
+        <button class="chip" data-view="list">☰ List</button>
+      </div>
+      <div class="legend"><span><i class="c0"></i>New</span><span><i class="c1"></i>Aware</span><span><i class="c2"></i>Practiced</span><span><i class="c3"></i>Expert</span></div>
+      <div class="grp">
+        <button class="btn" id="share">🔗 Copy share link</button>
+        <button class="btn" id="snap">📌 Save progress snapshot</button>
+        <button class="btn" id="reset">Reset</button>
+      </div>
+    </div>
+    <div class="card mapwrap" id="mapView"><svg id="mindmap" viewBox="-75 -75 1250 1250" role="img" aria-label="AI security skill mind map"></svg></div>
+    <div class="grid dlist" id="listView" hidden></div>
+  </div></section>
+
+  <!-- 2. TARGET -->
+  <section id="target"><div class="wrap">
+    <h2><span class="n">02</span>Choose a target role and find your gaps</h2>
+    <p class="sub">Each role needs a different mix of skills. The dashed orange line is the level the role typically needs (choose hire-ready or senior); the blue area is you. Readiness counts how much of that target you already cover.</p>
+    <div class="chips" id="roleChips"></div>
+    <div class="chips" id="aimChips"><span class="muted small" style="align-self:center">Aim for:</span><button class="chip" data-aim="hire">Hire-ready (Practiced is enough)</button><button class="chip" data-aim="senior">Senior (Expert where the role needs it)</button></div>
+    <div class="grid tgt">
+      <div class="card gauge"><svg viewBox="0 0 200 200" id="gauge"></svg><div class="rdesc" id="roleDesc"></div></div>
+      <div class="card radar"><svg viewBox="-95 -35 590 470" id="radar"></svg>
+        <div class="legend" style="justify-content:center"><span><i style="background:var(--accent2)"></i>You</span><span><i style="background:var(--high)"></i>Role target</span></div></div>
+      <div class="card gaps"><h3>Your top gaps for this role</h3><div id="gapList"></div></div>
+    </div>
+  </div></section>
+
+  <!-- 3. ROADMAP -->
+  <section id="roadmap"><div class="wrap">
+    <h2><span class="n">03</span>Your roadmap into AI security</h2>
+    <p class="sub">Pick where you're coming from. Each roadmap starts from the strengths you already have and moves through four phases. Tick milestones as you finish them; your progress is saved.</p>
+    <div class="chips" id="bgChips">
+      {%- for b in C.backgrounds %}<button class="chip" data-bg="{{ b.id }}">{{ b.icon }} {{ b.name }}</button>{% endfor -%}
+    </div>
+    {%- assign phaseNames = "Foundations|Hands-on|Specialize & prove|Lead" | split: "|" -%}
+    {%- assign phaseTimes = "0–3 months|3–6 months|6–12 months|12+ months" | split: "|" -%}
+    {%- for b in C.backgrounds %}
+    <div class="roadmap" data-bg="{{ b.id }}" {% unless forloop.first %}hidden{% endunless %}>
+      <h3 class="small muted" style="margin-bottom:10px">Roadmap: {{ b.name }} → AI security · <span class="rprog"></span></h3>
+      <div class="flow">
+        <div class="node start">
+          <h4>You today</h4><h5>{{ b.icon }} {{ b.name }}</h5>
+          <ul class="plus">{% for s in b.strengths %}<li>{{ s }}</li>{% endfor %}</ul>
+          <div class="small muted" style="margin-top:8px">Likely gaps</div>
+          <ul class="minus">{% for g in b.gaps %}<li>{{ g }}</li>{% endfor %}</ul>
+        </div>
+        {%- for ph in b.phases %}{% assign pi = forloop.index0 %}
+        <div class="node">
+          <h4>{{ phaseTimes[pi] }}</h4><h5>{{ phaseNames[pi] }}</h5>
+          {%- for it in ph %}<label><input type="checkbox" data-step="{{ b.id }}-{{ pi }}-{{ forloop.index0 }}"><span>{{ it }}</span></label>{% endfor %}
+        </div>
+        {%- endfor %}
+        <div class="node end">
+          <h4>Where it leads</h4><h5>🎯 Target roles</h5>
+          {%- for rid in b.targets %}{% assign r = C.roles | where: "id", rid | first %}<button class="btn rb" data-setrole="{{ r.id }}">{{ r.name }} →</button>{% endfor %}
+          <div class="small muted" style="margin-top:6px">Click one to compare yourself with it.</div>
+        </div>
+      </div>
+      <div class="pbar"><i style="width:0"></i></div>
+    </div>
+    {%- endfor %}
+  </div></section>
+
+  <!-- 4. PROJECTS -->
+  <section id="projects"><div class="wrap">
+    <h2><span class="n">04</span>Project idea heatmap</h2>
+    <p class="sub">Projects prove skills better than certificates. Hotter cells are better next projects <em>for you</em>: they hit a domain where you have a gap for your target role, at a difficulty one step above your current level. ★ marks your top three.</p>
+    <div class="grid heatgrid">
+      <div>
+        <div class="heat" id="heat"></div>
+        <div class="hlegend">Less useful now <span class="ramp"></span> Best next step</div>
+      </div>
+      <div class="card pdetail" id="pdetail"></div>
+    </div>
+  </div></section>
+
+  <!-- 5. PLAN -->
+  <section id="plan"><div class="wrap">
+    <h2><span class="n">05</span>Time-to-target calculator</h2>
+    <p class="sub">A rough estimate of the study and practice hours between your ratings and your target role, laid out foundations first. Assumes about 3 hours to become aware of a topic, 10 more to practice it hands-on and 25 more to master it. Adjust your weekly hours to see the effect.</p>
+    <div class="grid plan">
+      <div class="card">
+        <div class="field"><label for="planRole">Target role</label><select id="planRole"></select></div>
+        <div class="field"><label for="hrs">Hours per week: <span id="hrsVal">6</span></label><input type="range" id="hrs" min="2" max="25" step="1" value="6"></div>
+        <div class="field"><div class="muted small">Estimated time to target</div><div class="big" id="estTime">–</div><div class="muted small" id="estDetail"></div></div>
+      </div>
+      <div class="card gantt" id="gantt"></div>
+    </div>
+  </div></section>
+
+  <!-- 6. ROUTINE -->
+  <section id="routine"><div class="wrap">
+    <h2><span class="n">06</span>Keep getting better: a routine that compounds</h2>
+    <p class="sub">AI security changes every week. Fifteen minutes each morning keeps you current, and small weekly and monthly habits turn reading into skills. Checklists reset on their own each day, week and month.</p>
+    <div class="grid routine" id="routineGrid"></div>
+    <div class="streak">
+      <div class="card"><div class="muted small">Daily streak</div><div class="big" id="streakN">0 days</div><div class="muted small">Complete every daily item to extend it.</div></div>
+      <div class="card"><div class="muted small">Knowledge over time (from your snapshots)</div><svg id="spark" viewBox="0 0 400 90" preserveAspectRatio="none"></svg><div class="muted small" id="sparkNote"></div></div>
+    </div>
+  </div></section>
+
+  <!-- GUIDE (static, crawlable) -->
+  <section id="guide"><div class="wrap">
+    <h2>The AI security skill map</h2>
+    <p class="sub">The {{ C.domains.size }} domains and {{ C.domains.size | times: 5 }} topics used in the assessment, with a few trusted places to start learning each one. For daily news on all of them, see the <a href="/ai-sec-hub/">AI/CyberSec Hub</a> and the <a href="/ai-security-digest/">AI Security News Digest</a>.</p>
+    <div class="grid guide">
+      {%- for d in C.domains %}
+      <div class="card">
+        <h3>{{ d.icon }} {{ d.name }}</h3>
+        <p>{{ d.desc }}</p>
+        <ul>{% for t in d.topics %}<li><b>{{ t.name }}</b> <span>· {{ t.desc }}</span></li>{% endfor %}</ul>
+        <div class="res" style="margin-top:8px">{% for r in d.resources %}<a href="{{ r.url }}"{% unless r.url contains "://" %}{% else %} target="_blank" rel="noopener"{% endunless %}>{{ r.name }} ↗</a>{% endfor %}</div>
+      </div>
+      {%- endfor %}
+    </div>
+    <h2 style="margin-top:36px">AI security roles</h2>
+    <p class="sub">Titles vary between companies, but most AI security jobs fall into these six shapes.</p>
+    <div class="grid roles">
+      {%- for r in C.roles %}<div class="card"><h3>{{ r.name }}</h3><p>{{ r.desc }}</p></div>{% endfor %}
+    </div>
+  </div></section>
+
+  <section class="faq"><div class="wrap">
+    <h2>FAQ</h2>
+    <details><summary>How do I start a career in AI security?</summary><p>Start from the security or engineering skills you already have, learn how LLM applications and agents work, then practice attacking and defending them in small public projects. Pick your background in the <a href="#roadmap">roadmap</a> section for a phase-by-phase plan.</p></details>
+    <details><summary>What skills does an AI security engineer need?</summary><p>Strong security fundamentals, LLM application security (prompt injection, data leakage, output handling), agent and MCP security, guardrails and AI gateways, monitoring and response, and enough ML and engineering to understand and build the systems being secured.</p></details>
+    <details><summary>Can I move from SRE or DevOps into AI security?</summary><p>Yes. Operations, observability, infrastructure as code and incident response transfer directly to AI platform security: AI gateways, AI telemetry, least privilege for agents and AI incident runbooks. The main gaps are LLM internals and adversarial thinking.</p></details>
+    <details><summary>How long does it take to become an AI security engineer?</summary><p>It depends on your starting point and how many hours a week you study. The <a href="#plan">calculator</a> estimates it from your own skill ratings, your target role and your weekly hours. Treat the result as a rough planning number, not a promise.</p></details>
+    <details><summary>Is my assessment data stored anywhere?</summary><p>Your ratings, checklists and snapshots are saved only in your own browser's local storage. They are not sent to any server. A share link puts your ratings in the link itself, so share it only with people you want to see them.</p></details>
+  </div></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Built by <a href="/">Shanto Roy</a>, AI Platform Security Engineer · Also see the <a href="/ai-sec-hub/">AI/CyberSec Hub</a>, the <a href="/threat-intel/">Threat Intelligence Dashboard</a> and the <a href="/blog/">blog</a>.</p>
+    <p class="small" style="margin-top:8px">Role targets and time estimates are one practitioner's opinion, meant for planning, not hiring decisions. Suggestions are welcome on <a href="https://www.linkedin.com/in/shanto-roy/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var root = document.documentElement, tbtn = document.getElementById('theme');
+  var saved = localStorage.getItem('theme'); if (saved) root.dataset.theme = saved;
+  function paint() { tbtn.textContent = root.dataset.theme === 'dark' ? '☀ Light' : '☾ Dark'; } paint();
+  tbtn.onclick = function () { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('theme', root.dataset.theme); paint(); };
+
+  var D = {{ C | jsonify }};
+  var DOM = D.domains, ROLES = D.roles, PROJ = D.projects;
+  var TOP = [];
+  DOM.forEach(function (d, di) { d.topics.forEach(function (t) { TOP.push({ d: di, name: t.name, desc: t.desc }); }); });
+  var N = TOP.length, LV = ['New', 'Aware', 'Practiced', 'Expert'], KEY = 'aisec-career-v1';
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function pct(x) { return Math.round(x * 100) + '%'; }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function dstr(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function roleRaw(id) { for (var i = 0; i < ROLES.length; i++) if (ROLES[i].id === id) return ROLES[i]; return ROLES[0]; }
+  // effective role: hire-ready caps every target at Practiced (2)
+  function roleById(id) { var r = roleRaw(id); return { id: r.id, name: r.name, desc: r.desc, target: r.target.map(function (t) { return S.aim === 'senior' ? t : Math.min(t, 2); }) }; }
+
+  function blank() { return { lv: new Array(N).fill(0), role: ROLES[0].id, bg: D.backgrounds[0].id, hrs: 6, aim: 'hire', view: 'map', steps: {}, chk: {}, snaps: [], streak: { n: 0, last: '' } }; }
+  function load() {
+    var s = blank(), got = null;
+    try { got = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    if (got) for (var k in s) if (got[k] !== undefined) s[k] = got[k];
+    if (!Array.isArray(s.lv) || s.lv.length !== N) s.lv = new Array(N).fill(0);
+    return s;
+  }
+  var S = load(), sharedMode = false;
+  // shared link: #a=<levels>&r=<role>
+  (function () {
+    var m = /[#&]a=([0-3]+)/.exec(location.hash), r = /[#&]r=([a-z]+)/.exec(location.hash);
+    if (m && m[1].length === N) {
+      S.lv = m[1].split('').map(Number); if (r) S.role = roleRaw(r[1]).id; if (/[#&]g=senior/.test(location.hash)) S.aim = 'senior';
+      sharedMode = true; $('shared').classList.add('show');
+    }
+  })();
+  window.addEventListener('hashchange', function () { if (/[#&]a=[0-3]+/.test(location.hash)) location.reload(); });
+  function save() { if (sharedMode) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  $('keepShared').onclick = function () { sharedMode = false; $('shared').classList.remove('show'); history.replaceState(null, '', location.pathname); save(); toast('Saved as your assessment'); };
+  $('dropShared').onclick = function () { history.replaceState(null, '', location.pathname); location.reload(); };
+
+  function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove('show'); }, 2200); }
+
+  function dAvg(di) { var s = 0, n = 0; TOP.forEach(function (t, i) { if (t.d === di) { s += S.lv[i]; n++; } }); return n ? s / n : 0; }
+  function overall() { return S.lv.reduce(function (a, b) { return a + b; }, 0) / (3 * N); }
+  function readiness(role) {
+    var got = 0, need = 0;
+    DOM.forEach(function (d, di) { var t = role.target[di]; need += t; got += Math.min(dAvg(di), t); });
+    return need ? got / need : 0;
+  }
+
+  /* ---------- 1. assessment ---------- */
+  function renderList() {
+    var h = '';
+    DOM.forEach(function (d, di) {
+      var a = dAvg(di);
+      h += '<div class="card dcard"><h3>' + d.icon + ' ' + esc(d.name) + '<span>' + pct(a / 3) + '</span></h3><div class="dbar"><i style="width:' + (a / 3 * 100) + '%"></i></div><p class="ddesc">' + esc(d.desc) + '</p>';
+      TOP.forEach(function (t, i) {
+        if (t.d !== di) return;
+        h += '<div class="trow"><div><b>' + esc(t.name) + '</b><small>' + esc(t.desc) + '</small></div><div class="seg" role="group" aria-label="' + esc(t.name) + ' level">';
+        for (var v = 0; v < 4; v++) h += '<button data-i="' + i + '" data-v="' + v + '" class="' + (S.lv[i] === v ? 'on' : '') + '" aria-pressed="' + (S.lv[i] === v) + '">' + LV[v] + '</button>';
+        h += '</div></div>';
+      });
+      h += '</div>';
+    });
+    $('listView').innerHTML = h;
+  }
+  $('listView').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-i]'); if (!b) return;
+    S.lv[+b.dataset.i] = +b.dataset.v; changed();
+  });
+
+  function renderMap() {
+    var c = 550, rD = 228, rL = 372, n = DOM.length, h = '';
+    h += '<defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#7c8cff"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>';
+    var edges = '', nodes = '', leaves = '';
+    DOM.forEach(function (d, di) {
+      var a = (di * 360 / n - 90) * Math.PI / 180, dx = c + rD * Math.cos(a), dy = c + rD * Math.sin(a);
+      var avg = dAvg(di), col = ['var(--l0)', 'var(--med)', 'var(--accent2)', 'var(--ok)'][Math.round(avg)];
+      edges += '<path class="edge on" d="M' + c + ',' + c + ' L' + dx.toFixed(1) + ',' + dy.toFixed(1) + '"/>';
+      var idx = [];
+      TOP.forEach(function (t, i) { if (t.d === di) idx.push(i); });
+      idx.forEach(function (i, j) {
+        var deg = di * 360 / n - 90 + (j - (idx.length - 1) / 2) * 6.8, la = deg * Math.PI / 180;
+        var lx = c + rL * Math.cos(la), ly = c + rL * Math.sin(la);
+        var mx = c + (rD + 70) * Math.cos(la), my = c + (rD + 90) * Math.sin(la);
+        edges += '<path class="edge' + (S.lv[i] ? ' on' : '') + '" d="M' + dx.toFixed(1) + ',' + dy.toFixed(1) + ' Q' + mx.toFixed(1) + ',' + my.toFixed(1) + ' ' + lx.toFixed(1) + ',' + ly.toFixed(1) + '"/>';
+        var right = Math.cos(la) >= -0.001, rot = right ? deg : deg + 180;
+        var tip = esc(TOP[i].name + ': ' + LV[S.lv[i]] + ' (click to change). ' + TOP[i].desc);
+        leaves += '<circle class="leaf l' + S.lv[i] + '" data-i="' + i + '" cx="' + lx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="9" tabindex="0" role="button" aria-label="' + tip + '"><title>' + tip + '</title></circle>';
+        leaves += '<text class="lbl" data-i="' + i + '" x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" dx="' + (right ? 16 : -16) + '" dy="6" text-anchor="' + (right ? 'start' : 'end') + '" transform="rotate(' + rot.toFixed(1) + ' ' + lx.toFixed(1) + ' ' + ly.toFixed(1) + ')">' + esc(TOP[i].name) + '</text>';
+      });
+      var w = d.short.length * 8.6 + 48;
+      nodes += '<g><title>' + esc(d.name + ': ' + pct(avg / 3)) + '</title><rect class="pill" x="' + (dx - w / 2).toFixed(1) + '" y="' + (dy - 19) + '" width="' + w.toFixed(1) + '" height="38" rx="19" stroke="' + col + '"/>' +
+        '<text class="dlbl" x="' + dx.toFixed(1) + '" y="' + (dy + 4.5).toFixed(1) + '" text-anchor="middle">' + d.icon + ' ' + esc(d.short) + '</text></g>';
+    });
+    var o = overall();
+    h += edges + nodes + leaves + '<circle class="core" cx="' + c + '" cy="' + c + '" r="78"/><text class="ctxt" x="' + c + '" y="' + (c - 8) + '" text-anchor="middle" font-size="17">AI Security</text><text class="ctxt" x="' + c + '" y="' + (c + 24) + '" text-anchor="middle" font-size="28">' + pct(o) + '</text>';
+    $('mindmap').innerHTML = h;
+  }
+  function bump(i) { S.lv[i] = (S.lv[i] + 1) % 4; changed(); var el = $('mindmap').querySelector('circle[data-i="' + i + '"]'); if (el) el.focus(); }
+  $('mindmap').addEventListener('click', function (e) { var el = e.target.closest('[data-i]'); if (el) bump(+el.getAttribute('data-i')); });
+  $('mindmap').addEventListener('keydown', function (e) { var el = e.target.closest('circle[data-i]'); if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); bump(+el.getAttribute('data-i')); } });
+
+  function setView(v) {
+    S.view = v; $('mapView').hidden = v !== 'map'; $('listView').hidden = v !== 'list';
+    document.querySelectorAll('[data-view]').forEach(function (b) { b.classList.toggle('on', b.dataset.view === v); });
+  }
+  document.querySelectorAll('[data-view]').forEach(function (b) { b.onclick = function () { setView(b.dataset.view); save(); }; });
+
+  function renderKpis() {
+    var role = roleById(S.role), best = -1, bi = 0;
+    DOM.forEach(function (d, di) { var a = dAvg(di); if (a > best) { best = a; bi = di; } });
+    $('kOverall').textContent = pct(overall());
+    $('kReady').textContent = pct(readiness(role));
+    $('kRole').textContent = role.name + (S.aim === 'senior' ? ' (senior)' : '');
+    $('kRated').textContent = S.lv.filter(Boolean).length + '/' + N;
+    $('kStrong').textContent = best > 0 ? DOM[bi].icon + ' ' + DOM[bi].short : '–';
+  }
+
+  $('share').onclick = function () {
+    var url = location.origin + location.pathname + '#a=' + S.lv.join('') + '&r=' + S.role + '&g=' + S.aim;
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast('Share link copied'); }, function () { prompt('Copy this link', url); });
+    else prompt('Copy this link', url);
+  };
+  $('snap').onclick = function () {
+    var today = dstr(new Date()), snap = { d: today, p: Math.round(overall() * 100), r: Math.round(readiness(roleById(S.role)) * 100) };
+    S.snaps = S.snaps.filter(function (s) { return s.d !== today; }); S.snaps.push(snap); S.snaps = S.snaps.slice(-60);
+    save(); renderSpark(); toast('Snapshot saved: ' + snap.p + '% knowledge');
+  };
+  $('reset').onclick = function () {
+    if (!confirm('Reset all your ratings to "New"? Checklists and snapshots are kept.')) return;
+    S.lv = new Array(N).fill(0); changed();
+  };
+
+  /* ---------- 2. target role ---------- */
+  function renderRoleChips() {
+    $('roleChips').innerHTML = ROLES.map(function (r) { return '<button class="chip' + (r.id === S.role ? ' on' : '') + '" data-role="' + r.id + '">' + esc(r.name) + '</button>'; }).join('');
+    $('planRole').innerHTML = ROLES.map(function (r) { return '<option value="' + r.id + '"' + (r.id === S.role ? ' selected' : '') + '>' + esc(r.name) + '</option>'; }).join('');
+  }
+  function setRole(id) { S.role = id; renderRoleChips(); changed(); }
+  function renderAim() { document.querySelectorAll('[data-aim]').forEach(function (b) { b.classList.toggle('on', b.dataset.aim === S.aim); }); }
+  document.querySelectorAll('[data-aim]').forEach(function (b) { b.onclick = function () { S.aim = b.dataset.aim; renderAim(); changed(); }; });
+  $('roleChips').addEventListener('click', function (e) { var b = e.target.closest('[data-role]'); if (b) setRole(b.dataset.role); });
+  $('planRole').onchange = function () { setRole(this.value); };
+  document.querySelectorAll('[data-setrole]').forEach(function (b) { b.onclick = function () { setRole(b.dataset.setrole); document.getElementById('target').scrollIntoView(); }; });
+
+  function renderGauge(role) {
+    var r = readiness(role), R = 80, C = 2 * Math.PI * R;
+    $('gauge').innerHTML = '<circle cx="100" cy="100" r="' + R + '" fill="none" stroke="var(--border)" stroke-width="16"/>' +
+      '<circle cx="100" cy="100" r="' + R + '" fill="none" stroke="url(#gg)" stroke-width="16" stroke-linecap="round" stroke-dasharray="' + (C * r).toFixed(1) + ' ' + C.toFixed(1) + '" transform="rotate(-90 100 100)"/>' +
+      '<defs><linearGradient id="gg"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>' +
+      '<text x="100" y="104" text-anchor="middle" font-size="40" font-weight="800" fill="var(--text)" font-family="Inter,sans-serif">' + pct(r) + '</text>' +
+      '<text x="100" y="128" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="Inter,sans-serif">ready</text>';
+    $('roleDesc').innerHTML = '<b style="color:var(--text)">' + esc(role.name) + '.</b> ' + esc(role.desc);
+  }
+  function renderRadar(role) {
+    var n = DOM.length, cx = 200, cy = 200, R = 160, h = '';
+    function pt(i, v) { var a = (i * 360 / n - 90) * Math.PI / 180; return [cx + R * v / 3 * Math.cos(a), cy + R * v / 3 * Math.sin(a)]; }
+    for (var g = 1; g <= 3; g++) h += '<polygon class="gridl" points="' + DOM.map(function (_, i) { return pt(i, g).map(function (x) { return x.toFixed(1); }).join(','); }).join(' ') + '"/>';
+    DOM.forEach(function (d, i) {
+      var p = pt(i, 3), l = pt(i, 3.3);
+      var anchor = Math.abs(l[0] - cx) < 10 ? 'middle' : (l[0] > cx ? 'start' : 'end');
+      h += '<line class="ax" x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '"/>';
+      h += '<text x="' + l[0].toFixed(1) + '" y="' + (l[1] + 4).toFixed(1) + '" text-anchor="' + anchor + '">' + esc(d.short) + '</text>';
+    });
+    h += '<polygon class="goal" points="' + DOM.map(function (_, i) { return pt(i, role.target[i]).join(','); }).join(' ') + '"/>';
+    h += '<polygon class="you" points="' + DOM.map(function (_, i) { return pt(i, dAvg(i)).join(','); }).join(' ') + '"/>';
+    $('radar').innerHTML = h;
+  }
+  function gapsFor(role) {
+    return DOM.map(function (d, di) { return { di: di, gap: role.target[di] - dAvg(di) }; })
+      .filter(function (g) { return g.gap > 0.05; })
+      .sort(function (a, b) { return b.gap - a.gap || role.target[b.di] - role.target[a.di]; });
+  }
+  function renderGaps(role) {
+    var gs = gapsFor(role).slice(0, 4);
+    if (!gs.length) { $('gapList').innerHTML = '<p class="muted">🎉 No gaps against this role\'s target. Pick a more demanding role, or go deeper with Expert-level projects below.</p>'; return; }
+    $('gapList').innerHTML = gs.map(function (g) {
+      var d = DOM[g.di], weak = [];
+      TOP.forEach(function (t, i) { if (t.d === g.di && S.lv[i] < role.target[g.di]) weak.push(t.name); });
+      return '<div class="gap"><div class="gh"><span>' + d.icon + ' ' + esc(d.name) + '</span><em>' + LV[Math.floor(dAvg(g.di))] + ' → ' + LV[role.target[g.di]] + '</em></div>' +
+        '<p>Work on: ' + esc(weak.slice(0, 3).join(', ')) + (weak.length > 3 ? '…' : '') + '</p>' +
+        d.resources.map(function (r) { var ext = r.url.indexOf('://') > 0; return '<a href="' + esc(r.url) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(r.name) + ' ↗</a>'; }).join('') + '</div>';
+    }).join('');
+  }
+
+  /* ---------- 3. roadmap ---------- */
+  function setBg(id) {
+    S.bg = id;
+    document.querySelectorAll('#bgChips .chip').forEach(function (b) { b.classList.toggle('on', b.dataset.bg === id); });
+    document.querySelectorAll('.roadmap').forEach(function (r) { r.hidden = r.dataset.bg !== id; });
+    save();
+  }
+  document.querySelectorAll('#bgChips .chip').forEach(function (b) { b.onclick = function () { setBg(b.dataset.bg); }; });
+  function roadProgress() {
+    document.querySelectorAll('.roadmap').forEach(function (r) {
+      var boxes = r.querySelectorAll('input[data-step]'), done = 0;
+      boxes.forEach(function (x) { if (x.checked) done++; });
+      r.querySelector('.rprog').textContent = done + ' of ' + boxes.length + ' milestones done';
+      r.querySelector('.pbar i').style.width = (boxes.length ? done / boxes.length * 100 : 0) + '%';
+    });
+  }
+  document.querySelectorAll('input[data-step]').forEach(function (x) {
+    x.checked = !!S.steps[x.dataset.step];
+    x.onchange = function () { if (x.checked) S.steps[x.dataset.step] = 1; else delete S.steps[x.dataset.step]; save(); roadProgress(); };
+  });
+
+  /* ---------- 4. heatmap ---------- */
+  var selProj = -1;
+  function projScores(role) {
+    return PROJ.map(function (p) {
+      var di = DOM.findIndex(function (d) { return d.id === p.d; }), u = dAvg(di), t = role.target[di];
+      var gap = Math.max(0, t - u) / 3, want = Math.min(3, Math.floor(u) + 1);
+      var match = Math.max(0, 1 - 0.45 * Math.abs(p.l - want));
+      return match * Math.min(1, 0.2 + 1.2 * gap);
+    });
+  }
+  function renderHeat(role) {
+    var sc = projScores(role), mx = Math.max.apply(null, sc) || 1;
+    var top = sc.map(function (s, i) { return [s, i]; }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, 3).map(function (x) { return x[1]; });
+    var h = '<div></div><div class="hh">Starter</div><div class="hh">Intermediate</div><div class="hh">Advanced</div>';
+    DOM.forEach(function (d) {
+      h += '<div class="rh">' + d.icon + ' ' + esc(d.short) + '</div>';
+      for (var l = 1; l <= 3; l++) {
+        var pi = PROJ.findIndex(function (p) { return p.d === d.id && p.l === l; });
+        if (pi < 0) { h += '<div></div>'; continue; }
+        var heat = Math.round(sc[pi] / mx * 85);
+        h += '<button class="cell' + (pi === selProj ? ' sel' : '') + '" data-p="' + pi + '" style="background:color-mix(in srgb, var(--high) ' + heat + '%, var(--card))">' + (top.indexOf(pi) >= 0 ? '<span class="star">★</span>' : '') + esc(PROJ[pi].t) + '</button>';
+      }
+    });
+    $('heat').innerHTML = h;
+    if (selProj < 0) selProj = top[0];
+    renderProj(selProj, sc[selProj] / mx, top.indexOf(selProj) >= 0);
+  }
+  function renderProj(pi, fit, isTop) {
+    var p = PROJ[pi], d = DOM.find(function (x) { return x.id === p.d; });
+    $('pdetail').innerHTML = '<div class="eyebrow">' + (isTop ? '★ Recommended next · ' : '') + ['', 'Starter', 'Intermediate', 'Advanced'][p.l] + '</div><h3>' + esc(p.t) + '</h3><p>' + esc(p.x) + '</p>' +
+      '<div class="tags"><span class="tag">' + d.icon + ' ' + esc(d.name) + '</span><span class="tag">Fit for you: ' + Math.round(fit * 100) + '%</span></div>' +
+      '<p class="small muted"><b style="color:var(--text)">Show it off as:</b> ' + esc(p.p) + '</p>' +
+      '<p class="small muted" style="margin-top:8px"><b style="color:var(--text)">Start here:</b> ' + d.resources.map(function (r) { var ext = r.url.indexOf('://') > 0; return '<a style="color:var(--accent2)" href="' + esc(r.url) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(r.name) + '</a>'; }).join(' · ') + '</p>' +
+      '<p class="small muted" style="margin-top:10px">Tip: publish every project with a README, a short write-up and what you would do next. Hiring managers read those more than code.</p>';
+  }
+  $('heat').addEventListener('click', function (e) { var b = e.target.closest('[data-p]'); if (!b) return; selProj = +b.dataset.p; renderHeat(roleById(S.role)); });
+
+  /* ---------- 5. plan ---------- */
+  var CUM = [0, 3, 13, 38];
+  var ORDER = [['Foundations', ['ml', 'sec', 'eng']], ['Core AI security', ['llm', 'agent', 'def']], ['Specialize', ['det', 'rt', 'adv', 'grc']]];
+  function renderPlan(role) {
+    var hrs = S.hrs, per = {};
+    $('hrs').value = hrs; $('hrsVal').textContent = hrs;
+    TOP.forEach(function (t, i) { var tg = role.target[t.d], id = DOM[t.d].id; per[id] = (per[id] || 0) + Math.max(0, CUM[tg] - CUM[Math.min(S.lv[i], tg)]); });
+    var total = 0; for (var k in per) total += per[k];
+    var weeks = Math.ceil(total / hrs);
+    if (!total) { $('estTime').textContent = 'You\'re there 🎉'; $('estDetail').textContent = 'Your ratings already meet this role\'s target. Raise the bar with Expert-level projects.'; $('gantt').innerHTML = '<p class="muted">Nothing left to plan for this role.</p>'; return; }
+    var end = new Date(); end.setDate(end.getDate() + weeks * 7);
+    $('estTime').textContent = weeks < 9 ? weeks + ' weeks' : Math.round(weeks / 4.345) + ' months';
+    $('estDetail').textContent = (S.aim === 'senior' ? 'Senior level' : 'Hire-ready level') + ' · ≈ ' + total + ' hours at ' + hrs + ' h/week · target around ' + end.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+    var h = '', start = 0;
+    ORDER.forEach(function (ph) {
+      var rows = '';
+      ph[1].forEach(function (id) {
+        var hh = per[id] || 0; if (!hh) return;
+        var d = DOM.find(function (x) { return x.id === id; }), w = hh / hrs;
+        rows += '<div class="gr"><span>' + d.icon + ' ' + esc(d.short) + '</span><div class="track"><i style="left:' + (start / weeks * 100).toFixed(2) + '%;width:' + Math.max(0.8, w / weeks * 100).toFixed(2) + '%"></i></div><em>' + hh + ' h</em></div>';
+        start += w;
+      });
+      if (rows) h += '<div class="phasehdr">' + ph[0] + '</div>' + rows;
+    });
+    h += '<p class="small muted" style="margin-top:12px">Bars show when each domain fits in your weeks if studied one after another. In practice, mix them: one foundations topic plus one hands-on project at a time works well.</p>';
+    $('gantt').innerHTML = h;
+  }
+  $('hrs').oninput = function () { S.hrs = +this.value; renderPlan(roleById(S.role)); save(); };
+
+  /* ---------- 6. routine ---------- */
+  var ROUTINE = [
+    { id: 'daily', name: '☀️ Daily, 15 minutes', items: [
+      'Read the AI security briefing on the <a href="/ai-sec-hub/">AI/CyberSec Hub</a>',
+      'Skim today\'s <a href="/ai-security-digest/">AI Security News Digest</a>',
+      'Check newly exploited vulnerabilities on the <a href="/threat-intel/">Threat Intel dashboard</a>',
+      'Write one line: what did I learn today?'] },
+    { id: 'weekly', name: '📅 Weekly, 2–4 hours', items: [
+      'Read one AI security paper (the hub\'s Research panel or arXiv cs.CR)',
+      'Do one hands-on challenge: Gandalf, a PortSwigger LLM lab or a CTF',
+      'Study one MITRE ATLAS technique or OWASP LLM risk in depth',
+      'Ship something small: a commit, a note or a short post'] },
+    { id: 'monthly', name: '🗓️ Monthly', items: [
+      'Finish a project from the <a href="#projects">heatmap</a> and publish it',
+      'Re-rate your skills above and save a progress snapshot',
+      'Contribute to an open-source AI security tool or community',
+      'Share a write-up, talk or thread about what you learned'] }
+  ];
+  function periodKey(id) {
+    var d = new Date();
+    if (id === 'daily') return dstr(d);
+    if (id === 'monthly') return d.getFullYear() + '-' + pad(d.getMonth() + 1);
+    var m = new Date(d); m.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return 'w' + dstr(m);
+  }
+  function renderRoutine() {
+    $('routineGrid').innerHTML = ROUTINE.map(function (g) {
+      var st = S.chk[g.id]; if (!st || st.k !== periodKey(g.id)) st = S.chk[g.id] = { k: periodKey(g.id), done: [] };
+      return '<div class="card"><h3>' + g.name + '<small>' + st.done.length + '/' + g.items.length + '</small></h3>' + g.items.map(function (it, i) {
+        return '<label><input type="checkbox" data-g="' + g.id + '" data-k="' + i + '"' + (st.done.indexOf(i) >= 0 ? ' checked' : '') + '><span>' + it + '</span></label>';
+      }).join('') + '</div>';
+    }).join('');
+    var y = new Date(); y.setDate(y.getDate() - 1);
+    var alive = S.streak.last === dstr(new Date()) || S.streak.last === dstr(y);
+    var n = alive ? S.streak.n : 0;
+    $('streakN').textContent = n + (n === 1 ? ' day' : ' days') + (n >= 7 ? ' 🔥' : '');
+  }
+  $('routineGrid').addEventListener('change', function (e) {
+    var x = e.target; if (!x.dataset.g) return;
+    var st = S.chk[x.dataset.g], k = +x.dataset.k;
+    st.done = st.done.filter(function (v) { return v !== k; }); if (x.checked) st.done.push(k);
+    if (x.dataset.g === 'daily' && st.done.length === ROUTINE[0].items.length) {
+      var today = dstr(new Date()), y = new Date(); y.setDate(y.getDate() - 1);
+      if (S.streak.last !== today) { S.streak.n = S.streak.last === dstr(y) ? S.streak.n + 1 : 1; S.streak.last = today; toast('Daily routine done. Streak: ' + S.streak.n); }
+    }
+    save(); renderRoutine();
+  });
+  $('routineGrid').addEventListener('click', function (e) { if (e.target.closest('a')) e.stopPropagation(); });
+
+  function renderSpark() {
+    var s = S.snaps.slice(-20), el = $('spark');
+    if (s.length < 2) { el.innerHTML = '<text x="200" y="48" text-anchor="middle">Save snapshots over time to see your progress line</text>'; $('sparkNote').textContent = s.length ? 'One snapshot so far (' + s[0].d + ': ' + s[0].p + '%).' : ''; return; }
+    var W = 400, H = 90, pts = s.map(function (x, i) { return [10 + i * (W - 20) / (s.length - 1), H - 12 - x.p / 100 * (H - 24)]; });
+    var line = pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ');
+    el.innerHTML = '<polygon class="ar" points="10,' + (H - 12) + ' ' + line + ' ' + (W - 10) + ',' + (H - 12) + '"/><polyline class="ln" points="' + line + '"/>' +
+      pts.map(function (p, i) { return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3"><title>' + s[i].d + ': ' + s[i].p + '% knowledge, ' + s[i].r + '% ready</title></circle>'; }).join('');
+    var first = s[0], last = s[s.length - 1], diff = last.p - first.p;
+    $('sparkNote').textContent = first.d + ' → ' + last.d + ': ' + first.p + '% → ' + last.p + '% (' + (diff >= 0 ? '+' : '') + diff + ' points)';
+  }
+
+  /* ---------- wiring ---------- */
+  function changed() { save(); renderAll(); }
+  function renderAll() {
+    var role = roleById(S.role);
+    renderMap(); renderList(); renderKpis(); renderGauge(role); renderRadar(role); renderGaps(role); renderHeat(role); renderPlan(role);
+  }
+  if (window.matchMedia('(max-width: 720px)').matches && !localStorage.getItem(KEY)) S.view = 'list';
+  setView(S.view); renderRoleChips(); renderAim(); setBg(S.bg); roadProgress(); renderAll(); renderRoutine(); renderSpark();
+
+  // highlight current section in the sub-nav
+  var links = document.querySelectorAll('#subnav a'), secs = Array.prototype.map.call(links, function (a) { return document.querySelector(a.getAttribute('href')); });
+  window.addEventListener('scroll', function () {
+    var y = window.scrollY + 160, cur = -1;
+    secs.forEach(function (s, i) { if (s && s.offsetTop <= y) cur = i; });
+    links.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>

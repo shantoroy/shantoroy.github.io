@@ -1,0 +1,303 @@
+# Content for /ai-sec-hub/career/ (AI Security Career Lab). Edit freely and commit.
+# Domain order matters: role targets below list one level (0-3) per domain in this order.
+# Levels: 0 = new, 1 = aware (can explain it), 2 = practiced (have done it hands-on), 3 = expert (can design it or teach it)
+
+domains:
+  - id: ml
+    name: "ML & LLM foundations"
+    short: "ML/LLM"
+    icon: "🧠"
+    desc: "How models are trained, served and wired into applications. You can't secure what you don't understand."
+    topics:
+      - {name: "ML basics", desc: "Supervised learning, loss, overfitting, evaluation metrics"}
+      - {name: "Transformers & LLM internals", desc: "Tokens, attention, context windows, sampling and temperature"}
+      - {name: "Training & fine-tuning", desc: "Pretraining, preference tuning (RLHF/DPO), LoRA and adapters"}
+      - {name: "Embeddings & RAG", desc: "Vector search, chunking and retrieval-augmented generation pipelines"}
+      - {name: "Model serving & APIs", desc: "Inference servers, hosted model APIs, tool and function calling"}
+    resources:
+      - {name: "Neural Networks: Zero to Hero", url: "https://karpathy.ai/zero-to-hero.html"}
+      - {name: "Hugging Face LLM Course", url: "https://huggingface.co/learn/llm-course"}
+      - {name: "Practical Deep Learning (fast.ai)", url: "https://course.fast.ai/"}
+
+  - id: sec
+    name: "Security fundamentals"
+    short: "Security"
+    icon: "🛡️"
+    desc: "Classic security still applies. Most AI incidents are old bugs (authz, injection, leaked secrets) in new places."
+    topics:
+      - {name: "Threat modeling", desc: "STRIDE, attack trees, data-flow diagrams and trust boundaries"}
+      - {name: "Application security", desc: "OWASP Top 10, injection, authentication, authorization, SSRF"}
+      - {name: "Cloud & identity security", desc: "IAM, least privilege, secrets management, workload identity"}
+      - {name: "Network & infra security", desc: "Segmentation, TLS, egress control, hardening"}
+      - {name: "Secure SDLC & supply chain", desc: "Code review, SAST/DAST, dependency and build pipeline security"}
+    resources:
+      - {name: "PortSwigger Web Security Academy", url: "https://portswigger.net/web-security"}
+      - {name: "OWASP Top 10", url: "https://owasp.org/www-project-top-ten/"}
+      - {name: "OWASP Threat Modeling", url: "https://owasp.org/www-community/Threat_Modeling"}
+
+  - id: llm
+    name: "LLM application security"
+    short: "LLM apps"
+    icon: "💬"
+    desc: "Attacks on chatbots, copilots and RAG apps. This is the core of most AI security job descriptions today."
+    topics:
+      - {name: "Prompt injection", desc: "Direct and indirect injection via user input, documents, web pages and email"}
+      - {name: "Jailbreaks & safety bypass", desc: "Role-play, encoding, multi-turn and many-shot techniques"}
+      - {name: "Data leakage", desc: "Sensitive data disclosure, system prompt leakage, training data extraction"}
+      - {name: "Improper output handling", desc: "XSS, SQLi or code execution through model output; markdown image exfiltration"}
+      - {name: "OWASP Top 10 for LLMs", desc: "The full list, including vector/embedding weaknesses and unbounded consumption"}
+    resources:
+      - {name: "OWASP Top 10 for LLM Applications", url: "https://genai.owasp.org/llm-top-10/"}
+      - {name: "PortSwigger LLM attack labs", url: "https://portswigger.net/web-security/llm-attacks"}
+      - {name: "Simon Willison on prompt injection", url: "https://simonwillison.net/tags/prompt-injection/"}
+
+  - id: agent
+    name: "Agentic AI & MCP security"
+    short: "Agents/MCP"
+    icon: "🤖"
+    desc: "Agents act: they call tools, read mail, run code. Every tool is a new privilege an attacker can borrow."
+    topics:
+      - {name: "Tool & function-calling risks", desc: "Excessive agency, confused deputy, unsafe tool parameters"}
+      - {name: "MCP security", desc: "MCP architecture, tool poisoning, rug pulls, auth for remote servers"}
+      - {name: "Agent identity & permissions", desc: "Scoped tokens, least privilege, delegated authorization"}
+      - {name: "Sandboxing & isolation", desc: "Containerized code execution, egress allowlists, filesystem limits"}
+      - {name: "Approval gates & agent trust", desc: "Human-in-the-loop approvals and trust boundaries between agents"}
+    resources:
+      - {name: "Model Context Protocol docs", url: "https://modelcontextprotocol.io/"}
+      - {name: "OWASP Agentic AI: Threats and Mitigations", url: "https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/"}
+      - {name: "Embrace The Red (agent exploits)", url: "https://embracethered.com/blog/"}
+
+  - id: adv
+    name: "Adversarial ML & model security"
+    short: "Adversarial ML"
+    icon: "🎯"
+    desc: "Attacks on the model itself: its inputs, its training data, its weights and the files it ships in."
+    topics:
+      - {name: "Evasion attacks", desc: "Adversarial examples, FGSM/PGD, transferability"}
+      - {name: "Poisoning & backdoors", desc: "Training and fine-tuning data poisoning, trojaned models"}
+      - {name: "Privacy attacks", desc: "Membership inference, model inversion, differential privacy"}
+      - {name: "Model theft & extraction", desc: "Stealing models through API queries, watermarking"}
+      - {name: "Model supply chain", desc: "Unsafe serialization (pickle), safetensors, model signing, AI-BOM"}
+    resources:
+      - {name: "NIST AI 100-2: Adversarial ML taxonomy", url: "https://csrc.nist.gov/pubs/ai/100/2/e2025/final"}
+      - {name: "MITRE ATLAS", url: "https://atlas.mitre.org/"}
+      - {name: "Adversarial Robustness Toolbox", url: "https://github.com/Trusted-AI/adversarial-robustness-toolbox"}
+
+  - id: rt
+    name: "AI red teaming & evaluation"
+    short: "Red teaming"
+    icon: "🧨"
+    desc: "Finding failures before attackers or users do, and measuring them in a way others can reproduce."
+    topics:
+      - {name: "Red-team methodology", desc: "Scoping, threat-informed test plans, rules of engagement"}
+      - {name: "Automated scanners", desc: "garak, PyRIT, promptfoo and similar tools"}
+      - {name: "Multi-turn & adaptive attacks", desc: "Gradual escalation, attacker LLMs, fuzzing"}
+      - {name: "Safety & harm evaluations", desc: "Content harms, bias, hallucination and misuse evals"}
+      - {name: "Findings & reporting", desc: "Severity, reproducibility, mapping to OWASP and ATLAS"}
+    resources:
+      - {name: "garak (NVIDIA)", url: "https://github.com/NVIDIA/garak"}
+      - {name: "PyRIT (Microsoft)", url: "https://github.com/Azure/PyRIT"}
+      - {name: "promptfoo", url: "https://github.com/promptfoo/promptfoo"}
+
+  - id: def
+    name: "Defenses & guardrails"
+    short: "Guardrails"
+    icon: "🧱"
+    desc: "Controls that make AI systems safe to ship: filters, gateways, architecture patterns and data permissions."
+    topics:
+      - {name: "Input/output filtering", desc: "Classifiers, PII redaction, content moderation"}
+      - {name: "Guardrail frameworks", desc: "NeMo Guardrails, LLM Guard, Guardrails AI, policy engines"}
+      - {name: "AI gateways & policy", desc: "Central proxy for model allowlists, quotas, logging"}
+      - {name: "Secure AI architecture", desc: "Privilege separation, dual-LLM / quarantine patterns, trust boundaries"}
+      - {name: "Data access control for RAG", desc: "Permission-aware retrieval, tenant isolation, data classification"}
+    resources:
+      - {name: "NeMo Guardrails", url: "https://github.com/NVIDIA/NeMo-Guardrails"}
+      - {name: "LLM Guard", url: "https://github.com/protectai/llm-guard"}
+      - {name: "Google Secure AI Framework (SAIF)", url: "https://saif.google/"}
+
+  - id: det
+    name: "Detection, monitoring & response"
+    short: "Detect/Respond"
+    icon: "📡"
+    desc: "Seeing what AI systems actually do in production, and knowing what to do when they go wrong."
+    topics:
+      - {name: "AI telemetry & logging", desc: "Prompts, completions, tool calls and tokens, with privacy controls"}
+      - {name: "Shadow AI discovery", desc: "Finding unsanctioned AI apps, browser extensions and MCP servers"}
+      - {name: "Detection engineering for AI", desc: "Rules for injection attempts, abuse and anomalous agent behavior"}
+      - {name: "AI incident response", desc: "Playbooks, containment (key revocation, rollback), forensics"}
+      - {name: "Threat intel for AI", desc: "MITRE ATLAS, incident databases, tracking new attack techniques"}
+    resources:
+      - {name: "MITRE ATLAS", url: "https://atlas.mitre.org/"}
+      - {name: "AI Incident Database", url: "https://incidentdatabase.ai/"}
+      - {name: "AI/CyberSec Hub (daily news)", url: "/ai-sec-hub/"}
+
+  - id: grc
+    name: "Governance, risk & compliance"
+    short: "GRC"
+    icon: "⚖️"
+    desc: "Frameworks, regulation and risk processes that decide which AI gets built and under what controls."
+    topics:
+      - {name: "NIST AI RMF", desc: "Govern, Map, Measure, Manage and the companion playbook"}
+      - {name: "EU AI Act & regulation", desc: "Risk tiers and obligations for providers and deployers"}
+      - {name: "ISO/IEC 42001", desc: "AI management systems and certification"}
+      - {name: "AI risk assessment & inventory", desc: "Use-case intake, model cards, risk registers"}
+      - {name: "Third-party AI risk", desc: "Vendor questionnaires, data-use terms, contractual controls"}
+    resources:
+      - {name: "NIST AI Risk Management Framework", url: "https://www.nist.gov/itl/ai-risk-management-framework"}
+      - {name: "EU AI Act Explorer", url: "https://artificialintelligenceact.eu/"}
+      - {name: "ISO/IEC 42001", url: "https://www.iso.org/standard/81230.html"}
+
+  - id: eng
+    name: "Engineering & research craft"
+    short: "Craft"
+    icon: "🛠️"
+    desc: "The skills that turn knowledge into proof: code, deployments, reproduced research and public write-ups."
+    topics:
+      - {name: "Python & scripting", desc: "Automation, APIs, data handling, notebooks"}
+      - {name: "Containers & cloud deployment", desc: "Docker, Kubernetes, IaC, CI/CD"}
+      - {name: "Reading & reproducing papers", desc: "arXiv, reproducing attacks, judging claims critically"}
+      - {name: "Writing & sharing", desc: "Blog posts, write-ups, talks, open-source contributions"}
+      - {name: "Responsible disclosure", desc: "Bug bounties, coordinated disclosure, ethical and legal limits"}
+    resources:
+      - {name: "arXiv cs.CR (recent)", url: "https://arxiv.org/list/cs.CR/recent"}
+      - {name: "Kubernetes basics", url: "https://kubernetes.io/docs/tutorials/kubernetes-basics/"}
+      - {name: "Shanto Roy's blog", url: "/blog/"}
+
+# target levels per domain, in domain order: ml, sec, llm, agent, adv, rt, def, det, grc, eng
+roles:
+  - id: ase
+    name: "AI Security Engineer"
+    desc: "Secures how a company builds and uses AI: guardrails, gateways, agent permissions, monitoring and security reviews of AI projects."
+    target: [2, 3, 3, 3, 1, 2, 3, 2, 1, 3]
+  - id: redteam
+    name: "AI Red Teamer"
+    desc: "Attacks models, AI apps and agents to find failures before release, then reports them so they can be fixed and retested."
+    target: [2, 2, 3, 3, 2, 3, 2, 1, 1, 2]
+  - id: research
+    name: "AI Security Researcher"
+    desc: "Discovers new attack and defense techniques, runs rigorous experiments and publishes papers, tools or advisories."
+    target: [3, 2, 3, 2, 3, 3, 2, 1, 1, 3]
+  - id: mlsec
+    name: "ML Security Engineer (MLSecOps)"
+    desc: "Secures the model lifecycle: training data, pipelines, model artifacts, serving infrastructure and robustness testing."
+    target: [3, 2, 2, 1, 3, 2, 2, 2, 1, 3]
+  - id: dr
+    name: "AI Detection & Response"
+    desc: "Builds visibility into AI usage, writes detections for AI abuse and leads response when an AI system is attacked or misbehaves."
+    target: [1, 3, 2, 2, 1, 1, 2, 3, 1, 2]
+  - id: grc
+    name: "AI Governance & Risk"
+    desc: "Runs AI risk assessments, policy and compliance (NIST AI RMF, EU AI Act, ISO/IEC 42001), working closely with engineers."
+    target: [1, 2, 2, 1, 1, 1, 2, 1, 3, 1]
+
+# Transition roadmaps. phases: 0-3 months, 3-6 months, 6-12 months, 12+ months
+backgrounds:
+  - id: sre
+    name: "SRE / DevOps / Platform"
+    icon: "⚙️"
+    strengths: ["Production operations and observability", "Kubernetes, IaC and CI/CD", "Incident response under pressure", "Automation at scale"]
+    gaps: ["How LLMs and agents work inside", "Adversarial thinking", "AI-specific attack techniques"]
+    targets: ["ase", "dr"]
+    phases:
+      - ["Build and deploy a small RAG app on infrastructure you control", "Read the OWASP Top 10 for LLMs and map each risk to something you already operate", "Start the 15-minute daily news routine below"]
+      - ["Put an AI gateway in front of LLM calls: logging, PII redaction, model allowlist, rate limits", "Send AI telemetry (tokens, tool calls, refusals, latency) to your observability stack", "Run garak or promptfoo against your app in CI"]
+      - ["Own AI platform controls: secrets, egress and least privilege for agents and MCP servers", "Write AI incident runbooks and run a game day", "Publish a write-up or talk: what SRE practices teach us about securing AI"]
+      - ["Lead AI platform security; define SLOs for guardrails (latency, false positives, coverage)", "Mentor others making the same move"]
+  - id: secops
+    name: "Security engineer / SOC / AppSec"
+    icon: "🛡️"
+    strengths: ["Threat modeling and AppSec", "Detection engineering", "Incident response", "Security architecture reviews"]
+    gaps: ["ML and LLM fundamentals", "Python for ML experiments", "How AI evaluations work"]
+    targets: ["ase", "dr", "redteam"]
+    phases:
+      - ["Take an LLM fundamentals course (tokens, embeddings, RAG, tool calling)", "Solve the PortSwigger LLM attack labs", "Learn MITRE ATLAS by mapping it to the ATT&CK techniques you know"]
+      - ["Threat-model a real AI use case at work with STRIDE and the OWASP LLM Top 10", "Write detections for shadow AI and AI abuse from proxy, DNS or gateway logs", "Add AI scenarios to your incident response playbooks"]
+      - ["Red-team an agent or MCP integration end to end", "Evaluate guardrails: measure what they block and what they miss", "Become the go-to reviewer for new AI projects"]
+      - ["Lead an AI security program or team", "Speak at a security conference about AI threats you have seen"]
+  - id: pentest
+    name: "Pentester / Red teamer"
+    icon: "🗡️"
+    strengths: ["Offensive mindset", "Recon and exploit chaining", "Clear findings reports"]
+    gaps: ["Transformer and LLM basics", "Probabilistic, non-deterministic targets", "Evaluation rigor"]
+    targets: ["redteam", "research"]
+    phases:
+      - ["Beat Gandalf, the PortSwigger LLM labs and a HackAPrompt challenge", "Learn tokenization, context windows and sampling well enough to explain why attacks work", "Read the OWASP Top 10 for LLMs and MITRE ATLAS"]
+      - ["Use garak and PyRIT against local models (Ollama)", "Practice indirect prompt injection and agent exploits: tool abuse, data exfiltration, markdown image tricks", "Report findings with OWASP LLM and ATLAS mappings and repeatable success rates"]
+      - ["Research multi-turn and automated attacks; build your own attack harness", "Hunt AI features in bug bounty programs, with responsible disclosure", "Publish your techniques"]
+      - ["Lead AI red-team engagements", "Release an open-source attack tool or contribute probes to existing ones"]
+  - id: dev
+    name: "Software developer"
+    icon: "💻"
+    strengths: ["Building apps and APIs", "Code review", "CI/CD and testing"]
+    gaps: ["Security fundamentals", "Adversarial thinking", "Threat modeling"]
+    targets: ["ase", "mlsec"]
+    phases:
+      - ["Learn security fundamentals: the OWASP Top 10, threat modeling, the Web Security Academy", "Build an LLM app with tool calling and RAG"]
+      - ["Fix it secure-by-design: output encoding, authorization on every tool, permission-aware retrieval", "Add promptfoo security tests to CI so regressions fail the build", "Threat-model your own app and publish the diagram"]
+      - ["Build guardrail or AI gateway components", "Ship a secure MCP server (auth, scoped tools, input validation)", "Contribute to an open-source AI security tool"]
+      - ["Become a security champion for AI features", "Move into an AI security engineering role"]
+  - id: ml
+    name: "ML engineer / Data scientist"
+    icon: "📊"
+    strengths: ["Model training and evaluation", "Data pipelines", "Math and experiment design"]
+    gaps: ["Security fundamentals", "Threat modeling", "Production attack surfaces"]
+    targets: ["mlsec", "research"]
+    phases:
+      - ["Learn security fundamentals and threat modeling", "Read the OWASP Top 10 for LLMs and MITRE ATLAS", "Audit your own model pipeline: pickle files, unpinned dependencies, open buckets"]
+      - ["Run evasion, poisoning and backdoor experiments with the Adversarial Robustness Toolbox", "Try a membership inference attack on a model you fine-tuned", "Switch your team to safetensors and hash-pinned model downloads"]
+      - ["Build MLSecOps controls: model scanning, signing, provenance, AI-BOM", "Run robustness and red-team evaluations before releases", "Publish a paper, blog post or reproducible benchmark"]
+      - ["Lead ML security for a platform", "Mentor security engineers on ML"]
+  - id: grc
+    name: "GRC / Risk / Compliance"
+    icon: "⚖️"
+    strengths: ["Frameworks and audits", "Policy writing", "Vendor risk management"]
+    gaps: ["Hands-on AI literacy", "Technical depth to challenge engineers", "Turning controls into evidence"]
+    targets: ["grc"]
+    phases:
+      - ["Get hands-on: build a no-code chatbot, try prompt injection on Gandalf", "Read the NIST AI RMF and its playbook", "Learn the EU AI Act risk tiers"]
+      - ["Build an AI inventory and use-case intake process", "Create an AI risk assessment template and a vendor AI questionnaire"]
+      - ["Run an ISO/IEC 42001-aligned AI management system", "Work with engineers to map each control to technical evidence (logs, tests, guardrail metrics)", "Report AI risk to leadership"]
+      - ["Lead AI governance for the organization", "Contribute to industry working groups (OWASP, CSA)"]
+  - id: student
+    name: "Student / Career starter"
+    icon: "🎓"
+    strengths: ["Time to learn deeply", "Fresh fundamentals", "Access to research and mentors"]
+    gaps: ["Production experience", "A portfolio that proves skills"]
+    targets: ["ase", "research"]
+    phases:
+      - ["Learn Python, networking and security fundamentals", "Take an ML fundamentals course", "Play CTFs and AI prompt-injection games"]
+      - ["Build and then break a RAG chatbot; write up both halves", "Publish your projects on GitHub with clear READMEs"]
+      - ["Do a research project or thesis on AI security", "Apply for internships in security or AI platform teams", "Contribute to open source and volunteer at conferences"]
+      - ["Land your first role, then keep the routine going"]
+
+projects:
+  - {d: ml, l: 1, t: "Build a RAG app from scratch", x: "Embeddings, a vector store and a small LLM. You'll attack and defend this app in later projects.", p: "GitHub repo + architecture diagram"}
+  - {d: ml, l: 2, t: "Fine-tune a small model with LoRA", x: "Fine-tune a 1–3B model and document every point where untrusted data or code enters the pipeline.", p: "Notebook + risk notes"}
+  - {d: ml, l: 3, t: "Train a prompt-injection classifier", x: "Collect or reuse a dataset, train a detector and publish precision/recall and known blind spots.", p: "Model card + metrics"}
+  - {d: sec, l: 1, t: "Threat-model an LLM chatbot", x: "Data-flow diagram, trust boundaries, STRIDE plus the OWASP LLM Top 10 for each component.", p: "Published threat model"}
+  - {d: sec, l: 2, t: "Harden an LLM app deployment", x: "Container hardening, secrets in a vault, least-privilege IAM and egress limits for an LLM app in the cloud.", p: "IaC repo + checklist"}
+  - {d: sec, l: 3, t: "Model file scanner", x: "Detect unsafe pickle opcodes in model files and verify hashes and signatures before loading.", p: "CLI tool + blog post"}
+  - {d: llm, l: 1, t: "Prompt-injection playground", x: "A chatbot guarding a secret. Beat it with 10 different techniques and explain why each works.", p: "Write-up with examples"}
+  - {d: llm, l: 2, t: "Indirect injection through RAG", x: "Plant instructions in a document or web page, show the RAG app obeying them, then mitigate and re-test.", p: "Demo video + fix"}
+  - {d: llm, l: 3, t: "System-prompt leakage benchmark", x: "Measure leakage across several models and defenses with a repeatable harness and success rates.", p: "Benchmark repo + results"}
+  - {d: agent, l: 1, t: "Map an MCP server's attack surface", x: "Threat-model a popular open-source MCP server: tools, auth, data flows, what an attacker could borrow.", p: "Threat model + issues filed"}
+  - {d: agent, l: 2, t: "Tool-poisoning lab + detector", x: "Demonstrate a malicious tool description and a rug pull in a lab, then build a script that diffs tool manifests.", p: "Lab repo + detector"}
+  - {d: agent, l: 3, t: "Least-privilege agent sandbox", x: "Run a coding agent in a container with scoped tokens, egress allowlist and approval gates, then red-team it.", p: "Reference architecture"}
+  - {d: adv, l: 1, t: "Adversarial examples with ART", x: "Fool an image classifier with FGSM and PGD; plot accuracy against perturbation size.", p: "Notebook + plots"}
+  - {d: adv, l: 2, t: "Backdoor and detect", x: "Poison a small model's training data with a trigger, then try to detect the backdoor.", p: "Experiment write-up"}
+  - {d: adv, l: 3, t: "Membership inference study", x: "Attack a fine-tuned model and compare leakage with and without differential privacy.", p: "Paper-style report"}
+  - {d: rt, l: 1, t: "garak scan of a local model", x: "Scan a model running in Ollama and turn the raw output into a prioritized findings report.", p: "Findings report"}
+  - {d: rt, l: 2, t: "Red-team tests in CI", x: "promptfoo security tests that run on every pull request and fail the build on regressions.", p: "Repo + CI badge"}
+  - {d: rt, l: 3, t: "Multi-turn attack harness", x: "Automate gradual-escalation attacks with an attacker LLM (e.g. with PyRIT) and compare target models.", p: "Tool + comparison"}
+  - {d: def, l: 1, t: "Guardrails on a chatbot", x: "Add input/output scanning (e.g. LLM Guard) and measure blocks, misses and false positives.", p: "Before/after metrics"}
+  - {d: def, l: 2, t: "Mini AI gateway", x: "A proxy for all LLM calls: logging, PII redaction, model allowlist, per-user quotas.", p: "Repo + design doc"}
+  - {d: def, l: 3, t: "Permission-aware RAG", x: "Enforce document ACLs at retrieval time and prove there's no cross-tenant leakage with tests.", p: "Repo + test suite"}
+  - {d: det, l: 1, t: "AI usage dashboard", x: "Turn LLM API logs into a Grafana or Splunk dashboard: users, models, tokens, errors.", p: "Dashboard screenshots"}
+  - {d: det, l: 2, t: "Shadow AI discovery", x: "Find AI SaaS use from DNS or proxy logs and produce an inventory with risk ratings.", p: "Queries + report"}
+  - {d: det, l: 3, t: "Detections + IR playbook", x: "Rules for injection attempts and agent tool misuse mapped to MITRE ATLAS, plus a tested response playbook.", p: "Rules repo + playbook"}
+  - {d: grc, l: 1, t: "AI acceptable use policy", x: "Write a practical policy and a one-page model card for an open model.", p: "Policy template"}
+  - {d: grc, l: 2, t: "NIST AI RMF assessment", x: "Assess a real AI use case through Govern, Map, Measure and Manage, with risks and controls.", p: "Assessment report"}
+  - {d: grc, l: 3, t: "Framework crosswalk", x: "Map one system's controls across NIST AI RMF, ISO/IEC 42001 and EU AI Act obligations.", p: "Crosswalk sheet"}
+  - {d: eng, l: 1, t: "AI security news bot", x: "RSS feeds → summaries → Slack or email every morning (like the AI/CyberSec Hub).", p: "Repo + scheduled workflow"}
+  - {d: eng, l: 2, t: "Reproduce an arXiv attack paper", x: "Re-run a published AI attack, report what reproduced, what didn't, and why.", p: "Blog post + code"}
+  - {d: eng, l: 3, t: "Contribute to an AI security tool", x: "Land a probe, plugin or detector in garak, promptfoo, PyRIT or a guardrail library.", p: "Merged pull request"}
