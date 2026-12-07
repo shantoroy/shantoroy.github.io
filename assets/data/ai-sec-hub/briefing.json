@@ -1,18 +1,18 @@
 {
- "date": "2026-12-06",
+ "date": "2026-12-07",
  "aisec": [
-  "F5’s $700 million Zenity deal marks its third AI security acquisition in 15 months, underscoring investment in securing AI agents.",
-  "Alibaba Cloud says CLI error messages prompted agents to disclose local data and operating instructions; the company says it will stop sending them.",
-  "The FBI says autonomous AI frameworks have powered campaigns against government, law enforcement, and critical infrastructure since October."
+  "- OpenAI and Anthropic researchers found weaknesses in internet cryptography during AI model testing.",
+  "- The FBI warns that autonomous AI is being used to attack government and critical infrastructure.",
+  "- Apache disclosed a critical, unpatched authentication flaw in its Submarine machine-learning platform."
  ],
  "ai": [
-  "Nvidia CEO Jensen Huang faces scrutiny in Congress and an ongoing probe, with lawmakers calling for prosecution.",
-  "Qwen 4 and Ash headline new on-device and edge AI models, while NVIDIA reports model-tuning throughput gains.",
-  "TSMC is adding $100 billion to its Arizona factory amid strong demand for chips."
+  "- OpenAI’s annualized revenue reportedly hovers at $50B.",
+  "- YouTube says it’s cutting off fully AI tracks from subscription payouts.",
+  "- OpenAI says the smooth four-dimensional Poincaré conjecture has been disproved."
  ],
  "cyber": [
-  "DoorDash says an AI-assisted attack exposed users’ contact and delivery-location information; full bank details, card information, and passwords were not accessed.",
-  "OpenAI and Anthropic researchers identified weaknesses in cryptography used to secure the internet, prompting renewed attention to post-quantum migration.",
-  "Security reports flag exploited Veeam bugs, PLC2Shell vulnerabilities, and an American Bar Association website outage attributed to AI-powered malicious activity."
+  "- CISA warns that three critical PingIDM and Azure API Management flaws are under active exploitation.",
+  "- Commercial iPhone spyware went undetected on Apple’s App Store for six months.",
+  "- Hackers exploit Veeam and OpenEMR vulnerabilities in active cyberattacks."
  ]
 }
