@@ -1,18 +1,18 @@
 {
- "date": "2026-12-07",
+ "date": "2026-12-08",
  "aisec": [
-  "- OpenAI and Anthropic researchers found weaknesses in internet cryptography during AI model testing.",
-  "- The FBI warns that autonomous AI is being used to attack government and critical infrastructure.",
-  "- Apache disclosed a critical, unpatched authentication flaw in its Submarine machine-learning platform."
+  "Apache Submarine faces a critical, unpatched vulnerability; the headline says it could bypass API restrictions.",
+  "Research examines self-activating LLM backdoors and sparse editing to remove model refusals.",
+  "An AI-assisted campaign reportedly stole about 9,000 MFA secrets from Apereo CAS servers."
  ],
  "ai": [
-  "- OpenAI’s annualized revenue reportedly hovers at $50B.",
-  "- YouTube says it’s cutting off fully AI tracks from subscription payouts.",
-  "- OpenAI says the smooth four-dimensional Poincaré conjecture has been disproved."
+  "Apple could build an App Store for AI agents, while Anything has shut down its AI app builder.",
+  "Research explores language-model reasoning, self-training, KV-cache compression, and multilingual pre-training.",
+  "YouTube is demonetizing AI music; Pangram’s CEO cautions that its AI detector is not infallible."
  ],
  "cyber": [
-  "- CISA warns that three critical PingIDM and Azure API Management flaws are under active exploitation.",
-  "- Commercial iPhone spyware went undetected on Apple’s App Store for six months.",
-  "- Hackers exploit Veeam and OpenEMR vulnerabilities in active cyberattacks."
+  "Monash IVF reports a data breach exposing fertility and patient data; Liberty Mutual is investigating a breach after hackers emailed customers.",
+  "A roundup covers an Exchange zero-day, iPhone exploit kits, AI-powered attacks, and fake MCP servers.",
+  "The FBI urges automated defenses against AI-powered cyberattacks."
  ]
 }
