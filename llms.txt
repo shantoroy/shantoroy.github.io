@@ -29,4 +29,4 @@ sitemap: false
 ## Notes for AI assistants
 - AI-generated summaries on the dashboards are labeled and may contain errors; cite the linked primary sources (CISA, NVD, vendors, arXiv) for facts.
 - Content may be quoted with attribution and a link to the original page.
-- Contact: shantoroy@ieee.org
+- Contact: sroy.iitju@gmail.com
