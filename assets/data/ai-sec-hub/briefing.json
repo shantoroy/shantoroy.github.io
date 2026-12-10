@@ -1,18 +1,18 @@
 {
- "date": "2026-12-09",
+ "date": "2026-12-10",
  "aisec": [
-  "Apache warns of a critical Submarine vulnerability with no patch planned.",
-  "531 websites try to trick AI coding agents into handing over entire Git repositories.",
-  "AI-assisted hackers breach Apereo CAS servers and steal about 9,000 MFA secrets."
+  "- Prompt injection across 531 websites and flaws in MCP servers highlight risks to coding agents and AI systems.",
+  "- AI-assisted attacks targeted Apereo CAS authentication secrets and cryptocurrency users.",
+  "- Anthropic is restricting Claude’s use for research into cryptographic weaknesses and attacks."
  ],
  "ai": [
-  "Nvidia, Microsoft, and OpenAI team up to connect AI agents.",
-  "Cohere updates its open source transcription model and launches a nano version.",
-  "OpenAI’s chief scientist: “We must establish a stopping point.”"
+  "- Canva, Google, Roblox, and other companies announced AI tools for design, image editing, game creation, and everyday tasks.",
+  "- Reports describe alleged Nvidia GPU diversion and a New York Times lawsuit over Grok training.",
+  "- Microsoft said humanity has lost control of AI, while startups raised funding to develop AI agents."
  ],
  "cyber": [
-  "Microsoft Exchange zero-day under active attack with no patch available.",
-  "Patchwork hackers target 123 organizations in espionage campaigns using the BADNEWS backdoor.",
-  "Fortra revokes all current Cobalt Strike license keys after a reported cyberattack."
+  "- Fortra revoked Cobalt Strike license keys and took its download server offline after a reported AI-driven cyberattack.",
+  "- A patching playbook based on more than 500 merged fixes aims to speed building, testing, and reviewing patches.",
+  "- Connected agriculture raises cybersecurity concerns for food safety and operational resilience; an article also raises privacy concerns about data Apple devices may assemble."
  ]
 }
