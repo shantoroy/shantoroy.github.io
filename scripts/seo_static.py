@@ -8,6 +8,7 @@ Also emits schema.org JSON-LD (ItemList) matching the visible content.
 import datetime as dt
 import html
 import json
+import re
 
 SITE = "https://shantoroy.com"
 
@@ -21,7 +22,13 @@ def load(path, default):
 
 
 def liquid_safe(t):
-    return t.replace("{{", "{ {").replace("{%", "{ %")
+    return re.sub(r"\{(?=[{%])", "{ ", t)  # also catches "{{{", which the old pair of replaces missed
+
+
+def u(url):
+    """Escaped href for feed URLs; anything but http(s) or a site path becomes "#"."""
+    url = str(url or "").strip()
+    return e(url) if re.match(r"(https?://|/(?!/))", url, re.I) else "#"
 
 
 def e(s):
@@ -60,7 +67,7 @@ def threat_intel():
         parts.append("<h3>Recent critical (CVSS 9.0+) vulnerabilities</h3><ul>" + "".join(li(i) for i in crit) + "</ul>")
     if advs:
         parts.append("<h3>Latest security advisories</h3><ul>" + "".join(
-            f'<li><a href="{e(a["url"])}" rel="noopener">{e(a["title"])}</a> ({e(a["source"])}, {e(a["date"])})</li>' for a in advs) + "</ul>")
+            f'<li><a href="{u(a["url"])}" rel="noopener">{e(a["title"])}</a> ({e(a["source"])}, {e(a["date"])})</li>' for a in advs) + "</ul>")
     parts.append("</div>")
     graph = {"@context": "https://schema.org", "@type": "ItemList", "name": "Recently added CISA KEV vulnerabilities",
              "itemListElement": [{"@type": "ListItem", "position": n + 1, "name": i["id"] + (f" — {i.get('vendor')} {i.get('product')}" if i.get("vendor") else ""),
@@ -82,13 +89,13 @@ def hub():
             parts.append("<ul>" + "".join(f"<li>{e(b)}</li>" for b in brief[tab]) + "</ul>")
         top = [i for i in items if tab in i["tabs"] and i["kind"] in ("news", "blog", "paper")][:8]
         parts.append("<ul>" + "".join(
-            f'<li><a href="{e(i["url"])}" rel="noopener">{e(i["title"])}</a> ({e(i["source"])}, {e(i["date"])}). {e(i.get("sum") or i.get("desc", "")[:200])}</li>' for i in top) + "</ul>")
+            f'<li><a href="{u(i["url"])}" rel="noopener">{e(i["title"])}</a> ({e(i["source"])}, {e(i["date"])}). {e(i.get("sum") or i.get("desc", "")[:200])}</li>' for i in top) + "</ul>")
         if tab == "aisec":
             flat = top
     repos = [i for i in items if i["kind"] == "repo" and "aisec" in i["tabs"]][:8]
     if repos:
         parts.append("<h3>Trending AI-security GitHub projects</h3><ul>" + "".join(
-            f'<li><a href="{e(r["url"])}" rel="noopener">{e(r["title"])}</a> ★ {e(r.get("stars"))}. {e(r.get("desc", ""))}</li>' for r in repos) + "</ul>")
+            f'<li><a href="{u(r["url"])}" rel="noopener">{e(r["title"])}</a> ★ {e(r.get("stars"))}. {e(r.get("desc", ""))}</li>' for r in repos) + "</ul>")
     parts.append("</div>")
     graph = {"@context": "https://schema.org", "@type": "ItemList", "name": "Latest AI security news, papers and blogs",
              "itemListElement": [{"@type": "ListItem", "position": n + 1, "name": i["title"], "url": i["url"]} for n, i in enumerate(flat)]}

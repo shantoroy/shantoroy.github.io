@@ -397,6 +397,8 @@ description: "AI security and cybersecurity news updated through the day: LLM se
   var state = { tab: 'aisec', q: '', open: {} }, items = [], brief = {}, meta = {}, today = new Date();
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  // Only http(s) and same-site links from feed data; blocks javascript:, data: and the like.
+  function safeUrl(u) { u = String(u == null ? '' : u).trim(); return /^(https?:\/\/|\/(?!\/))/i.test(u) ? esc(u) : '#'; }
   function ago(d) {
     var n = Math.floor((today - new Date(d + 'T00:00:00Z')) / 864e5);
     return n <= 0 ? 'today' : n === 1 ? 'yesterday' : n < 30 ? n + 'd ago' : d;
@@ -433,11 +435,11 @@ description: "AI security and cybersecurity news updated through the day: LLM se
       m.push(ago(i.date));
       if (i.authors) m.push(esc(i.authors));
       if (i.points) m.push(i.points + ' pts');
-      if (i.discuss) m.push('<a href="' + esc(i.discuss) + '" target="_blank" rel="noopener">discuss</a>');
+      if (i.discuss) m.push('<a href="' + safeUrl(i.discuss) + '" target="_blank" rel="noopener">discuss</a>');
     }
     var text = i.sum || i.desc || '';
     if (text.length > 220) text = text.slice(0, 217).replace(/\s+\S*$/, '') + '…';
-    return '<div class="row"><a class="t" href="' + esc(i.url) + '" target="_blank" rel="noopener">' + esc(i.title) + '</a>' +
+    return '<div class="row"><a class="t" href="' + safeUrl(i.url) + '" target="_blank" rel="noopener">' + esc(i.title) + '</a>' +
       (text ? '<p>' + (i.sum ? '<span class="ai-dot" title="AI-generated summary">✦</span> ' : '') + esc(text) + '</p>' : '') +
       '<div class="meta">' + m.join(' · ') + '</div></div>';
   }
@@ -472,7 +474,7 @@ description: "AI security and cybersecurity news updated through the day: LLM se
       });
       return its.length ? '<div class="rescat"><h3>' + esc(c.category) + '</h3><div class="links2">' + its.map(function (it) {
         var ext = /^https?:/.test(it.url);
-        return '<a class="res" href="' + esc(it.url) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '><b>' + esc(it.name) + '</b><span>' + esc(it.desc) + '</span></a>';
+        return '<a class="res" href="' + safeUrl(it.url) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '><b>' + esc(it.name) + '</b><span>' + esc(it.desc) + '</span></a>';
       }).join('') + '</div></div>' : '';
     }).join('') || '<div class="empty">No matching resources.</div>';
   }

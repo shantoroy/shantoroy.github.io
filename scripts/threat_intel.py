@@ -69,7 +69,28 @@ def jget(url, headers=None):
 
 
 def clean(text):
-    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", text or ""))).strip()
+    # Decode entities before stripping tags, so "&lt;script&gt;" cannot turn back into a tag.
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(text or ""))).strip()
+
+
+_AUTOLINK = re.compile(r"<(https?://[^\s<>]+)>")
+_BAD_LINK = re.compile(r"\]\(\s*(?!https?://|/|#)[^)]*\)", re.I)
+_BAD_REF = re.compile(r"^( {0,3}\[[^\]]+\]:)\s*(?!https?://|/|#)\S+", re.M | re.I)
+
+
+def md_safe(text):
+    """Neutralize raw HTML, Liquid tags and non-web links in Markdown built from untrusted
+    text (NVD/CISA/RSS data and LLM output) before Jekyll renders it. Keeps <https://...> autolinks."""
+    parts = _AUTOLINK.split(text or "")
+    text = "".join(f"<{p}>" if k % 2 else p.replace("<", "&lt;") for k, p in enumerate(parts))
+    text = re.sub(r"\{(?=[{%])", "&#123;", text)
+    text = _BAD_LINK.sub("](#)", text)
+    return _BAD_REF.sub(r"\1 #", text)
+
+
+def split_front(text):
+    m = re.match(r"\A---\n.*?\n---\n", text, re.S)
+    return (text[:m.end()], text[m.end():]) if m else ("", text)
 
 
 def load(name, default):
@@ -343,6 +364,9 @@ def fm(**kw):
 
 def write(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
+    if path.endswith(".md"):
+        front, body = split_front(text)
+        text = front + md_safe(body)
     with open(path, "w") as f:
         f.write(text)
 

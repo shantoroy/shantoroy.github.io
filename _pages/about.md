@@ -50,7 +50,7 @@ See more details at [My Online Resume](https://shantoroy.com/resume/)
 Shanto Roy\\
 Site Reliability Engineer, Charles Schwab
 MS and Ph.D., Computer Science, University of Houston\\
-E-mail: roy@shantoroy.com
+E-mail: sroy.iitju@gmail.com
 
 You can also find me in:
 

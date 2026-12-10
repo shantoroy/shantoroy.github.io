@@ -35,7 +35,7 @@ jobs:
           node-version: "22"
       - name: Install Copilot CLI
         if: github.event_name != 'workflow_run'
-        run: npm install -g @github/copilot
+        run: npm install -g @github/copilot@1.0.124
       - name: Generate digests
         env:
           COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_PAT }}

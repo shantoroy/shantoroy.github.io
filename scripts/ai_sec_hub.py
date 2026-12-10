@@ -80,7 +80,7 @@ AISEC_RE = re.compile(
 
 
 def clean(t):
-    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t or ""))).strip()
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(t or ""))).strip()
 
 
 def parse_date(s):

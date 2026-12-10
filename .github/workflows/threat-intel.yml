@@ -48,7 +48,7 @@ jobs:
           node-version: "22"
       - name: Install Copilot CLI
         if: steps.check.outputs.needed == 'true'
-        run: npm install -g @github/copilot
+        run: npm install -g @github/copilot@1.0.124
       - name: Collect, summarize and report
         if: steps.check.outputs.needed == 'true'
         env:

@@ -10,7 +10,7 @@ import sys
 import urllib.request
 import xml.etree.ElementTree as ET
 
-from threat_intel import run_copilot
+from threat_intel import md_safe, run_copilot
 
 FEEDS = {
     "The Hacker News": "https://feeds.feedburner.com/TheHackersNews",
@@ -37,7 +37,7 @@ def fetch(url):
 
 
 def clean(text):
-    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", text or ""))).strip()
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(text or ""))).strip()
 
 
 def parse_date(s):
@@ -132,7 +132,7 @@ toc_icon: "package"
 
 """
     with open(path, "w") as f:
-        f.write(front + body + "\n")
+        f.write(front + md_safe(body) + "\n")
     print("wrote", path)
 
 

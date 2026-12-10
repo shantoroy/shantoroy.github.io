@@ -375,6 +375,8 @@ description: "Free threat intelligence dashboard for actively exploited vulnerab
   var items = [], advisories = [], today = new Date();
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  // Only http(s) and same-site links from feed data; blocks javascript:, data: and the like.
+  function safeUrl(u) { u = String(u == null ? '' : u).trim(); return /^(https?:\/\/|\/(?!\/))/i.test(u) ? esc(u) : '#'; }
   function days(d) { return d ? (today - new Date(d + 'T00:00:00Z')) / 864e5 : 9999; }
   function get(u) { return fetch(BASE + u).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }
 
@@ -438,7 +440,7 @@ description: "Free threat intelligence dashboard for actively exploited vulnerab
 
   function card(i) {
     var sev = (i.sev || '').toLowerCase(), ai = i.ai || {};
-    var url = i.page ? '/threat-intel/cve/' + i.id + '/' : 'https://nvd.nist.gov/vuln/detail/' + i.id;
+    var url = esc(i.page ? '/threat-intel/cve/' + encodeURIComponent(i.id) + '/' : 'https://nvd.nist.gov/vuln/detail/' + encodeURIComponent(i.id));
     var aff = (ai.affected || i.tech || []).slice(0, 4).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('');
     var who = [i.vendor, i.product].filter(Boolean).filter(function (x, k, a) { return a.indexOf(x) === k; }).join(' · ');
     return '<article class="card item"><div class="top"><a class="id" href="' + url + '">' + esc(i.id) + '</a>' +
@@ -452,7 +454,7 @@ description: "Free threat intelligence dashboard for actively exploited vulnerab
   }
 
   function advCard(a) {
-    return '<article class="card item"><div class="top"><a class="id" href="' + esc(a.url) + '" rel="noopener" target="_blank">' + esc(a.title) + '</a></div>' +
+    return '<article class="card item"><div class="top"><a class="id" href="' + safeUrl(a.url) + '" rel="noopener" target="_blank">' + esc(a.title) + '</a></div>' +
       '<div class="top"><span class="badge b-src">' + esc(a.source) + '</span>' + (a.sev ? '<span class="badge b-' + a.sev.toLowerCase() + '">' + esc(a.sev) + '</span>' : '') +
       (a.cves || []).slice(0, 3).map(function (c) { return '<span class="tag">' + esc(c) + '</span>'; }).join('') + '</div>' +
       '<p>' + esc(a.summary) + '</p><div class="meta"><span>' + esc(a.date) + '</span>' + (a.tech || []).slice(0, 3).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</div></article>';

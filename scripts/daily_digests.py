@@ -12,7 +12,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from threat_intel import ask_ai, fm, log  # noqa: E402
+from threat_intel import ask_ai, fm, log, md_safe  # noqa: E402
 
 TODAY = dt.datetime.now(dt.timezone.utc).date()
 HEADER_IMG = "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"
@@ -52,7 +52,7 @@ def post_path(slug):
 
 def write_post(path, front, body):
     with open(path, "w") as f:
-        f.write(front + body.strip() + "\n")
+        f.write(front + md_safe(body.strip()) + "\n")
     log("wrote", path)
 
 
