@@ -11,6 +11,7 @@ sitemap: false
 - [Threat Intelligence Dashboard]({{ '/threat-intel/' | absolute_url }}): Daily-updated, searchable CVEs, CISA KEV entries, NVD data and security advisories with AI summaries; daily and weekly reports.
 - [AI/CyberSec Hub]({{ '/ai-sec-hub/' | absolute_url }}): Daily-updated AI, cybersecurity and AI-security news, blogs, arXiv papers, community discussions, GitHub projects and a curated resource directory.
 - [AI Security Career Lab]({{ '/ai-sec-hub/career/' | absolute_url }}): Interactive AI security career tool: skills self-assessment across 50 topics, readiness for six AI security roles, transition roadmaps from SRE/DevOps, security, software, ML and GRC backgrounds, project ideas and a time-to-target calculator.
+- [System Design Lab]({{ '/system-design/' | absolute_url }}): Interactive system design practice: build architectures for eight common apps from building blocks, simulate traffic from 1K to 100M users, score designs against requirements, with hints, tradeoffs, cloud service mapping (AWS, Google Cloud, Azure) and an A-Z glossary.
 - [Blog]({{ '/blog/' | absolute_url }}): Tutorials and articles on cybersecurity, AI security, Python and DevOps.
 - [Threat intelligence reports]({{ '/threat-intel/reports/' | absolute_url }}): Daily and weekly vulnerability reports.
 

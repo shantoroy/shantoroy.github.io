@@ -1,0 +1,1192 @@
+# System Design Lab content. Rendered as static HTML by system-design/index.html and passed to the page script.
+# Capacities are teaching numbers (requests/second per instance), not benchmarks.
+
+levels:
+  - {label: "1K users", short: "1K"}
+  - {label: "100K users", short: "100K"}
+  - {label: "1M users", short: "1M"}
+  - {label: "100M users", short: "100M"}
+
+zones:
+  - {v: "1", label: "Single zone"}
+  - {v: "az", label: "Multi-AZ"}
+  - {v: "region", label: "Multi-region"}
+
+shard_keys:
+  - {v: "hash", label: "Hash of entity ID"}
+  - {v: "user", label: "User / tenant ID"}
+  - {v: "region", label: "Region"}
+  - {v: "time", label: "Creation time"}
+
+clouds:
+  - {id: generic, name: "Generic", color: "#7c8cff"}
+  - {id: aws, name: "AWS", color: "#ff9900"}
+  - {id: gcp, name: "Google Cloud", color: "#4285f4"}
+  - {id: azure, name: "Azure", color: "#0089d6"}
+
+groups:
+  - {id: net, name: "Networking & edge"}
+  - {id: compute, name: "Compute"}
+  - {id: data, name: "Data stores"}
+  - {id: cache, name: "Caching"}
+  - {id: async, name: "Async & events"}
+  - {id: ops, name: "Reliability & security"}
+  - {id: special, name: "Specialized"}
+
+blocks:
+  client:
+    name: "Client"
+    g: none
+    glyph: "📱"
+    what: "Web or mobile app that sends requests to your system."
+    aws: "Web / mobile client"
+    gcp: "Web / mobile client"
+    azure: "Web / mobile client"
+  dns:
+    name: "DNS"
+    g: net
+    glyph: "🌐"
+    cap: 0
+    what: "Turns your domain name into IP addresses. With latency or geo routing it also sends users to the nearest healthy region."
+    pros: "Cheap, global, and the simplest place to do region failover."
+    cons: "Changes propagate slowly because of caching (TTL), so failover is not instant."
+    avoid: "Never skip it in production, but it is not a load balancer for a single region."
+    concept: "DNS routing"
+    aws: "Route 53"
+    gcp: "Cloud DNS"
+    azure: "Azure DNS / Traffic Manager"
+  cdn:
+    name: "CDN"
+    g: net
+    glyph: "🛰️"
+    cap: 10000000
+    what: "A global network of edge caches that serves static files, images and video close to users."
+    pros: "Cuts latency and takes most read traffic off your servers. Absorbs traffic spikes and some DDoS."
+    cons: "Cache invalidation is hard; stale content and cost per GB need attention."
+    avoid: "Little value for personalized, uncacheable API responses."
+    concept: "CDN"
+    aws: "CloudFront"
+    gcp: "Cloud CDN"
+    azure: "Azure Front Door"
+  lb:
+    name: "Load balancer"
+    g: net
+    glyph: "⚖️"
+    cap: 1000000
+    opts: [layer]
+    what: "Spreads requests across several servers and stops sending traffic to unhealthy ones."
+    pros: "Lets you scale horizontally and survive a server failure. Managed load balancers are multi-AZ by default."
+    cons: "Another hop and another bill. Stateful (sticky) sessions reduce how evenly load spreads."
+    avoid: "Pointless in front of a single server, except as a place to terminate TLS."
+    concept: "Load balancing"
+    aws: "Application Load Balancer"
+    gcp: "Cloud Load Balancing"
+    azure: "Application Gateway"
+  gateway:
+    name: "API gateway"
+    g: net
+    glyph: "🚪"
+    cap: 1000000
+    what: "One front door for your APIs: routing, authentication, quotas, request validation and API keys."
+    pros: "Keeps cross-cutting concerns out of every service. Central place for rate limits and auth."
+    cons: "Can become a bottleneck or a single point of failure if self-hosted. Adds latency."
+    avoid: "Overkill for one small internal service."
+    concept: "API gateway"
+    aws: "Amazon API Gateway"
+    gcp: "API Gateway / Apigee"
+    azure: "API Management"
+  waf:
+    name: "WAF"
+    g: net
+    glyph: "🛡️"
+    cap: 1000000
+    what: "Web application firewall that filters malicious requests (injection, bots, known exploits) before they reach your app."
+    pros: "Blocks common attacks and abusive bots cheaply at the edge."
+    cons: "False positives can block real users. Rules need tuning."
+    avoid: "Not a replacement for secure code or input validation."
+    concept: "Defense in depth"
+    aws: "AWS WAF"
+    gcp: "Cloud Armor"
+    azure: "Azure WAF"
+  app:
+    name: "App server"
+    g: compute
+    glyph: "🖥️"
+    cap: 5000
+    opts: [replicas, autoscale, session, idem, zones]
+    what: "Runs your business logic and API. Usually containers behind a load balancer."
+    pros: "Stateless app servers scale out by just adding copies."
+    cons: "Keeping user sessions in memory breaks scaling: users get logged out when they hit another server."
+    avoid: "Do not do slow work (video encoding, emails) inside the request; hand it to a queue."
+    concept: "Horizontal scaling"
+    aws: "ECS on Fargate"
+    gcp: "Cloud Run"
+    azure: "Container Apps"
+  worker:
+    name: "Worker"
+    g: compute
+    glyph: "⚙️"
+    cap: 5000
+    opts: [replicas, zones]
+    what: "Background processes that take jobs from a queue or stream and do the slow work."
+    pros: "Keeps user requests fast. Workers scale independently and can retry failed jobs."
+    cons: "Eventual consistency: results appear later. Needs monitoring of queue lag."
+    avoid: "Not needed when every operation is fast and synchronous."
+    concept: "Asynchronous processing"
+    aws: "ECS workers"
+    gcp: "Cloud Run jobs"
+    azure: "Container Apps jobs"
+  fn:
+    name: "Serverless function"
+    g: compute
+    glyph: "λ"
+    cap: 1000000
+    what: "Code that runs on demand per event and scales to zero. You pay per invocation."
+    pros: "No servers to manage, scales instantly, cheap at low or spiky traffic."
+    cons: "Cold starts, time limits and higher cost at constant high load. Harder to debug."
+    avoid: "Long-running jobs, persistent connections, or steady heavy traffic."
+    concept: "Serverless"
+    aws: "AWS Lambda"
+    gcp: "Cloud Run functions"
+    azure: "Azure Functions"
+  ws:
+    name: "Real-time server"
+    g: compute
+    glyph: "⚡"
+    cap: 20000
+    opts: [replicas, zones]
+    what: "Holds long-lived WebSocket connections so the server can push messages and live updates."
+    pros: "Instant delivery without clients polling."
+    cons: "Stateful connections make scaling and deploys harder; servers must share messages through pub/sub."
+    avoid: "Polling or server-sent events are simpler when updates are rare."
+    concept: "WebSockets"
+    aws: "API Gateway WebSockets"
+    gcp: "Cloud Run (WebSockets)"
+    azure: "Azure Web PubSub"
+  sql:
+    name: "SQL database"
+    g: data
+    glyph: "🗄️"
+    cap: 4000
+    opts: [shards, key, zones]
+    what: "Relational database with tables, joins and ACID transactions."
+    pros: "Strong consistency, transactions and flexible queries. The right default for money and orders."
+    cons: "Writes are hard to scale past one primary; sharding adds real complexity."
+    avoid: "Huge write volumes of simple key lookups fit NoSQL better."
+    concept: "ACID"
+    aws: "Aurora PostgreSQL"
+    gcp: "Cloud SQL for PostgreSQL"
+    azure: "Azure Database for PostgreSQL"
+    sharded: {aws: "Aurora Limitless Database", gcp: "Spanner", azure: "Cosmos DB for PostgreSQL"}
+  nosql:
+    name: "NoSQL database"
+    g: data
+    glyph: "🗃️"
+    cap: 25000
+    opts: [shards, key, zones]
+    what: "Key-value or document database built to scale out by partitioning data."
+    pros: "Very high throughput and predictable latency; partitioning is built in."
+    cons: "Limited joins and transactions. You design tables around your queries."
+    avoid: "Complex reporting queries or multi-row transactions."
+    concept: "Partitioning"
+    aws: "DynamoDB"
+    gcp: "Firestore / Bigtable"
+    azure: "Cosmos DB"
+  replica:
+    name: "Read replica"
+    g: data
+    glyph: "📑"
+    cap: 0
+    opts: [count]
+    what: "Copies of the database that serve reads, kept in sync from the primary."
+    pros: "Scales read traffic and doubles as a failover copy."
+    cons: "Replication lag: a user may not see their own write right away."
+    avoid: "Does not help with write load."
+    concept: "Replication"
+    aws: "Aurora Replica"
+    gcp: "Cloud SQL read replica"
+    azure: "Read replica"
+  object:
+    name: "Object storage"
+    g: data
+    glyph: "🪣"
+    cap: 10000000
+    what: "Cheap, durable storage for files, images, video and backups."
+    pros: "Practically unlimited, very durable, and works as a CDN origin."
+    cons: "Higher latency than a database; no queries over file contents."
+    avoid: "Never store large files as blobs inside your database."
+    concept: "Blob storage"
+    aws: "Amazon S3"
+    gcp: "Cloud Storage"
+    azure: "Blob Storage"
+  search:
+    name: "Search index"
+    g: data
+    glyph: "🔎"
+    cap: 20000
+    opts: [zones]
+    what: "Inverted index for full-text search, filters and ranking."
+    pros: "Fast fuzzy and full-text search that databases do poorly."
+    cons: "A second copy of the data to keep in sync; eventually consistent."
+    avoid: "Exact lookups by ID belong in the database."
+    concept: "Inverted index"
+    aws: "OpenSearch Service"
+    gcp: "Vertex AI Search"
+    azure: "Azure AI Search"
+  tsdb:
+    name: "Time-series DB"
+    g: data
+    glyph: "📈"
+    cap: 0
+    what: "Stores timestamped data points such as metrics, sensor data or location history."
+    pros: "Efficient writes, compression and time-window queries."
+    cons: "Poor fit for general queries or updates."
+    avoid: "Regular business data."
+    concept: "Time-series data"
+    aws: "Timestream"
+    gcp: "Bigtable"
+    azure: "Azure Data Explorer"
+  dw:
+    name: "Data warehouse"
+    g: data
+    glyph: "🏛️"
+    cap: 0
+    what: "Columnar store for analytics and reporting over large history."
+    pros: "Huge analytical queries without touching production databases."
+    cons: "Data arrives with some delay; cost grows with data scanned."
+    avoid: "Serving live user requests."
+    concept: "OLTP vs OLAP"
+    aws: "Redshift"
+    gcp: "BigQuery"
+    azure: "Synapse Analytics"
+  cache:
+    name: "Cache"
+    g: cache
+    glyph: "🚀"
+    cap: 100000
+    opts: [nodes, policy, zones]
+    what: "In-memory key-value store that keeps hot data close to the app."
+    pros: "Sub-millisecond reads and a big cut in database load. Also holds sessions and counters."
+    cons: "Stale data, cache stampedes and invalidation bugs. Memory is expensive."
+    avoid: "Data that is rarely read twice, or that must always be perfectly fresh."
+    concept: "Caching strategies"
+    aws: "ElastiCache (Valkey)"
+    gcp: "Memorystore"
+    azure: "Azure Managed Redis"
+  queue:
+    name: "Message queue"
+    g: async
+    glyph: "📬"
+    cap: 1000000
+    opts: [dlq]
+    what: "Buffers jobs so producers and consumers work at their own pace."
+    pros: "Smooths traffic spikes, enables retries, and decouples services."
+    cons: "At-least-once delivery means duplicates; consumers must be idempotent."
+    avoid: "When the caller needs the result immediately."
+    concept: "Message queues"
+    aws: "Amazon SQS"
+    gcp: "Cloud Tasks"
+    azure: "Service Bus queues"
+  pubsub:
+    name: "Pub/sub"
+    g: async
+    glyph: "📣"
+    cap: 1000000
+    what: "Publishes each message to every subscriber, for fan-out and events between services."
+    pros: "One event can trigger many independent consumers; real-time servers use it to share messages."
+    cons: "Harder to trace; ordering and delivery guarantees vary."
+    avoid: "Simple one-consumer jobs (use a queue)."
+    concept: "Publish-subscribe"
+    aws: "Amazon SNS"
+    gcp: "Pub/Sub"
+    azure: "Event Grid"
+  stream:
+    name: "Event stream"
+    g: async
+    glyph: "🌊"
+    cap: 1000000
+    what: "Durable, ordered log of events (Kafka-style) that many consumers can replay."
+    pros: "Feeds analytics, search indexing and feeds from one source of truth; replayable."
+    cons: "Operationally heavy; partitions and consumer lag need care."
+    avoid: "Low-volume jobs where a simple queue is enough."
+    concept: "Event streaming"
+    aws: "Kinesis Data Streams"
+    gcp: "Managed Service for Apache Kafka"
+    azure: "Event Hubs"
+  cron:
+    name: "Scheduler"
+    g: async
+    glyph: "⏰"
+    cap: 0
+    what: "Triggers jobs on a schedule: cleanup, expiry, reports, retries."
+    pros: "Simple and reliable for periodic work."
+    cons: "Jobs can overlap or be missed; make them idempotent."
+    avoid: "Anything that must react instantly to an event."
+    concept: "Batch jobs"
+    aws: "EventBridge Scheduler"
+    gcp: "Cloud Scheduler"
+    azure: "Functions timer trigger"
+  ratelimit:
+    name: "Rate limiter"
+    g: ops
+    glyph: "🚦"
+    cap: 1000000
+    what: "Caps how many requests each user, key or IP can make per time window."
+    pros: "Protects against abuse, scraping and noisy neighbours; keeps the service fair."
+    cons: "Needs a shared, fast counter store; limits that are too strict hurt real users."
+    avoid: "Never skip it on a public API."
+    concept: "Rate limiting"
+    aws: "API Gateway throttling"
+    gcp: "Cloud Armor rate limiting"
+    azure: "API Management rate limits"
+  auth:
+    name: "Auth service"
+    g: ops
+    glyph: "🔐"
+    cap: 0
+    what: "Handles sign-up, sign-in, tokens and social login."
+    pros: "Security-critical code you don't have to write yourself; MFA and SSO included."
+    cons: "Vendor lock-in; token design (expiry, revocation) still matters."
+    avoid: "Rolling your own password storage."
+    concept: "Authentication"
+    aws: "Amazon Cognito"
+    gcp: "Identity Platform"
+    azure: "Entra External ID"
+  obs:
+    name: "Monitoring"
+    g: ops
+    glyph: "📊"
+    cap: 0
+    what: "Metrics, dashboards and alerts on latency, errors, traffic and saturation."
+    pros: "You learn about problems before your users tell you."
+    cons: "Noisy alerts cause fatigue; pick a few signals that matter."
+    avoid: "Never skip it."
+    concept: "Observability"
+    aws: "CloudWatch"
+    gcp: "Cloud Monitoring"
+    azure: "Azure Monitor"
+  logs:
+    name: "Logging"
+    g: ops
+    glyph: "🧾"
+    cap: 0
+    what: "Central, searchable logs from every service."
+    pros: "Essential for debugging and security investigations."
+    cons: "Volume gets expensive fast; never log secrets or personal data."
+    avoid: "Never skip it."
+    concept: "Observability"
+    aws: "CloudWatch Logs"
+    gcp: "Cloud Logging"
+    azure: "Log Analytics"
+  trace:
+    name: "Tracing"
+    g: ops
+    glyph: "🧵"
+    cap: 0
+    what: "Follows one request across many services to show where time is spent."
+    pros: "Finds the slow hop in a distributed system in minutes."
+    cons: "Needs instrumentation in every service; sampling hides rare cases."
+    avoid: "Less useful for a single monolith."
+    concept: "Distributed tracing"
+    aws: "AWS X-Ray"
+    gcp: "Cloud Trace"
+    azure: "Application Insights"
+  idgen:
+    name: "ID generator"
+    g: special
+    glyph: "🔢"
+    cap: 0
+    what: "Hands out unique IDs (for example, short codes) without collisions, often in pre-allocated ranges."
+    pros: "No duplicate IDs even with many app servers; IDs can be short and sortable."
+    cons: "Another service to run; must not become a single point of failure."
+    avoid: "Small systems can use database sequences or UUIDs."
+    concept: "Unique ID generation"
+    aws: "Key service on ECS + DynamoDB"
+    gcp: "Key service on Cloud Run"
+    azure: "Key service on Container Apps"
+  geo:
+    name: "Geospatial index"
+    g: special
+    glyph: "📍"
+    cap: 0
+    opts: [zones]
+    what: "Finds things near a location fast, using geohashes or quadtrees (often Redis GEO)."
+    pros: "Nearby-driver or nearby-store queries in milliseconds."
+    cons: "Constant location updates mean heavy writes; data goes stale quickly."
+    avoid: "Apps without location features."
+    concept: "Geohashing"
+    aws: "ElastiCache (Valkey GEO)"
+    gcp: "Memorystore (Redis GEO)"
+    azure: "Azure Managed Redis (GEO)"
+  notify:
+    name: "Push notifications"
+    g: special
+    glyph: "🔔"
+    cap: 0
+    what: "Sends mobile push, email or SMS to users who are offline."
+    pros: "Reaches users outside the app."
+    cons: "Delivery is best effort; rate limits from Apple, Google and email providers."
+    avoid: "Do not send from inside the request path; use a queue or event."
+    concept: "Fan-out"
+    aws: "SNS Mobile Push"
+    gcp: "Firebase Cloud Messaging"
+    azure: "Notification Hubs"
+  payment:
+    name: "Payment provider"
+    g: special
+    glyph: "💳"
+    cap: 0
+    what: "External payment service (PSP) that charges cards and handles compliance."
+    pros: "Keeps card data and PCI scope out of your systems."
+    cons: "External calls fail and time out; retries can double-charge without idempotency keys."
+    avoid: "Never store raw card numbers yourself."
+    concept: "Idempotency"
+    aws: "External PSP"
+    gcp: "External PSP"
+    azure: "External PSP"
+  media:
+    name: "Transcoder"
+    g: special
+    glyph: "🎞️"
+    cap: 0
+    what: "Converts uploaded video into several resolutions and formats for adaptive streaming."
+    pros: "Smooth playback on any device and network."
+    cons: "CPU-heavy and slow; must run in the background."
+    avoid: "Never transcode inside a user request."
+    concept: "Adaptive bitrate streaming"
+    aws: "Elemental MediaConvert"
+    gcp: "Transcoder API"
+    azure: "Container Apps jobs (FFmpeg)"
+
+# Capability library. Checks: reach (reachable from Client), edge [from, to], path [a, b, c],
+# has, node [types, {option: [op, value]}], all / any / not, ha (no single point of failure),
+# load (no overloaded node at 100M users). Tier: b basic, i intermediate, a advanced.
+caps:
+  db:
+    label: "Data is stored in a database"
+    tier: b
+    w: 10
+    check: {reach: [sql, nosql]}
+    h1: "Your server forgets everything when it restarts. Where does the data live?"
+    h2: "Every system needs durable storage. SQL is the safe default; NoSQL fits huge, simple key lookups."
+    do: "Add a SQL or NoSQL database and connect App server → database."
+    hl: [sql, nosql]
+    learn: "ACID"
+  acid:
+    label: "Orders and payments use an ACID (SQL) database"
+    tier: b
+    w: 6
+    check: {edge: [app, sql]}
+    h1: "Money is involved. What happens if an order is half-written when a server crashes?"
+    h2: "Transactions (ACID) guarantee all-or-nothing writes. Relational databases give you that by default."
+    do: "Add a SQL database and connect App server → SQL database."
+    hl: [sql]
+    learn: "ACID"
+  stateless:
+    label: "App servers are stateless (sessions in a shared store)"
+    tier: b
+    w: 6
+    check: {all: [{node: [app, {session: ["==", "shared"]}]}, {edge: [app, [cache, nosql]]}]}
+    h1: "If a user's next request lands on a different server, are they still logged in?"
+    h2: "Keep session data in a shared store (cache or database) so any server can handle any request."
+    do: "Select the App server, set Sessions to Shared store, and connect it to a Cache."
+    hl: [cache]
+    learn: "Stateless services"
+  objstore:
+    label: "Files and media live in object storage"
+    tier: b
+    w: 8
+    check: {edge: [[app, worker, fn, media], object]}
+    h1: "Users upload files. Storing them in the database will make it huge and slow."
+    h2: "Object storage is cheap, durable and built for large files. Keep only metadata in the database."
+    do: "Add Object storage and connect App server → Object storage."
+    hl: [object]
+    learn: "Blob storage"
+  realtime:
+    label: "Real-time delivery over WebSockets"
+    tier: b
+    w: 8
+    check: {reach: ws}
+    h1: "Messages should arrive instantly. Is the client asking the server every second?"
+    h2: "Persistent WebSocket connections let the server push updates the moment they happen."
+    do: "Add a Real-time server and connect the Load balancer (or Client) → Real-time server."
+    hl: [ws]
+    learn: "WebSockets"
+  auth:
+    label: "Sign-in through an auth service"
+    tier: b
+    w: 5
+    check: {edge: [[app, gateway, ws], auth]}
+    h1: "Who is this user? Writing password storage and token handling yourself is risky."
+    h2: "A managed identity service handles sign-in, tokens, MFA and social login."
+    do: "Add an Auth service and connect App server (or API gateway) → Auth service."
+    hl: [auth]
+    learn: "Authentication"
+  idgen:
+    label: "Unique short IDs without collisions"
+    tier: b
+    w: 7
+    check: {edge: [app, idgen]}
+    h1: "Two servers create a short link at the same moment. Could they pick the same code?"
+    h2: "A key generation service hands out pre-allocated ID ranges, so codes never collide."
+    do: "Add an ID generator and connect App server → ID generator."
+    hl: [idgen]
+    learn: "Unique ID generation"
+  payment:
+    label: "Payments go through a payment provider"
+    tier: b
+    w: 6
+    check: {edge: [[app, worker, fn], payment]}
+    h1: "How do you charge a card without storing card numbers?"
+    h2: "A payment service provider handles cards and PCI compliance; you store only a token."
+    do: "Add a Payment provider and connect App server → Payment provider."
+    hl: [payment]
+    learn: "Idempotency"
+  lb:
+    label: "Load balancer in front of 2+ servers"
+    tier: i
+    w: 9
+    check: {all: [{edge: [lb, [app, ws]]}, {node: [[app, ws], {replicas: [">=", 2]}]}]}
+    h1: "One server is at its limit, and if it crashes the whole app is down."
+    h2: "Run several copies of the app behind a load balancer: horizontal scaling plus redundancy."
+    do: "Add a Load balancer between Client and App server, then set App server replicas to 2 or more."
+    hl: [lb]
+    learn: "Load balancing"
+  cache:
+    label: "Cache in front of the database for hot reads"
+    tier: i
+    w: 8
+    check: {edge: [[app, ws], cache]}
+    h1: "Most requests read the same popular data again and again. Watch the database load."
+    h2: "Cache-aside: the app checks an in-memory cache first and only goes to the database on a miss."
+    do: "Add a Cache and connect App server → Cache."
+    hl: [cache]
+    learn: "Caching strategies"
+  replica:
+    label: "Read replicas for read-heavy traffic"
+    tier: i
+    w: 6
+    check: {edge: [[sql, nosql], replica]}
+    h1: "Reads outnumber writes many times over, and one database does all of it."
+    h2: "Read replicas copy the primary and serve reads. Watch out for replication lag."
+    do: "Add a Read replica and connect the database → Read replica."
+    hl: [replica]
+    learn: "Replication"
+  cdn:
+    label: "CDN serves static content and media"
+    tier: i
+    w: 7
+    check: {edge: [client, cdn]}
+    h1: "Images, scripts and videos travel across the world from your servers on every request."
+    h2: "A CDN caches static content at the edge near users, cutting latency and server load."
+    do: "Add a CDN and connect Client → CDN."
+    hl: [cdn]
+    learn: "CDN"
+  cdnorigin:
+    label: "CDN pulls from object storage (origin)"
+    tier: i
+    w: 4
+    check: {edge: [cdn, object]}
+    h1: "Where does the CDN get files from when they are not cached yet?"
+    h2: "Object storage makes a cheap, durable CDN origin, so files never touch your app servers."
+    do: "Connect CDN → Object storage."
+    hl: [object]
+    learn: "CDN"
+  queue:
+    label: "Slow work runs asynchronously via a queue"
+    tier: i
+    w: 8
+    check: {path: [[app, ws], queue, [worker, fn, media]]}
+    h1: "Some requests wait seconds for slow work (emails, processing, fan-out)."
+    h2: "Put a job on a queue, answer the user right away, and let workers do the slow part."
+    do: "Add a Message queue and a Worker: App server → Queue → Worker."
+    hl: [queue, worker]
+    learn: "Asynchronous processing"
+  dlq:
+    label: "Failed jobs go to a dead-letter queue"
+    tier: i
+    w: 4
+    check: {node: [queue, {dlq: ["==", true]}]}
+    h1: "A job keeps failing and is retried forever, blocking the queue."
+    h2: "After a few retries, move poison messages to a dead-letter queue for inspection."
+    do: "Select the Message queue and turn on Dead-letter queue."
+    hl: [queue]
+    learn: "Retries and backoff"
+  gateway:
+    label: "API gateway for routing, keys and auth"
+    tier: i
+    w: 5
+    check: {reach: gateway}
+    h1: "Every service repeats the same API key checks, routing and request validation."
+    h2: "An API gateway centralizes routing, authentication, quotas and API keys."
+    do: "Add an API gateway between Client and your servers."
+    hl: [gateway]
+    learn: "API gateway"
+  ratelimit:
+    label: "Rate limiting protects the API"
+    tier: i
+    w: 6
+    check: {edge: [[gateway, lb, app], ratelimit]}
+    h1: "One script can hammer your API and slow it down for everybody."
+    h2: "Limit requests per user, key or IP with a token bucket or sliding window."
+    do: "Add a Rate limiter and connect API gateway (or Load balancer) → Rate limiter."
+    hl: [ratelimit]
+    learn: "Rate limiting"
+  rlshared:
+    label: "Rate-limit counters live in a shared store"
+    tier: a
+    w: 5
+    check: {edge: [ratelimit, cache]}
+    h1: "With 30 gateway nodes, each keeping its own counter, a client gets 30 times its limit."
+    h2: "Keep counters in a shared, fast store such as an in-memory cache with atomic increments."
+    do: "Connect Rate limiter → Cache."
+    hl: [cache]
+    learn: "Rate limiting"
+  search:
+    label: "Search index for text search"
+    tier: i
+    w: 7
+    check: {edge: [[app, worker, stream], search]}
+    h1: "Users search by keywords. A LIKE '%term%' query scans the whole table."
+    h2: "An inverted index (search engine) makes full-text search fast and ranked."
+    do: "Add a Search index and connect App server → Search index."
+    hl: [search]
+    learn: "Inverted index"
+  fanout:
+    label: "Pub/sub fans out messages between servers"
+    tier: i
+    w: 7
+    check: {edge: [[app, ws, worker], pubsub]}
+    h1: "Alice is connected to server A and Bob to server B. How does A deliver Bob's message?"
+    h2: "Real-time servers publish messages to a pub/sub channel; the server holding the recipient delivers it."
+    do: "Add Pub/sub and connect Real-time server → Pub/sub."
+    hl: [pubsub]
+    learn: "Publish-subscribe"
+  notify:
+    label: "Push notifications reach offline users"
+    tier: i
+    w: 5
+    check: {edge: [[worker, app, pubsub, fn, queue], notify]}
+    h1: "The user closed the app. How do they find out something happened?"
+    h2: "Mobile push, email and SMS reach offline users; send them asynchronously."
+    do: "Add Push notifications and connect Worker (or Pub/sub) → Push notifications."
+    hl: [notify]
+    learn: "Fan-out"
+  geo:
+    label: "Geospatial index for nearby search"
+    tier: i
+    w: 8
+    check: {edge: [[app, ws], geo]}
+    h1: "Find the five closest drivers among a million, in under 100 ms."
+    h2: "Geohashes or quadtrees index locations so nearby queries skip the rest of the world."
+    do: "Add a Geospatial index and connect App server (or Real-time server) → Geospatial index."
+    hl: [geo]
+    learn: "Geohashing"
+  media:
+    label: "Video is transcoded in the background"
+    tier: i
+    w: 7
+    check: {edge: [[queue, object, stream], media]}
+    h1: "A 4K upload must play smoothly on a phone on a slow train."
+    h2: "Transcode every upload into several bitrates in the background, then stream adaptively."
+    do: "Add a Transcoder and connect Message queue → Transcoder → Object storage."
+    hl: [media]
+    learn: "Adaptive bitrate streaming"
+  monitor:
+    label: "Monitoring and alerting"
+    tier: i
+    w: 4
+    check: {has: obs}
+    h1: "Your site is slow right now. How would you know?"
+    h2: "Track the four golden signals (latency, traffic, errors, saturation) and alert on them."
+    do: "Add Monitoring (it does not need connections)."
+    hl: [obs]
+    learn: "Observability"
+  logs:
+    label: "Centralized logging"
+    tier: i
+    w: 3
+    check: {has: logs}
+    h1: "A user reports an error. Which of your 40 servers has the log?"
+    h2: "Ship all logs to one searchable place, with request IDs."
+    do: "Add Logging."
+    hl: [logs]
+    learn: "Observability"
+  autoscale:
+    label: "App tier autoscales with traffic"
+    tier: i
+    w: 4
+    check: {node: [app, {autoscale: ["==", true]}]}
+    h1: "Traffic doubles every evening and drops at night. You pay for peak all day."
+    h2: "Autoscaling adds servers when load rises and removes them when it falls."
+    do: "Select the App server and turn on Autoscaling."
+    hl: [app]
+    learn: "Autoscaling"
+  cron:
+    label: "Scheduled jobs for cleanup and expiry"
+    tier: i
+    w: 4
+    check: {edge: [cron, [worker, fn]]}
+    h1: "Expired data piles up forever."
+    h2: "A scheduler runs periodic jobs: expiry, cleanup, reports."
+    do: "Add a Scheduler and connect Scheduler → Worker (or Serverless function)."
+    hl: [cron]
+    learn: "Batch jobs"
+  shard:
+    label: "Database is sharded for write scale"
+    tier: a
+    w: 8
+    check: {node: [[sql, nosql], {shards: [">=", 2]}]}
+    h1: "At 100M users, writes alone exceed what one database primary can take."
+    h2: "Sharding splits data across several databases by a shard key, so each holds and writes only a slice."
+    do: "Select the database and set Shards to 2 or more."
+    hl: [sql, nosql]
+    learn: "Sharding"
+  shardkey:
+    label: "Shard key spreads load evenly"
+    tier: a
+    w: 4
+    check: {node: [[sql, nosql], {shards: [">=", 2], key: ["!=", "time"]}]}
+    h1: "All new writes land on the newest shard while the others sit idle."
+    h2: "Sharding by creation time creates a hot spot. Hash an ID or use the user ID instead."
+    do: "Select the database and change the Shard key from Creation time to a hash or user ID."
+    hl: [sql, nosql]
+    learn: "Hot spots"
+  ha:
+    label: "No single point of failure"
+    tier: a
+    w: 8
+    check: {ha: 1}
+    h1: "Use the Score tab: it lists which components would take the whole app down if they failed."
+    h2: "Run 2+ copies of every server and put stateful stores in several availability zones."
+    do: "Set replicas to 2+ and Zones to Multi-AZ on every server, database and cache listed under single points of failure."
+    hl: []
+    learn: "High availability"
+  multiregion:
+    label: "Survives a whole region going down"
+    tier: a
+    w: 6
+    check: {all: [{has: dns}, {node: [[app, ws], {zones: ["==", "region"]}]}, {node: [[sql, nosql], {zones: ["==", "region"]}]}]}
+    h1: "A whole cloud region has an outage. Is your service down too?"
+    h2: "Run in two regions with replicated data and DNS failover. Mind the consistency tradeoff."
+    do: "Add DNS, then set Zones to Multi-region on the App server and the database."
+    hl: [dns]
+    learn: "Multi-region"
+  trace:
+    label: "Distributed tracing"
+    tier: a
+    w: 3
+    check: {has: trace}
+    h1: "A request is slow, and it crosses six services. Which one is slow?"
+    h2: "Tracing follows a request through every hop and shows where the time goes."
+    do: "Add Tracing."
+    hl: [trace]
+    learn: "Distributed tracing"
+  stream:
+    label: "Event stream for feeds, analytics or metering"
+    tier: a
+    w: 6
+    check: {edge: [[app, worker, ws], stream]}
+    h1: "Search, analytics and recommendations all need the same events. Do you call each one?"
+    h2: "Write events once to a durable stream; every consumer reads at its own pace and can replay."
+    do: "Add an Event stream and connect App server → Event stream."
+    hl: [stream]
+    learn: "Event streaming"
+  dw:
+    label: "Analytics in a data warehouse"
+    tier: a
+    w: 4
+    check: {edge: [[stream, worker], dw]}
+    h1: "The business wants daily reports, and running them on production slows everyone down."
+    h2: "Move events into a columnar warehouse for analytics (OLAP), away from live traffic (OLTP)."
+    do: "Add a Data warehouse and connect Event stream → Data warehouse."
+    hl: [dw]
+    learn: "OLTP vs OLAP"
+  tsdb:
+    label: "Time-series store for location or usage history"
+    tier: a
+    w: 4
+    check: {edge: [[app, worker, stream], tsdb]}
+    h1: "Millions of timestamped points per minute are filling up the main database."
+    h2: "A time-series database compresses timestamped data and answers time-window queries fast."
+    do: "Add a Time-series DB and connect Event stream → Time-series DB."
+    hl: [tsdb]
+    learn: "Time-series data"
+  waf:
+    label: "WAF filters malicious traffic"
+    tier: a
+    w: 4
+    check: {reach: waf}
+    h1: "Bots probe your login and checkout pages with injection payloads all day."
+    h2: "A web application firewall blocks known attack patterns and bad bots at the edge."
+    do: "Add a WAF between Client and your load balancer or gateway."
+    hl: [waf]
+    learn: "Defense in depth"
+  idem:
+    label: "Idempotent writes make retries safe"
+    tier: a
+    w: 5
+    check: {node: [app, {idem: ["==", true]}]}
+    h1: "The payment call timed out. If you retry, could the customer be charged twice?"
+    h2: "Send an idempotency key with each write so a retry returns the first result instead of repeating it."
+    do: "Select the App server and turn on Idempotency keys."
+    hl: [app]
+    learn: "Idempotency"
+  load:
+    label: "Handles 100M-user peak with no overloaded component"
+    tier: a
+    w: 10
+    check: {load: 1}
+    h1: "Drag the scale slider to 100M users and look for red components."
+    h2: "Fix the reddest component first: add replicas, caching, a CDN, replicas for reads or shards for writes."
+    do: "Set the scale to 100M users and fix every component above 100% load."
+    hl: []
+    learn: "Back-of-the-envelope estimation"
+
+penalties:
+  direct_db: {pts: 10, label: "Client talks to a data store directly", why: "Clients should only reach your API. Direct database access exposes credentials and data, and skips validation."}
+  extra: {pts: 4, max: 12, label: "Component this app does not need", why: "Extra moving parts add cost, latency and failure modes without serving a requirement."}
+
+scenarios:
+  - id: url
+    name: "URL shortener"
+    icon: "🔗"
+    diff: Easy
+    blurb: "Turn long links into short codes and redirect billions of clicks."
+    reqs: ["Create a short link for a long URL", "Redirect quickly when someone opens it", "Links can expire", "Optional click analytics"]
+    nfr: "Read-heavy (about 100 redirects per new link), redirects under 50 ms, highly available."
+    rps: [10, 1000, 15000, 120000]
+    rr: 0.99
+    st: 0.05
+    rt: 0
+    caps: [db, idgen, stateless, lb, cache, autoscale, gateway, ratelimit, cron, cdn, monitor, logs, shard, shardkey, ha, stream, load]
+    avoid: [ws, geo, media, payment, notify, tsdb]
+    ref:
+      nodes:
+        dns: {}
+        cdn: {}
+        gateway: {}
+        ratelimit: {}
+        lb: {}
+        app: {replicas: 12, autoscale: true, session: shared, zones: az}
+        idgen: {}
+        cache: {nodes: 3, zones: az}
+        nosql: {shards: 4, key: hash, zones: az}
+        stream: {}
+        worker: {replicas: 2, zones: az}
+        cron: {}
+        obs: {}
+        logs: {}
+      edges: [client>dns, client>cdn, client>gateway, gateway>ratelimit, gateway>lb, lb>app, app>idgen, app>cache, app>nosql, app>stream, stream>worker, cron>worker, worker>nosql]
+    why: "Redirects are 99% reads, so a cache in front of a key-value NoSQL store does most of the work, and the CDN can even cache popular redirects. An ID generator hands out unique short codes without collisions. The NoSQL table is sharded by a hash of the code, which spreads load evenly. Click events go to a stream so analytics never slow down redirects, and a scheduled job removes expired links."
+  - id: files
+    name: "File sharing"
+    icon: "📁"
+    diff: Easy
+    blurb: "Upload, store and share files and photos with links."
+    reqs: ["Upload and download files", "Share a file with a link", "Thumbnails and virus scanning after upload", "Expired shares are removed"]
+    nfr: "Downloads dominate traffic; files must never be lost (high durability)."
+    rps: [5, 500, 8000, 60000]
+    rr: 0.9
+    st: 0.6
+    rt: 0
+    caps: [db, objstore, auth, stateless, lb, cdn, cdnorigin, cache, queue, dlq, replica, cron, monitor, logs, waf, shard, ha, trace, load]
+    avoid: [ws, geo, payment, media, idgen]
+    ref:
+      nodes:
+        dns: {}
+        cdn: {}
+        waf: {}
+        lb: {}
+        app: {replicas: 4, autoscale: true, session: shared, zones: az}
+        auth: {}
+        cache: {nodes: 2, zones: az}
+        sql: {shards: 2, key: user, zones: az}
+        replica: {count: 2}
+        object: {}
+        queue: {dlq: true}
+        worker: {replicas: 3, zones: az}
+        cron: {}
+        obs: {}
+        logs: {}
+        trace: {}
+      edges: [client>dns, client>cdn, cdn>object, client>waf, waf>lb, lb>app, app>auth, app>cache, app>sql, sql>replica, app>object, app>queue, queue>worker, worker>object, worker>sql, cron>worker]
+    why: "File bytes live in object storage and are served by the CDN, so app servers only handle metadata and permissions. Uploads put a job on a queue for scanning and thumbnails, with a dead-letter queue for files that keep failing. Metadata sits in SQL, sharded by user, with read replicas for the read-heavy listing pages."
+  - id: feed
+    name: "Social news feed"
+    icon: "📰"
+    diff: Medium
+    blurb: "Users post, follow each other and scroll a personalized feed."
+    reqs: ["Post text and images", "Follow other users", "See a feed of people you follow", "Search posts", "Get notified about replies"]
+    nfr: "Feed loads under 200 ms; very read-heavy; celebrities with millions of followers."
+    rps: [20, 3000, 40000, 300000]
+    rr: 0.95
+    st: 0.3
+    rt: 0
+    caps: [db, objstore, auth, stateless, lb, cache, replica, cdn, cdnorigin, queue, search, notify, monitor, logs, trace, autoscale, shard, shardkey, ha, stream, dw, load]
+    avoid: [geo, payment, idgen, media]
+    ref:
+      nodes:
+        dns: {}
+        cdn: {}
+        lb: {}
+        app: {replicas: 22, autoscale: true, session: shared, zones: az}
+        auth: {}
+        cache: {nodes: 3, zones: az}
+        nosql: {shards: 4, key: user, zones: az}
+        replica: {count: 1}
+        object: {}
+        queue: {dlq: true}
+        worker: {replicas: 6, zones: az}
+        stream: {}
+        search: {zones: az}
+        dw: {}
+        notify: {}
+        obs: {}
+        logs: {}
+        trace: {}
+      edges: [client>dns, client>cdn, cdn>object, client>lb, lb>app, app>auth, app>cache, app>nosql, nosql>replica, app>object, app>queue, queue>worker, worker>cache, worker>notify, app>stream, stream>search, stream>dw]
+    why: "Feeds are precomputed: when someone posts, a worker pushes the post ID into followers' cached feeds (fan-out on write). For celebrities, followers pull their posts at read time instead, a hybrid that avoids writing to millions of feeds. Posts are sharded by user ID, images go through object storage and the CDN, and one event stream feeds search and analytics."
+  - id: chat
+    name: "Chat app"
+    icon: "💬"
+    diff: Medium
+    blurb: "One-to-one and group messaging with online status."
+    reqs: ["Send and receive messages instantly", "Group chats", "Online status", "Message history", "Notifications when offline", "Photo attachments"]
+    nfr: "Delivery under 200 ms; messages must never be lost; about half of traffic is writes."
+    rps: [10, 2000, 40000, 400000]
+    rr: 0.5
+    st: 0.05
+    rt: 0.7
+    caps: [db, realtime, auth, lb, fanout, notify, cache, objstore, queue, monitor, logs, trace, shard, shardkey, ha, multiregion, load]
+    avoid: [dw, geo, payment, media, search]
+    ref:
+      nodes:
+        dns: {}
+        lb: {}
+        ws: {replicas: 16, zones: region}
+        app: {replicas: 12, autoscale: true, session: shared, zones: region}
+        auth: {}
+        pubsub: {}
+        cache: {nodes: 3, zones: az}
+        nosql: {shards: 16, key: hash, zones: region}
+        object: {}
+        queue: {dlq: true}
+        worker: {replicas: 4, zones: az}
+        notify: {}
+        obs: {}
+        logs: {}
+        trace: {}
+      edges: [client>dns, client>lb, lb>ws, lb>app, ws>auth, ws>pubsub, ws>cache, ws>nosql, app>cache, app>nosql, app>object, ws>queue, queue>worker, worker>notify]
+    why: "Clients hold WebSocket connections to real-time servers. A message is written to a NoSQL store sharded by conversation ID, then published on pub/sub so whichever server holds the recipient's connection delivers it. Presence lives in the cache. If the recipient is offline, a queued job sends a push notification. Running in two regions keeps chat up during a regional outage."
+  - id: shop
+    name: "E-commerce checkout"
+    icon: "🛒"
+    diff: Medium
+    blurb: "Browse products, add to cart and pay, without double charges."
+    reqs: ["Browse and search products", "Cart and checkout", "Pay by card", "Order confirmation email", "Survive flash sales"]
+    nfr: "Never lose or duplicate an order; browsing is read-heavy; big traffic spikes."
+    rps: [10, 1500, 25000, 200000]
+    rr: 0.9
+    st: 0.5
+    rt: 0
+    caps: [db, acid, auth, stateless, lb, cache, cdn, cdnorigin, objstore, search, queue, dlq, payment, idem, notify, replica, ratelimit, waf, monitor, logs, trace, ha, shard, load]
+    avoid: [ws, geo, media, tsdb, idgen]
+    ref:
+      nodes:
+        dns: {}
+        cdn: {}
+        waf: {}
+        gateway: {}
+        ratelimit: {}
+        lb: {}
+        app: {replicas: 10, autoscale: true, session: shared, idem: true, zones: az}
+        auth: {}
+        cache: {nodes: 2, zones: az}
+        sql: {shards: 4, key: user, zones: az}
+        replica: {count: 2}
+        search: {zones: az}
+        object: {}
+        queue: {dlq: true}
+        worker: {replicas: 4, zones: az}
+        payment: {}
+        notify: {}
+        obs: {}
+        logs: {}
+        trace: {}
+      edges: [client>dns, client>cdn, cdn>object, client>waf, waf>gateway, gateway>ratelimit, gateway>lb, lb>app, app>auth, app>cache, app>sql, sql>replica, app>search, app>object, app>queue, queue>worker, worker>payment, worker>sql, worker>notify]
+    why: "Orders and payments need ACID transactions, so they live in SQL, sharded by customer, with replicas for browsing. Product pages come from the cache, the CDN and a search index. Checkout writes the order, then a worker charges the card through the payment provider using an idempotency key, so a retry after a timeout never charges twice. Rate limiting and a WAF protect checkout during flash sales and bot attacks."
+  - id: video
+    name: "Video streaming"
+    icon: "🎬"
+    diff: Hard
+    blurb: "Upload videos and stream them smoothly to millions of viewers."
+    reqs: ["Upload videos", "Transcode to several resolutions", "Stream with adaptive quality", "Search the catalog", "View counts and recommendations"]
+    nfr: "Playback starts in under 2 seconds worldwide; video bytes are most of the traffic."
+    rps: [20, 3000, 80000, 1000000]
+    rr: 0.99
+    st: 0.9
+    rt: 0
+    caps: [db, objstore, media, queue, cdn, cdnorigin, auth, lb, cache, stateless, replica, search, stream, dw, monitor, logs, trace, autoscale, ha, multiregion, shard, load]
+    avoid: [geo, ws, idgen, payment]
+    ref:
+      nodes:
+        dns: {}
+        cdn: {}
+        lb: {}
+        app: {replicas: 10, autoscale: true, session: shared, zones: region}
+        auth: {}
+        cache: {nodes: 2, zones: az}
+        sql: {shards: 2, key: hash, zones: region}
+        replica: {count: 2}
+        object: {}
+        queue: {dlq: true}
+        media: {}
+        search: {zones: az}
+        stream: {}
+        dw: {}
+        obs: {}
+        logs: {}
+        trace: {}
+      edges: [client>dns, client>cdn, cdn>object, client>lb, lb>app, app>auth, app>cache, app>sql, sql>replica, app>search, app>object, app>queue, queue>media, media>object, app>stream, stream>dw]
+    why: "Video bytes never touch your servers: uploads go to object storage, a queued transcoder produces several bitrates, and the CDN streams them adaptively from the edge. App servers only handle metadata, search and auth. View events flow through a stream into the warehouse for counts and recommendations, and two regions with DNS failover keep playback up."
+  - id: ride
+    name: "Ride-hailing"
+    icon: "🚕"
+    diff: Hard
+    blurb: "Match riders with nearby drivers and track trips live."
+    reqs: ["Drivers send their location every few seconds", "Find nearby drivers", "Match a rider with a driver", "Live trip tracking", "Pay at the end of the trip"]
+    nfr: "Matching in under a second; very write-heavy location updates; city-level hot spots."
+    rps: [20, 2500, 40000, 300000]
+    rr: 0.6
+    st: 0.05
+    rt: 0.5
+    caps: [db, realtime, geo, cache, auth, lb, queue, fanout, notify, payment, idem, stream, tsdb, monitor, logs, trace, shard, shardkey, ha, multiregion, load]
+    avoid: [media, search, dw, idgen]
+    ref:
+      nodes:
+        dns: {}
+        lb: {}
+        ws: {replicas: 8, zones: region}
+        app: {replicas: 16, autoscale: true, session: shared, idem: true, zones: region}
+        auth: {}
+        geo: {zones: az}
+        cache: {nodes: 2, zones: az}
+        nosql: {shards: 8, key: region, zones: region}
+        pubsub: {}
+        queue: {dlq: true}
+        worker: {replicas: 6, zones: az}
+        payment: {}
+        notify: {}
+        stream: {}
+        tsdb: {}
+        obs: {}
+        logs: {}
+        trace: {}
+      edges: [client>dns, client>lb, lb>ws, lb>app, ws>geo, ws>pubsub, ws>stream, app>auth, app>geo, app>cache, app>nosql, app>queue, queue>worker, worker>payment, worker>notify, stream>tsdb]
+    why: "Drivers stream locations over WebSockets into a geospatial index, so 'nearby drivers' is a fast geohash lookup. Matching runs as a queued job, and pub/sub pushes updates to the rider's connection. Location history goes to a time-series store through the stream, not the trip database. Trips are sharded by region (cities are natural partitions), and payment retries use idempotency keys."
+  - id: api
+    name: "Public API platform"
+    icon: "🔌"
+    diff: Hard
+    blurb: "A paid developer API with keys, quotas, usage billing and webhooks."
+    reqs: ["Developers sign up and get API keys", "Per-key rate limits and quotas", "Usage metering for billing", "Webhooks to customers' servers", "Usage dashboards"]
+    nfr: "Low latency at the gateway, fair limits for every tenant, no lost usage records."
+    rps: [50, 5000, 60000, 300000]
+    rr: 0.8
+    st: 0
+    rt: 0
+    caps: [db, gateway, auth, ratelimit, rlshared, lb, stateless, cache, waf, queue, dlq, stream, dw, tsdb, monitor, logs, trace, autoscale, ha, multiregion, shard, load]
+    avoid: [media, geo, ws, payment, notify, cdn]
+    ref:
+      nodes:
+        dns: {}
+        waf: {}
+        gateway: {}
+        ratelimit: {}
+        lb: {}
+        app: {replicas: 30, autoscale: true, session: shared, zones: region}
+        auth: {}
+        cache: {nodes: 4, zones: az}
+        nosql: {shards: 8, key: user, zones: region}
+        queue: {dlq: true}
+        worker: {replicas: 4, zones: az}
+        stream: {}
+        dw: {}
+        tsdb: {}
+        obs: {}
+        logs: {}
+        trace: {}
+      edges: [client>dns, client>waf, waf>gateway, gateway>auth, gateway>ratelimit, ratelimit>cache, gateway>lb, lb>app, app>cache, app>nosql, app>queue, queue>worker, app>stream, stream>dw, stream>tsdb]
+    why: "The gateway checks API keys and asks the rate limiter, whose token-bucket counters live in a shared cache so limits hold across every gateway node. Data is sharded by tenant. Every call emits a usage event to the stream, which feeds billing in the warehouse and usage charts in the time-series store. Webhooks go out from queued workers with retries and a dead-letter queue."
+
+glossary:
+  - {t: "ACID", d: "Atomicity, consistency, isolation, durability: the guarantees that make a database transaction all-or-nothing and safe under concurrency."}
+  - {t: "Adaptive bitrate streaming", d: "Encoding video at several qualities and letting the player switch between them as network speed changes (HLS, DASH)."}
+  - {t: "API gateway", d: "A single entry point that routes requests to services and handles authentication, API keys, quotas and validation."}
+  - {t: "Asynchronous processing", d: "Answering the user immediately and doing slow work later in background workers, usually through a queue."}
+  - {t: "Authentication", d: "Proving who a user is (sign-in, tokens, MFA). Authorization is deciding what they may do."}
+  - {t: "Autoscaling", d: "Automatically adding or removing servers based on load metrics such as CPU or requests per second."}
+  - {t: "Back-of-the-envelope estimation", d: "Rough math on users, requests per second, storage and bandwidth to size a design before building it."}
+  - {t: "Backpressure", d: "Slowing down or rejecting producers when consumers cannot keep up, instead of letting queues grow without limit."}
+  - {t: "Batch jobs", d: "Work run on a schedule over many records at once, such as cleanup, expiry or reports."}
+  - {t: "Blob storage", d: "Object storage for unstructured files such as images, video and backups, addressed by key."}
+  - {t: "CAP theorem", d: "During a network partition a distributed system must choose between consistency and availability."}
+  - {t: "Cache stampede", d: "Many requests miss the cache at once and overload the database; prevented with locking, early refresh or jittered expiry."}
+  - {t: "Caching strategies", d: "Cache-aside (app fills cache on a miss), write-through (write cache and database together) and write-back (write cache first, database later)."}
+  - {t: "CDN", d: "Content delivery network: edge servers worldwide that cache content close to users."}
+  - {t: "Circuit breaker", d: "Stops calling a failing dependency for a while so failures do not cascade through the system."}
+  - {t: "Consistent hashing", d: "A way to map keys to nodes so that adding or removing a node moves only a small share of the keys."}
+  - {t: "Data partitioning", d: "Splitting data into parts by key range, hash or attribute so it can spread across machines."}
+  - {t: "Dead-letter queue", d: "Where messages go after failing repeatedly, so they stop blocking the main queue and can be inspected."}
+  - {t: "Defense in depth", d: "Layering several independent security controls so one failure does not expose the system."}
+  - {t: "Denormalization", d: "Duplicating data across tables or documents to make reads faster at the cost of more complex writes."}
+  - {t: "Distributed tracing", d: "Tagging a request with an ID and recording its path and timing across every service it touches."}
+  - {t: "DNS routing", d: "Using DNS answers to send users to the nearest or healthy region (latency, geo or failover routing)."}
+  - {t: "Eventual consistency", d: "Replicas may briefly disagree but converge if no new writes arrive."}
+  - {t: "Event streaming", d: "Writing events to a durable, ordered, replayable log that many consumers read independently."}
+  - {t: "Fan-out", d: "Delivering one event to many recipients, either when it is written (push) or when it is read (pull)."}
+  - {t: "Geohashing", d: "Encoding latitude and longitude into a short string so nearby places share a prefix and can be found quickly."}
+  - {t: "Graceful degradation", d: "Turning off non-essential features under stress so the core keeps working."}
+  - {t: "Health checks", d: "Probes that load balancers and orchestrators use to stop sending traffic to unhealthy instances."}
+  - {t: "High availability", d: "Designing so the system keeps working when parts fail: redundancy, no single points of failure, multiple zones."}
+  - {t: "Horizontal scaling", d: "Adding more machines (scale out) instead of a bigger machine (scale up, vertical scaling)."}
+  - {t: "Hot spots", d: "One shard or key receiving far more load than the others, often from a poor shard key such as time."}
+  - {t: "Idempotency", d: "An operation that has the same effect if repeated, so retries are safe. Usually done with idempotency keys."}
+  - {t: "Inverted index", d: "A map from each word to the documents containing it; the core of full-text search engines."}
+  - {t: "Latency vs throughput", d: "Latency is how long one request takes; throughput is how many requests are handled per second."}
+  - {t: "Leader election", d: "Choosing one node to coordinate work, with automatic replacement when it fails."}
+  - {t: "Load balancing", d: "Spreading requests over servers with algorithms such as round robin or least connections."}
+  - {t: "Message queues", d: "Buffers that hold jobs until a consumer processes them, decoupling producers from consumers."}
+  - {t: "Microservices", d: "Splitting a system into small independently deployed services; more flexibility, more operational cost."}
+  - {t: "Multi-region", d: "Running in several geographic regions for lower latency and survival of a regional outage."}
+  - {t: "Observability", d: "Metrics, logs and traces that let you understand a system's behavior from the outside."}
+  - {t: "OLTP vs OLAP", d: "Transactional workloads (many small reads and writes) versus analytical workloads (large scans and aggregations)."}
+  - {t: "Partitioning", d: "Splitting a dataset so each node owns part of it; the basis of NoSQL scale-out."}
+  - {t: "Percentile latency", d: "p50, p95 and p99 latency describe typical and worst-case user experience better than averages."}
+  - {t: "Publish-subscribe", d: "Producers publish to a topic and every subscriber receives a copy."}
+  - {t: "Quorum", d: "Requiring a majority of replicas to agree on reads or writes to balance consistency and availability."}
+  - {t: "Rate limiting", d: "Capping requests per client over time with algorithms such as token bucket or sliding window."}
+  - {t: "Read-your-writes", d: "A consistency guarantee that users always see their own latest changes, even with replicas."}
+  - {t: "Replication", d: "Keeping copies of data on several machines for reads, durability and failover."}
+  - {t: "Retries and backoff", d: "Retrying failed calls with growing, jittered delays so retries do not overwhelm a struggling service."}
+  - {t: "RPO and RTO", d: "Recovery point objective (how much data you can lose) and recovery time objective (how long you can be down)."}
+  - {t: "Serverless", d: "Running code per event on managed infrastructure that scales automatically and bills per use."}
+  - {t: "Sharding", d: "Splitting a database into independent shards, each holding a subset of rows chosen by a shard key."}
+  - {t: "SLA, SLO, SLI", d: "Contractual promise, internal target, and the measured indicator (such as 99.9% of requests under 300 ms)."}
+  - {t: "Single point of failure", d: "Any component whose failure takes the whole system down."}
+  - {t: "Stateless services", d: "Servers that keep no user state in memory, so any instance can serve any request."}
+  - {t: "Strong consistency", d: "Every read returns the most recent write, at the cost of latency or availability."}
+  - {t: "Time-series data", d: "Timestamped measurements written in order and queried by time window."}
+  - {t: "Unique ID generation", d: "Creating IDs without collisions across machines: UUIDs, Snowflake-style IDs or pre-allocated ranges."}
+  - {t: "Vertical scaling", d: "Moving to a bigger machine; simple, but limited and a single point of failure."}
+  - {t: "WebSockets", d: "A persistent two-way connection that lets servers push messages to clients instantly."}
+  - {t: "Write-ahead log", d: "Recording changes in an append-only log before applying them, for crash recovery and replication."}
+
+faq:
+  - {q: "What is the System Design Lab?", a: "A free, browser-based game for learning system design. You pick an app such as a URL shortener or a chat app, build its architecture from blocks, and get a score from 0 to 100% based on how well it meets that app's requirements at scale."}
+  - {q: "How is the score calculated?", a: "Each app has a weighted checklist of capabilities in three tiers (basic, intermediate, advanced) such as storage, load balancing, caching, sharding and high availability. The checks look at how blocks are connected and configured, not only whether they exist. Points are taken away for anti-patterns such as clients talking to the database directly, or components the app does not need."}
+  - {q: "What does the scale slider do?", a: "It simulates traffic from 1,000 to 100 million users using simple capacity numbers per component. Overloaded components turn red, which shows where the bottleneck is and what to fix next."}
+  - {q: "Are the AWS, Google Cloud and Azure service names exact recommendations?", a: "They are reasonable managed-service equivalents for each building block, to help you map concepts to real products. Real choices depend on your team, cost and existing stack."}
+  - {q: "Is this useful for system design interviews?", a: "Yes. The scenarios match common interview questions, and the tradeoff cards and glossary cover the vocabulary interviewers expect. Practice explaining why you added each block, not just which blocks you added."}
+  - {q: "Is my diagram saved?", a: "Your diagrams are saved only in your own browser's local storage. A share link puts the diagram itself in the link; nothing is sent to a server."}
