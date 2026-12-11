@@ -3,6 +3,7 @@ labs:
   - {name: "System Design Lab", url: "/system-design/", icon: "🧱", desc: "Build and scale classic systems: load balancers, caches, queues, sharding. Score your design to 100%."}
   - {name: "Agentic System Design Lab", url: "/system-design/agentic/", icon: "🤖", desc: "Design LLM agents: RAG, tools and MCP, guardrails, model routing, evals, human approval and cost at scale."}
   - {name: "AI Security Career Lab", url: "/ai-sec-hub/career/", icon: "🧭", desc: "Map your AI security skills, check role readiness, and get a roadmap, projects and a learning routine."}
+  - {name: "CertPrep: Certification Practice", url: "/certprep/", icon: "🎓", desc: "Practice questions for AWS, Google Cloud, GitHub, Security+, CEH, Scrum and Python certification exams."}
 # Switcher shown at the top of the system design labs.
 tracks:
   - {name: "Classic systems", url: "/system-design/", icon: "🧱"}
