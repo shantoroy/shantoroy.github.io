@@ -1,18 +1,18 @@
 {
- "date": "2026-12-10",
+ "date": "2026-12-11",
  "aisec": [
-  "- Prompt injection across 531 websites and flaws in MCP servers highlight risks to coding agents and AI systems.",
-  "- AI-assisted attacks targeted Apereo CAS authentication secrets and cryptocurrency users.",
-  "- Anthropic is restricting Claude’s use for research into cryptographic weaknesses and attacks."
+  "ClickFix campaigns misuse OpenCode AI agents, while Dolos hides malicious instructions in images to derail agents.",
+  "A Linux flaw enables a sandbox escape in Claude Cowork, underscoring risks to agent security.",
+  "AI advances in cryptography bring both danger and opportunity as post-quantum migration remains urgent but confusing."
  ],
  "ai": [
-  "- Canva, Google, Roblox, and other companies announced AI tools for design, image editing, game creation, and everyday tasks.",
-  "- Reports describe alleged Nvidia GPU diversion and a New York Times lawsuit over Grok training.",
-  "- Microsoft said humanity has lost control of AI, while startups raised funding to develop AI agents."
+  "Google is rolling out its Gemini AI agent for work as Meta’s Muse comes to Messenger.",
+  "AI companies and startups draw attention, from Valkai’s $1.5 billion valuation to a $30 million robotics launch.",
+  "OpenAI and Moonshot introduce earlier interventions for conversations involving a risk of violence."
  ],
  "cyber": [
-  "- Fortra revoked Cobalt Strike license keys and took its download server offline after a reported AI-driven cyberattack.",
-  "- A patching playbook based on more than 500 merged fixes aims to speed building, testing, and reviewing patches.",
-  "- Connected agriculture raises cybersecurity concerns for food safety and operational resilience; an article also raises privacy concerns about data Apple devices may assemble."
+  "Fortra confirms a cyberattack disrupted Cobalt Strike, prompting license revocations and service outages.",
+  "F5 warns of actively exploited flaws, including a critical BIG-IP remote-code-execution vulnerability; orjson also has unpatched code-execution flaws.",
+  "A ThreatsDay roundup highlights zero-click RCE, a returning Linux backdoor, and an antivirus-killing driver."
  ]
 }
