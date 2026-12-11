@@ -10,6 +10,8 @@ main:
     url: /incident-insights/
   - title: "AI/CyberSec Hub"
     url: /ai-sec-hub/
+  - title: "Lab"
+    url: /lab/
   # - title: "Portfolio"
   #   url: /profile/experience/
   - title: "About"

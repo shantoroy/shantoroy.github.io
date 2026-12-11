@@ -12,6 +12,8 @@ sitemap: false
 - [AI/CyberSec Hub]({{ '/ai-sec-hub/' | absolute_url }}): Daily-updated AI, cybersecurity and AI-security news, blogs, arXiv papers, community discussions, GitHub projects and a curated resource directory.
 - [AI Security Career Lab]({{ '/ai-sec-hub/career/' | absolute_url }}): Interactive AI security career tool: skills self-assessment across 50 topics, readiness for six AI security roles, transition roadmaps from SRE/DevOps, security, software, ML and GRC backgrounds, project ideas and a time-to-target calculator.
 - [System Design Lab]({{ '/system-design/' | absolute_url }}): Interactive system design practice: build architectures for eight common apps from building blocks, simulate traffic from 1K to 100M users, score designs against requirements, with hints, tradeoffs, cloud service mapping (AWS, Google Cloud, Azure) and an A-Z glossary.
+- [Agentic System Design Lab]({{ '/system-design/agentic/' | absolute_url }}): Interactive agentic AI system design practice: design LLM agent apps (support assistant, enterprise RAG, coding agent, SRE agent, research agents, document processing, customer-deployed copilot) with RAG, MCP tools, guardrails, model routing, evals and human approval; simulates model throughput up to 10M users; AWS, Google Cloud and Azure AI service mapping.
+- [Labs]({{ '/lab/' | absolute_url }}): Index of all interactive labs.
 - [Blog]({{ '/blog/' | absolute_url }}): Tutorials and articles on cybersecurity, AI security, Python and DevOps.
 - [Threat intelligence reports]({{ '/threat-intel/reports/' | absolute_url }}): Daily and weekly vulnerability reports.
 

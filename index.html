@@ -321,6 +321,7 @@ description: "Shanto Roy is an AI Security Engineer (PhD, Cybersecurity) securin
       <a href="/blog/">Blog</a>
       <a href="/threat-intel/" class="cta">Threat Intel</a>
       <a href="/ai-sec-hub/" class="cta">AI/CyberSec Hub</a>
+      {% include lab-menu.html cta=true %}
     </nav>
     <div style="display:flex;gap:8px">
       <button class="icon-btn" id="theme" aria-label="Toggle light/dark theme">☀ Light</button>
@@ -514,6 +515,12 @@ description: "Shanto Roy is an AI Security Engineer (PhD, Cybersecurity) securin
           <a class="more" href="/system-design/">Open the System Design Lab →</a>
         </div>
         <div class="card">
+          <span class="ico">🤖</span><h3>Agentic System Design Lab</h3>
+          <p>The same building-block game for LLM applications: design support assistants, coding and SRE agents, research teams and customer-deployed copilots with RAG, MCP tools, guardrails, model routing, evals and human approval, then scale them until the model quota breaks. For AI engineers and forward-deployed engineers.</p>
+          <span class="tag">Agentic AI</span><span class="tag">RAG</span><span class="tag">MCP</span><span class="tag">Guardrails</span><br>
+          <a class="more" href="/system-design/agentic/">Open the Agentic Lab →</a>
+        </div>
+        <div class="card">
           <span class="ico">🤖</span><h3>RAG Chatbot (Local LLMs)</h3>
           <p>A retrieval-augmented question-answering system that lets users query their documents in natural language. Uses local LLMs through Ollama for privacy and performance, with a full-stack chat interface.</p>
           <span class="tag">Python</span><span class="tag">RAG</span><span class="tag">Ollama</span><span class="tag">Full-stack</span><br>
@@ -671,7 +678,7 @@ description: "Shanto Roy is an AI Security Engineer (PhD, Cybersecurity) securin
 </main>
 
 <footer>
-  <div class="wrap">© <span id="yr"></span> Shanto Roy · <a href="/blog/" style="color:var(--accent2)">Blog</a> · <a href="/threat-intel/" style="color:var(--accent2)">Threat Intel</a> · <a href="/ai-sec-hub/" style="color:var(--accent2)">AI/CyberSec Hub</a> · <a href="/ai-sec-hub/career/" style="color:var(--accent2)">AI Security Career Lab</a> · <a href="/system-design/" style="color:var(--accent2)">System Design Lab</a> · <a href="/resume/" style="color:var(--accent2)">Classic resume</a> · <a href="/certprep/" style="color:var(--accent2)">CertPrep</a></div>
+  <div class="wrap">© <span id="yr"></span> Shanto Roy · <a href="/blog/" style="color:var(--accent2)">Blog</a> · <a href="/threat-intel/" style="color:var(--accent2)">Threat Intel</a> · <a href="/ai-sec-hub/" style="color:var(--accent2)">AI/CyberSec Hub</a> · <a href="/ai-sec-hub/career/" style="color:var(--accent2)">AI Security Career Lab</a> · <a href="/lab/" style="color:var(--accent2)">Labs</a> · <a href="/resume/" style="color:var(--accent2)">Classic resume</a> · <a href="/certprep/" style="color:var(--accent2)">CertPrep</a></div>
 </footer>
 
 <script>
@@ -688,7 +695,7 @@ description: "Shanto Roy is an AI Security Engineer (PhD, Cybersecurity) securin
 
   var links = document.getElementById('links');
   document.getElementById('burger').addEventListener('click', function () { links.classList.toggle('open'); });
-  links.addEventListener('click', function () { links.classList.remove('open'); });
+  links.addEventListener('click', function (e) { if (e.target.closest('a')) links.classList.remove('open'); });
   document.getElementById('yr').textContent = new Date().getFullYear();
 
   // typing effect
