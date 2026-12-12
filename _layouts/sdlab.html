@@ -441,7 +441,13 @@
 
   var D = {{ C | jsonify }};
   var E = window.SDEngine, B = D.blocks, KEY = {{ page.store_key | jsonify }}, NS = 'http://www.w3.org/2000/svg';
-  var W = 172, H = 66, STANDALONE = E.standalone(D), START = D.start || ['client', 'app'];
+  var W = 172, WMAX = 300, H = 66, STANDALONE = E.standalone(D), START = D.start || ['client', 'app'];
+  // Each box is as wide as its name and service label need (between W and WMAX); text is measured, not guessed.
+  var mctx = document.createElement('canvas').getContext('2d'), mcache = {};
+  function tw(txt, font) { var k = font + '|' + txt; if (mcache[k] === undefined) { mctx.font = font + ' Inter, system-ui, sans-serif'; mcache[k] = mctx.measureText(txt).width; } return mcache[k]; }
+  function fitText(txt, font, max) { if (tw(txt, font) <= max) return txt; while (txt.length > 1 && tw(txt + '…', font) > max) txt = txt.slice(0, -1); return txt.trimEnd() + '…'; }
+  function svcText(n) { return n.t === 'client' ? 'Web / mobile' : service(n); }
+  function wOf(n) { var need = 46 + Math.max(tw(B[n.t].name, '700 15px'), tw(svcText(n), '12px')) + 22; return Math.round(Math.max(W, Math.min(WMAX, need))); }
   var SCN = {}; D.scenarios.forEach(function (s) { SCN[s.id] = s; });
   var CLOUD = {}; D.clouds.forEach(function (c) { CLOUD[c.id] = c; });
   var GLOSS = {}; D.glossary.forEach(function (g) { GLOSS[g.t] = g.d; });
@@ -577,9 +583,9 @@
     if (has('inject')) { var g = ['inject', 'pii', 'output'].filter(opt).length; o.push(g ? g + '/3 checks on' : 'checks off'); }
     return o.join(' · ');
   }
-  function freeSpot(x, y) {
-    var d = cur(), tries = 0, v = vertical();
-    while (tries++ < 40 && d.nodes.some(function (n) { return Math.abs(n.x - x) < W + 20 && Math.abs(n.y - y) < H + 20; })) { if (v) x += W + 24; else y += H + 28; }
+  function freeSpot(x, y, w) {
+    var d = cur(), tries = 0, v = vertical(); w = w || W;
+    while (tries++ < 40 && d.nodes.some(function (n) { return x < n.x + wOf(n) + 20 && n.x < x + w + 20 && Math.abs(n.y - y) < H + 20; })) { if (v) x += W + 24; else y += H + 28; }
     return { x: x, y: y };
   }
   function addNode(t, at) {
@@ -587,11 +593,12 @@
     snapshot();
     var src = sel && sel.kind === 'node' ? byId(sel.id) : null, p;
     if (STANDALONE.indexOf(t) >= 0) src = null;
-    var v = vertical(), maxX = Math.max.apply(null, d.nodes.map(function (n) { return n.x; })), maxY = Math.max.apply(null, d.nodes.map(function (n) { return n.y; }));
-    if (at) p = freeSpot(at.x - W / 2, at.y - H / 2);
-    else if (src) p = v ? freeSpot(src.x, src.y + H + 60) : freeSpot(src.x + W + 70, src.y);
-    else if (STANDALONE.indexOf(t) >= 0 || t === 'cron') p = v ? freeSpot(maxX + W + 40, 40) : freeSpot(80, maxY + H + 50);
-    else p = v ? freeSpot(100, maxY + H + 60) : freeSpot(maxX + W + 70, 260);
+    var v = vertical(), maxX = Math.max.apply(null, d.nodes.map(function (n) { return n.x + wOf(n) - W; })), maxY = Math.max.apply(null, d.nodes.map(function (n) { return n.y; }));
+    var nw = wOf({ t: t, o: {} });
+    if (at) p = freeSpot(at.x - nw / 2, at.y - H / 2, nw);
+    else if (src) p = v ? freeSpot(src.x, src.y + H + 60, nw) : freeSpot(src.x + wOf(src) + 70, src.y, nw);
+    else if (STANDALONE.indexOf(t) >= 0 || t === 'cron') p = v ? freeSpot(maxX + W + 40, 40, nw) : freeSpot(80, maxY + H + 50, nw);
+    else p = v ? freeSpot(100, maxY + H + 60, nw) : freeSpot(maxX + W + 70, 260, nw);
     var n = { id: 'n' + d.nid++, t: t, x: Math.round(p.x), y: Math.round(p.y), o: {} };
     d.nodes.push(n);
     if (src && (src.t === n.t || (t === 'replica' && ['sql', 'nosql'].indexOf(src.t) < 0))) src = null;
@@ -638,18 +645,20 @@
     });
     snapshot();
     var v = vertical();
-    Object.keys(cols).forEach(function (k) {
-      var col = cols[k];
+    var colX = 60;
+    Object.keys(cols).map(Number).sort(function (a, b) { return a - b; }).forEach(function (k) {
+      var col = cols[k], widths = col.map(wOf), rowW = widths.reduce(function (a, b) { return a + b + 24; }, -24), rx = 300 + W / 2 - rowW / 2;
       col.forEach(function (n, i) {
-        if (v) { n.y = 40 + k * (H + 60); n.x = 300 + (i - (col.length - 1) / 2) * (W + 24); }
-        else { n.x = 60 + k * (W + 56); n.y = 340 + (i - (col.length - 1) / 2) * (H + 34); }
+        if (v) { n.y = 40 + k * (H + 60); n.x = rx; rx += widths[i] + 24; }
+        else { n.x = colX; n.y = 340 + (i - (col.length - 1) / 2) * (H + 34); }
       });
+      colX += Math.max.apply(null, widths) + 56;
     });
     var placed = d.nodes.filter(function (n) { return rest.indexOf(n) < 0; });
     if (v) { var bot = Math.max.apply(null, placed.map(function (n) { return n.y; })) + H + 60, x0 = Math.min.apply(null, placed.map(function (n) { return n.x; }));
-      rest.forEach(function (n, i) { n.x = x0 + (i % 3) * (W + 24); n.y = bot + Math.floor(i / 3) * (H + 24); }); }
-    else { var bottom = Math.max.apply(null, placed.map(function (n) { return n.y; })) + H + 60;
-      rest.forEach(function (n, i) { n.x = 60 + i * (W + 30); n.y = bottom; }); }
+      var rx0 = x0; rest.forEach(function (n, i) { if (i % 3 === 0) rx0 = x0; n.x = rx0; rx0 += wOf(n) + 24; n.y = bot + Math.floor(i / 3) * (H + 24); }); }
+    else { var bottom = Math.max.apply(null, placed.map(function (n) { return n.y; })) + H + 60, rx1 = 60;
+      rest.forEach(function (n) { n.x = rx1; rx1 += wOf(n) + 30; n.y = bottom; }); }
     view = null; commit();
   }
 
@@ -663,7 +672,7 @@
   }
   function fitView() {
     var d = cur(), x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-    d.nodes.forEach(function (n) { x0 = Math.min(x0, n.x); y0 = Math.min(y0, n.y); x1 = Math.max(x1, n.x + W); y1 = Math.max(y1, n.y + H); });
+    d.nodes.forEach(function (n) { x0 = Math.min(x0, n.x); y0 = Math.min(y0, n.y); x1 = Math.max(x1, n.x + wOf(n)); y1 = Math.max(y1, n.y + H); });
     if (view) { vb = view; cv.setAttribute('viewBox', [vb.x, vb.y, vb.w, vb.h].map(Math.round).join(' ')); return; }
     var r = cv.getBoundingClientRect(), aspect = r.width && r.height ? r.width / r.height : 1.8, small = r.width && r.width < 600;
     var pad = 40, w = Math.max(small ? 420 : 760, x1 - x0 + pad * 2), h = Math.max(small ? 300 : 420, y1 - y0 + pad * 2 + 60);
@@ -672,9 +681,10 @@
     cv.setAttribute('viewBox', [vb.x, vb.y, vb.w, vb.h].map(Math.round).join(' '));
   }
   function edgePath(a, b) {
-    var x1 = a.x + W, y1 = a.y + H / 2, x2 = b.x, y2 = b.y + H / 2;
-    if (b.x + W / 2 < a.x + W / 2 - 10) { x1 = a.x; x2 = b.x + W; }
-    if (Math.abs(a.x - b.x) < W / 2 || Math.abs(b.y - a.y) > Math.abs(b.x - a.x) + H) { x1 = a.x + W / 2; x2 = b.x + W / 2; y1 = a.y + (b.y > a.y ? H : 0); y2 = b.y + (b.y > a.y ? 0 : H);
+    var wa = wOf(a), wb = wOf(b), ca = a.x + wa / 2, cb = b.x + wb / 2;
+    var x1 = a.x + wa, y1 = a.y + H / 2, x2 = b.x, y2 = b.y + H / 2;
+    if (cb < ca - 10) { x1 = a.x; x2 = b.x + wb; }
+    if (Math.abs(ca - cb) < Math.min(wa, wb) / 2 || Math.abs(b.y - a.y) > Math.abs(cb - ca) + H) { x1 = ca; x2 = cb; y1 = a.y + (b.y > a.y ? H : 0); y2 = b.y + (b.y > a.y ? 0 : H);
       var my = (y1 + y2) / 2; return 'M' + x1 + ' ' + y1 + ' C' + x1 + ' ' + my + ' ' + x2 + ' ' + my + ' ' + x2 + ' ' + y2; }
     var dx = Math.max(40, Math.abs(x2 - x1) / 2) * (x2 >= x1 ? 1 : -1);
     return 'M' + x1 + ' ' + y1 + ' C' + (x1 + dx) + ' ' + y1 + ' ' + (x2 - dx) + ' ' + y2 + ' ' + x2 + ' ' + y2;
@@ -705,26 +715,26 @@
     });
     var hlTypes = hintState && hintState.lvl >= 3 ? (D.caps[hintState.id].hl || []) : [];
     d.nodes.forEach(function (n) {
-      var b = B[n.t], u = util[n.id], cls = 'node';
+      var b = B[n.t], u = util[n.id], cls = 'node', NW = wOf(n);
       if (u !== null && u !== undefined && n.t !== 'client') cls += u > 1 ? ' u-hot' : u >= 0.7 ? ' u-warn' : ' u-ok';
       if (sel && sel.kind === 'node' && sel.id === n.id) cls += ' sel';
       var g = el('g', { class: cls, transform: 'translate(' + n.x + ',' + n.y + ')', 'data-id': n.id, tabindex: 0, role: 'button', 'aria-label': b.name }, gN);
       var tl = document.createElementNS(NS, 'title');
       tl.textContent = b.name + (u !== null && u !== undefined && n.t !== 'client' ? ' — ' + Math.round(u * 100) + '% load at ' + D.levels[S.level].label : '');
       g.appendChild(tl);
-      el('rect', { class: 'body', width: W, height: H, rx: 12 }, g);
+      el('rect', { class: 'body', width: NW, height: H, rx: 12 }, g);
       if (S.cloud !== 'generic' && n.t !== 'client') el('rect', { class: 'stripe', x: 0, y: 10, width: 4, height: H - 20, rx: 2 }, g);
       var gl = el('text', { class: 'gl', x: 14, y: 40 }, g); gl.textContent = b.glyph;
-      var nm = el('text', { class: 'nm', x: 46, y: 28 }, g); nm.textContent = b.name;
-      var svc = n.t === 'client' ? 'Web / mobile' : service(n);
-      var sv = el('text', { class: 'sv', x: 46, y: 45 }, g); sv.textContent = svc.length > 24 ? svc.slice(0, 23) + '…' : svc;
-      if (S.cloud !== 'generic') { var sm = summary(n); if (sm) { var tg = el('text', { class: 'tag', x: W - 8, y: -6, 'text-anchor': 'end' }, g); tg.textContent = sm; } }
+      var nm = el('text', { class: 'nm', x: 46, y: 28 }, g); nm.textContent = fitText(b.name, '700 15px', NW - 58);
+      var svc = svcText(n), sv = el('text', { class: 'sv', x: 46, y: 45 }, g); sv.textContent = fitText(svc, '12px', NW - 58);
+      if (sv.textContent !== svc) tl.textContent += '\n' + svc;
+      if (S.cloud !== 'generic') { var sm = summary(n); if (sm) { var tg = el('text', { class: 'tag', x: NW - 8, y: -6, 'text-anchor': 'end' }, g); tg.textContent = sm; } }
       if (u !== null && u !== undefined && n.t !== 'client') {
-        el('rect', { class: 'ub', x: 46, y: 53, width: W - 92, height: 4, rx: 2 }, g);
-        el('rect', { class: 'uf', x: 46, y: 53, width: Math.max(2, (W - 92) * Math.min(1, u)), height: 4, rx: 2 }, g);
-        var ut = el('text', { class: 'ut', x: W - 10, y: 58, 'text-anchor': 'end' }, g); ut.textContent = (u > 9.99 ? '999+' : Math.round(u * 100)) + '%';
+        el('rect', { class: 'ub', x: 46, y: 53, width: NW - 92, height: 4, rx: 2 }, g);
+        el('rect', { class: 'uf', x: 46, y: 53, width: Math.max(2, (NW - 92) * Math.min(1, u)), height: 4, rx: 2 }, g);
+        var ut = el('text', { class: 'ut', x: NW - 10, y: 58, 'text-anchor': 'end' }, g); ut.textContent = (u > 9.99 ? '999+' : Math.round(u * 100)) + '%';
       }
-      if (STANDALONE.indexOf(n.t) < 0) el('circle', { class: 'port', cx: W, cy: H / 2, r: 7, 'data-port': n.id }, g);
+      if (STANDALONE.indexOf(n.t) < 0) el('circle', { class: 'port', cx: NW, cy: H / 2, r: 7, 'data-port': n.id }, g);
       if (hlTypes.indexOf(n.t) >= 0) g.querySelector('rect.body').style.stroke = 'var(--med)';
     });
     if (d.nodes.length <= 2) {
@@ -871,7 +881,7 @@
     panning = { x: e.clientX, y: e.clientY, vb: { x: vb.x, y: vb.y, w: vb.w, h: vb.h }, moved: false }; cv.setPointerCapture(e.pointerId);
   });
   cv.addEventListener('pointermove', function (e) {
-    if (linking) { var a = byId(linking.from), p = pt(e); $('tmp').setAttribute('d', 'M' + (a.x + W) + ' ' + (a.y + H / 2) + ' L' + p.x + ' ' + p.y); return; }
+    if (linking) { var a = byId(linking.from), p = pt(e); $('tmp').setAttribute('d', 'M' + (a.x + wOf(a)) + ' ' + (a.y + H / 2) + ' L' + p.x + ' ' + p.y); return; }
     if (panning) {
       var r = cv.getBoundingClientRect(), s = Math.max(panning.vb.w / r.width, panning.vb.h / r.height);
       var dx = (e.clientX - panning.x) * s, dy = (e.clientY - panning.y) * s;
@@ -995,6 +1005,7 @@
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches && localStorage.getItem(KEY) === null) S.anim = false;
   readShare();
   buildPalette(); buildScenarios(); buildCloud(); render();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { mcache = {}; render(); });
 })();
 </script>
 </body>

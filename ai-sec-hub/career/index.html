@@ -261,7 +261,7 @@ description: "Free AI security career roadmap: rate your skills on 50 topics, ch
     @media (max-width: 720px) {
       .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kpi { padding: 12px 8px; } #kStrong { font-size: 1rem; } .steps, .dlist, .tgt, .flow, .routine, .guide, .roles { grid-template-columns: 1fr; }
       .heat { grid-template-columns: 64px repeat(3, minmax(0, 1fr)); gap: 4px; } .heat .rh { font-size: .68rem; flex-direction: column; align-items: flex-start; gap: 0; word-break: break-word; } .heat .hh { font-size: .62rem; letter-spacing: .02em; } .cell { font-size: .68rem; padding: 6px; overflow-wrap: anywhere; }
-      .links a:not(.keep) { display: none; }
+      .links a:not(.keep) { display: none; } .hide-sm { display: none; }
       .trow { grid-template-columns: 1fr; } .gantt .gr { grid-template-columns: 96px 1fr 58px; }
     }
   </style>
@@ -274,10 +274,10 @@ description: "Free AI security career roadmap: rate your skills on 50 topics, ch
     <a href="/" class="logo">shanto<span>.</span>roy</a>
     <nav class="links">
       <a href="/" class="keep">Portfolio</a>
-      <a href="/ai-sec-hub/" class="keep">← AI/CyberSec Hub</a>
+      <a href="/ai-sec-hub/" class="keep">← <span class="hide-sm">AI/CyberSec </span>Hub</a>
       <a href="/threat-intel/">Threat Intel</a>
       {% include lab-menu.html %}
-      <a href="/blog/" class="keep">Blog</a>
+      <a href="/blog/">Blog</a>
       <button class="icon-btn" id="theme" aria-label="Toggle light/dark theme">☀ Light</button>
     </nav>
   </div>
