@@ -1,18 +1,18 @@
 {
- "date": "2026-12-11",
+ "date": "2026-12-12",
  "aisec": [
-  "ClickFix campaigns misuse OpenCode AI agents, while Dolos hides malicious instructions in images to derail agents.",
-  "A Linux flaw enables a sandbox escape in Claude Cowork, underscoring risks to agent security.",
-  "AI advances in cryptography bring both danger and opportunity as post-quantum migration remains urgent but confusing."
+  "- Fake CAPTCHAs are being used to turn the OpenCode AI coding agent into an attack tool.",
+  "- Researchers trick offensive AI agents into playing video games.",
+  "- GitLab work items reportedly contain hidden instructions for AI agents, pointing them to a file it controls."
  ],
  "ai": [
-  "Google is rolling out its Gemini AI agent for work as Meta’s Muse comes to Messenger.",
-  "AI companies and startups draw attention, from Valkai’s $1.5 billion valuation to a $30 million robotics launch.",
-  "OpenAI and Moonshot introduce earlier interventions for conversations involving a risk of violence."
+  "- Nothing aims to be more than a challenger in AI wearables as Google’s new AI glasses get a weeklong test.",
+  "- Google adds Gemini transcription to its app and lets Gemini in Chrome apply saved AI skills automatically.",
+  "- Nvidia says it will retain ownership of AI cloud systems to combat chip smuggling."
  ],
  "cyber": [
-  "Fortra confirms a cyberattack disrupted Cobalt Strike, prompting license revocations and service outages.",
-  "F5 warns of actively exploited flaws, including a critical BIG-IP remote-code-execution vulnerability; orjson also has unpatched code-execution flaws.",
-  "A ThreatsDay roundup highlights zero-click RCE, a returning Linux backdoor, and an antivirus-killing driver."
+  "- F5 warns of two actively exploited flaws, including a critical BIG-IP remote-code-execution vulnerability.",
+  "- Citrix patched six critical NetScaler flaws that could allow remote code execution and authentication bypass.",
+  "- Unpatched code-execution flaws affect orjson, a Python library with 238 million monthly downloads."
  ]
 }
