@@ -1,18 +1,18 @@
 {
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "aisec": [
-  "- Fake CAPTCHAs are being used to turn the OpenCode AI coding agent into an attack tool.",
-  "- Researchers trick offensive AI agents into playing video games.",
-  "- GitLab work items reportedly contain hidden instructions for AI agents, pointing them to a file it controls."
+  "GitLab’s hidden, changeable instructions for coding agents raise questions about agent instruction integrity.",
+  "Mozilla says GPT-6 Cyber helped find 146 Firefox bugs in about three weeks.",
+  "Attackers used ARTEX AI to hunt for ASP.NET keys that could preserve access after patching."
  ],
  "ai": [
-  "- Nothing aims to be more than a challenger in AI wearables as Google’s new AI glasses get a weeklong test.",
-  "- Google adds Gemini transcription to its app and lets Gemini in Chrome apply saved AI skills automatically.",
-  "- Nvidia says it will retain ownership of AI cloud systems to combat chip smuggling."
+  "OpenAI introduced GPT-6.3 Astra, which it says natively understands video and audio.",
+  "Google’s SynthID Detector is checking for C2PA metadata.",
+  "A SpaceX-inspired heat pump startup raised $320 million to cool data centers."
  ],
  "cyber": [
-  "- F5 warns of two actively exploited flaws, including a critical BIG-IP remote-code-execution vulnerability.",
-  "- Citrix patched six critical NetScaler flaws that could allow remote code execution and authentication bypass.",
-  "- Unpatched code-execution flaws affect orjson, a Python library with 238 million monthly downloads."
+  "Citrix patched six critical NetScaler flaws that could allow remote code execution or authentication bypass.",
+  "F5 warned that attackers exploited zero-day flaws in BIG-IP APM, AI Guardrails, and AI Red Team.",
+  "A critical Fortinet flaw allowing unauthenticated code execution is under active exploitation."
  ]
 }
