@@ -1,7 +1,61 @@
 {
   "coverage_start": "2026-11-29",
-  "updated": "2026-12-12T09:51:25.223682+00:00",
+  "updated": "2026-12-13T07:40:23.299022+00:00",
   "incidents": [
+    {
+      "id": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
+      "date": "2026-12-12",
+      "date_label": "Reported",
+      "title": "NemesIIS Hackers Use ARTEX AI to Hunt for ASP.NET Keys That Could Preserve Post-Patch Access",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
+      "text": "Attackers using the ARTEX AI framework searched for machine keys, database credentials, and other secrets on servers they had broken into via the NemesIIS flaw in classic ASP.NET, Microsoft said on Friday. On one server, the first command came about a second after the server compiled the attackers' code, and the search",
+      "vendor_hint": "",
+      "vendor": "Unknown",
+      "attacker": "NemesIIS attackers",
+      "impact": "Attackers accessed servers and searched for machine keys, database credentials, and other secrets.",
+      "solution": "Unknown",
+      "summary": "Attackers who broke into servers through the NemesIIS flaw used ARTEX AI to search for machine keys, database credentials, and other secrets. The report does not specify whether they obtained or misused those secrets.",
+      "type": "Breach",
+      "score": 3,
+      "fingerprint": "265cd161016fa709b4bbaceefcadbfc8ee88f3fb8bbf46c80a1c356542fccd5d"
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html",
+      "date": "2026-12-12",
+      "date_label": "Reported",
+      "title": "HashiCorp Confirms HCP Terraform Breach Impacted Customers as Service Remains Offline",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html",
+      "text": "A breach of HashiCorp's HCP Terraform service affected some customers, the IBM-owned company said yesterday. It called them a \"small subset\" and said it has told them directly. HCP Terraform is the company's hosted Terraform service. It has been offline since Wednesday, when the company reported unauthorized access to ",
+      "vendor_hint": "",
+      "vendor": "HashiCorp",
+      "attacker": "Unknown",
+      "impact": "A small subset of customers was affected, and HCP Terraform has been offline since Wednesday.",
+      "solution": "Unknown",
+      "summary": "HashiCorp confirmed that unauthorized access to HCP Terraform affected a small subset of customers, whom it said it notified directly. The hosted service remains offline.",
+      "type": "Breach",
+      "score": 5,
+      "fingerprint": "9e28a234e4c600b469b30b172654bcf6841d2296c9b924f00de61cea5fc81349"
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
+      "date": "2026-12-12",
+      "date_label": "Reported",
+      "title": "EVE Online data breach exposes players' real-world identities",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
+      "text": "Icelandic video game developer Fenris Creations warns it suffered a data breach affecting EVE Online players that allows a threat actor to link their in-game characters to their real-world identities. [...]",
+      "vendor_hint": "",
+      "vendor": "Fenris Creations",
+      "attacker": "Unknown",
+      "impact": "A threat actor can link EVE Online players' in-game characters to their real-world identities.",
+      "solution": "Unknown",
+      "summary": "Fenris Creations reported a data breach affecting EVE Online players. The breach allows a threat actor to connect players' in-game characters with their real-world identities.",
+      "type": "Breach",
+      "score": 5,
+      "fingerprint": "aab7a990b2fe6c9f1171dd4a54e91a323b3ba6188a05a7c860e7c698b8c1778b"
+    },
     {
       "id": "https://therecord.media/passport-systems-breached-hacked-researcher-eaton-zveare",
       "date": "2026-12-11",
@@ -3460,7 +3514,11 @@
     "https://therecord.media/principal-investments-cyberattack-disruption-for-customers": "e0fb0c542930983b8d93e268175bec374499dfa701f109f77f70df0f55c5187e",
     "https://therecord.media/passport-systems-breached-hacked-researcher-eaton-zveare": "b02f2f201863d964e77aa9fb19fa83b4670773694fa3be6b8f439f225437eb43",
     "https://status.openai.com/incidents/01M9JGQ2Q4W0YCBJ9Y7MK83G1A": "69a10c299cdc22132c4be9f8fef28f4f72aeeec8613d84c3a5b6a3a816d6ec00",
-    "https://www.cloudflarestatus.com/incidents/j1mkfnyzehvm": "779b31ebb24332fa1893f3c5e18da56bb92f886ff0b0355fbddf5b0a27dbaf39"
+    "https://www.cloudflarestatus.com/incidents/j1mkfnyzehvm": "779b31ebb24332fa1893f3c5e18da56bb92f886ff0b0355fbddf5b0a27dbaf39",
+    "https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html": "95b27b529b896fd7a20a94273513d8615557240e25a6f032809287949e991d39",
+    "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html": "9e28a234e4c600b469b30b172654bcf6841d2296c9b924f00de61cea5fc81349",
+    "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html": "265cd161016fa709b4bbaceefcadbfc8ee88f3fb8bbf46c80a1c356542fccd5d",
+    "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/": "aab7a990b2fe6c9f1171dd4a54e91a323b3ba6188a05a7c860e7c698b8c1778b"
   },
   "source_failures": []
 }
