@@ -1,18 +1,18 @@
 {
  "date": "2026-12-13",
  "aisec": [
-  "GitLab’s hidden, changeable instructions for coding agents raise questions about agent instruction integrity.",
-  "Mozilla says GPT-6 Cyber helped find 146 Firefox bugs in about three weeks.",
-  "Attackers used ARTEX AI to hunt for ASP.NET keys that could preserve access after patching."
+  "• GitLab’s hidden instructions for AI agents raise questions about agent instruction integrity.",
+  "• Headlines cover AI agents reasoning through attacks and hunting for ASP.NET keys.",
+  "• Researchers say video-game obstacles derailed some AI cyberattacks."
  ],
  "ai": [
-  "OpenAI introduced GPT-6.3 Astra, which it says natively understands video and audio.",
-  "Google’s SynthID Detector is checking for C2PA metadata.",
-  "A SpaceX-inspired heat pump startup raised $320 million to cool data centers."
+  "• GPT-6.3 Astra is reported to natively understand video and audio.",
+  "• Data-center cooling and infrastructure draw investment and attention.",
+  "• Headlines spotlight debate over AI industry oversight and new agent and model releases."
  ],
  "cyber": [
-  "Citrix patched six critical NetScaler flaws that could allow remote code execution or authentication bypass.",
-  "F5 warned that attackers exploited zero-day flaws in BIG-IP APM, AI Guardrails, and AI Red Team.",
-  "A critical Fortinet flaw allowing unauthenticated code execution is under active exploitation."
+  "• Headlines report exploited F5 zero-days and a critical Fortinet flaw under active exploitation.",
+  "• Citrix patched six critical NetScaler flaws; severe orjson vulnerabilities remain unpatched.",
+  "• Financial mobile apps are described as a front line of cybercrime."
  ]
 }
