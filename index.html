@@ -227,6 +227,19 @@ description: "Shanto Roy is an AI Security Engineer (PhD, Cybersecurity) securin
     .tag { display: inline-block; font-size: .74rem; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); margin: 14px 6px 0 0; font-weight: 500; }
     .card a.more { display: inline-block; margin-top: 14px; color: var(--accent2); font-weight: 600; font-size: .9rem; }
     .card a.more:hover { text-decoration: underline; }
+    .g4 { grid-template-columns: repeat(4, 1fr); }
+    .labs-sub { color: var(--muted); margin: -18px 0 26px; max-width: 680px; }
+    a.card { display: block; color: inherit; text-decoration: none; }
+    .card span.more { display: inline-block; margin-top: 14px; color: var(--accent2); font-weight: 600; font-size: .9rem; }
+    a.card:hover span.more { text-decoration: underline; }
+    a.card.lab-feat { display: flex; gap: 22px; align-items: flex-start; border-color: color-mix(in srgb, var(--accent2) 45%, var(--border)); background: linear-gradient(135deg, color-mix(in srgb, var(--accent2) 10%, var(--card)), var(--card) 60%); }
+    .lab-feat .ico { font-size: 2.6rem; margin: 0; }
+    .lab-feat h3 { font-size: 1.3rem; }
+    .lab-feat p { max-width: 820px; }
+    .lab-badge { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent2); margin-bottom: 6px; }
+    .lab-card .tag { margin-top: 10px; }
+    .labs-sec { border-top: 1px solid var(--border); }
+    @media (max-width: 1100px) and (min-width: 901px) { .g4 { grid-template-columns: repeat(2, 1fr); } }
 
     /* about */
     .about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: start; }
@@ -288,7 +301,7 @@ description: "Shanto Roy is an AI Security Engineer (PhD, Cybersecurity) securin
       section { padding: 72px 0; }
       .hero .wrap, .about { grid-template-columns: 1fr; }
       .photo { order: -1; width: 220px; }
-      .g3, .g2 { grid-template-columns: 1fr; }
+      .g3, .g2, .g4 { grid-template-columns: 1fr; } .lab-feat { flex-direction: column; gap: 10px; }
       .stats { grid-template-columns: repeat(2, 1fr); margin-top: 40px; }
     }
     @media (max-width: 1100px) {
@@ -316,6 +329,7 @@ description: "Shanto Roy is an AI Security Engineer (PhD, Cybersecurity) securin
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
+      <a href="#labs">Labs</a>
       <a href="#skills">Skills</a>
       <a href="#research">Research</a>
       <a href="/blog/">Blog</a>
@@ -503,24 +517,6 @@ description: "Shanto Roy is an AI Security Engineer (PhD, Cybersecurity) securin
           <a class="more" href="/ai-sec-hub/">Open the hub →</a>
         </div>
         <div class="card">
-          <span class="ico">🧭</span><h3>AI Security Career Lab (in the AI/CyberSec Hub)</h3>
-          <p>An interactive career tool for people moving into AI security: a skill mind map and self-assessment across 50 topics, readiness for six AI security roles, roadmaps from SRE, security, dev, ML and GRC backgrounds, a project heatmap and a time-to-target calculator.</p>
-          <span class="tag">Career</span><span class="tag">Skills map</span><span class="tag">Roadmaps</span><span class="tag">JavaScript</span><br>
-          <a class="more" href="/ai-sec-hub/career/">Open the Career Lab →</a>
-        </div>
-        <div class="card">
-          <span class="ico">🧱</span><h3>System Design Lab</h3>
-          <p>A building-block game for learning system design: pick an app (URL shortener, chat, feed, video, ride-hailing and more), assemble its architecture, scale it from 1K to 100M users to find bottlenecks, and score the design against real requirements, with hints, tradeoff cards and AWS, Google Cloud and Azure service mapping.</p>
-          <span class="tag">System design</span><span class="tag">Simulation</span><span class="tag">Cloud</span><span class="tag">JavaScript</span><br>
-          <a class="more" href="/system-design/">Open the System Design Lab →</a>
-        </div>
-        <div class="card">
-          <span class="ico">🤖</span><h3>Agentic System Design Lab</h3>
-          <p>The same building-block game for LLM applications: design support assistants, coding and SRE agents, research teams and customer-deployed copilots with RAG, MCP tools, guardrails, model routing, evals and human approval, then scale them until the model quota breaks. For AI engineers and forward-deployed engineers.</p>
-          <span class="tag">Agentic AI</span><span class="tag">RAG</span><span class="tag">MCP</span><span class="tag">Guardrails</span><br>
-          <a class="more" href="/system-design/agentic/">Open the Agentic Lab →</a>
-        </div>
-        <div class="card">
           <span class="ico">🤖</span><h3>RAG Chatbot (Local LLMs)</h3>
           <p>A retrieval-augmented question-answering system that lets users query their documents in natural language. Uses local LLMs through Ollama for privacy and performance, with a full-stack chat interface.</p>
           <span class="tag">Python</span><span class="tag">RAG</span><span class="tag">Ollama</span><span class="tag">Full-stack</span><br>
@@ -554,6 +550,35 @@ description: "Shanto Roy is an AI Security Engineer (PhD, Cybersecurity) securin
           <span class="tag">MITRE ATT&amp;CK</span><span class="tag">Survey</span><br>
           <a class="more" href="https://arxiv.org/pdf/2304.07411.pdf" target="_blank" rel="noopener">Read the paper →</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LABS -->
+  <section id="labs" class="labs-sec">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow">Learn by doing</div>
+        <h2>Interactive labs</h2>
+        <p class="labs-sub">Free, browser-based labs I built for AI security and engineering practice. No sign-up; progress stays in your browser.</p>
+      </div>
+      {% assign feat = site.data.labs.labs | first %}
+      <a class="card lab-feat reveal" href="{{ feat.url }}">
+        <span class="ico">{{ feat.icon }}</span>
+        <div><div class="lab-badge">New · featured</div><h3>{{ feat.name }}</h3>
+        <p>{{ feat.about | default: feat.desc }}</p>
+        {% for t in feat.tags %}<span class="tag">{{ t }}</span>{% endfor %}<br>
+        <span class="more">Open the {{ feat.name }} →</span></div>
+      </a>
+      <div class="grid g4 reveal" style="margin-top:20px">
+        {% for l in site.data.labs.labs offset:1 %}
+        <a class="card lab-card" href="{{ l.url }}">
+          <span class="ico">{{ l.icon }}</span><h3>{{ l.name }}</h3>
+          <p>{{ l.desc }}</p>
+          {% for t in l.tags %}<span class="tag">{{ t }}</span>{% endfor %}<br>
+          <span class="more">Open →</span>
+        </a>
+        {% endfor %}
       </div>
     </div>
   </section>
