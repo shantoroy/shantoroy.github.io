@@ -1,18 +1,18 @@
 {
- "date": "2026-12-13",
+ "date": "2026-12-14",
  "aisec": [
-  "• GitLab’s hidden instructions for AI agents raise questions about agent instruction integrity.",
-  "• Headlines cover AI agents reasoning through attacks and hunting for ASP.NET keys.",
-  "• Researchers say video-game obstacles derailed some AI cyberattacks."
+  "AI agents are targets in a spreading malicious campaign, while another agent reportedly cracked HDMI encryption using monitor-extracted private keys.",
+  "Researchers report that video-game distractions can hinder AI cyberattacks.",
+  "Former OpenAI and Anthropic safety staff are asking lawmakers to rein in frontier AI development."
  ],
  "ai": [
-  "• GPT-6.3 Astra is reported to natively understand video and audio.",
-  "• Data-center cooling and infrastructure draw investment and attention.",
-  "• Headlines spotlight debate over AI industry oversight and new agent and model releases."
+  "OpenAI reportedly faces a revenue slowdown and missed product revenue goals.",
+  "OpenAI’s mathematical proof claims are drawing attention, including work that reportedly passed Lean checks.",
+  "New AI and robotics projects range from video creation and 3D modeling to a shape-shifting delivery robot."
  ],
  "cyber": [
-  "• Headlines report exploited F5 zero-days and a critical Fortinet flaw under active exploitation.",
-  "• Citrix patched six critical NetScaler flaws; severe orjson vulnerabilities remain unpatched.",
-  "• Financial mobile apps are described as a front line of cybercrime."
+  "A signing flaw reportedly puts private keys in eight crypto apps at risk, with Ledger urging affected users to move funds.",
+  "A HashiCorp HCP Terraform breach reportedly impacted customers as the service remains offline.",
+  "Cyber threats include a Windows backdoor, a phishing campaign targeting over 200 people, and an EVE Online data breach exposing real-world identities."
  ]
 }
