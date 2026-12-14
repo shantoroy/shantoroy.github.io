@@ -422,6 +422,7 @@
 </div>
 </main>
 
+<div class="wrap" style="padding:0 20px 32px">{% include support.html %}</div>
 <footer>
   <div class="wrap narrow">
     <p>Built by <a href="/">Shanto Roy</a> · More labs: {% for l in site.data.labs.labs %}{% unless l.url == page.url %}<a href="{{ l.url }}">{{ l.name }}</a>{% unless forloop.last %} · {% endunless %}{% endunless %}{% endfor %} · <a href="/blog/">Blog</a></p>

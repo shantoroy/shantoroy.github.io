@@ -30,11 +30,14 @@ function initializeCertGrid() {
         cardDiv.classList.add('cert-card');
         cardDiv.setAttribute('data-cert-id', certId);
         
+        const vendor = certId.startsWith('aws') ? 'AWS' : certId.startsWith('gcp') ? 'Google Cloud' : certId.startsWith('github') ? 'GitHub'
+            : certId.startsWith('scrum') ? 'Scrum.org' : /security|hacker/.test(certId) ? 'Security' : certId.startsWith('python') ? 'Python' : 'Practice';
         cardDiv.innerHTML = `
+            <span class="cc-tag">${vendor}</span>
             <h4>${cert.name}</h4>
-            <p>Practice exam questions to help you prepare for the ${cert.name} certification.</p>
+            <p>Practice questions with explanations for the ${cert.name} exam.</p>
             <div class="cert-card-footer">
-                <button class="btn btn-primary start-exam-btn">Start Practice</button>
+                <button class="btn btn-primary start-exam-btn">Start practice →</button>
             </div>
         `;
         
@@ -68,7 +71,7 @@ function goToHome() {
     document.getElementById('progress-container').style.display = 'none';
     
     // Update titles
-    document.getElementById('main-title').textContent = 'Certification Exam Practice';
+    document.getElementById('main-title').textContent = 'Choose a certification';
     document.getElementById('cert-title').textContent = '';
 }
 
@@ -92,7 +95,7 @@ async function selectCertification(certId) {
     document.getElementById('question-list').innerHTML = '';
     
     // Update titles
-    document.getElementById('main-title').textContent = 'Exam Practice';
+    document.getElementById('main-title').textContent = 'Practicing:';
     document.getElementById('cert-title').textContent = certifications[certId].name;
     
     try {

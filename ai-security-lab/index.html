@@ -277,6 +277,7 @@ description: "Run a simulated AI security program: inventory AI tools, agents an
   {% for f in C.faq %}<details class="faq"><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}
 </section>
 
+<div class="wrap" style="padding:0 20px 32px">{% include support.html %}</div>
 <footer><div class="wrap">Built by <a href="/">Shanto Roy</a> · More labs: {% for l in site.data.labs.labs %}{% unless l.url == page.url %}<a href="{{ l.url }}">{{ l.name }}</a> · {% endunless %}{% endfor %}<a href="/blog/">Blog</a></div></footer>
 
 <script>window.AISEC = {{ C | jsonify }};</script>

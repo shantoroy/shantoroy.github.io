@@ -3,193 +3,89 @@ layout: null
 sitemap: true
 ---
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Certification Exam Practice</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous" referrerpolicy="no-referrer" rel="stylesheet">
-    <link href="styles.css?v=1.2" rel="stylesheet">
-    {% include analytics.html %}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CertPrep: Free Certification Practice Questions | AWS, GCP, GitHub, Security+, CEH, Scrum</title>
+  <meta name="description" content="Free practice questions with explanations for AWS, Google Cloud, GitHub, CompTIA Security+, CEH, Scrum and Python certification exams. No sign-up.">
+  <link rel="canonical" href="{{ '/certprep/' | absolute_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="/certprep/styles.css?v=2" rel="stylesheet">
+  {% include analytics.html %}
 </head>
 <body>
-    <div class="container-fluid">
-        <div class="row">
-            <!-- Left Panel -->
-            <div class="col-md-3 left-panel">
-                <div id="home-button" class="mb-3">
-                    <button class="btn btn-outline-light w-100" onclick="goToHome()">
-                        <i class="bi bi-house-door"></i> Cert Prep Home
-                    </button>
+<div class="glow"></div>
+<header class="nav"><div class="wrap">
+  <a href="/" class="logo">shanto<span>.</span>roy</a>
+  <nav class="links" aria-label="Site">
+    <a href="/" class="keep">Portfolio</a>
+    <a href="/ai-sec-hub/">AI/CyberSec Hub</a>
+    {% include lab-menu.html %}
+    <a href="/blog/" class="keep">Blog</a>
+    <button class="icon-btn" id="theme" aria-label="Toggle light/dark theme">☀ Light</button>
+  </nav>
+</div></header>
 
-                    <a href="https://shantoroy.com" class="btn btn-outline-light w-100 link-button">
-                        <i class="bi bi-house-door"></i> Blog Home
-                    </a>
+<main class="wrap">
+  <div class="hero">
+    <div class="eyebrow">Lab · Certification practice</div>
+    <h1>Cert<span class="grad">Prep</span></h1>
+    <p class="lede">Free practice questions with explanations for cloud, security, DevOps and agile certifications. Pick an exam, answer, check, and learn from the explanation. No sign-up.</p>
+  </div>
 
-                    <a href="https://shantoroy.com/certification/certification-preparation-practice-questions/" 
-                        class="btn btn-outline-light w-100 link-button">
-                        <i class="bi bi-info-circle"></i> About - FAQ
-                    </a>
+  <div class="cp-layout">
+    <aside class="side panel" aria-label="CertPrep navigation">
+      <button class="side-link here" type="button" onclick="goToHome()">🏠 All certifications</button>
+      <a class="side-link" href="/certification/certification-preparation-practice-questions/">ℹ️ About &amp; FAQ</a>
+      <a class="side-link" href="/certprep/acknowledgements.html">🤝 Acknowledgements</a>
+      <div id="question-nav" class="question-nav" style="display: none;">
+        <h3>Questions</h3>
+        <div class="list-group" id="question-list"></div>
+      </div>
+    </aside>
 
-                    <a class="nav-link active" href="acknowledgements.html">
-                        <button class="btn btn-outline-light w-100">
-                            <i class="fas fa-hands-helping me-2"></i> Acknowledgements
-                        </button>
-                    </a>
+    <section class="main">
+      <div class="main-head">
+        <h2 id="main-title">Choose a certification</h2>
+        <span id="cert-title"></span>
+      </div>
+      <div class="progress" id="progress-container" style="display: none;">
+        <div id="progress-bar" class="progress-bar" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+      </div>
 
-                </div>
-                
-                <!-- Only show question navigation in exam mode, hidden by default -->
-                <div id="question-nav" class="question-nav" style="display: none;">
-                    <h3>Questions</h3>
-                    <div class="list-group" id="question-list">
-                        <!-- Question list items will be added dynamically -->
-                    </div>
-                </div>
-            </div>
+      <div id="home-container" class="home-container">
+        <p class="lead">Select an exam to start practicing. Questions come from open community question banks; see the acknowledgements.</p>
+        <div class="cert-grid" id="cert-grid"></div>
+      </div>
 
-            <!-- Main Content -->
-            <div class="col-md-9">
-                <header class="mb-4">
-                    <h1 class="text-center" id="main-title">Certification Exam Practice</h1>
-                    <h2 class="text-center mb-4" id="cert-title"></h2>
-                    <div class="progress mb-3" id="progress-container" style="display: none;">
-                        <div id="progress-bar" class="progress-bar" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                </header>
+      <div id="question-container" class="question-container panel" style="display: none;"></div>
 
-                <!-- Home page content -->
-                <div id="home-container" class="home-container">
-                    <div class="text-center mb-5">
-                        <h3>Welcome to Certification Exam Practice</h3>
-                        <p class="lead">Select a certification from the list to start practicing</p>
-                    </div>
-                    
-                    <!-- Certification list in main content area -->
-                    <div class="cert-grid" id="cert-grid">
-                        <!-- Cert items will be added here dynamically -->
-                    </div>
-                </div>
+      <div id="nav-buttons" class="nav-buttons" style="display: none;">
+        <button id="prev-btn" class="btn" disabled>← Previous</button>
+        <button id="check-btn" class="btn btn-primary" disabled>Check answer</button>
+        <button id="next-btn" class="btn" disabled>Next →</button>
+      </div>
+    </section>
+  </div>
+</main>
 
-                <!-- Question container - hidden initially -->
-                <div id="question-container" class="question-container" style="display: none;">
-                    <!-- Question content will be inserted here -->
-                </div>
+<div class="wrap" style="padding:0 20px 32px">{% include support.html %}</div>
+<footer><div class="wrap">
+  <p>Built by <a href="/">Shanto Roy</a> · More labs: {% for l in site.data.labs.labs %}{% unless l.url == page.url %}<a href="{{ l.url }}">{{ l.name }}</a> · {% endunless %}{% endfor %}<a href="/blog/">Blog</a></p>
+  <p>Practice questions are for learning only and are not official exam content. Certification names are trademarks of their owners.</p>
+</div></footer>
 
-                <div id="nav-buttons" class="nav-buttons" style="display: none;">
-                    <button id="prev-btn" class="btn btn-secondary" disabled>Previous Question</button>
-                    <button id="check-btn" class="btn btn-primary" disabled>Check Answer</button>
-                    <button id="next-btn" class="btn btn-secondary" disabled>Next Question</button>
-                </div>
-
-                <div class="col-12 text-center donate-section">
-                    <hr>
-                    <h5>Support This Project</h5>
-                    <p>If you find these practice questions helpful, please consider supporting the project.</p>
-                    <!-- <a href="#" class="btn btn-outline-primary donate-btn">Donate</a> -->
-                    
-                    <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; padding: 20px;">
-    
-                        <!-- Buy Me a Coffee -->
-                        <div>
-                            <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" 
-                                    data-name="bmc-button" 
-                                    data-slug="shantoroy" 
-                                    data-color="#FFDD00" 
-                                    data-emoji=""  
-                                    data-font="Cookie" 
-                                    data-text="Buy me a coffee" 
-                                    data-outline-color="#000000" 
-                                    data-font-color="#000000" 
-                                    data-coffee-color="#ffffff">
-                            </script>
-                        </div>
-                    
-                        <!-- Pay with PayPal -->
-                        <div>
-                            <style>
-                                .paypal-sponsor-button {
-                                  background-color: #FFC439;
-                                  color: #111;
-                                  border: none;
-                                  border-radius: 5px;
-                                  padding: 10px 20px;
-                                  font-size: 16px;
-                                  font-weight: bold;
-                                  cursor: pointer;
-                                  display: inline-flex;
-                                  align-items: center;
-                                  gap: 8px;
-                                  transition: background-color 0.3s;
-                                }
-                                .paypal-sponsor-button:hover {
-                                  background-color: #F2BB36;
-                                }
-                                .paypal-sponsor-button img {
-                                  height: 20px;
-                                }
-                              </style>
-                              
-                              <form action="https://www.paypal.com/donate?business=Q9F45GULUSYMY&currency_code=USD" method="post" target="_blank">
-                                <!-- <input type="hidden" name="business" value="sroy.iitju@gmail.com"> -->
-                                <!-- <input type="hidden" name="currency_code" value="USD"> -->
-                                <button type="submit" class="paypal-sponsor-button">
-                                  <img src="https://www.paypalobjects.com/webstatic/mktg/Logo/pp-logo-100px.png" alt="PayPal Logo">
-                                  Sponsor Me
-                                </button>
-                              </form>
-                        </div>
-                    
-                        <div>
-                            <!-- Add Font Awesome for icons -->
-                            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-                            <style>
-                            .payment-button {
-                                display: inline-flex;
-                                align-items: center;
-                                gap: 8px;
-                                padding: 10px 20px;
-                                margin: 5px;
-                                border-radius: 5px;
-                                font-weight: bold;
-                                cursor: pointer;
-                                transition: background-color 0.3s;
-                            }
-                            .venmo-button { background-color: #3D95CE; color: white; }
-                            </style>
-
-
-                            <!-- Venmo -->
-                            <a href="https://venmo.com/shantoroy?txn=pay&amount=5&note=Sponsorship" 
-                            target="_blank" 
-                            class="payment-button venmo-button">
-                            <i class="fab fa-vimeo-v"></i> Venmo
-                            </a>
-
-
-                        </div>
-                    
-                    </div>
-                    
-                </div>
-            </div>
-        </div>
-
-        <!-- Donation Footer -->
-        <!-- <footer class="row mt-5">
-            <div class="col-12 text-center donate-section">
-                <hr>
-                <h5>Support This Project</h5>
-                <p>If you find these practice questions helpful, please consider supporting the project.</p>
-                <a href="#" class="btn btn-outline-primary donate-btn">Donate</a>
-            </div>
-        </footer> -->
-    </div>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css" rel="stylesheet">
-    <script src="questions.js?v=1.2"></script>
-    <script src="app.js?v=1.2"></script>
+<script>
+(function () {
+  var root = document.documentElement, b = document.getElementById('theme'), s = localStorage.getItem('theme'); if (s) root.dataset.theme = s;
+  function p() { b.textContent = root.dataset.theme === 'dark' ? '☀ Light' : '☾ Dark'; } p();
+  b.onclick = function () { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('theme', root.dataset.theme); p(); };
+})();
+</script>
+<script src="/certprep/questions.js?v=2"></script>
+<script src="/certprep/app.js?v=2"></script>
 </body>
 </html>

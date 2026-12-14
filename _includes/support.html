@@ -1,0 +1,40 @@
+{%- comment -%}
+  "Support this lab" strip, shown above the footer of each lab. Plain links only (no third-party
+  scripts or forms), so it loads nothing from the payment sites until a visitor clicks.
+  Pass compact=true for a one-line version.
+{%- endcomment -%}
+<aside class="support{% if include.compact %} support-compact{% endif %}" aria-label="Support this project">
+  <div class="support-txt">
+    <b>☕ Found this useful?</b>
+    <span>These labs are free, ad-free and built in my spare time. A small tip helps keep them growing.</span>
+  </div>
+  <div class="support-btns">
+    <a class="sp sp-bmc" href="https://www.buymeacoffee.com/shantoroy" target="_blank" rel="noopener" data-support="bmc">☕ Buy me a coffee</a>
+    <a class="sp sp-pp" href="https://www.paypal.com/donate?business=Q9F45GULUSYMY&amp;currency_code=USD" target="_blank" rel="noopener" data-support="paypal">PayPal</a>
+    <a class="sp sp-venmo" href="https://venmo.com/shantoroy" target="_blank" rel="noopener" data-support="venmo">Venmo</a>
+  </div>
+</aside>
+<style>
+  .support { max-width: 1100px; margin: 40px auto 0; padding: 16px 20px; display: flex; gap: 16px 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; border: 1px dashed color-mix(in srgb, var(--accent2) 45%, var(--border)); border-radius: 16px; background: color-mix(in srgb, var(--accent2) 6%, var(--card)); }
+  .support-txt { flex: 1 1 320px; min-width: 0; font-size: .9rem; line-height: 1.45; }
+  .support-txt b { display: block; color: var(--text); font-size: .95rem; margin-bottom: 2px; }
+  .support-txt span { color: var(--muted); }
+  .support-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .support .sp { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; font-size: .85rem; font-weight: 600; text-decoration: none !important; border: 1px solid transparent; transition: transform .15s, filter .15s; white-space: nowrap; }
+  .support .sp:hover { transform: translateY(-1px); filter: brightness(1.06); }
+  .support .sp-bmc { background: #ffdd00; color: #111 !important; }
+  .support .sp-pp { background: #ffc439; color: #111 !important; }
+  .support .sp-venmo { background: #3d95ce; color: #fff !important; }
+  .support-compact { margin-top: 24px; padding: 12px 16px; }
+  .support-compact .support-txt span { display: none; }
+  @media (max-width: 560px) { .support { padding: 14px; } .support-btns { width: 100%; } .support .sp { flex: 1; justify-content: center; } }
+</style>
+<script>
+(function () {
+  var s = document.currentScript.previousElementSibling.previousElementSibling;
+  s.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-support]');
+    if (a && typeof window.gtag === 'function') window.gtag('event', 'support_click', { method: a.dataset.support, page_path: location.pathname });
+  });
+})();
+</script>
