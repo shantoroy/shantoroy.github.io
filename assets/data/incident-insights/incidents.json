@@ -1,7 +1,61 @@
 {
   "coverage_start": "2026-11-29",
-  "updated": "2026-12-13T07:40:23.299022+00:00",
+  "updated": "2026-12-14T08:06:52.067288+00:00",
   "incidents": [
+    {
+      "id": "https://www.cloudflarestatus.com/incidents/21nr44vfl9we",
+      "date": "2026-12-13",
+      "date_label": "Reported",
+      "title": "Network Performance Issues in Paris, France",
+      "source": "Cloudflare status",
+      "url": "https://www.cloudflarestatus.com/incidents/21nr44vfl9we",
+      "text": "Cloudflare is aware that between 10:56 and 11:00 UTC, there were Network Performance issues in Paris, France (CDG) datacenter. Users may have seen an increase in HTTP errors.  This has since been recovered.",
+      "vendor_hint": "Cloudflare",
+      "vendor": "Cloudflare",
+      "attacker": "Unknown",
+      "impact": "Network performance issues at the Paris datacenter; users may have seen increased HTTP errors.",
+      "solution": "Recovered.",
+      "summary": "Cloudflare reported network performance issues at its Paris datacenter from 10:56 to 11:00 UTC. Users may have experienced increased HTTP errors, and the issue recovered.",
+      "type": "Outage",
+      "score": 2,
+      "fingerprint": "18a82c8a41865b2ddca93516594d988001a2de5dc6a7a1b863572030e7d3e6e4"
+    },
+    {
+      "id": "https://www.githubstatus.com/incidents/3frb6d8ttxj6",
+      "date": "2026-12-13",
+      "date_label": "Reported",
+      "title": "Incident with Webhooks",
+      "source": "GitHub status",
+      "url": "https://www.githubstatus.com/incidents/3frb6d8ttxj6",
+      "text": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available. We have performed a system failover which has mitigated the degradation affecting Webhooks, and are monitoring for any residual impact or regressions. The degradation affecting Webhooks has been mitigated. We are monitoring to ensure stability. We are investigating reports of degraded performance for Webhooks",
+      "vendor_hint": "GitHub",
+      "vendor": "GitHub",
+      "attacker": "Unknown",
+      "impact": "Degraded performance affecting Webhooks.",
+      "solution": "Performed a system failover; degradation was mitigated.",
+      "summary": "GitHub reported degraded performance affecting Webhooks. A system failover mitigated the issue, and GitHub monitored for residual impact.",
+      "type": "Outage",
+      "score": 2,
+      "fingerprint": "840c94d9e59c64b4d9fde97ff19643e5f0d9b3960925cc546d216d8ee042f8d6"
+    },
+    {
+      "id": "https://status.openai.com/incidents/01M9RNR3B60NGC52DM88NQ673R",
+      "date": "2026-12-13",
+      "date_label": "Reported",
+      "title": "Elevated error rates in ChatGPT, Codex",
+      "source": "OpenAI status",
+      "url": "https://status.openai.com/incidents/01M9RNR3B60NGC52DM88NQ673R",
+      "text": "We’ve applied a mitigation and are monitoring the affected services to confirm recovery. We have identified that users are experiencing elevated errors for the impacted services.\n\nWe are working on implementing a mitigation.",
+      "vendor_hint": "OpenAI",
+      "vendor": "OpenAI",
+      "attacker": "Unknown",
+      "impact": "Elevated errors in ChatGPT and Codex.",
+      "solution": "Applied a mitigation and monitored recovery.",
+      "summary": "OpenAI reported elevated errors affecting ChatGPT and Codex. It applied a mitigation and monitored the services for recovery.",
+      "type": "Outage",
+      "score": 3,
+      "fingerprint": "ab7c7076ed3e81888307b1656a4621a4a7d70f920b2b11a44585442aef7bdefc"
+    },
     {
       "id": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
       "date": "2026-12-12",
@@ -3518,7 +3572,10 @@
     "https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html": "95b27b529b896fd7a20a94273513d8615557240e25a6f032809287949e991d39",
     "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html": "9e28a234e4c600b469b30b172654bcf6841d2296c9b924f00de61cea5fc81349",
     "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html": "265cd161016fa709b4bbaceefcadbfc8ee88f3fb8bbf46c80a1c356542fccd5d",
-    "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/": "aab7a990b2fe6c9f1171dd4a54e91a323b3ba6188a05a7c860e7c698b8c1778b"
+    "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/": "aab7a990b2fe6c9f1171dd4a54e91a323b3ba6188a05a7c860e7c698b8c1778b",
+    "https://www.githubstatus.com/incidents/3frb6d8ttxj6": "840c94d9e59c64b4d9fde97ff19643e5f0d9b3960925cc546d216d8ee042f8d6",
+    "https://status.openai.com/incidents/01M9RNR3B60NGC52DM88NQ673R": "ab7c7076ed3e81888307b1656a4621a4a7d70f920b2b11a44585442aef7bdefc",
+    "https://www.cloudflarestatus.com/incidents/21nr44vfl9we": "18a82c8a41865b2ddca93516594d988001a2de5dc6a7a1b863572030e7d3e6e4"
   },
   "source_failures": []
 }
