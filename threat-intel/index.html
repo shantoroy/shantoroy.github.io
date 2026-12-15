@@ -227,6 +227,10 @@ description: "Free threat intelligence dashboard for actively exploited vulnerab
     h2 { font-size: 1.5rem; letter-spacing: -.02em; margin-bottom: 18px; }
     .hero { padding-top: 64px; padding-bottom: 28px; }
     .lede { color: var(--muted); max-width: 720px; }
+    .labcta { display: flex; gap: 12px; align-items: center; max-width: 720px; margin-top: 16px; padding: 12px 16px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--accent2) 45%, var(--border)); background: linear-gradient(135deg, color-mix(in srgb, var(--accent2) 12%, var(--card)), var(--card) 70%); color: var(--text); text-decoration: none; }
+    .labcta > span:first-child { font-size: 1.6rem; } .labcta b { display: block; } .labcta small { color: var(--muted); font-size: .86rem; }
+    .labcta .go { margin-left: auto; color: var(--accent2); font-weight: 600; white-space: nowrap; }
+    .labcta:hover { border-color: var(--accent2); }
     .pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 13px; border: 1px solid var(--border); background: var(--card); border-radius: 999px; font-size: .8rem; color: var(--muted); margin-top: 18px; }
     .dot { width: 8px; height: 8px; background: var(--ok); border-radius: 50%; box-shadow: 0 0 0 4px rgba(52,211,153,.2); }
     section { padding: 28px 0; }
@@ -313,6 +317,7 @@ description: "Free threat intelligence dashboard for actively exploited vulnerab
     <h1>Threat <span class="grad">Intelligence</span> Dashboard</h1>
     <p class="lede">Vulnerabilities from CISA KEV, NVD and public security advisories, collected every day, summarized with AI and made searchable. Daily and weekly reports are generated automatically.</p>
     <span class="pill"><i class="dot"></i> <span id="updated">Loading latest data…</span></span>
+    <a class="labcta" href="/kev-triage-lab/"><span>🚨</span><span><b>New: KEV Triage Lab</b><small>Triage this week's real KEV additions for a hospital, SaaS company or bank, and get scored on your calls.</small></span><span class="go">Try it →</span></a>
   </div>
 
   <section><div class="wrap grid stats" id="stats"></div></section>
