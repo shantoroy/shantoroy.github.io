@@ -1,10 +1,9 @@
-# Interactive labs, shown in the "Lab" menu, on /lab/ and in each lab's footer.
+# Interactive labs, shown in the "Labs" menu, on /lab/ and in each lab's footer.
 labs:
   - {name: "AI Security Lab", url: "/ai-security-lab/", icon: "🛡️", desc: "Secure a company's AI: inventory shadow AI, agents and MCP servers, triage alerts, write policies and learn the OWASP LLM, Agentic and MCP Top 10 and MITRE ATLAS.", tags: [OWASP LLM & Agentic Top 10, OWASP MCP Top 10, MITRE ATLAS, Policy], about: "A hands-on simulation of securing a company's AI. Discover and risk-score every AI asset (agent harnesses, coding tools, SaaS and local models, agents, skills, MCP servers and tools, browser and IDE extensions) across endpoint, SaaS and AI gateway; replay runtime sessions with session graphs; triage true and false positives; write allow/block policies and watch posture rise while missions teach the frameworks."}
   - {name: "AI Security Career Lab", url: "/ai-sec-hub/career/", icon: "🧭", desc: "Map your AI security skills, check role readiness, and get a roadmap, projects and a learning routine.", tags: [Career, Skills map, Roadmaps]}
   - {name: "System Design Lab", url: "/system-design/", icon: "🧱", desc: "Build and scale classic systems: load balancers, caches, queues, sharding. Score your design to 100%.", tags: [System design, Simulation, Cloud]}
   - {name: "Agentic System Design Lab", url: "/system-design/agentic/", icon: "🤖", desc: "Design LLM agents: RAG, tools and MCP, guardrails, model routing, evals, human approval and cost at scale.", tags: [Agentic AI, RAG, Guardrails]}
-  - {name: "CertPrep: Certification Practice", url: "/certprep/", icon: "🎓", desc: "Practice questions for AWS, Google Cloud, GitHub, Security+, CEH, Scrum and Python certification exams.", tags: [AWS, GCP, Security+, Practice exams]}
 # Switcher shown at the top of the system design labs.
 tracks:
   - {name: "Classic systems", url: "/system-design/", icon: "🧱"}

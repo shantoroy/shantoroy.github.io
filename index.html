@@ -571,7 +571,7 @@ description: "Shanto Roy is an AI Security Engineer (PhD, Cybersecurity) securin
       <div class="reveal">
         <div class="eyebrow">Learn by doing</div>
         <h2>Interactive labs</h2>
-        <p class="labs-sub">Free, browser-based labs I built for AI security and engineering practice. No sign-up; progress stays in your browser.</p>
+        <p class="labs-sub">Browser-based labs I built for AI security and engineering practice. No sign-up; progress stays in your browser.</p>
       </div>
       {% assign feat = site.data.labs.labs | first %}
       <a class="card lab-feat reveal" href="{{ feat.url }}">
@@ -581,7 +581,8 @@ description: "Shanto Roy is an AI Security Engineer (PhD, Cybersecurity) securin
         {% for t in feat.tags %}<span class="tag">{{ t }}</span>{% endfor %}<br>
         <span class="more">Open the {{ feat.name }} →</span></div>
       </a>
-      <div class="grid g4 reveal" style="margin-top:20px">
+      {% assign rest = site.data.labs.labs.size | minus: 1 %}
+      <div class="grid g{% if rest < 4 %}{{ rest }}{% else %}4{% endif %} reveal" style="margin-top:20px">
         {% for l in site.data.labs.labs offset:1 %}
         <a class="card lab-card" href="{{ l.url }}">
           <span class="ico">{{ l.icon }}</span><h3>{{ l.name }}</h3>
