@@ -1,0 +1,509 @@
+name: "Authentication & Authorization"
+title: "Authentication & Authorization Cheatsheet: SSO, OAuth 2.0, OIDC, SAML, JWT, Passkeys, Entra ID, Kerberos & RBAC Explained Visually"
+desc: "A visual identity and access cheatsheet: authentication vs authorization, sessions and cookies, MFA and passkeys, JWTs with an interactive decoder, access, refresh and ID tokens, SSO, SAML 2.0, OAuth 2.0, authorization code with PKCE, OpenID Connect, SAML vs OIDC, SCIM, Microsoft Entra ID, Kerberos and Active Directory, RBAC, ABAC and ReBAC, policy engines and identity attacks."
+lede: "How systems prove who you are and decide what you may do: passwords to passkeys, sessions to tokens, SAML and OIDC single sign-on, OAuth delegation, enterprise directories like Entra ID and Active Directory, and authorization models. Each concept has a definition, how it works and an animated or interactive diagram."
+hint: "“OIDC”, “SAML” or “PKCE”"
+about: ["Authentication", "Authorization", "Single sign-on", "OAuth 2.0", "OpenID Connect", "SAML", "JSON Web Token", "Microsoft Entra ID", "Identity and access management"]
+next: "<b>Put it into practice.</b> See identity as the new perimeter in the <a href='/resources/zero-trust/'>Zero Trust cheatsheet</a>, and cloud IAM policies in <a href='/resources/cloud-security/'>Cloud Security</a>. Securing agents that act for users? Try the <a href='/ai-security-lab/'>AI Security Lab</a>."
+glance:
+  - "<b>Authentication (AuthN)</b> proves who you are. <b>Authorization (AuthZ)</b> decides what you may do. Check both on every request, server-side."
+  - "<b>OAuth 2.0 is for authorization</b> (delegated access to APIs). <b>OpenID Connect</b> adds authentication on top. <b>SAML</b> is the older XML-based SSO standard."
+  - "<b>Use Authorization Code with PKCE</b> for web, mobile and single-page apps. The implicit and password grants are deprecated."
+  - "<b>Passkeys and FIDO2 keys are phishing-resistant.</b> SMS codes and push prompts are not."
+  - "<b>A JWT is signed, not encrypted.</b> Anyone can read it. Validate signature, algorithm, issuer, audience and expiry every time."
+  - "<b>Keep access tokens short-lived</b> and protect refresh tokens; stolen session tokens bypass MFA."
+  - "<b>Deny by default.</b> Model permissions with roles, attributes or relationships, and enforce them in one place."
+  - "<b>Automate the identity lifecycle:</b> joiners, movers and leavers via SCIM, so access is removed when people leave."
+chapters:
+  - id: ch-foundations
+    t: "Foundations"
+    d: "The core ideas every identity system builds on."
+    concepts:
+      - id: authn-vs-authz
+        t: "Authentication vs authorization"
+        tl: "Who are you? What are you allowed to do?"
+        k: "authentication authorization authn authz aaa identification accounting difference 401 403"
+        f:
+          - ["Identification", "Claiming an identity: a username, email or certificate subject."]
+          - ["Authentication (AuthN)", "Proving the claim: password, passkey, certificate, MFA. Failure → HTTP <code>401 Unauthorized</code> (confusingly named)."]
+          - ["Authorization (AuthZ)", "Deciding whether this identity may perform this action on this resource. Failure → HTTP <code>403 Forbidden</code>."]
+          - ["Accounting", "Recording what happened, for audit. Together these are “AAA”."]
+        viz:
+          type: flow
+          h: 150
+          cap: "Two separate checks on every request."
+          nodes:
+            - {id: u, t: "Request", s: "GET /invoices/77", x: 4, y: 54, w: 92}
+            - {id: n, t: "AuthN", s: "who is this?", x: 116, y: 54, w: 72}
+            - {id: z, t: "AuthZ", s: "may Ada read #77?", x: 206, y: 54, w: 82}
+            - {id: r, t: "Data", x: 306, y: 56, w: 50}
+          edges:
+            - {f: u, t: n}
+            - {f: n, t: z, l: "Ada"}
+            - {f: z, t: r}
+          steps:
+            - {hl: [u, n], e: [0], d: 0, n: "Authentication checks the session token: this is Ada. No valid token → 401."}
+            - {hl: [n, z], e: [1], d: 1, n: "Authorization asks: does Ada own invoice 77, or have a role that can read it?"}
+            - {hl: [z], c: {z: bad}, n: "Invoice 77 belongs to another customer → 403. Skipping this check is broken access control, OWASP's #1 web risk."}
+            - {hl: [r], e: [2], c: {z: ok, r: ok}, n: "For her own invoice, both checks pass and the data is returned."}
+      - id: identity-lifecycle
+        t: "Identity lifecycle (JML)"
+        tl: "Joiners, movers, leavers: access should follow people."
+        k: "identity lifecycle joiner mover leaver provisioning deprovisioning access review iga hr driven"
+        f:
+          - ["Joiner", "HR creates the person; accounts and birthright access are provisioned automatically."]
+          - ["Mover", "A role change grants new access <b>and removes old access</b>. Forgetting removal causes privilege creep."]
+          - ["Leaver", "Disable accounts, revoke sessions and tokens, and transfer ownership the same day."]
+          - ["Governance", "Periodic access reviews and certifications catch drift. Tools: IGA platforms such as SailPoint and Saviynt, and Entra ID Governance."]
+        viz:
+          type: cycle
+          cap: "HR is the source of truth; the IdP and SCIM do the rest."
+          center: "Identity"
+          bw: 104
+          items:
+            - {t: "Joiner", s: "provision", n: "Joiner: HR record → IdP account → SCIM creates app accounts with birthright groups."}
+            - {t: "Mover", s: "re-scope", n: "Mover: new department groups added, old ones removed automatically."}
+            - {t: "Review", s: "certify", n: "Access review: managers confirm or remove access each quarter."}
+            - {t: "Leaver", s: "deprovision", c: bad, n: "Leaver: disable, revoke sessions and tokens, remove from every app."}
+      - id: sessions-vs-tokens
+        t: "Sessions, cookies & tokens"
+        tl: "How a login is remembered between requests."
+        k: "session cookie token bearer stateful stateless httponly secure samesite"
+        tb:
+          h: ["", "Server-side session", "Self-contained token (JWT)"]
+          r:
+            - ["What the client holds", "Random session ID in a cookie", "Signed token with claims"]
+            - ["Server state", "Session store (memory, Redis)", "None needed to validate"]
+            - ["Revocation", "Delete the session: instant", "Hard until expiry; keep it short"]
+            - ["Best for", "Classic web apps", "APIs and distributed services"]
+        f:
+          - ["Cookie flags", "<code>HttpOnly</code> (no JavaScript access), <code>Secure</code> (HTTPS only), <code>SameSite=Lax/Strict</code> (CSRF protection), a narrow <code>Path</code> and sensible expiry."]
+          - ["Bearer tokens", "Whoever holds the token can use it, like cash. Protect it in transit and at rest."]
+  - id: ch-credentials
+    t: "Credentials & MFA"
+    d: "Proving who you are, from passwords to passkeys."
+    concepts:
+      - id: auth-factors
+        t: "Authentication factors & MFA"
+        tl: "Something you know, have or are."
+        k: "mfa multi factor authentication factors knowledge possession inherence 2fa totp"
+        tb:
+          h: ["Method", "Factor", "Phishing-resistant?"]
+          r:
+            - ["Password, PIN", "Know", "No"]
+            - ["SMS / voice code", "Have (phone number)", "No; SIM swap risk"]
+            - ["Authenticator app (TOTP)", "Have", "No"]
+            - ["Push with number matching", "Have", "Partly"]
+            - ["Passkey / FIDO2 security key", "Have + know/are", "Yes"]
+            - ["Smart card / certificate", "Have", "Yes"]
+        f:
+          - ["MFA", "Two or more <b>different</b> factor types. Two passwords is not MFA."]
+          - ["Guidance", "NIST SP 800-63B: long passphrases, check against breached lists, no forced periodic resets, and phishing-resistant options for high assurance."]
+      - id: passkeys
+        t: "Passkeys & WebAuthn"
+        tl: "Public-key login bound to the real website."
+        k: "passkeys webauthn fido2 ctap public key credential phishing resistant passwordless"
+        f:
+          - ["How", "The device creates a key pair per website. The site stores only the <b>public key</b>. To log in, the device signs a random challenge after a fingerprint, face or PIN check."]
+          - ["Why phishing fails", "The browser includes the real origin in what is signed, and the device only uses the credential for that site. A look-alike domain gets nothing."]
+          - ["Types", "#Synced passkeys (iCloud, Google, password managers)|Device-bound (security keys, Windows Hello)"]
+        viz:
+          type: seq
+          cap: "Signing in with a passkey."
+          actors: ["Authenticator", "Browser", "Website"]
+          msgs:
+            - {f: 1, t: 2, l: "sign in as ada@", n: "The user starts sign-in."}
+            - {f: 2, t: 1, l: "challenge + rpId example.com", r: true, n: "The server sends a random one-time challenge."}
+            - {f: 1, t: 0, l: "sign for origin example.com", n: "The browser passes the challenge and the real origin to the authenticator."}
+            - {f: 0, t: 0, l: "fingerprint / PIN unlocks key", n: "User verification happens locally; the biometric never leaves the device."}
+            - {f: 0, t: 1, l: "signature", r: true, n: "The private key signs. It never leaves the device."}
+            - {f: 1, t: 2, l: "assertion", n: "The browser forwards the signed assertion."}
+            - {f: 2, t: 2, l: "verify with stored public key", c: ok, n: "Valid signature for this origin and challenge → signed in. Nothing reusable was sent."}
+      - id: password-attacks
+        t: "Credential attacks & defences"
+        tl: "How accounts actually get taken over."
+        k: "credential stuffing password spraying brute force phishing aitm mfa fatigue account takeover"
+        tb:
+          h: ["Attack", "How", "Defence"]
+          r:
+            - ["Credential stuffing", "Replaying breached username/password pairs", "MFA, breached-password checks, bot detection"]
+            - ["Password spraying", "A few common passwords against many accounts", "Ban common passwords, smart lockout, MFA"]
+            - ["Phishing (AiTM)", "A proxy site relays the login and steals the session cookie", "Passkeys, token binding, conditional access"]
+            - ["MFA fatigue", "Spamming push prompts until one is approved", "Number matching, rate limits, passkeys"]
+            - ["SIM swap", "Taking over the victim's phone number", "No SMS for high-value accounts"]
+            - ["Helpdesk social engineering", "Convincing support to reset MFA", "Strong identity proofing for resets"]
+  - id: ch-tokens
+    t: "Tokens"
+    d: "The credentials that APIs and federated logins actually carry."
+    concepts:
+      - id: jwt
+        t: "JSON Web Tokens (JWT)"
+        tl: "Header, payload and signature, base64url-encoded and joined by dots."
+        k: "jwt json web token jws header payload claims signature hs256 rs256 base64url"
+        f:
+          - ["Structure", "<code>header.payload.signature</code>. The header names the algorithm; the payload holds <b>claims</b> such as <code>sub</code>, <code>iss</code>, <code>aud</code>, <code>exp</code>; the signature covers both."]
+          - ["Signed ≠ encrypted", "Base64url is encoding, not secrecy. Never put secrets in a JWT. (JWE exists for encrypted tokens.)"]
+          - ["Algorithms", "<b>HS256</b>: shared secret. <b>RS256 / ES256</b>: the issuer signs with a private key, anyone verifies with the public key from its JWKS endpoint. Prefer asymmetric across services."]
+        viz:
+          type: jwt
+          cap: "Decode a live token, then tamper with it. The demo key never leaves your browser."
+          claims: {sub: "user-42", name: "Ada", role: "user", iss: "https://id.example.com", aud: "invoices-api"}
+      - id: token-types
+        t: "Access, refresh & ID tokens"
+        tl: "Three tokens, three different jobs."
+        k: "access token refresh token id token rotation lifetime audience oauth oidc"
+        tb:
+          h: ["Token", "For", "Sent to", "Lifetime"]
+          r:
+            - ["Access token", "Calling an API (authorization)", "The resource server (API)", "Minutes to 1 hour"]
+            - ["Refresh token", "Getting new access tokens", "Only the authorization server", "Hours to days; rotate on use"]
+            - ["ID token (OIDC)", "Telling the client who logged in", "Only the client app", "Minutes; never sent to APIs"]
+        f:
+          - ["Common mistakes", "<ul><li>Sending ID tokens to APIs as if they were access tokens.</li><li>Long-lived access tokens with no way to revoke them.</li><li>Storing refresh tokens in browser local storage.</li></ul>"]
+          - ["Refresh token rotation", "Each use returns a new refresh token and invalidates the old one. Reuse of an old one signals theft, so revoke the whole family."]
+      - id: token-validation
+        t: "Validating a token"
+        tl: "A checklist for every API that accepts JWTs."
+        k: "jwt validation checklist alg none issuer audience expiry jwks kid signature"
+        viz:
+          type: stack
+          cap: "Reject at the first failed check."
+          side: true
+          ms: 900
+          rows:
+            - {t: "Well-formed?", s: "three parts, valid JSON", l: "1", n: "Parse it. Malformed → reject."}
+            - {t: "Algorithm allowed?", s: "pin RS256; never “none”", l: "2", c: warn, n: "Use an allow-list. The token must not choose the algorithm (alg: none and RS/HS confusion attacks)."}
+            - {t: "Signature valid?", s: "key from issuer's JWKS by kid", l: "3", n: "Verify with the issuer's published key, matched by kid."}
+            - {t: "Issuer & audience?", s: "iss = our IdP, aud = this API", l: "4", n: "A valid token for a different API must not work here."}
+            - {t: "Time claims?", s: "exp, nbf, small clock skew", l: "5", n: "Expired or not-yet-valid → reject."}
+            - {t: "Scopes & claims?", s: "then authorize", l: "6", c: ok, n: "Only now check scopes and roles, and authorize the specific action."}
+  - id: ch-federation
+    t: "Federation & SSO"
+    d: "One login across many apps: SAML, OAuth and OpenID Connect."
+    concepts:
+      - id: sso
+        t: "Single sign-on (SSO) & federation"
+        tl: "Log in once at an identity provider; apps trust it."
+        k: "sso single sign on federation identity provider idp service provider relying party trust"
+        f:
+          - ["Roles", "<b>Identity provider (IdP)</b>: authenticates users (Entra ID, Okta, Google). <b>Service provider (SP)</b> or <b>relying party (RP)</b>: the app that trusts the IdP."]
+          - ["Benefits", "One strong login with MFA, central offboarding, fewer passwords, central logs."]
+          - ["Risk", "The IdP becomes a crown jewel: compromise it and you compromise every connected app."]
+        viz:
+          type: flow
+          h: 190
+          cap: "One identity provider, many apps."
+          nodes:
+            - {id: u, t: "User", x: 4, y: 74, w: 72}
+            - {id: idp, t: "Identity provider", s: "MFA, policies", x: 104, y: 74, w: 112}
+            - {id: a, t: "Salesforce", s: "SAML", x: 254, y: 8, w: 102}
+            - {id: b, t: "Internal app", s: "OIDC", x: 254, y: 76, w: 102}
+            - {id: c, t: "Slack", s: "SAML + SCIM", x: 254, y: 144, w: 102}
+          edges:
+            - {f: u, t: idp, l: "log in once"}
+            - {f: idp, t: a, l: "assertion"}
+            - {f: idp, t: b, l: "ID token"}
+            - {f: idp, t: c}
+          steps:
+            - {hl: [u, idp], e: [0], d: 0, n: "The user signs in once at the IdP, with MFA."}
+            - {hl: [a], e: [1], d: 1, c: {a: ok}, n: "Opening Salesforce: the IdP sends a signed SAML assertion. No new password."}
+            - {hl: [b], e: [2], d: 2, c: {b: ok}, n: "The internal app gets an OIDC ID token from the same session."}
+            - {hl: [c], e: [3], d: 3, c: {c: ok}, n: "Disable the user at the IdP and access to all three ends."}
+      - id: saml
+        t: "SAML 2.0"
+        tl: "XML-based SSO, the enterprise workhorse since 2005."
+        k: "saml 2.0 assertion sp initiated idp initiated xml signature acs entity id metadata"
+        f:
+          - ["How", "The SP redirects the browser to the IdP with an <code>AuthnRequest</code>. The IdP authenticates the user and posts back a <b>digitally signed XML assertion</b> to the SP's Assertion Consumer Service (ACS) URL."]
+          - ["Setup", "Exchange metadata: entity IDs, ACS URL and the IdP's signing certificate."]
+          - ["Pitfalls", "XML signature wrapping, accepting unsigned assertions, not checking audience and time conditions, and expired signing certificates causing outages."]
+        viz:
+          type: seq
+          cap: "SP-initiated SAML login through the browser."
+          actors: ["Browser", "App (SP)", "IdP"]
+          msgs:
+            - {f: 0, t: 1, l: "GET /dashboard", n: "The user opens the app with no session."}
+            - {f: 1, t: 0, l: "redirect + AuthnRequest", r: true, n: "The SP redirects the browser to the IdP with a SAML request."}
+            - {f: 0, t: 2, l: "AuthnRequest", n: "The browser carries the request to the IdP."}
+            - {f: 2, t: 2, l: "login + MFA (or existing session)", n: "The IdP authenticates the user, or reuses its SSO session."}
+            - {f: 2, t: 0, l: "signed XML assertion (POST form)", r: true, n: "The IdP returns a signed assertion: who the user is, attributes, audience, validity."}
+            - {f: 0, t: 1, l: "POST to ACS URL", n: "The browser auto-posts it to the SP's Assertion Consumer Service."}
+            - {f: 1, t: 1, l: "verify signature, audience, time", c: ok, n: "The SP validates the assertion and creates its own session."}
+      - id: oauth2
+        t: "OAuth 2.0"
+        tl: "Delegated authorization: let an app call an API for you, without your password."
+        k: "oauth 2.0 delegated authorization resource owner client authorization server resource server scopes consent"
+        f:
+          - ["Roles", "<b>Resource owner</b> (the user), <b>client</b> (the app), <b>authorization server</b> (issues tokens), <b>resource server</b> (the API)."]
+          - ["Scopes", "What the token allows, such as <code>calendar.read</code>. Users consent to scopes; APIs enforce them."]
+          - ["Not authentication", "An access token says “this client may call this API”, not reliably “this user is logged in here”. Use OIDC for login."]
+        tb:
+          h: ["Grant", "Use it for", "Status"]
+          r:
+            - ["Authorization code + PKCE", "Web, mobile and single-page apps", "Recommended"]
+            - ["Client credentials", "Service-to-service, no user", "Recommended"]
+            - ["Device authorization", "TVs, CLIs, devices without a browser", "Recommended"]
+            - ["Refresh token", "Renewing access", "Recommended, with rotation"]
+            - ["Implicit", "Old single-page apps", "Deprecated (OAuth 2.1)"]
+            - ["Resource owner password", "App collects the password", "Deprecated"]
+      - id: auth-code-pkce
+        t: "Authorization code flow + PKCE"
+        tl: "The standard flow: a one-time code, swapped for tokens over a back channel."
+        k: "authorization code flow pkce code verifier code challenge redirect uri state oauth 2.1"
+        f:
+          - ["PKCE", "Proof Key for Code Exchange. The app makes a random <code>code_verifier</code>, sends its hash (<code>code_challenge</code>) first, and the verifier itself when redeeming the code. A stolen code is useless without it."]
+          - ["Also check", "<code>state</code> (CSRF), exact <code>redirect_uri</code> matching, and <code>nonce</code> for OIDC."]
+        viz:
+          type: seq
+          cap: "Authorization code with PKCE."
+          actors: ["Browser", "App", "Auth server", "API"]
+          msgs:
+            - {f: 1, t: 0, l: "redirect: challenge=hash(verifier)", n: "The app creates a secret verifier and sends only its hash, with scopes and state."}
+            - {f: 0, t: 2, l: "authorize?scope=…", n: "The browser goes to the authorization server."}
+            - {f: 2, t: 2, l: "login + consent", n: "The user signs in and approves the requested scopes."}
+            - {f: 2, t: 1, l: "redirect_uri?code=…", r: true, n: "A short-lived, one-time code comes back via the browser (front channel)."}
+            - {f: 1, t: 2, l: "code + verifier", n: "The app redeems the code directly (back channel) with the original verifier."}
+            - {f: 2, t: 1, l: "access + refresh (+ ID) token", r: true, c: ok, n: "hash(verifier) matches the challenge, so tokens are issued."}
+            - {f: 1, t: 3, l: "Bearer access token", n: "The app calls the API, which validates the token and scopes."}
+      - id: oidc
+        t: "OpenID Connect (OIDC)"
+        tl: "An identity layer on OAuth 2.0: login, not just API access."
+        k: "openid connect oidc id token userinfo discovery well-known nonce claims scopes openid profile"
+        f:
+          - ["Adds", "<ul><li>The <code>openid</code> scope and an <b>ID token</b> (a JWT about the user and the login).</li><li>A <code>/userinfo</code> endpoint.</li><li>Discovery at <code>/.well-known/openid-configuration</code> and keys at the JWKS URI.</li><li>Standard claims: <code>sub</code>, <code>email</code>, <code>name</code>, <code>auth_time</code>, <code>amr</code>.</li></ul>"]
+          - ["Identify users by", "<code>iss</code> + <code>sub</code>, never by email alone: emails change and can be reused."]
+        viz:
+          type: stack
+          cap: "How the protocols stack up."
+          side: true
+          walk: up
+          rows:
+            - {t: "Your app's session", s: "cookie after login", l: "app", n: "Your app creates its own session once it trusts the ID token."}
+            - {t: "OpenID Connect", s: "ID token, userinfo, discovery", l: "identity", c: ok, n: "OIDC adds who the user is and how they logged in."}
+            - {t: "OAuth 2.0", s: "access tokens, scopes, grants", l: "authorization", n: "OAuth 2.0 provides delegated access tokens and flows."}
+            - {t: "HTTPS / TLS", s: "transport security", l: "transport", n: "Everything rides on TLS. Tokens over plain HTTP can be stolen."}
+      - id: saml-vs-oidc
+        t: "SAML vs OAuth vs OIDC"
+        tl: "Which protocol for which job."
+        k: "saml vs oidc vs oauth comparison difference which to use"
+        tb:
+          h: ["", "SAML 2.0", "OAuth 2.0", "OIDC"]
+          r:
+            - ["Purpose", "SSO (authentication)", "Delegated API authorization", "SSO (authentication)"]
+            - ["Format", "XML assertions", "Tokens (often JWT)", "JWT ID token + OAuth"]
+            - ["Typical use", "Enterprise SaaS SSO", "Apps calling APIs", "Modern web, mobile, SPA login"]
+            - ["Mobile & SPA friendly", "Poor", "Yes", "Yes"]
+            - ["Year", "2005", "2012", "2014"]
+        tip: "New app? Use OIDC for login and OAuth for API access. Support SAML when enterprise customers require it."
+      - id: scim
+        t: "SCIM provisioning"
+        tl: "Create, update and delete accounts in apps automatically."
+        k: "scim system for cross-domain identity management provisioning deprovisioning users groups rest api"
+        f:
+          - ["What", "<b>System for Cross-domain Identity Management</b>: a REST standard (RFC 7643/7644) the IdP uses to push users and group memberships into apps."]
+          - ["Why", "SSO controls <i>login</i>; SCIM controls <i>accounts</i>. Without it, a leaver's account and API tokens can live on in apps even after SSO is disabled."]
+          - ["Calls", "<code>POST /Users</code>, <code>PATCH /Users/{id}</code> (active: false), <code>PATCH /Groups/{id}</code>."]
+  - id: ch-enterprise
+    t: "Enterprise identity"
+    d: "Directories and identity platforms that run most organisations."
+    concepts:
+      - id: entra-id
+        t: "Microsoft Entra ID"
+        tl: "Microsoft's cloud identity platform (formerly Azure Active Directory)."
+        k: "microsoft entra id azure ad aad tenant app registration enterprise application service principal conditional access pim managed identity"
+        f:
+          - ["Tenant", "An organisation's dedicated directory of users, groups, devices and apps."]
+          - ["App registration vs enterprise app", "An <b>app registration</b> is the global definition of an application (client ID, redirect URIs, secrets, API permissions). An <b>enterprise application</b> is its <b>service principal</b>: the instance in a tenant that gets assigned users and consent."]
+          - ["Key features", "#Conditional Access|Privileged Identity Management (JIT roles)|Managed identities|Entra Connect sync from on-prem AD|B2B guests & External ID|Identity Protection risk scores|Workload identity federation"]
+          - ["Permissions", "<b>Delegated</b> (act as the signed-in user) vs <b>application</b> (act as itself, often tenant-wide). Review admin consent grants carefully."]
+        viz:
+          type: flow
+          h: 196
+          cap: "From app registration to a user signing in."
+          groups:
+            - {x: 100, y: 4, w: 256, h: 188, t: "ENTRA TENANT", c: accent2}
+          nodes:
+            - {id: u, t: "User", s: "MFA, compliant device", x: 4, y: 132, w: 88}
+            - {id: reg, t: "App registration", s: "client ID, redirect URIs", x: 112, y: 26, w: 116}
+            - {id: sp, t: "Enterprise app", s: "service principal", x: 246, y: 26, w: 104}
+            - {id: ca, t: "Conditional Access", s: "policy check", x: 112, y: 132, w: 116}
+            - {id: tok, t: "Tokens", s: "ID + access", x: 246, y: 132, w: 104}
+          edges:
+            - {f: reg, t: sp}
+            - {f: u, t: ca}
+            - {f: sp, t: ca, dash: true, l: "assigned?"}
+            - {f: ca, t: tok}
+          steps:
+            - {hl: [reg, sp], e: [0], d: 0, n: "A developer registers the app; the tenant gets an enterprise app (service principal) for it."}
+            - {hl: [u, ca], e: [1], d: 1, n: "A user signs in. Entra checks they are assigned to the app."}
+            - {hl: [ca], e: [2], c: {ca: warn}, n: "Conditional Access evaluates MFA, device compliance, location and risk."}
+            - {hl: [tok], e: [3], d: 3, c: {tok: ok}, n: "Policies pass → Entra issues an ID token and an access token for the app."}
+      - id: identity-providers
+        t: "Identity providers compared"
+        tl: "The main IdPs and directories you will meet."
+        k: "okta entra google workspace ping auth0 keycloak cognito active directory idp comparison"
+        tb:
+          h: ["Product", "Typical use"]
+          r:
+            - ["Microsoft Entra ID", "Workforce identity for Microsoft 365 and Azure shops"]
+            - ["Okta Workforce Identity", "Independent workforce SSO and lifecycle"]
+            - ["Google Workspace / Cloud Identity", "Google-centric organisations"]
+            - ["Ping Identity", "Large enterprises, hybrid and legacy federation"]
+            - ["Auth0, Entra External ID, Amazon Cognito", "Customer identity (CIAM) for your own apps"]
+            - ["Keycloak", "Open-source, self-hosted OIDC/SAML"]
+            - ["Active Directory (on-prem)", "Windows domains, Kerberos, Group Policy"]
+      - id: kerberos-ad
+        t: "Active Directory & Kerberos"
+        tl: "Tickets instead of sending passwords around the network."
+        k: "kerberos active directory kdc tgt tgs ticket granting ticket service ticket ntlm golden ticket kerberoasting ldap"
+        f:
+          - ["Active Directory", "Microsoft's on-prem directory: users, groups, computers, Group Policy, queried via <b>LDAP</b> and authenticated with <b>Kerberos</b> (NTLM as a legacy fallback)."]
+          - ["Kerberos", "The Key Distribution Center (KDC, on domain controllers) issues a <b>ticket-granting ticket (TGT)</b> at login, then <b>service tickets</b> for each service. Passwords are not sent to services."]
+          - ["Classic attacks", "#Kerberoasting|Golden ticket (stolen krbtgt key)|Pass-the-hash (NTLM)|Pass-the-ticket|DCSync"]
+        viz:
+          type: seq
+          cap: "Kerberos: log in once, get tickets for services."
+          actors: ["Client", "KDC: AS", "KDC: TGS", "File server"]
+          msgs:
+            - {f: 0, t: 1, l: "AS-REQ (proof of password)", n: "At login, the client proves it knows the password-derived key."}
+            - {f: 1, t: 0, l: "TGT (encrypted with krbtgt key)", r: true, c: ok, n: "The KDC returns a ticket-granting ticket, typically valid for 10 hours."}
+            - {f: 0, t: 2, l: "TGS-REQ: TGT + want cifs/files01", n: "To reach a service, the client presents the TGT."}
+            - {f: 2, t: 0, l: "service ticket", r: true, n: "It gets a ticket encrypted with the service account's key."}
+            - {f: 0, t: 3, l: "AP-REQ: service ticket", n: "The client presents the ticket to the file server."}
+            - {f: 3, t: 3, l: "decrypt with own key → Ada", c: ok, n: "The server decrypts it with its own key. No password ever crossed the network."}
+      - id: workload-identities
+        t: "Service accounts & workload identity"
+        tl: "Non-human identities now outnumber people."
+        k: "service account machine identity non human identity workload identity managed identity secrets rotation client credentials"
+        f:
+          - ["Problem", "API keys and service-account passwords in code, CI variables and config files. They rarely rotate, have broad rights and nobody owns them."]
+          - ["Better", "<ul><li>Cloud <b>managed identities</b> and IAM roles (no secret at all).</li><li><b>Workload identity federation</b>: trade a CI or Kubernetes OIDC token for short-lived cloud credentials.</li><li>OAuth <b>client credentials</b> with certificates instead of shared secrets.</li><li>SPIFFE identities with mTLS between services.</li></ul>"]
+          - ["Govern them", "Inventory, an owner per identity, least privilege, expiry and rotation. AI agents are the newest non-human identities."]
+  - id: ch-authz
+    t: "Authorization models"
+    d: "Deciding what an authenticated identity may do."
+    concepts:
+      - id: rbac-abac-rebac
+        t: "RBAC, ABAC & ReBAC"
+        tl: "Roles, attributes or relationships."
+        k: "rbac abac rebac role based attribute based relationship based access control zanzibar acl"
+        tb:
+          h: ["Model", "Decides by", "Example", "Watch out for"]
+          r:
+            - ["ACL", "A list on each resource", "File shared with Ada and Bo", "Hard to manage at scale"]
+            - ["RBAC", "The user's roles", "“Editors can publish”", "Role explosion"]
+            - ["ABAC", "Attributes of user, resource, context", "“Same department, during work hours”", "Complex, harder to audit"]
+            - ["ReBAC", "Relationships in a graph", "“Viewers of the folder can view its docs”", "Needs a graph store (Zanzibar-style)"]
+        viz:
+          type: matrix
+          cap: "RBAC: roles map to permissions; users get roles."
+          corner: "Role"
+          cols: ["Read", "Comment", "Edit", "Publish", "Admin"]
+          rows: ["Viewer", "Commenter", "Editor", "Publisher", "Owner"]
+          reveal: row
+          map:
+            Y: {t: "✓", c: ok}
+            X: {t: ""}
+          cells:
+            - [Y, X, X, X, X]
+            - [Y, Y, X, X, X]
+            - [Y, Y, Y, X, X]
+            - [Y, Y, Y, Y, X]
+            - [Y, Y, Y, Y, Y]
+          n: "Give each user the lowest role that does the job. Add ABAC rules for context, such as “only their own team's documents”."
+      - id: policy-engines
+        t: "Policy engines & policy as code"
+        tl: "Take authorization logic out of scattered if-statements."
+        k: "policy engine opa rego cedar openfga zanzibar policy as code pdp pep externalized authorization"
+        f:
+          - ["Idea", "Apps ask a <b>policy decision point</b> “may this principal do this action on this resource?” and enforce the answer. Policies live in version control, are tested and reviewed."]
+          - ["Tools", "#Open Policy Agent (Rego)|AWS Cedar / Verified Permissions|OpenFGA & SpiceDB (Zanzibar-style)|Oso|Cerbos"]
+        viz:
+          type: log
+          cap: "A Cedar-style policy and two decisions."
+          nocolon: true
+          lines:
+            - ["ac", "permit", " (principal in Group::\"finance\", action == Action::\"approve\", resource is Invoice)"]
+            - ["ac", "when", " { resource.amount < 10000 && resource.owner != principal };"]
+            - ["an", "query", " Ada (finance) approve Invoice#77 ($4,200, owner Bo)"]
+            - ["th", "ALLOW", " finance group, under limit, not her own invoice"]
+            - ["an", "query", " Ada (finance) approve Invoice#81 ($4,000, owner Ada)"]
+            - ["bd", "DENY", " no permit matches: cannot approve your own invoice"]
+      - id: least-privilege-scopes
+        t: "Least privilege, scopes & consent"
+        tl: "Grant the minimum, for the shortest time."
+        k: "least privilege oauth scopes consent phishing illicit consent grant privileged access jit pam"
+        f:
+          - ["Scopes", "Request the narrowest scopes (<code>mail.read</code>, not <code>mail.readwrite</code>). APIs must enforce scopes, not just accept any valid token."]
+          - ["Consent phishing", "Attackers register a legitimate-looking OAuth app and trick users into granting it access to mail or files. No password is stolen, and MFA does not help. Restrict user consent and review app grants."]
+          - ["Privileged access", "Just-in-time admin roles (for example Entra PIM), separate admin accounts and phishing-resistant MFA for admins."]
+  - id: ch-attacks
+    t: "Attacks & hardening"
+    d: "Where identity systems break, and how to defend them."
+    concepts:
+      - id: token-theft
+        t: "Session & token theft"
+        tl: "Steal the cookie and you skip the password and MFA."
+        k: "session hijacking token theft pass the cookie aitm evilginx infostealer token binding dpop"
+        f:
+          - ["How", "Adversary-in-the-middle phishing kits proxy the real login and capture the session cookie; infostealer malware lifts cookies and refresh tokens from browsers."]
+          - ["Defences", "<ul><li>Phishing-resistant MFA (passkeys) to stop AiTM.</li><li>Short sessions and continuous access evaluation.</li><li>Bind tokens to the device: DPoP, mTLS-bound tokens, Device Bound Session Credentials.</li><li>Detect impossible travel and new devices; revoke sessions fast.</li></ul>"]
+        viz:
+          type: seq
+          cap: "Adversary-in-the-middle phishing defeats OTP-based MFA."
+          actors: ["Victim", "Phishing proxy", "Real site"]
+          msgs:
+            - {f: 0, t: 1, l: "password + OTP code", c: bad, n: "The victim logs in on a look-alike domain that proxies the real site."}
+            - {f: 1, t: 2, l: "relays password + OTP", n: "The proxy relays everything in real time."}
+            - {f: 2, t: 1, l: "session cookie", r: true, n: "The real site issues a session cookie to the proxy."}
+            - {f: 1, t: 1, l: "attacker keeps the cookie", c: bad, n: "The attacker now has a logged-in session: MFA already satisfied."}
+            - {f: 0, t: 1, l: "passkey? origin mismatch → no signature", c: ok, n: "With a passkey, the authenticator refuses to sign for the fake origin. The attack fails."}
+      - id: oauth-saml-pitfalls
+        t: "OAuth, OIDC & SAML pitfalls"
+        tl: "Common implementation bugs."
+        k: "oauth vulnerabilities redirect uri open redirect state csrf alg none jwt confusion golden saml xml signature wrapping"
+        tb:
+          h: ["Bug", "Impact", "Fix"]
+          r:
+            - ["Loose redirect_uri matching", "Codes and tokens sent to attacker URLs", "Exact string match, pre-registered"]
+            - ["No state / nonce", "Login CSRF, token replay", "Random state and nonce, verified"]
+            - ["JWT alg: none / HS–RS confusion", "Forged tokens accepted", "Allow-list algorithms, fixed keys"]
+            - ["No audience check", "Tokens for other APIs accepted", "Verify aud on every request"]
+            - ["XML signature wrapping", "Forged SAML identities", "Mature libraries, strict schema validation"]
+            - ["Golden SAML", "Stolen IdP signing key forges any user", "Protect signing keys (HSM), monitor"]
+            - ["Tokens in URLs or logs", "Leaks via Referer and log files", "Use POST and headers; scrub logs"]
+      - id: auth-hardening
+        t: "Hardening checklist"
+        tl: "The controls that stop most identity attacks."
+        k: "identity security checklist itdr hardening best practices mfa admins legacy auth"
+        f:
+          - ["Do first", "<ul><li>Phishing-resistant MFA for everyone, admins first.</li><li>Block legacy protocols that cannot do MFA (IMAP, POP, basic auth).</li><li>SSO and SCIM for every SaaS app.</li><li>Restrict OAuth consent; review app grants.</li><li>Just-in-time admin roles; no standing global admins.</li></ul>"]
+          - ["Detect", "Identity threat detection and response (ITDR): impossible travel, new MFA methods, mass downloads, token replay, unusual consent grants and admin role changes."]
+gloss:
+  - ["Access token", "A credential an app presents to an API, carrying scopes.", "token-types"]
+  - ["Active Directory", "Microsoft's on-premises directory service.", "kerberos-ad"]
+  - ["Assertion (SAML)", "A signed XML statement from an IdP about a user.", "saml"]
+  - ["Authentication", "Proving who you are.", "authn-vs-authz"]
+  - ["Authorization", "Deciding what an identity may do.", "authn-vs-authz"]
+  - ["Claims", "Statements about a subject inside a token, such as sub, email or roles.", "jwt"]
+  - ["Conditional Access", "Entra ID policies that require conditions such as MFA or a compliant device.", "entra-id"]
+  - ["Entra ID", "Microsoft's cloud identity platform, formerly Azure AD.", "entra-id"]
+  - ["FIDO2", "Standards (WebAuthn + CTAP) behind passkeys and security keys.", "passkeys"]
+  - ["ID token", "An OIDC JWT telling the client who logged in.", "oidc"]
+  - ["Identity provider (IdP)", "The service that authenticates users for other apps.", "sso"]
+  - ["JWKS", "A JSON Web Key Set: an issuer's public keys for verifying tokens.", "token-validation"]
+  - ["JWT", "JSON Web Token: a signed, base64url-encoded set of claims.", "jwt"]
+  - ["Kerberos", "A ticket-based network authentication protocol.", "kerberos-ad"]
+  - ["MFA", "Multi-factor authentication: two or more different factor types.", "auth-factors"]
+  - ["OAuth 2.0", "A framework for delegated authorization to APIs.", "oauth2"]
+  - ["OIDC", "OpenID Connect: an identity layer on top of OAuth 2.0.", "oidc"]
+  - ["Passkey", "A phishing-resistant FIDO credential that replaces passwords.", "passkeys"]
+  - ["PKCE", "Proof Key for Code Exchange: protects authorization codes from theft.", "auth-code-pkce"]
+  - ["RBAC", "Role-based access control.", "rbac-abac-rebac"]
+  - ["Refresh token", "A long-lived token used only to get new access tokens.", "token-types"]
+  - ["SAML", "Security Assertion Markup Language: XML-based SSO standard.", "saml"]
+  - ["SCIM", "A standard API for provisioning users and groups into apps.", "scim"]
+  - ["Scope", "A named permission an OAuth token carries.", "oauth2"]
+  - ["Service principal", "An app's identity instance inside an Entra tenant.", "entra-id"]
+  - ["SSO", "Single sign-on: one login for many applications.", "sso"]
+  - ["TGT", "Kerberos ticket-granting ticket, issued at login.", "kerberos-ad"]

@@ -272,6 +272,52 @@
     } };
   };
 
+  /* JWT decoder: decode, verify HS256 with a demo key, tamper */
+  T.jwt = function (vb, S) {
+    var key = S.secret || 'demo-secret-key';
+    vb.innerHTML = '<div class="wid jw"><label>Token (edit it)<textarea class="win jt" rows="2" spellcheck="false" aria-label="JWT"></textarea></label>' +
+      '<div class="hx"><small>header . payload . signature</small><code class="jc"></code></div>' +
+      '<div class="jgrid"><div class="hx"><small>Header</small><pre class="jd jh"></pre></div><div class="hx"><small>Payload (claims)</small><pre class="jd jp"></pre></div></div>' +
+      '<div class="vrow"><button class="vbtn tam">✏️ Tamper: role → admin</button><button class="vbtn rst">↺ Fresh token</button></div><p class="vnote jn"></p></div>';
+    var ta = $(vb, '.jt'), jc = $(vb, '.jc'), jh = $(vb, '.jh'), jp = $(vb, '.jp'), jn = $(vb, '.jn'), s = sched();
+    var enc = new TextEncoder();
+    function b64u(bytes) { var b = ''; for (var i = 0; i < bytes.length; i++) b += String.fromCharCode(bytes[i]); return btoa(b).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+    function ub64(t) { t = t.replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '='; var b = atob(t), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new TextDecoder().decode(u); }
+    function sign(data) {
+      if (!(window.crypto && crypto.subtle)) return Promise.resolve(null);
+      return crypto.subtle.importKey('raw', enc.encode(key), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'])
+        .then(function (k) { return crypto.subtle.sign('HMAC', k, enc.encode(data)); }).then(function (sig) { return b64u(new Uint8Array(sig)); });
+    }
+    function fresh() {
+      var now = Math.floor(Date.now() / 1000), claims = Object.assign({}, S.claims || { sub: 'user-42', name: 'Ada', role: 'user' });
+      claims.iat = now; claims.exp = now + 3600;
+      var h = b64u(enc.encode(JSON.stringify({ alg: 'HS256', typ: 'JWT' }))), p = b64u(enc.encode(JSON.stringify(claims)));
+      return sign(h + '.' + p).then(function (sg) { ta.value = h + '.' + p + '.' + (sg || 'signature'); run(); });
+    }
+    function run() {
+      var t = ta.value.trim(), parts = t.split('.');
+      jc.innerHTML = parts.map(function (x, i) { return '<span class="p' + (i + 1) + '">' + esc(x) + '</span>'; }).join('.');
+      if (parts.length !== 3) { jh.textContent = jp.textContent = ''; jn.textContent = 'A JWT has three base64url parts separated by dots.'; return; }
+      var hd, pl;
+      try { hd = JSON.parse(ub64(parts[0])); pl = JSON.parse(ub64(parts[1])); } catch (e) { jn.textContent = 'Could not decode: not valid base64url JSON.'; return; }
+      jh.textContent = JSON.stringify(hd, null, 2); jp.textContent = JSON.stringify(pl, null, 2);
+      if (hd.alg !== 'HS256') { jn.innerHTML = '<b style="color:var(--bad)">Rejected:</b> alg “' + esc(String(hd.alg)) + '” is not the expected HS256. Never let the token choose its own algorithm.'; return; }
+      sign(parts[0] + '.' + parts[1]).then(function (sg) {
+        if (sg === null) { jn.textContent = 'Signature check needs a secure (https) page.'; return; }
+        var now = Date.now() / 1000;
+        if (sg !== parts[2]) jn.innerHTML = '<b style="color:var(--bad)">✗ Invalid signature.</b> The payload was changed after signing, so the server must reject it. Anyone can read a JWT; only the key holder can produce a valid one.';
+        else if (pl.exp && pl.exp < now) jn.innerHTML = '<b style="color:var(--warn)">Signature valid, but expired.</b> Reject it.';
+        else jn.innerHTML = '<b style="color:var(--ok)">✓ Signature valid</b> (HS256, demo key). Expires in ' + Math.round(((pl.exp || now) - now) / 60) + ' min. Still check iss, aud and exp before trusting it.';
+      });
+    }
+    function tamper() {
+      var parts = ta.value.trim().split('.'); if (parts.length !== 3) return;
+      try { var pl = JSON.parse(ub64(parts[1])); pl.role = 'admin'; parts[1] = b64u(enc.encode(JSON.stringify(pl))); ta.value = parts.join('.'); run(); } catch (e) { }
+    }
+    ta.oninput = run; $(vb, '.tam').onclick = tamper; $(vb, '.rst').onclick = function () { s.clear(); fresh(); };
+    return { play: function () { s.clear(); fresh().then(function () { if (!REDUCED) s.at(2600, tamper); }); } };
+  };
+
   /* IPv4 subnet calculator */
   T.subnet = function (vb, S) {
     vb.innerHTML = '<div class="wid"><div class="vrow"><label>Address <input class="win ip" type="text" value="' + esc(S.ip || '192.168.10.37') + '" size="15" spellcheck="false"></label><label>Prefix /<output class="po"></output></label><input class="pr" type="range" min="8" max="32" value="' + (S.prefix || 26) + '" aria-label="Prefix length"></div>' +

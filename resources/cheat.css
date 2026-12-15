@@ -164,3 +164,9 @@ dl.kv.big dd { font-size: .95rem; font-weight: 600; }
 .pod.new { border-color: var(--accent2); background: color-mix(in srgb, var(--accent2) 15%, transparent); opacity: .6; }
 .pod.dead { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 18%, transparent); text-decoration: line-through; opacity: .5; }
 .rlog { min-height: 0; }
+
+.jw .jt { font-size: .72rem; line-height: 1.45; resize: vertical; word-break: break-all; }
+.jw .p1 { color: var(--bad); } .jw .p2 { color: var(--accent2); } .jw .p3 { color: var(--ok); }
+.jgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.jd { margin: 0; font: .72rem/1.45 var(--mono); padding: 6px 8px; border-radius: 8px; background: var(--card2); white-space: pre-wrap; word-break: break-all; min-height: 3em; }
+@media (max-width: 520px) { .jgrid { grid-template-columns: 1fr; } }

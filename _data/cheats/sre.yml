@@ -1,15 +1,16 @@
 name: "Site Reliability Engineering"
-title: "SRE Cheatsheet: SLIs, SLOs, Error Budgets, Observability, Resilience Patterns & Incident Response Explained Visually"
-desc: "A visual Site Reliability Engineering cheatsheet: what SRE is, SLIs, SLOs and SLAs, an interactive error budget calculator, toil, golden signals, metrics, logs and traces, burn-rate alerting, redundancy and failover, timeouts and retries with backoff, circuit breakers, load shedding, canary releases, feature flags, incident response, postmortems, MTTR, capacity planning, availability maths and chaos engineering."
-lede: "How to run reliable services at scale, the Google SRE way: define reliability with SLOs, observe it, design for failure, release safely and handle incidents well. Each concept has a definition, how it works and an animated or interactive diagram."
-hint: "“SLO”, “retry” or “postmortem”"
-about: ["Site reliability engineering", "SRE", "Service level objectives", "Error budgets", "Observability", "Incident management"]
+title: "SRE Cheatsheet: SLIs, SLOs, Error Budgets, Observability, Resilience, Change Management & Incident Response Explained Visually"
+desc: "A visual Site Reliability Engineering cheatsheet: what SRE is, SLIs, SLOs and SLAs, an interactive error budget calculator, toil, golden signals, metrics, logs and traces, burn-rate alerting, redundancy and failover, timeouts and retries with backoff, circuit breakers, load shedding, canary releases, feature flags, change management (standard, normal and emergency changes, CAB vs peer review, staged rollouts, safe database migrations, change freezes, DORA metrics), incident response, postmortems, MTTR, capacity planning, availability maths and chaos engineering."
+lede: "How to run reliable services at scale, the Google SRE way: define reliability with SLOs, observe it, design for failure, change production safely and handle incidents well. Each concept has a definition, how it works and an animated or interactive diagram."
+hint: "“SLO”, “change” or “postmortem”"
+about: ["Site reliability engineering", "SRE", "Service level objectives", "Error budgets", "Observability", "Change management", "Incident management"]
 next: "<b>Put it into practice.</b> Design for scale and failure in the <a href='/system-design/'>System Design Lab</a>, and see how reliability applies to AI agents in the <a href='/system-design/agentic/'>Agentic System Design Lab</a>. Running on Kubernetes? See the <a href='/resources/kubernetes/'>Kubernetes cheatsheet</a>."
 glance:
   - "<b>100% is the wrong reliability target.</b> Pick an SLO users would notice missing, and no higher."
   - "<b>Error budget = 1 − SLO.</b> While there is budget left, ship; when it is gone, fix reliability first."
   - "<b>Alert on symptoms users feel</b> (SLO burn rate), not on every CPU spike. Every page must be urgent and actionable."
   - "<b>Most outages are caused by changes.</b> Roll out gradually, watch, and make rollback one click."
+  - "<b>Match change process to risk:</b> pre-approve routine changes, peer-review normal ones, and keep a fast, audited path for emergencies."
   - "<b>Every network call needs a timeout.</b> Retries need backoff, jitter and a cap, or they make outages worse."
   - "<b>Redundancy only helps if failover is tested.</b> Untested backups and failovers are hopes, not plans."
   - "<b>Blameless postmortems:</b> fix the system that allowed the mistake, not the person who made it."
@@ -243,6 +244,218 @@ chapters:
           - ["Idea", "Separate <b>deploying</b> code from <b>releasing</b> a feature. Turn features on for staff, then 1% of users, then everyone, and off again instantly."]
           - ["Kill switches", "Flags that disable expensive or risky features during an incident."]
           - ["Hygiene", "Old flags are technical debt and hidden risk. Give each an owner and an expiry date."]
+  - id: ch-change
+    t: "Change management"
+    d: "Making production changes safe, visible and reversible, without slowing everyone down."
+    concepts:
+      - id: change-management
+        t: "What is change management?"
+        tl: "A controlled path for every change to production."
+        k: "change management change enablement itil production change control rfc change request"
+        f:
+          - ["Definition", "The process for proposing, assessing, approving, scheduling, implementing and reviewing changes to production systems: code deploys, config, infrastructure, database schema, network and access."]
+          - ["Why", "Most outages follow a change. Good change management lowers the chance a change breaks things, limits the damage when it does, and leaves an audit trail."]
+          - ["ITIL 4", "Calls it <b>change enablement</b>: the goal is to maximise successful changes, not to block them."]
+          - ["Also required by", "#SOC 2 (CC8.1)|ISO 27001 (A.8.32)|PCI DSS|SOX ITGCs"]
+        viz:
+          type: flow
+          h: 176
+          cap: "The lifecycle of a normal change."
+          nodes:
+            - {id: rq, t: "Request", s: "what, why, risk", x: 4, y: 8, w: 104}
+            - {id: as, t: "Assess", s: "impact, blast radius", x: 128, y: 8, w: 104}
+            - {id: ap, t: "Approve", s: "peer or CAB", x: 252, y: 8, w: 104}
+            - {id: im, t: "Implement", s: "staged, watched", x: 252, y: 118, w: 104}
+            - {id: vf, t: "Verify", s: "SLOs, smoke tests", x: 128, y: 118, w: 104}
+            - {id: cl, t: "Close", s: "or roll back + review", x: 4, y: 118, w: 104}
+          edges:
+            - {f: rq, t: as}
+            - {f: as, t: ap}
+            - {f: ap, t: im, l: "scheduled"}
+            - {f: im, t: vf}
+            - {f: vf, t: cl}
+          steps:
+            - {hl: [rq], n: "Request: what changes, why, the rollout and rollback plan, and who is affected."}
+            - {hl: [as], e: [0], d: 0, n: "Assess risk: blast radius, reversibility, how novel it is, and timing."}
+            - {hl: [ap], e: [1], d: 1, n: "Approve: peer review for most changes; a CAB only for high-risk ones."}
+            - {hl: [im], e: [2], d: 2, n: "Implement in stages, in the planned window, watching dashboards."}
+            - {hl: [vf], e: [3], d: 3, c: {vf: ok}, n: "Verify against SLOs and smoke tests before calling it done."}
+            - {hl: [cl], e: [4], d: 4, n: "Close the record, or roll back and review what went wrong."}
+      - id: change-types
+        t: "Standard, normal & emergency changes"
+        tl: "Match the process to the risk."
+        k: "standard change normal change emergency change pre-approved itil change types"
+        tb:
+          h: ["Type", "What", "Approval", "Example"]
+          r:
+            - ["Standard", "Low-risk, repeatable, documented procedure", "Pre-approved; just log it", "Scale a deployment, rotate a certificate via pipeline"]
+            - ["Normal", "Everything else", "Peer review; CAB if high risk", "New service, schema migration, network change"]
+            - ["Emergency", "Must happen now to fix or prevent an incident", "Fast-track (incident commander + one approver); reviewed afterwards", "Hotfix for an outage, revoking a leaked key"]
+        tip: "Aim to turn frequent normal changes into standard ones by automating and testing them. A healthy organisation does most changes as standard changes."
+      - id: change-risk
+        t: "Assessing change risk"
+        tl: "Blast radius × likelihood, adjusted for how fast you can undo it."
+        k: "change risk assessment blast radius reversibility rollback novelty risk score"
+        f:
+          - ["Questions", "<ul><li><b>Blast radius</b>: how many users, regions or services could be hit?</li><li><b>Reversibility</b>: can we roll back in minutes? Data migrations often cannot.</li><li><b>Novelty</b>: done 100 times before, or first time?</li><li><b>Timing</b>: peak traffic, end of quarter, during another incident?</li><li><b>Detection</b>: will we notice quickly if it breaks?</li></ul>"]
+        viz:
+          type: risk
+          cap: "Drag likelihood and impact, or watch three example changes."
+          items:
+            - {t: "Flip a feature flag for 1% of users", l: 2, i: 1}
+            - {t: "Drop a column on the orders table", l: 3, i: 5}
+            - {t: "Upgrade the kernel on every node at once", l: 3, i: 4}
+      - id: cab-vs-peer-review
+        t: "CAB vs peer review & automation"
+        tl: "Heavyweight approval boards slow delivery without improving stability."
+        k: "change advisory board cab peer review automated approval dora lightweight change approval"
+        f:
+          - ["CAB", "A <b>Change Advisory Board</b> meets to review and approve changes. Useful for rare, high-risk, cross-team changes; a bottleneck for routine ones."]
+          - ["Research", "DORA's research found that heavyweight external approval was associated with lower delivery performance and no improvement in change failure rate. Peer review plus automated checks did better."]
+          - ["Modern approach", "Code review as approval, automated tests and policy checks in the pipeline, progressive rollout with automatic rollback, and the change record created automatically from the pull request and deploy."]
+        viz:
+          type: tabs
+          cap: "Same change, two approval paths."
+          tabs:
+            - type: flow
+              b: "Weekly CAB"
+              h: 130
+              nodes:
+                - {id: a, t: "PR merged", s: "Monday", x: 4, y: 44, w: 80}
+                - {id: b, t: "Ticket + form", x: 96, y: 44, w: 80}
+                - {id: c, t: "CAB meeting", s: "Thursday", x: 188, y: 44, w: 80}
+                - {id: d, t: "Deploy", s: "next window", x: 280, y: 44, w: 76}
+              edges:
+                - {f: a, t: b}
+                - {f: b, t: c}
+                - {f: c, t: d}
+              steps:
+                - {hl: [a, b], e: [0], d: 0, n: "The code is reviewed and merged, then waits for a manual change form."}
+                - {hl: [c], e: [1], d: 1, c: {c: warn}, n: "A board that did not write the code approves it days later."}
+                - {hl: [d], e: [2], d: 2, c: {d: bad}, n: "Changes batch up into big, risky releases. Lead time: a week."}
+            - type: flow
+              b: "Peer review + pipeline"
+              h: 130
+              nodes:
+                - {id: a, t: "PR reviewed", s: "approval #1", x: 4, y: 44, w: 80}
+                - {id: b, t: "CI + policy", s: "tests, checks", x: 96, y: 44, w: 80}
+                - {id: c, t: "Canary", s: "auto analysis", x: 188, y: 44, w: 80}
+                - {id: d, t: "Full rollout", s: "auto record", x: 280, y: 44, w: 76}
+              edges:
+                - {f: a, t: b}
+                - {f: b, t: c}
+                - {f: c, t: d}
+              steps:
+                - {hl: [a], n: "A teammate who understands the code reviews it: that is the approval."}
+                - {hl: [b], e: [0], d: 0, c: {b: ok}, n: "Tests, security scans and policy (e.g. no Friday-night prod schema changes) run automatically."}
+                - {hl: [c], e: [1], d: 1, c: {c: ok}, n: "A canary checks real traffic and rolls back on its own if errors rise."}
+                - {hl: [d], e: [2], d: 2, c: {d: ok}, n: "Full rollout, with the change record and audit trail written by the pipeline. Lead time: hours."}
+      - id: production-readiness
+        t: "Pre-change checklist"
+        tl: "What a good change request answers before anything runs."
+        k: "change request checklist rollback plan production readiness review runbook communication"
+        viz:
+          type: log
+          cap: "A change record that is ready to approve."
+          nocolon: true
+          lines:
+            - ["ac", "what", " Add index on orders(customer_id) in prod-eu, CHG-4120"]
+            - ["ac", "why", " p99 checkout latency 1.8 s; query plan shows full scan"]
+            - ["ob", "risk", " Medium: table lock if not built concurrently; 1 region first"]
+            - ["an", "test", " Ran on staging with a prod-size copy: 6 min, no locks"]
+            - ["an", "rollout", " CREATE INDEX CONCURRENTLY, eu-west-1 then eu-central-1"]
+            - ["th", "rollback", " DROP INDEX CONCURRENTLY (under 1 min); no data change"]
+            - ["an", "watch", " checkout p99, DB CPU, replication lag; abort if lag > 30 s"]
+            - ["an", "comms", " #ops-changes notified; on-call aware; outside peak hours"]
+        f:
+          - ["Production readiness review", "For new services: SLOs, dashboards, alerts, runbooks, on-call owner, capacity and dependencies are in place before launch."]
+      - id: staged-rollouts
+        t: "Staged rollouts & bake time"
+        tl: "Change one small piece of production at a time."
+        k: "staged rollout waves bake time regions cells blast radius deployment rings"
+        f:
+          - ["Waves", "Roll out in rings or waves: internal users, one cell, one region, then the rest. Wait (“bake”) between waves so slow-burning problems show up."]
+          - ["Applies to everything", "Not just code: config, feature flags, infrastructure, certificates and network changes. Many big cloud outages came from a config change pushed everywhere at once."]
+        viz:
+          type: stack
+          cap: "Each wave must pass its health checks before the next starts."
+          side: true
+          ms: 1000
+          rows:
+            - {t: "Staging", s: "prod-like, synthetic traffic", l: "wave 0", n: "Wave 0: staging with prod-like data and load."}
+            - {t: "Internal users", s: "bake 1 h", l: "wave 1", n: "Wave 1: employees first (dogfooding)."}
+            - {t: "One cell, one region", s: "~1% of users, bake 2 h", l: "wave 2", n: "Wave 2: a single cell limits the blast radius to about 1% of users."}
+            - {t: "One full region", s: "bake 4 h", l: "wave 3", n: "Wave 3: a whole region, watched through a peak period."}
+            - {t: "All regions", s: "a few at a time", l: "wave 4", c: ok, n: "Wave 4: everywhere else, never all at once."}
+      - id: schema-migrations
+        t: "Safe database migrations"
+        tl: "Expand, migrate, contract: never break the running code."
+        k: "database migration expand contract parallel change backwards compatible schema change zero downtime"
+        f:
+          - ["Rule", "Old and new code run side by side during a rollout, so every schema change must work with both. Destructive steps come last, after nothing uses the old shape."]
+          - ["Tips", "Build indexes concurrently, backfill in batches, avoid long locks, and keep data changes separate from code deploys."]
+        viz:
+          type: flow
+          h: 160
+          cap: "Renaming a column with zero downtime (expand / contract)."
+          nodes:
+            - {id: e, t: "Expand", s: "add new column", x: 4, y: 56, w: 80}
+            - {id: w, t: "Dual write", s: "code writes both", x: 96, y: 56, w: 80}
+            - {id: b, t: "Backfill", s: "copy old rows", x: 188, y: 56, w: 76}
+            - {id: c, t: "Contract", s: "drop old column", x: 276, y: 56, w: 80}
+          edges:
+            - {f: e, t: w}
+            - {f: w, t: b}
+            - {f: b, t: c}
+          steps:
+            - {hl: [e], c: {e: ok}, n: "1. Add the new column. Old code ignores it, so this is safe."}
+            - {hl: [w], e: [0], d: 0, n: "2. Deploy code that writes both columns and still reads the old one."}
+            - {hl: [b], e: [1], d: 1, n: "3. Backfill existing rows in batches, then switch reads to the new column."}
+            - {hl: [c], e: [2], d: 2, c: {c: warn}, n: "4. Only when nothing reads the old column, drop it. This is the one irreversible step."}
+      - id: change-freezes
+        t: "Change freezes & windows"
+        tl: "Fewer changes at the riskiest times."
+        k: "change freeze code freeze maintenance window blackout period peak season holiday"
+        f:
+          - ["Change freeze", "A period with no non-emergency changes, such as Black Friday, year-end close or a major launch. Exceptions go through emergency change."]
+          - ["Maintenance window", "An agreed time for disruptive changes, announced to customers in advance."]
+          - ["Trade-off", "Freezes reduce risk during the freeze but pile up changes for afterwards. Ship smaller changes before and after, not one giant release."]
+          - ["Error budget link", "When a service has burnt its error budget, SRE practice is a freeze on feature launches until reliability recovers."]
+      - id: emergency-changes
+        t: "Emergency changes & break-glass"
+        tl: "Move fast during an incident, and account for it afterwards."
+        k: "emergency change hotfix break glass incident retroactive approval audit"
+        viz:
+          type: seq
+          cap: "An emergency change during an incident."
+          actors: ["On-call", "Incident cmdr", "Pipeline", "Change log"]
+          msgs:
+            - {f: 0, t: 1, l: "fix: revert config v412", n: "On-call proposes the fix during the incident."}
+            - {f: 1, t: 0, l: "approved (emergency)", r: true, c: ok, n: "The incident commander approves verbally or in the incident channel."}
+            - {f: 0, t: 2, l: "deploy revert, fast path", n: "The pipeline's emergency path skips waiting, not testing or logging."}
+            - {f: 2, t: 3, l: "auto-record EMERG-88", n: "The change is recorded automatically with who, what and when."}
+            - {f: 3, t: 3, l: "retro review in 48 h", c: ok, n: "It is reviewed afterwards and in the postmortem."}
+        f:
+          - ["Break-glass access", "Emergency admin accounts or roles for when normal access paths fail. Heavily monitored, alerting on use, and credentials rotated after each use."]
+      - id: change-observability
+        t: "Change visibility"
+        tl: "“What changed?” should take seconds to answer."
+        k: "change log deploy markers change events audit trail what changed correlation gitops"
+        f:
+          - ["Do", "<ul><li>Send every deploy, config change and flag flip to one change feed.</li><li>Draw deploy markers on dashboards.</li><li>Tag changes with service, version, author and ticket.</li><li>Use GitOps so the repository is the record of desired state.</li></ul>"]
+          - ["During incidents", "The first question is “what changed?”. Correlating the error spike with a change event is often the fastest path to mitigation: roll it back."]
+      - id: dora-metrics
+        t: "DORA metrics"
+        tl: "Measure delivery speed and stability together."
+        k: "dora metrics deployment frequency lead time for changes change failure rate failed deployment recovery time mttr"
+        tb:
+          h: ["Metric", "Measures", "Elite teams (roughly)"]
+          r:
+            - ["Deployment frequency", "Throughput", "On demand, many times a day"]
+            - ["Lead time for changes", "Throughput", "Under a day from commit to prod"]
+            - ["Change failure rate", "Stability", "Low (around 5% or less)"]
+            - ["Failed deployment recovery time", "Stability", "Under an hour"]
+        tip: "Speed and stability are not a trade-off: in DORA's data, teams that deploy small changes often also fail less and recover faster."
   - id: ch-incidents
     t: "Incident response"
     d: "Restoring service fast, communicating well and learning afterwards."
@@ -366,10 +579,15 @@ gloss:
   - ["Backoff", "Waiting longer between each retry.", "timeouts-retries"]
   - ["Blameless postmortem", "An incident review focused on systems, not individuals.", "postmortems"]
   - ["Burn rate", "How fast an error budget is being consumed.", "burn-rate-alerts"]
+  - ["CAB", "Change Advisory Board: a group that reviews high-risk changes.", "cab-vs-peer-review"]
   - ["Canary", "Releasing to a small share of traffic first.", "progressive-delivery"]
+  - ["Change failure rate", "Share of deployments that cause a failure in production.", "dora-metrics"]
+  - ["Change freeze", "A period with no non-emergency changes.", "change-freezes"]
   - ["Chaos engineering", "Controlled failure experiments in production-like systems.", "chaos-engineering"]
   - ["Circuit breaker", "Stops calls to a failing dependency for a while.", "circuit-breaker"]
+  - ["Emergency change", "A change needed immediately to restore or protect service.", "emergency-changes"]
   - ["Error budget", "Allowed unreliability: 1 minus the SLO.", "error-budgets"]
+  - ["Expand / contract", "Zero-downtime schema change: add, migrate, then remove.", "schema-migrations"]
   - ["Feature flag", "A runtime switch that turns a feature on or off.", "feature-flags"]
   - ["Golden signals", "Latency, traffic, errors and saturation.", "golden-signals"]
   - ["Idempotent", "Safe to repeat: doing it twice has the same effect as once.", "timeouts-retries"]
@@ -383,5 +601,6 @@ gloss:
   - ["SLA", "Service level agreement: a contractual promise to customers.", "sli-slo-sla"]
   - ["SLI", "Service level indicator: a measure of user experience.", "sli-slo-sla"]
   - ["SLO", "Service level objective: the target for an SLI.", "sli-slo-sla"]
+  - ["Standard change", "A low-risk, pre-approved, repeatable change.", "change-types"]
   - ["Toil", "Manual, repetitive, automatable operational work.", "toil"]
   - ["Trace", "The path of one request across services, made of spans.", "metrics-logs-traces"]
