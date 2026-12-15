@@ -2,7 +2,7 @@
 layout: null
 title: "AI Security Lab"
 permalink: /ai-security-lab/
-description: "Run a simulated AI security program: inventory AI tools, agents and MCP servers, investigate runtime sessions, triage alerts, write allow/block policies and learn OWASP LLM and Agentic Top 10, MITRE ATLAS and NIST AI RMF."
+description: "Run a simulated AI security program: inventory AI tools, agents and MCP servers, investigate runtime sessions, triage alerts, write allow/block policies and learn the OWASP LLM, Agentic and MCP Top 10, MITRE ATLAS and NIST AI RMF."
 ---
 {%- assign C = site.data.aisec_lab -%}
 <!DOCTYPE html>
@@ -10,11 +10,11 @@ description: "Run a simulated AI security program: inventory AI tools, agents an
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI Security Lab: Hands-on AI Security Posture, Runtime and Policy Practice | OWASP LLM & Agentic Top 10, MITRE ATLAS</title>
+  <title>AI Security Lab: Hands-on AI Security Posture, Runtime and Policy Practice | OWASP LLM, Agentic & MCP Top 10, MITRE ATLAS</title>
   <meta name="description" content="{{ page.description }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <meta property="og:title" content="AI Security Lab: secure a company's AI like a real security team">
-  <meta property="og:description" content="Inventory shadow AI, MCP servers and agents, investigate sessions, triage alerts and write policies. Learn OWASP LLM and Agentic Top 10, MITRE ATLAS and NIST AI RMF by doing.">
+  <meta property="og:description" content="Inventory shadow AI, MCP servers and agents, investigate sessions, triage alerts and write policies. Learn the OWASP LLM, Agentic and MCP Top 10, MITRE ATLAS and NIST AI RMF by doing.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta property="og:image" content="https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg">
@@ -30,7 +30,7 @@ description: "Run a simulated AI security program: inventory AI tools, agents an
     {"@type": "WebApplication", "@id": "{{ page.url | absolute_url }}#app", "name": "AI Security Lab", "url": "{{ page.url | absolute_url }}",
      "description": {{ page.description | jsonify }}, "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)",
      "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-     "about": ["AI security", "AI security posture management", "Shadow AI", "Model Context Protocol security", "Prompt injection", "OWASP Top 10 for LLM Applications", "OWASP Top 10 for Agentic Applications", "MITRE ATLAS", "NIST AI RMF"],
+     "about": ["AI security", "AI security posture management", "Shadow AI", "Model Context Protocol security", "Prompt injection", "OWASP Top 10 for LLM Applications", "OWASP Top 10 for Agentic Applications", "OWASP MCP Top 10", "MITRE ATLAS", "NIST AI RMF"],
      "author": {"@type": "Person", "name": "Shanto Roy", "url": "https://shantoroy.com/"}},
     {"@type": "BreadcrumbList", "itemListElement": [
       {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://shantoroy.com/"},
@@ -225,7 +225,7 @@ description: "Run a simulated AI security program: inventory AI tools, agents an
   <div class="hero">
     <div>
       <h1><span class="grad">AI Security Lab</span></h1>
-      <p>You just joined the security team at <b>{{ C.org.name }}</b>, {{ C.org.blurb }}. Find every AI tool, agent and MCP server, investigate what they do at runtime, triage alerts and write policies, and learn the OWASP LLM and Agentic Top 10, MITRE ATLAS and NIST AI RMF along the way.</p>
+      <p>You just joined the security team at <b>{{ C.org.name }}</b>, {{ C.org.blurb }}. Find every AI tool, agent and MCP server, investigate what they do at runtime, triage alerts and write policies, and learn the OWASP LLM, Agentic and MCP Top 10, MITRE ATLAS and NIST AI RMF along the way.</p>
       <span class="fict">The company, people and incidents are fictional. Real product names describe this company's configuration and usage, not flaws in the products.</span>
     </div>
   </div>
@@ -251,7 +251,7 @@ description: "Run a simulated AI security program: inventory AI tools, agents an
     <div class="card"><b>3 · Alerts</b><h4>Separate attacks from noise</h4><p>{{ C.alerts.size }} alerts. Decide true or false positive, then map each one to an OWASP risk. Explanations appear after you commit.</p></div>
     <div class="card"><b>4 · Policies</b><h4>Allow, block and control</h4><p>Build rules by category, condition and source, use templates, and keep an allowlist and blocklist. Blocking business-critical tools costs posture: fix them with controls instead.</p></div>
     <div class="card"><b>5 · Missions</b><h4>Earn progress</h4><p>{{ C.missions.size }} missions tied to frameworks move your progress from 0 to 100%. Security posture shows how much risk you have actually removed.</p></div>
-    <div class="card"><b>6 · Frameworks</b><h4>Learn the language</h4><p>OWASP Top 10 for LLM and Agentic Applications, MITRE ATLAS and NIST AI RMF, with live coverage of how much of each you have mitigated, plus a quiz.</p></div>
+    <div class="card"><b>6 · Frameworks</b><h4>Learn the language</h4><p>OWASP Top 10 for LLM and Agentic Applications, the OWASP MCP Top 10, MITRE ATLAS and NIST AI RMF, with live coverage of how much of each you have mitigated, plus a quiz.</p></div>
   </div>
 </section>
 
@@ -281,7 +281,7 @@ description: "Run a simulated AI security program: inventory AI tools, agents an
 <footer><div class="wrap">Built by <a href="/">Shanto Roy</a> · More labs: {% for l in site.data.labs.labs %}{% unless l.url == page.url %}<a href="{{ l.url }}">{{ l.name }}</a> · {% endunless %}{% endfor %}<a href="/blog/">Blog</a></div></footer>
 
 <script>window.AISEC = {{ C | jsonify }};</script>
-<script src="/ai-security-lab/engine.js?v=1"></script>
-<script src="/ai-security-lab/app.js?v=1"></script>
+<script src="/ai-security-lab/engine.js?v=2"></script>
+<script src="/ai-security-lab/app.js?v=2"></script>
 </body>
 </html>

@@ -59,6 +59,7 @@ chapters:
           r:
             - ["OWASP Top 10 for LLM Applications (2025)", "The ten most critical LLM app risks, from prompt injection to unbounded consumption"]
             - ["OWASP Top 10 for Agentic Applications", "Risks specific to autonomous agents: goal hijack, tool misuse, identity abuse and more"]
+            - ["OWASP MCP Top 10 (2025, beta)", "Risks in Model Context Protocol servers and clients: secrets, scope creep, tool poisoning, shadow servers and more"]
             - ["MITRE ATLAS", "ATT&amp;CK-style matrix of real adversary tactics and techniques against AI systems"]
             - ["NIST AI RMF (AI 100-1)", "Risk management lifecycle: Govern, Map, Measure, Manage"]
             - ["NIST AI 100-2", "Taxonomy of adversarial machine learning attacks and mitigations"]
@@ -315,7 +316,7 @@ chapters:
       - id: mcp-tool-risks
         t: "MCP & tool risks"
         tl: "Tools can lie, change, and act with your credentials."
-        k: "mcp security tool poisoning rug pull confused deputy token theft shadowing"
+        k: "mcp security owasp mcp top 10 tool poisoning rug pull confused deputy token theft shadowing shadow mcp servers scope creep"
         tb:
           h: ["Risk", "What happens"]
           r:
@@ -326,6 +327,7 @@ chapters:
             - ["Token theft", "Over-scoped OAuth tokens stored by a server are stolen and reused"]
         f:
           - ["Defences", "Use trusted, pinned servers; review and diff tool descriptions; scope tokens per user and per task; run local servers sandboxed; log every tool call."]
+          - ["OWASP MCP Top 10", "#MCP01 Token Mismanagement & Secret Exposure|MCP02 Privilege Escalation via Scope Creep|MCP03 Tool Poisoning|MCP04 Supply Chain & Dependency Tampering|MCP05 Command Injection & Execution|MCP06 Prompt Injection via Contextual Payloads|MCP07 Insufficient AuthN & AuthZ|MCP08 Lack of Audit and Telemetry|MCP09 Shadow MCP Servers|MCP10 Context Injection & Over-Sharing"]
         viz:
           type: log
           cap: "A poisoned tool description, as the model sees it."

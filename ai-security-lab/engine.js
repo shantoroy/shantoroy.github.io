@@ -129,6 +129,10 @@
     else if (c.type === 'fixed') {
       need = 0;
       D.items.forEach(function (it) { P.risks[it.id].factors.forEach(function (f) { if (c.fix.indexOf(f.fix) >= 0) { need++; if (f.by) have++; } }); });
+    } else if (c.type === 'coverage') {
+      var fw = D.frameworks.filter(function (f) { return f.id === c.fw; })[0], b = 0, r = 0;
+      fw.items.forEach(function (i) { var x = P.byFw[i.id]; if (x) { b += x.base; r += x.res; } });
+      need = b; have = b - r;
     } else if (c.type === 'triage') { have = triageStats(D, st).right; need = c.n; }
     else if (c.type === 'mapped') { have = triageStats(D, st).mright; need = c.n; }
     else if (c.type === 'quiz') { have = quizStats(D, st).right; need = c.n; }

@@ -128,7 +128,8 @@
         </div>
       </div>
       <div class="card" style="margin-top:12px"><h3>OWASP Top 10 for LLM Applications · coverage <span class="muted" style="text-transform:none;letter-spacing:0">share of mapped risk mitigated</span></h3><div class="fwgrid">${tiles('owasp_llm')}</div></div>
-      <div class="card" style="margin-top:12px"><h3>OWASP Top 10 for Agentic Applications · coverage</h3><div class="fwgrid">${tiles('owasp_agentic')}</div></div>`;
+      <div class="card" style="margin-top:12px"><h3>OWASP Top 10 for Agentic Applications · coverage</h3><div class="fwgrid">${tiles('owasp_agentic')}</div></div>
+      <div class="card" style="margin-top:12px"><h3>OWASP MCP Top 10 · coverage</h3><div class="fwgrid">${tiles('owasp_mcp')}</div></div>`;
   }
 
   // ---------- inventory ----------
@@ -292,7 +293,7 @@
     if (ui.afilter === 'open') list = list.filter(a => !st.verdicts[a.id]); else if (ui.afilter === 'done') list = list.filter(a => st.verdicts[a.id]);
     if (!ui.alert || !ALR[ui.alert]) ui.alert = (D.alerts.find(a => !st.verdicts[a.id]) || D.alerts[0]).id;
     const a = ALR[ui.alert], v = st.verdicts[a.id], mp = st.maps[a.id], ses = a.session ? SES[a.session] : null;
-    const owaspOpts = ['owasp_llm', 'owasp_agentic'].map(fid => { const f = D.frameworks.find(x => x.id === fid); return `<optgroup label="${esc(f.name)}">${f.items.map(i => `<option value="${i.id}"${(ui.mapSel[a.id] || '') === i.id ? ' selected' : ''}>${i.id} ${esc(i.name)}</option>`).join('')}</optgroup>`; }).join('');
+    const owaspOpts = ['owasp_llm', 'owasp_agentic', 'owasp_mcp'].map(fid => { const f = D.frameworks.find(x => x.id === fid); return `<optgroup label="${esc(f.name)}">${f.items.map(i => `<option value="${i.id}"${(ui.mapSel[a.id] || '') === i.id ? ' selected' : ''}>${i.id} ${esc(i.name)}</option>`).join('')}</optgroup>`; }).join('');
     const okV = v && v === a.truth, okM = mp && a.map.includes(mp);
     return `<div class="vh"><div><h2>Alerts</h2><p>Decide whether each alert is a true or a false positive, then name the OWASP risk it detects. Answers lock when you commit, and an explanation appears.</p></div>
         <div class="small muted">Triaged <b>${T.done}/${T.total}</b> · correct <b>${T.right}</b>${T.done ? ` (${Math.round(100 * T.right / T.done)}%)` : ''} · mappings correct <b>${T.mright}</b></div></div>
