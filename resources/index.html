@@ -23,6 +23,7 @@ description: "Visual cheatsheets on AI, security and engineering concepts, A to 
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/resources/res.css?v=2">
+  <link rel="stylesheet" href="/resources/interview/iq.css?v=1">
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Concept cheatsheets A–Z", "url": "{{ '/resources/' | absolute_url }}", "description": {{ page.description | jsonify }},
    "author": {"@type": "Person", "name": "Shanto Roy", "url": "https://shantoroy.com/"},
@@ -45,6 +46,7 @@ description: "Visual cheatsheets on AI, security and engineering concepts, A to 
 </div></header>
 <main class="wrap">
   <p class="crumbs"><a href="/">Home</a> › Resources</p>
+  {% include res-tabs.html on="cheats" %}
   <h1><span class="grad">Concept cheatsheets</span>, A to Z</h1>
   <p class="lede">Visual one-page guides to the ideas behind AI, security and engineering. Each concept gets a definition, how it works, the main types, rules of thumb and an animated diagram.</p>
   {%- assign letters = "A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z" | split: "," %}

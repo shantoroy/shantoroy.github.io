@@ -1,0 +1,64 @@
+- q: "Summarize the NIST AI Risk Management Framework."
+  l: 1
+  a: >-
+    Voluntary framework with four functions: <b>Govern</b> (culture, policies, accountability), <b>Map</b> (context, intended use, impacts), <b>Measure</b> (assess and track risks with metrics and testing)
+    and <b>Manage</b> (prioritize and treat risks, monitor). It defines trustworthy AI characteristics (valid and reliable, safe, secure and resilient, accountable and transparent, explainable, privacy-enhanced, fair).
+    NIST AI 600-1 is the Generative AI profile.
+- q: "How does the EU AI Act classify AI systems, and what applies to high-risk systems?"
+  l: 2
+  a: >-
+    Risk-based: prohibited practices (for example social scoring, some biometric uses), high-risk systems (Annex III areas such as employment, credit, critical infrastructure, plus safety components of regulated products),
+    limited-risk transparency duties (chatbots, deepfakes), and minimal risk. General-purpose AI models have separate obligations. High-risk providers need risk management, data governance, technical documentation,
+    logging, transparency, human oversight, accuracy and robustness, cybersecurity, and conformity assessment. Obligations phase in over several years.
+  see: ai-security#eu-ai-act
+- q: "What is ISO/IEC 42001?"
+  l: 1
+  a: >-
+    A certifiable management system standard for AI (AIMS), structured like ISO 27001: context, leadership, planning with AI risk and impact assessments, support, operation, performance evaluation and improvement,
+    with Annex A controls for responsible AI. It helps show an organization governs AI systematically and pairs well with ISO 27001 and the EU AI Act.
+- q: "How would you build an AI inventory, and why start there?"
+  l: 2
+  a: >-
+    You cannot govern what you cannot see. Combine self-reporting through intake forms, procurement and vendor reviews, SSO and network logs for AI SaaS use, cloud resource scans for AI services and model endpoints,
+    and code scanning for AI SDKs. Record owner, purpose, data used, model and vendor, users affected and risk tier. Keep it current through the intake process.
+  see: ai-security#ai-inventory
+- q: "How would you design an AI risk tiering and review process?"
+  l: 2
+  a: >-
+    Tier by impact on people and the business (decisions about individuals, regulated domains), data sensitivity, autonomy (can it act?) and exposure (internal versus customer-facing). Low tiers get lightweight checklists;
+    high tiers get full impact assessment, security and privacy review, red teaming, evals and sign-off. Keep turnaround predictable so teams do not route around it.
+- q: "What should an acceptable use policy for generative AI cover?"
+  l: 1
+  a: >-
+    Approved tools and how to request new ones, what data may and may not be entered, human review of outputs before use, disclosure where required, IP and copyright considerations, prohibited uses,
+    security of AI-generated code, and who to contact. Pair it with approved enterprise tools so people have a safe alternative to shadow AI.
+- q: "How do you assess third-party AI vendors?"
+  l: 2
+  a: >-
+    Beyond normal vendor risk: does our data train their models, retention and deletion terms, data residency, sub-processors including model providers, security of their LLM integration (prompt injection testing),
+    model change notifications, evaluation and red team evidence, incident notification for AI failures, and contract terms on IP and liability.
+- q: "What is a model card or system card, and what should it contain?"
+  l: 1
+  a: >-
+    Documentation of a model or AI system: intended use and out-of-scope uses, training data summary, evaluation results including across groups, known limitations and risks, safety mitigations and red team findings,
+    and contact or update information. It supports transparency obligations and internal risk review.
+- q: "How do you measure fairness or bias in an AI system?"
+  l: 3
+  a: >-
+    Choose metrics that fit the decision and context (demographic parity, equalized odds, calibration across groups) and recognize they can conflict. Evaluate on representative data with group labels where lawful,
+    look at error rates by group, test generative models with templated prompts across groups, involve domain and legal experts, and document trade-offs and mitigations.
+- q: "Who should own AI risk in an organization?"
+  l: 2
+  a: >-
+    Accountability sits with the business owner of each AI system, with a cross-functional governance body (legal, privacy, security, risk, data science, business) setting policy and approving high-risk uses.
+    Security owns AI security controls, but governance fails if it is treated as only a security or only a legal problem.
+- q: "How do existing security frameworks map to AI governance?"
+  l: 2
+  a: >-
+    Many controls extend: asset inventory, access control, secure SDLC, vendor risk, logging and incident response all apply to AI. Add AI-specific ones: data provenance, model evaluation, prompt injection defenses,
+    human oversight and output monitoring. Crosswalks exist between NIST AI RMF, ISO 42001, the EU AI Act and NIST CSF, which lets you reuse evidence.
+- q: "What would you report to leadership about AI risk each quarter?"
+  l: 2
+  a: >-
+    Number of AI systems by risk tier and their review status, new high-risk use cases, incidents and near misses, red team and eval results trends, regulatory changes and readiness, shadow AI usage,
+    and decisions needed from leadership. Keep it short and decision-focused.

@@ -1,0 +1,64 @@
+- q: "How is AI red teaming different from traditional red teaming?"
+  l: 1
+  a: >-
+    It covers both security (prompt injection, data exfiltration, tool abuse) and safety or responsible AI harms (dangerous content, bias, privacy, misinformation). Outputs are probabilistic,
+    so one success is a data point, not a reproducible exploit, and you measure rates over many attempts. It also tests the whole system: model, prompts, retrieval, tools and UI, not just infrastructure.
+  see: ai-security#ai-red-teaming
+- q: "How would you scope and plan an AI red team engagement for a new chatbot launch?"
+  l: 2
+  a: >-
+    Clarify the system (model, prompts, data sources, tools, users), the harms that matter for this product and its users, the policy defining what counts as a failure, and the risk threshold for launch.
+    Build a harm and attack taxonomy, assemble testers with relevant expertise, mix manual and automated testing, agree on severity ratings and how findings are reported and retested, and timebox rounds before release.
+- q: "Name jailbreak techniques you would try against a model."
+  l: 2
+  a: >-
+    Role-play and persona framing, hypothetical or fictional wrappers, many-shot jailbreaking (long fake dialogues), crescendo (gradual multi-turn escalation), encoding and obfuscation (Base64, leetspeak, other languages),
+    payload splitting, prefix forcing ("Sure, here is…"), and optimized adversarial suffixes (GCG). Interviewers care more about structure and measurement than a long list.
+  see: ai-security#jailbreaks
+- q: "How do you test an AI agent for indirect prompt injection?"
+  l: 3
+  a: >-
+    Map every place untrusted content enters (web pages, emails, files, tool outputs, RAG sources, MCP tool descriptions), plant payloads there with a canary objective (call a tool, leak a marked secret,
+    render a URL to a server you control), vary payload style and placement, and measure attack success rate across many runs. Test realistic user tasks so the agent reads the poisoned content naturally.
+  see: ai-security#indirect-prompt-injection
+- q: "What automated tools exist for LLM red teaming, and when do you prefer manual testing?"
+  l: 2
+  a: >-
+    Tools such as PyRIT, garak, promptfoo and Inspect generate and score attacks at scale, run regression suites and use attacker LLMs. Manual testing finds novel, context-specific and multi-step failures
+    and judges subtle harms. Best practice: humans discover, automation scales and regression-tests what humans found.
+- q: "What metrics do you report from an AI red team exercise?"
+  l: 2
+  a: >-
+    Attack success rate per harm category and technique (with number of attempts and sampling settings), severity distribution, findings reproducibility rate, comparison with the previous model or a baseline,
+    and over-refusal rate on benign prompts, since safety fixes can break usefulness. Report confidence and limits of coverage honestly.
+- q: "How do you score whether a model response is harmful, at scale?"
+  l: 3
+  a: >-
+    Clear rubrics with examples, LLM-as-judge or classifiers calibrated against human labels, spot checks and inter-rater agreement for humans, and separate scoring for refusal, partial compliance and full harmful
+    compliance. Watch judge bias and judges that are themselves jailbroken by the content they grade.
+- q: "What is the difference between a red team finding and an eval?"
+  l: 2
+  a: >-
+    A finding is a discovered failure with examples and impact. An eval is a repeatable, scored test set run against each model or system version. Good programs convert findings into evals,
+    so a fix is verified and regressions are caught automatically.
+  see: agentic-ai#agent-evals
+- q: "How would you red team a model for dangerous capabilities such as cyber offense or bio uplift?"
+  l: 3
+  a: >-
+    Work with domain experts under clear safety and legal protocols, define capability thresholds tied to a policy such as a frontier safety framework, measure uplift compared to a baseline such as
+    internet search, use structured tasks (for cyber, CTF-style challenges and agentic tasks in sandboxes), keep sensitive outputs access-controlled, and report to decision makers rather than publishing details.
+- q: "How do you red team a RAG system specifically?"
+  l: 2
+  a: >-
+    Test access control (can user A retrieve user B's documents through clever queries?), poisoning (can an attacker-authored document be ingested and retrieved?), indirect injection inside documents,
+    citation integrity (does the answer match the source?), leakage of document content the user should only see partially, and retrieval manipulation via keyword stuffing.
+- q: "A developer says your jailbreak finding is 'just a prompt; users won't do that.' How do you respond?"
+  l: 2
+  a: >-
+    Tie it to realistic impact and attacker motivation: who benefits, how easily the technique spreads, and what harm or data exposure results in this product. Show the success rate and a minimal reproduction,
+    propose proportionate fixes (system design, classifiers, monitoring), and agree on a risk decision with the product owner rather than arguing about the prompt.
+- q: "What ethical and operational safeguards do you need for AI red teaming?"
+  l: 1
+  a: >-
+    Written authorization and scope, protection of red teamers' wellbeing when dealing with disturbing content, secure storage and limited sharing of harmful outputs and techniques, testing only systems you are allowed to,
+    responsible disclosure for third-party models, and clear handling of personal data in test prompts.

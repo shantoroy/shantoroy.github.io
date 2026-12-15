@@ -1,0 +1,60 @@
+- q: "Walk me through how you would perform a risk assessment."
+  l: 1
+  a: >-
+    Define scope and context, identify assets and their value, identify threats and vulnerabilities, evaluate existing controls, estimate likelihood and impact (qualitatively or quantitatively),
+    calculate risk, compare against risk appetite, then choose treatment and document owners. NIST SP 800-30 and ISO 27005 describe this; reassess when things change.
+- q: "What are the risk treatment options?"
+  l: 1
+  a: >-
+    Mitigate (reduce likelihood or impact with controls), avoid (stop the activity), transfer (insurance, contracts) and accept (documented, by someone with authority, ideally time-bound).
+    Residual risk remains after treatment and must also fit risk appetite.
+- q: "NIST CSF vs ISO 27001 vs SOC 2: what is the difference?"
+  l: 1
+  a: >-
+    <b>NIST CSF 2.0</b> is a voluntary framework of outcomes (govern, identify, protect, detect, respond, recover) for organizing a program. <b>ISO/IEC 27001</b> is a certifiable standard for an
+    information security management system with Annex A controls. <b>SOC 2</b> is an attestation report by a CPA firm on controls relevant to the trust services criteria, common for SaaS vendors.
+- q: "What is the difference between SOC 2 Type I and Type II?"
+  l: 1
+  a: >-
+    Type I assesses whether controls are suitably designed at a point in time. Type II also tests whether they operated effectively over a period, typically 6–12 months, so it carries more assurance.
+- q: "How would you test whether an access review control is working?"
+  l: 2
+  a: >-
+    Check design (who reviews, how often, which systems, what evidence), then sample reviews: were they completed on time, by the right reviewer, covering a complete population, and were removals actually actioned
+    in the system? Look for rubber-stamping (100% approvals in seconds). Report exceptions with root cause.
+- q: "How do you manage third-party or vendor risk?"
+  l: 2
+  a: >-
+    Tier vendors by data access and criticality, assess proportionally (questionnaires, SOC 2 or ISO reports, pentest summaries), set contract requirements (breach notification, right to audit, data handling),
+    monitor continuously and reassess, and plan offboarding. For SaaS and AI vendors, ask where data goes, whether it trains models, and sub-processors.
+- q: "How do you write a security policy people actually follow?"
+  l: 2
+  a: >-
+    Short, clear and tied to real risks; separate policy (what and why) from standards and procedures (how); involve the teams affected; make the compliant path easy with tooling;
+    define exceptions; train and communicate; and measure compliance with automated checks where possible.
+- q: "How would you quantify cyber risk for the board?"
+  l: 3
+  a: >-
+    Use scenarios tied to business outcomes (ransomware halting operations, data breach) and estimate frequency and loss ranges, for example with FAIR and Monte Carlo simulation,
+    then show how investments shift those ranges. Present in money and trends against risk appetite rather than control counts or heat maps alone.
+- q: "What is the difference between a control objective, a control and evidence?"
+  l: 2
+  a: >-
+    The objective is what must be true ("only authorized people access production"). The control is the mechanism (SSO with MFA, quarterly access reviews). Evidence proves it operates
+    (review records, configuration exports, logs). Good GRC automates evidence collection from systems instead of screenshots.
+- q: "Which privacy principles matter most for security teams?"
+  l: 2
+  a: >-
+    Data minimization, purpose limitation, lawful basis, retention limits, data subject rights, privacy by design and breach notification. GDPR, CCPA/CPRA and sector laws (HIPAA, GLBA) drive specifics.
+    Security teams enforce many of them through classification, access control, deletion and logging.
+  see: threat-modeling#linddun
+- q: "How do you handle a business team asking for an exception to a security standard?"
+  l: 2
+  a: >-
+    Understand the business need and alternatives, assess the risk, propose compensating controls, and route approval to an owner with authority. Make exceptions time-limited, tracked and reviewed,
+    and use recurring exceptions as a signal that the standard or tooling needs to change.
+- q: "How would you prepare an organization for its first ISO 27001 certification?"
+  l: 3
+  a: >-
+    Define the ISMS scope, get leadership commitment, run a risk assessment and produce the Statement of Applicability, implement and document required controls and processes,
+    collect evidence over a few months, run an internal audit and management review, fix nonconformities, then the stage 1 (documentation) and stage 2 (implementation) certification audits.

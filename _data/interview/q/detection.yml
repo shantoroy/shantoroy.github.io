@@ -1,0 +1,61 @@
+- q: "How do you triage an alert? Walk me through your process."
+  l: 1
+  a: >-
+    Read the alert and the rule logic, then gather context: who is the user or host, what is normal for them, what else happened around that time (process tree, logins, network).
+    Check indicators against threat intel, decide true positive, benign true positive or false positive, document evidence and reasoning, and escalate or close using the playbook.
+    Speed comes from good context, not skipping steps.
+- q: "What is MITRE ATT&CK and how do SOC and detection teams use it?"
+  l: 1
+  a: >-
+    A knowledge base of adversary tactics (goals such as persistence) and techniques (how, such as scheduled tasks) from real intrusions. Uses: tag detections with techniques,
+    measure coverage gaps, prioritize based on techniques used by relevant threat groups, plan purple team tests, and give analysts shared language.
+- q: "What makes a high-quality detection?"
+  l: 2
+  a: >-
+    Targets behavior attackers struggle to change (TTPs rather than hashes), has a clear hypothesis, reliable data source, documented triage steps, known false-positive cases,
+    tests that prove it fires (atomic tests, replayed logs), an owner, and metrics (fire rate, true-positive rate). It should be versioned as code.
+- q: "What is Sigma, and why write detections as code?"
+  l: 2
+  a: >-
+    Sigma is a vendor-neutral YAML format for log detections that converts to SIEM query languages (Splunk SPL, KQL, others). Detections as code means version control, peer review,
+    automated tests and CI deployment, so changes are traceable and detections do not silently break when log formats change.
+- q: "An analyst team is drowning in false positives. How do you fix it?"
+  l: 2
+  a: >-
+    Measure first: which rules produce the most alerts and the lowest true-positive rate. Tune with context (allow-list known admin tools by host and user, not globally), add enrichment,
+    raise thresholds or correlate weak signals into one higher-fidelity alert, convert some alerts to dashboards or hunts, and retire rules with no value. Track tuning so you do not hide real attacks.
+- q: "Which Windows event IDs or log sources do you find most valuable?"
+  l: 2
+  a: >-
+    Security log: 4624/4625 logons, 4672 special privileges, 4688 process creation with command line, 4720/4728/4732 account and group changes, 4769 Kerberos service tickets (Kerberoasting),
+    7045 service install, 1102 log cleared. Sysmon (1 process, 3 network, 10 process access for LSASS, 11 file create, 22 DNS), PowerShell 4104 script block logging. EDR telemetry usually beats raw logs.
+- q: "How would you detect credential dumping from LSASS?"
+  l: 3
+  a: >-
+    Process access to <code>lsass.exe</code> with suspicious access rights from unexpected processes (Sysmon 10, EDR), creation of LSASS dump files, use of comsvcs.dll MiniDump, known tool names and
+    command lines, and drivers loaded to bypass protections. Prevent with Credential Guard, LSA protection (RunAsPPL) and ASR rules; detection then focuses on attempts against these.
+- q: "What is the difference between threat hunting and detection engineering?"
+  l: 2
+  a: >-
+    Hunting is proactive, hypothesis-driven searching for activity that existing detections miss ("are attackers using our RMM tools?"). Detection engineering builds and maintains automated rules.
+    A good hunt ends by turning what it found, or what it learned, into a detection or a visibility fix.
+- q: "How would you measure detection coverage?"
+  l: 3
+  a: >-
+    Map detections and data sources to ATT&CK techniques, weight techniques by relevance to your threat model, and validate with tests (Atomic Red Team, breach and attack simulation, purple teaming)
+    rather than assuming a rule works. Report tested coverage of priority techniques, mean time to detect in exercises, and gaps in log sources.
+- q: "What signs in cloud or identity logs would suggest an account takeover?"
+  l: 2
+  a: >-
+    Impossible travel or new ASN and device, sign-in from known anonymizers, MFA method changes or new authenticator registered, many MFA prompts (fatigue), inbox rules forwarding mail,
+    OAuth app consent, new access keys, unusual API calls such as listing all buckets, and token use from a different IP than issuance.
+- q: "What is a SOAR, and what should you automate first?"
+  l: 2
+  a: >-
+    Security orchestration, automation and response: playbooks that enrich, decide and act across tools. Automate repetitive, low-risk steps first: enrichment (IP, hash, user context),
+    phishing email triage, ticket creation, and well-understood containment with human approval (disable account, isolate host). Avoid fully automated destructive actions on fragile signals.
+- q: "How do you use AI or LLMs in a SOC responsibly?"
+  l: 2
+  a: >-
+    Good uses: summarizing alerts and incidents, drafting queries, explaining scripts, enriching tickets. Controls: keep a human decision on containment, verify generated queries, avoid sending sensitive data
+    to unapproved services, log prompts and outputs, and treat attacker-controlled content (emails, logs) as possible prompt injection when an LLM reads it.

@@ -1,0 +1,80 @@
+- q: "What is prompt injection, and how is indirect prompt injection different?"
+  l: 1
+  a: >-
+    Text that makes an LLM follow the attacker's instructions instead of the developer's, because the model cannot reliably separate instructions from data. <b>Direct</b>: the user types it.
+    <b>Indirect</b>: instructions hidden in content the model reads on someone's behalf (web pages, emails, documents, tool results, RAG chunks), so a third party attacks the user. Indirect injection is the bigger risk for agents.
+  see: ai-security#indirect-prompt-injection
+- q: "Can prompt injection be fully prevented? How do you design around it?"
+  l: 2
+  a: >-
+    Not reliably with today's models; filters and system prompts reduce it but are bypassable. Design so a successful injection cannot do much: least-privilege tools, no secrets in prompts,
+    human approval for consequential actions, separating privileged planning from untrusted data (dual-LLM, CaMeL-style patterns), output handling as untrusted, limiting exfiltration channels
+    such as rendered images and links, and monitoring.
+  see: ai-security#injection-resistant-design
+- q: "What is the 'lethal trifecta' for AI agents?"
+  l: 2
+  a: >-
+    Simon Willison's term for an agent that has access to private data, is exposed to untrusted content, and can communicate externally. With all three, an injected instruction can steal data.
+    Removing any one leg (for example, no external communication while private data is in context) breaks the attack.
+  see: ai-security#lethal-trifecta
+- q: "Walk through the OWASP Top 10 for LLM Applications."
+  l: 2
+  a: >-
+    2025 list: prompt injection, sensitive information disclosure, supply chain, data and model poisoning, improper output handling, excessive agency, system prompt leakage,
+    vector and embedding weaknesses, misinformation, unbounded consumption. Good answers give one real example and one control per item rather than reciting names.
+  see: ai-security#ai-security-frameworks
+- q: "What is jailbreaking, and how does it differ from prompt injection?"
+  l: 1
+  a: >-
+    Jailbreaking aims to make the model ignore its safety training and produce content it should refuse (role-play, encoding tricks, many-shot, crescendo multi-turn). Prompt injection hijacks the application's
+    instructions, often to misuse tools or data. They overlap in technique but differ in target: model policy versus application behavior.
+  see: ai-security#jailbreaks
+- q: "How would you secure a RAG application?"
+  l: 2
+  a: >-
+    Enforce document-level permissions at retrieval time (filter by the user's access, not after generation), sanitize and track provenance of ingested content, treat retrieved text as untrusted
+    (indirect injection), protect the vector store (access control, tenant isolation, no sensitive data without need), defend against embedding inversion where relevant, cite sources, and log queries and retrievals.
+  see: agentic-ai#agentic-rag
+- q: "What is excessive agency and how do you limit it?"
+  l: 2
+  a: >-
+    Giving an LLM agent more functionality, permissions or autonomy than needed, so a bad output or injection causes real harm. Limit tool sets per task, scope credentials to the user (not a superuser service account),
+    require confirmation for writes, payments and sending, rate-limit actions, and sandbox code execution.
+  see: ai-security#excessive-agency
+- q: "What security risks does the Model Context Protocol (MCP) introduce?"
+  l: 3
+  a: >-
+    Untrusted or malicious MCP servers, tool poisoning (instructions hidden in tool descriptions), rug-pull updates that change a tool after approval, tool name shadowing across servers,
+    over-broad OAuth scopes and token passthrough, confused deputy problems, local servers with command execution, and data flowing between tools. Controls: vetted server allow-lists, pinned versions,
+    per-tool consent, least-privilege tokens, sandboxing and logging of tool calls.
+  see: ai-security#mcp-tool-risks
+- q: "What is insecure (improper) output handling? Give examples."
+  l: 2
+  a: >-
+    Passing model output to downstream systems without validation, treating it as trusted. Examples: rendering model-generated markdown or HTML (XSS, image-URL data exfiltration), executing generated SQL or shell,
+    using output to build URLs (SSRF) or file paths. Treat output like user input: encode, validate against schemas, use parameterized calls and sandboxes.
+  see: ai-security#insecure-output-handling
+- q: "How do guardrails and LLM firewalls work, and what are their limits?"
+  l: 2
+  a: >-
+    Classifiers and rules on inputs and outputs: injection and jailbreak detectors, PII and secrets detection, topic restrictions, schema validation (tools such as Llama Guard, Prompt Shields, NeMo Guardrails).
+    They reduce risk and add telemetry, but are probabilistic, add latency and can be bypassed, so they complement architectural controls rather than replace them.
+  see: ai-security#guardrail-classifiers
+- q: "How can sensitive data leak from an LLM application?"
+  l: 2
+  a: >-
+    Secrets or customer data in system prompts or context leaked by asking, RAG retrieving documents the user should not see, conversation history shared across users or sessions, training or fine-tuning on
+    sensitive data that the model memorizes, logs and traces storing prompts, and exfiltration via injected links or images. Minimize data in context and enforce access before retrieval.
+  see: ai-security#system-prompt-leakage
+- q: "How would you review the security of an AI agent that can browse the web and send email for users?"
+  l: 3
+  a: >-
+    It has the lethal trifecta, so focus there. Threat model each tool, run tools with the user's delegated, scoped permissions, require explicit confirmation for sending email and any action using private data,
+    restrict which domains and recipients are allowed, strip or neutralize instructions from browsed content where possible, log every tool call, and red team with indirect injection payloads on pages and in emails.
+  see: agentic-ai#agent-guardrails
+- q: "What is unbounded consumption (denial of wallet), and how do you prevent it?"
+  l: 1
+  a: >-
+    Attackers drive up cost or exhaust capacity with long prompts, recursive agent loops, many requests or attempts to extract the model. Controls: per-user rate limits and token quotas, input and output length limits,
+    caps on agent steps and tool calls, budget alerts and anomaly detection.
+  see: ai-security#unbounded-consumption

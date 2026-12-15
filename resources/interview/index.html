@@ -1,0 +1,97 @@
+---
+layout: null
+title: "Interview Questions"
+permalink: /resources/interview/
+description: "AI security and cybersecurity interview questions with model answers, organized by role: AI Security Engineer, AI Red Teamer, AppSec, Cloud Security, SOC, Detection, DFIR, Pentest, GRC, Threat Intel and more."
+---
+{%- assign M = site.data.interview.meta -%}
+{%- assign total = 0 -%}{%- for t in M.topics -%}{%- assign total = total | plus: site.data.interview.q[t.id].size -%}{%- endfor -%}
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Security and Cybersecurity Interview Questions by Role ({{ total }} with answers) | Shanto Roy</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ '/resources/interview/' | absolute_url }}">
+  <meta property="og:title" content="AI security and cybersecurity interview questions, by role">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ '/resources/interview/' | absolute_url }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="icon" href="/assets/images/sroy.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/resources/res.css?v=2">
+  <link rel="stylesheet" href="/resources/interview/iq.css?v=1">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Interview questions by role", "url": "{{ '/resources/interview/' | absolute_url }}", "description": {{ page.description | jsonify }},
+   "author": {"@type": "Person", "name": "Shanto Roy", "url": "https://shantoroy.com/"},
+   "mainEntity": {"@type": "ItemList", "itemListElement": [{% for r in M.roles %}{"@type": "ListItem", "position": {{ forloop.index }}, "name": {{ r.name | append: " interview questions" | jsonify }}, "url": "{{ '/resources/interview/' | append: r.id | append: '/' | absolute_url }}"}{% unless forloop.last %},{% endunless %}{% endfor %}]}}
+  </script>
+  {% include analytics.html %}
+</head>
+<body>
+<div class="glow"></div>
+<header class="nav"><div class="wrap">
+  <a href="/" class="logo">shanto<span>.</span>roy</a>
+  <nav class="links">
+    <a href="/" class="keep">Portfolio</a>
+    <a href="/threat-intel/">Threat Intel</a>
+    <a href="/ai-sec-hub/">AI/CyberSec Hub</a>
+    {% include lab-menu.html %}
+    <a href="/blog/" class="keep">Blog</a>
+    <button class="icon-btn" id="theme" aria-label="Toggle light/dark theme">☀ Light</button>
+  </nav>
+</div></header>
+<main class="wrap">
+  <p class="crumbs"><a href="/">Home</a> › <a href="/resources/">Resources</a> › Interview Questions</p>
+  {% include res-tabs.html on="interview" %}
+  <h1><span class="grad">Interview questions</span> for AI security and cybersecurity roles</h1>
+  <p class="lede">{{ total }} questions with model answers across {{ M.topics.size }} topics. Pick a role to get the topics it is usually tested on, core topics first, or study one topic across every role.</p>
+
+  <h2 class="hub-h">Roles</h2>
+  <p class="hub-p">Each question is written once and shared by every role that needs it, so "ready" marks carry over when you switch roles. Marks are saved in this browser only.</p>
+  <div class="rgrid">
+    {%- for r in M.roles %}
+    {%- assign tl = r.core | concat: r.also -%}{%- assign n = 0 -%}
+    {%- for tid in tl -%}{%- for q in site.data.interview.q[tid] -%}{%- if q.r -%}{%- unless q.r contains r.id -%}{%- continue -%}{%- endunless -%}{%- endif -%}{%- assign n = n | plus: 1 -%}{%- endfor -%}{%- endfor %}
+    <a class="rcard" href="/resources/interview/{{ r.id }}/">
+      <div class="top"><span>{{ r.icon }}</span><h3>{{ r.name }}</h3></div>
+      <p>{{ r.desc }}</p>
+      <ul class="chips">{% for tid in r.core %}{% assign T = M.topics | where: "id", tid | first %}<li>{{ T.name }}</li>{% endfor %}</ul>
+      <span class="go">{{ n }} questions →</span>
+    </a>
+    {%- endfor %}
+  </div>
+
+  <h2 class="hub-h">Topics</h2>
+  <p class="hub-p">Every question in a topic, whatever the role. Topics with a cheatsheet link to it for revision.</p>
+  <div class="tcards">
+    {%- for t in M.topics %}
+    <a class="tcard" href="/resources/interview/topics/{{ t.id }}/"><i>{{ t.icon }}</i>{{ t.name }}<small>{{ site.data.interview.q[t.id].size }}</small></a>
+    {%- endfor %}
+  </div>
+
+  <h2 class="hub-h">Which topics each role covers</h2>
+  <p class="hub-p">● core topic for the role, ○ also asked. Scroll sideways on small screens.</p>
+  <div class="mx"><table>
+    <thead><tr><th>Role</th>{% for t in M.topics %}<th><a href="/resources/interview/topics/{{ t.id }}/" title="{{ t.name }}">{{ t.name }}</a></th>{% endfor %}</tr></thead>
+    <tbody>{% for r in M.roles %}
+      <tr><td><a href="/resources/interview/{{ r.id }}/">{{ r.icon }} {{ r.name }}</a></td>{% for t in M.topics %}{% if r.core contains t.id %}<td class="c" title="Core">●</td>{% elsif r.also contains t.id %}<td class="a" title="Also asked">○</td>{% else %}<td></td>{% endif %}{% endfor %}</tr>{% endfor %}
+    </tbody>
+  </table></div>
+</main>
+<div class="wrap" style="padding:0 20px 32px">{% include support.html %}</div>
+<footer><div class="wrap">Built by <a href="/">Shanto Roy</a> · <a href="/resources/">Cheatsheets</a> · <a href="/lab/">Interactive labs</a> · <a href="/ai-sec-hub/">AI/CyberSec Hub</a> · <a href="/blog/">Blog</a></div></footer>
+<script>
+(function () {
+  var root = document.documentElement, b = document.getElementById('theme'), s = localStorage.getItem('theme'); if (s) root.dataset.theme = s;
+  function p() { b.textContent = root.dataset.theme === 'dark' ? '☀ Light' : '☾ Dark'; } p();
+  b.onclick = function () { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('theme', root.dataset.theme); p(); };
+})();
+</script>
+</body>
+</html>

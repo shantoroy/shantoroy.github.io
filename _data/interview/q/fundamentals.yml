@@ -1,0 +1,82 @@
+- q: "Explain the CIA triad and give an attack against each property."
+  l: 1
+  a: >-
+    <b>Confidentiality</b> keeps data from people who should not see it (attack: a leaked S3 bucket or stolen session).
+    <b>Integrity</b> keeps data and systems from being changed without authorization (attack: tampered software update, SQL injection that edits records).
+    <b>Availability</b> keeps systems usable when needed (attack: DDoS, ransomware). Good answers add that controls trade these off:
+    encrypting everything with one lost key hurts availability, and strict change control can slow recovery.
+  fu: "Where do authenticity and non-repudiation fit?"
+  see: cryptography#security-goals
+- q: "What is the difference between a vulnerability, a threat and a risk?"
+  l: 1
+  a: >-
+    A <b>vulnerability</b> is a weakness (an unpatched VPN appliance). A <b>threat</b> is something that could exploit it (a ransomware group scanning for that bug).
+    <b>Risk</b> is the likelihood that the threat exploits the weakness times the impact if it does. You reduce risk by lowering likelihood
+    (patch, restrict exposure), lowering impact (segmentation, backups) or transferring it (insurance). A critical CVE on an isolated lab box can be lower risk than a medium on an internet-facing login page.
+- q: "What do least privilege and defense in depth mean in practice?"
+  l: 1
+  a: >-
+    <b>Least privilege</b>: every user, service and token gets only the access it needs, for only as long as it needs it, e.g. scoped IAM roles,
+    just-in-time admin, read-only database users. <b>Defense in depth</b>: layered, independent controls so one failure is not a breach,
+    e.g. MFA plus conditional access plus EDR plus segmentation plus monitoring. The key word is <i>independent</i>: three controls that all trust the same identity provider fail together.
+  see: authentication-authorization#least-privilege-scopes
+- q: "Authentication vs authorization: what is the difference, and which bugs come from mixing them up?"
+  l: 1
+  a: >-
+    Authentication proves <i>who</i> you are; authorization decides <i>what</i> you may do. Classic bugs: an API that checks you are logged in but not
+    that the order ID belongs to you (IDOR / broken object-level authorization), or admin pages hidden in the UI but not checked on the server.
+    Authorization must be enforced server-side on every request, for every object.
+  see: authentication-authorization#authn-vs-authz
+- q: "What is the difference between symmetric encryption, asymmetric encryption and hashing?"
+  l: 1
+  a: >-
+    Symmetric (AES, ChaCha20) uses one shared key and is fast, so it encrypts bulk data. Asymmetric (RSA, ECC) uses a key pair and solves key exchange
+    and signatures, but is slow. Hashing (SHA-256) is one-way with no key and is used for integrity; passwords need a slow, salted hash such as Argon2 or bcrypt.
+    Encoding (Base64) is not security at all.
+  see: cryptography#encoding-encryption-hashing
+- q: "How would you explain a zero-day to a non-technical executive?"
+  l: 1
+  a: >-
+    "A flaw the vendor does not know about yet or has not fixed, so there is no patch to apply." Then the useful part: what we can still do,
+    such as limiting what is exposed to the internet, detecting unusual behavior rather than known signatures, segmenting so one compromised system
+    does not reach everything, and having a tested response plan. Avoid jargon, lead with business impact.
+- q: "What is CVSS, and why shouldn't it be the only thing you use to prioritize patching?"
+  l: 2
+  a: >-
+    CVSS scores the technical severity of a vulnerability (0–10) from exploitability and impact. It ignores your context: whether the asset is exposed,
+    what data it holds, compensating controls and whether anyone is exploiting it. Better prioritization combines CVSS with exploitation data
+    (CISA KEV, EPSS), asset criticality and exposure. A KEV-listed 7.5 on an edge device beats an unexploited 9.8 on an internal test server.
+  see: threat-modeling#dread-cvss
+- q: "What are preventive, detective and corrective controls? Give an example of each."
+  l: 1
+  a: >-
+    Preventive stops an event (MFA, firewall rule, input validation). Detective notices it (SIEM alert, file integrity monitoring, audit log review).
+    Corrective limits damage and restores (backups, reimaging, revoking credentials). You also hear deterrent, compensating and administrative/technical/physical.
+    Mature programs pair every important preventive control with a detective one, because prevention eventually fails.
+  see: threat-modeling#control-types
+- q: "Walk me through what happens, security-wise, when you type a URL into a browser and press Enter."
+  l: 2
+  a: >-
+    DNS resolution (risks: spoofing, mitigated by DNSSEC/DoH), TCP or QUIC connection, TLS handshake with certificate validation against trusted CAs
+    (risks: MITM, mitigated by HSTS and certificate transparency), HTTP request with cookies (Secure, HttpOnly, SameSite), server-side processing
+    (authn, authz, input validation), response with security headers (CSP, X-Frame-Options), then rendering under the same-origin policy.
+    Interviewers want breadth plus depth on whichever step you pick.
+  see: networking#url-to-page
+- q: "What is the principle of 'secure by default', and how would you apply it to a new internal service?"
+  l: 2
+  a: >-
+    The safe configuration should be what you get without extra effort: authentication on by default, deny-all network policies, TLS everywhere,
+    minimal permissions, logging enabled, debug endpoints off. For a new service: start from a hardened template (paved road), require SSO,
+    put it behind a private endpoint, use workload identity instead of static keys, and make insecure options explicit and reviewed.
+- q: "What is the difference between a security event, an alert and an incident?"
+  l: 1
+  a: >-
+    An <b>event</b> is any observable occurrence (a login). An <b>alert</b> is an event or pattern that a rule flags for review (login from a new country).
+    An <b>incident</b> is a confirmed or likely violation of security policy that needs response (that login was an attacker using stolen credentials).
+    Most alerts are not incidents; good teams measure how quickly they tell the difference.
+- q: "How do you stay current in security, and how do you decide what is worth your time?"
+  l: 1
+  a: >-
+    Name concrete sources (vendor advisories, CISA KEV, a few trusted newsletters, conference talks, research blogs, hands-on labs) and a filter:
+    does it affect technology we run, is it being exploited, does it change how we design or detect? Strong answers mention turning reading into action,
+    such as a detection, a lab or a short write-up for the team.

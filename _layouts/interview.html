@@ -1,0 +1,168 @@
+{%- comment -%}
+Interview question page. Set either page.role (a role id) or page.topic (a topic id) from _data/interview/meta.yml.
+Questions come from _data/interview/q/<topic>.yml; see the header of meta.yml for the fields.
+{%- endcomment -%}
+{%- assign M = site.data.interview.meta -%}
+{%- assign url = page.url | absolute_url -%}
+{%- if page.role -%}
+  {%- assign R = M.roles | where: "id", page.role | first -%}
+  {%- assign tl = R.core | concat: R.also -%}
+  {%- assign name = R.name -%}{%- assign icon = R.icon -%}
+  {%- assign title = R.name | append: " Interview Questions and Answers" -%}
+  {%- assign lede = R.desc -%}
+{%- else -%}
+  {%- assign T0 = M.topics | where: "id", page.topic | first -%}
+  {%- assign tl = page.topic | split: "," -%}
+  {%- assign name = T0.name -%}{%- assign icon = T0.icon -%}
+  {%- assign title = T0.name | append: " Interview Questions and Answers" -%}
+  {%- assign lede = T0.desc -%}
+{%- endif -%}
+{%- assign nq = 0 -%}{%- assign n3 = 0 -%}
+{%- for tid in tl -%}{%- for q in site.data.interview.q[tid] -%}
+  {%- if page.role and q.r -%}{%- unless q.r contains page.role -%}{%- continue -%}{%- endunless -%}{%- endif -%}
+  {%- assign nq = nq | plus: 1 -%}{%- if q.l == 3 -%}{%- assign n3 = n3 | plus: 1 -%}{%- endif -%}
+{%- endfor -%}{%- endfor -%}
+{%- capture desc -%}{{ nq }} {{ name }} interview questions with model answers, grouped by topic and level{% if page.role %}: {{ R.focus | join: ", " | downcase }}{% else %}. {{ T0.desc }}{% endif %}{%- endcapture -%}
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} ({{ nq }}) | Shanto Roy</title>
+  <meta name="description" content="{{ desc | strip_html | truncate: 300 }}">
+  <link rel="canonical" href="{{ url }}">
+  <meta name="robots" content="index,follow,max-snippet:-1">
+  <meta name="author" content="Shanto Roy">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ desc | strip_html | truncate: 300 }}">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ url }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="icon" href="/assets/images/sroy.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/resources/res.css?v=2">
+  <link rel="stylesheet" href="/resources/cheat.css?v=5">
+  <link rel="stylesheet" href="/resources/interview/iq.css?v=1">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@graph": [
+   {%- unless page.role %}
+   {"@type": "FAQPage", "@id": "{{ url }}#faq", "name": {{ title | jsonify }}, "url": "{{ url }}", "mainEntity": [{% for q in site.data.interview.q[page.topic] %}{"@type": "Question", "name": {{ q.q | jsonify }}, "acceptedAnswer": {"@type": "Answer", "text": {{ q.a | strip_html | normalize_whitespace | jsonify }}}}{% unless forloop.last %}, {% endunless %}{% endfor %}]},
+   {%- else %}
+   {"@type": "WebPage", "@id": "{{ url }}#page", "name": {{ title | jsonify }}, "url": "{{ url }}", "description": {{ desc | strip_html | jsonify }}, "author": {"@type": "Person", "name": "Shanto Roy", "url": "https://shantoroy.com/"}},
+   {%- endunless %}
+   {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://shantoroy.com/"}, {"@type": "ListItem", "position": 2, "name": "Interview Questions", "item": "{{ '/resources/interview/' | absolute_url }}"}, {"@type": "ListItem", "position": 3, "name": {{ name | jsonify }}, "item": "{{ url }}"}]}
+  ]}
+  </script>
+  {% include analytics.html %}
+</head>
+<body>
+<div class="glow"></div>
+<header class="nav"><div class="wrap">
+  <a href="/" class="logo">shanto<span>.</span>roy</a>
+  <nav class="links">
+    <a href="/" class="keep">Portfolio</a>
+    <a href="/threat-intel/">Threat Intel</a>
+    <a href="/ai-sec-hub/">AI/CyberSec Hub</a>
+    {% include lab-menu.html %}
+    <a href="/blog/" class="keep">Blog</a>
+    <button class="icon-btn" id="theme" aria-label="Toggle light/dark theme">☀ Light</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="/">Home</a> › <a href="/resources/interview/">Interview Questions</a> › {% if page.role %}Roles{% else %}Topics{% endif %} › {{ name }}</p>
+  <h1><span class="iq-ic">{{ icon }}</span><span class="grad">{{ name }}</span> interview questions</h1>
+  <p class="lede">{{ lede }}</p>
+  {%- if page.role %}
+  <ul class="focus">{% for f in R.focus %}<li>{{ f }}</li>{% endfor %}</ul>
+  {%- endif %}
+  <div class="hero-stats"><span><b>{{ nq }}</b> questions</span><span><b>{{ tl.size }}</b> topic{% if tl.size > 1 %}s{% endif %}</span><span><b>{{ n3 }}</b> advanced</span><span id="readyst"><b id="readyn">0</b> marked ready</span></div>
+
+  <div class="iq-bar" id="bar">
+    <input id="find" type="search" placeholder="Search questions and answers" aria-label="Search questions and answers">
+    <div class="seg" role="group" aria-label="Level">
+      <button class="on" data-lv="0">All</button><button data-lv="1">Fundamentals</button><button data-lv="2">Intermediate</button><button data-lv="3">Advanced</button>
+    </div>
+    <label class="chk"><input type="checkbox" id="hideready"> Hide ready</label>
+    <button class="vbtn" id="expand">Expand all</button>
+    <button class="vbtn prim" id="practice">▶ Practice</button>
+    <small id="findn" aria-live="polite"></small>
+  </div>
+  <div class="prog-wrap" title="Questions you marked ready on this page"><i id="progbar"></i></div>
+
+  <div class="layout">
+    <nav class="toc" id="toc" aria-label="Topics"><ol>
+      {%- for tid in tl -%}
+      {%- assign T = M.topics | where: "id", tid | first -%}
+      {%- if page.role and forloop.index == 1 %}<li class="grp">Core topics</li>{% endif -%}
+      {%- if page.role and forloop.index0 == R.core.size %}<li class="grp">Also asked</li>{% endif %}
+      <li><a href="#t-{{ tid }}" data-t="{{ tid }}">{{ T.icon }} {{ T.name }} <span class="tn"></span></a></li>
+      {%- endfor %}
+    </ol></nav>
+    <div id="content">
+{%- for tid in tl %}
+{%- assign T = M.topics | where: "id", tid | first %}
+      <section class="iq-topic" id="t-{{ tid }}" data-t="{{ tid }}">
+        <h2><span>{{ T.icon }}</span>{{ T.name }}{% if page.role %}<em class="tag{% if forloop.index0 >= R.core.size %} also{% endif %}">{% if forloop.index0 < R.core.size %}Core{% else %}Also asked{% endif %}</em>{% endif %}</h2>
+        <p class="cdesc">{{ T.desc }}{% if page.role %} <a href="/resources/interview/topics/{{ tid }}/">All {{ T.name }} questions →</a>{% endif %}{% if T.cheat %} <a href="/resources/{{ T.cheat }}/">Cheatsheet →</a>{% endif %}</p>
+{%- for q in site.data.interview.q[tid] %}
+{%- if page.role and q.r %}{% unless q.r contains page.role %}{% continue %}{% endunless %}{% endif %}
+        <details class="qa" id="{{ tid }}-{{ forloop.index }}" data-l="{{ q.l }}">
+          <summary><span class="lv l{{ q.l }}">{% if q.l == 1 %}Fundamentals{% elsif q.l == 2 %}Intermediate{% else %}Advanced{% endif %}</span><span class="qt">{{ q.q }}</span><span class="rd" aria-hidden="true">✓</span></summary>
+          <div class="ans">
+            <p>{{ q.a }}</p>
+            {%- if q.fu %}
+            <p class="fu"><b>Likely follow-up:</b> {{ q.fu }}</p>
+            {%- endif %}
+            <div class="afoot">
+              <button class="vbtn mark" type="button">✓ I can answer this</button>
+              {%- if q.see %}{% assign sp = q.see | split: "#" %}{% assign ct = site.data.resources.topics | where: "data", sp[0] | first %}
+              <a class="see" href="/resources/{{ sp[0] }}/#{{ sp[1] }}">Review in the {{ ct.name }} cheatsheet →</a>
+              {%- endif %}
+              <a class="anc" href="#{{ tid }}-{{ forloop.index }}" aria-label="Link to this question">#</a>
+            </div>
+          </div>
+        </details>
+{%- endfor %}
+      </section>
+{%- endfor %}
+      <p class="none" id="none" hidden>No questions match. Clear the search or pick another level.</p>
+      <section class="next">
+        <p>Answers are starting points: say them in your own words and add an example from your own work. Questions you mark ready are saved in this browser and stay marked on every role page that shares them.</p>
+        <p><a href="/resources/interview/">All roles and topics →</a> · <a href="/resources/">Concept cheatsheets →</a> · <button class="linkbtn" id="reset" type="button">Clear my ready marks</button></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div class="pm" id="pm" hidden role="dialog" aria-modal="true" aria-labelledby="pmq">
+  <div class="pm-card">
+    <div class="pm-top"><span id="pmmeta"></span><button class="vbtn" id="pmclose" aria-label="Close practice">✕</button></div>
+    <p class="pm-q" id="pmq"></p>
+    <div class="pm-a" id="pma" hidden></div>
+    <div class="pm-act">
+      <button class="vbtn prim" id="pmshow">Show answer</button>
+      <button class="vbtn" id="pmagain" hidden>↻ Review again</button>
+      <button class="vbtn prim" id="pmknew" hidden>✓ I knew it</button>
+      <button class="vbtn" id="pmskip">Skip →</button>
+    </div>
+    <p class="pm-hint">Practice uses the current search and level filters and skips questions you marked ready.</p>
+  </div>
+</div>
+
+<button class="toc-btn" id="tocbtn" aria-controls="toc" aria-expanded="false">☰ Topics</button>
+<div class="wrap" style="padding:0 20px 32px">{% include support.html %}</div>
+<footer><div class="wrap">Built by <a href="/">Shanto Roy</a> · <a href="/resources/interview/">Interview questions</a> · <a href="/resources/">Cheatsheets</a> · <a href="/lab/">Interactive labs</a> · <a href="/blog/">Blog</a></div></footer>
+<script>
+(function () {
+  var root = document.documentElement, b = document.getElementById('theme'), s = localStorage.getItem('theme'); if (s) root.dataset.theme = s;
+  function p() { b.textContent = root.dataset.theme === 'dark' ? '☀ Light' : '☾ Dark'; } p();
+  b.onclick = function () { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('theme', root.dataset.theme); p(); };
+})();
+</script>
+<script src="/resources/interview/iq.js?v=1" defer></script>
+</body>
+</html>

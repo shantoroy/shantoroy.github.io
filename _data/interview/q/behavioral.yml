@@ -1,0 +1,60 @@
+- q: "Tell me about a time you found a serious security issue. What did you do?"
+  l: 1
+  a: >-
+    Use STAR (situation, task, action, result) and spend most of the time on your actions: how you validated it, assessed impact, who you told and how fast, how you got it fixed and what changed afterward
+    (a detection, a library, a process). Quantify the result where you can. Interviewers listen for judgment and communication, not heroics.
+- q: "Tell me about a time you disagreed with an engineering team about a security requirement."
+  l: 2
+  a: >-
+    Show that you understood their constraints, explained the risk in their terms, offered alternatives or a phased approach, and escalated through the right path if needed, with a documented risk decision.
+    A strong answer ends with a working relationship intact, and sometimes with you changing your mind.
+- q: "Describe a time you had to explain a technical risk to non-technical leaders."
+  l: 1
+  a: >-
+    Show translation: impact in business terms (money, customers, regulatory exposure), likelihood, options with costs, and a clear recommendation. Mention what you left out and how you checked understanding.
+    Brevity and a decision request are what they listen for.
+- q: "Tell me about a mistake you made and what you learned."
+  l: 1
+  a: >-
+    Pick a real, moderate mistake, own it without blaming others, explain how you limited the impact, and what you changed so it does not recur (a checklist, a test, a review step). Avoid fake weaknesses.
+- q: "How do you prioritize when everything seems urgent?"
+  l: 1
+  a: >-
+    Describe a method: impact and likelihood, deadlines with real consequences, dependencies, and alignment with team goals. Then communication: telling stakeholders what you will not do now and why,
+    and asking your manager to arbitrate when priorities conflict. Give an example.
+- q: "Tell me about a time you influenced people without authority."
+  l: 2
+  a: >-
+    Security roles depend on this. Show how you built credibility, found what the other team cared about, made the secure option easier (tooling, templates, doing part of the work), used data, and
+    recruited allies such as champions. Results should be adoption, not just agreement.
+- q: "Describe a high-pressure incident you worked on. What was your role?"
+  l: 2
+  r: [soc-analyst, incident-responder, detection-engineer, cloud-security-engineer, threat-intel-analyst]
+  a: >-
+    Be specific about your role, the decisions you made with incomplete information, how you communicated status, and how you kept notes. Include what the post-incident review changed.
+    Calm, structured thinking under pressure is the signal.
+- q: "Why do you want to work in AI security, and how have you built your skills?"
+  l: 1
+  r: [ai-security-engineer, ai-red-teamer, ai-governance-analyst]
+  a: >-
+    Connect your background (AppSec, ML, red teaming, GRC) to AI risks, show genuine curiosity, and give evidence: projects, CTFs such as prompt injection challenges, write-ups, contributions to open-source tools,
+    or work using frameworks like the OWASP LLM Top 10 and MITRE ATLAS. Mention a current debate you have an opinion on.
+- q: "Tell me about a time a finding you reported was not fixed. What did you do?"
+  l: 2
+  r: [penetration-tester, appsec-engineer, ai-red-teamer, grc-analyst, security-architect]
+  a: >-
+    Show persistence with professionalism: you checked the risk was communicated clearly, understood the blocker (priorities, cost, ownership), offered a cheaper fix or compensating control, and made sure
+    a named owner formally accepted the risk if it stayed open. Escalation was a last resort and was done transparently.
+- q: "How do you keep a security team or yourself from burning out?"
+  l: 2
+  a: >-
+    Concrete practices: sustainable on-call rotations, automation of toil, clear priorities and saying no, blameless culture, time for learning, and recognizing wins. Interviewers want self-awareness and team awareness.
+- q: "What is a security project you are proud of, and what would you do differently?"
+  l: 1
+  a: >-
+    Describe the problem, your specific contribution, measurable outcome, and an honest reflection. The "differently" part shows growth: earlier stakeholder involvement, smaller first release, better metrics.
+- q: "Where do you see AI changing your role in the next few years?"
+  l: 2
+  a: >-
+    Show balanced thinking: AI speeds up triage, code review, detection writing and reporting, while new attack surfaces (agents, AI supply chain) and AI-enabled attacks raise the bar.
+    Mention how you already use AI tools safely and which skills you are investing in.

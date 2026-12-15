@@ -1,0 +1,79 @@
+- q: "Explain the TCP three-way handshake and how a SYN flood abuses it."
+  l: 1
+  a: >-
+    Client sends SYN, server replies SYN-ACK and allocates state, client sends ACK. A SYN flood sends many SYNs (often spoofed) and never completes,
+    filling the server's half-open connection table. Mitigations: SYN cookies (no state until the ACK proves the client is real), rate limiting,
+    upstream DDoS scrubbing and load balancers that absorb the handshake.
+  see: networking#tcp-handshake
+- q: "TCP vs UDP: when would you choose each, and what security differences matter?"
+  l: 1
+  a: >-
+    TCP is connection-oriented, ordered and reliable (web, SSH). UDP is connectionless and fast (DNS, VoIP, QUIC). Security-wise, UDP's lack of a handshake
+    makes source spoofing easy, which enables reflection and amplification DDoS (DNS, NTP, memcached). TCP's handshake makes spoofed sessions much harder.
+  see: networking#tcp-vs-udp
+- q: "How does DNS resolution work, and name three DNS-based attacks."
+  l: 1
+  a: >-
+    The stub resolver asks a recursive resolver, which walks root → TLD → authoritative servers and caches the answer for its TTL.
+    Attacks: <b>cache poisoning</b> (forged answers), <b>DNS tunneling</b> (data exfiltration in queries), <b>domain hijacking / dangling CNAMEs</b>
+    (subdomain takeover), plus amplification DDoS. Defenses: DNSSEC, randomized ports and IDs, DNS logging and anomaly detection, cleaning up stale records.
+  see: networking#dns-resolution
+- q: "What is ARP spoofing and how do you detect or prevent it?"
+  l: 2
+  a: >-
+    ARP maps IPs to MAC addresses on a LAN with no authentication. An attacker sends forged replies claiming the gateway's IP, so traffic flows through them (MITM).
+    Prevention: Dynamic ARP Inspection with DHCP snooping on switches, static entries for critical hosts, segmentation, and encrypting traffic end to end
+    so interception yields nothing useful. Detection: duplicate MAC/IP mappings, tools such as arpwatch, sudden gateway MAC changes.
+  see: networking#arp-mac
+- q: "Stateful vs stateless firewalls, and where do WAFs and NGFWs fit?"
+  l: 2
+  a: >-
+    Stateless filters judge each packet alone (cloud NACLs). Stateful firewalls track connections, so return traffic is allowed automatically (security groups).
+    NGFWs add application awareness, user identity and IPS. A WAF sits at layer 7 in front of web apps, inspecting HTTP for injection and bot patterns.
+    None replaces fixing the application; they reduce exposure and buy time.
+  see: networking#firewalls-vpns
+- q: "You see a lot of outbound traffic on port 443 to an unknown IP from a server. How do you investigate?"
+  l: 2
+  a: >-
+    Identify the process making the connections (EDR, netstat/ss, process tree), check the destination's reputation and history (passive DNS, TI),
+    look at timing and volume (regular beacons suggest C2, large uploads suggest exfiltration), check TLS metadata such as SNI and JA3/JA4 fingerprints,
+    and compare with the server's normal baseline. Preserve evidence before containing; isolate if it looks malicious.
+- q: "What is the difference between a VPN and ZTNA?"
+  l: 2
+  a: >-
+    A traditional VPN puts the user on the network, so after login they can often reach far more than they need. ZTNA brokers access per application,
+    checking identity, device posture and context on every connection, and never exposes the network itself. ZTNA shrinks lateral movement and
+    removes internet-exposed VPN concentrators, which have been a top initial-access target.
+  see: zero-trust#ztna-vs-vpn
+- q: "Explain subnetting: how many usable hosts are in a /26, and why does segmentation matter for security?"
+  l: 1
+  a: >-
+    A /26 has 64 addresses, 62 usable (network and broadcast reserved; cloud providers often reserve more). Segmentation puts systems with different trust levels
+    in different subnets or VLANs with controlled paths between them, so a compromised workstation cannot reach the database directly. It limits blast radius and makes lateral movement visible.
+  see: networking#subnetting
+- q: "How would you detect DNS tunneling?"
+  l: 3
+  a: >-
+    Look for long or high-entropy subdomain labels, unusually high query volume to one domain, many unique subdomains, uncommon record types (TXT, NULL),
+    large responses, and clients querying external resolvers directly. Force DNS through monitored resolvers, log queries, and block direct outbound port 53/853.
+    Baseline by host: build servers and CDNs can look noisy, so tune per environment.
+- q: "What does TLS protect, and what does it not protect?"
+  l: 2
+  a: >-
+    TLS gives confidentiality, integrity and server authentication for data in transit. It does not hide the destination IP, may leak the hostname via SNI
+    (unless ECH is used), does not protect data at rest or on a compromised endpoint, and does not make the application safe. A phishing site can have a valid certificate.
+  see: cryptography#tls-handshake
+- q: "What tools do you use to troubleshoot or analyze network traffic, and what would you look for in a PCAP?"
+  l: 1
+  a: >-
+    tcpdump and Wireshark for packets, Zeek for connection and protocol logs, nmap for discovery, dig, curl, traceroute and ss for quick checks.
+    In a PCAP: the conversation list and protocol hierarchy, DNS queries, HTTP hosts and user agents, TLS SNI and certificates, unusual ports,
+    beaconing intervals and large transfers. Start broad with statistics, then filter into specific streams.
+  see: networking#troubleshooting-tools
+- q: "Explain BGP hijacking and why it matters to security teams."
+  l: 3
+  a: >-
+    BGP routers trust route announcements. An attacker or misconfigured AS announces a more specific or shorter path to someone else's prefix and draws its traffic,
+    enabling interception, outages or fraudulent certificate issuance via domain validation. Defenses: RPKI route origin validation, prefix filtering, monitoring
+    route changes, and end-to-end TLS so redirected traffic stays protected.
+  see: networking#bgp

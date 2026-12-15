@@ -1,0 +1,61 @@
+- q: "Describe your penetration testing methodology."
+  l: 1
+  a: >-
+    Pre-engagement (scope, rules of engagement, authorization, contacts), reconnaissance, scanning and enumeration, vulnerability analysis, exploitation, post-exploitation (privilege escalation,
+    lateral movement within scope), and reporting with clear risk and fixes. Reference PTES, OWASP WSTG or NIST SP 800-115, and stress documentation and staying in scope.
+- q: "What should be in rules of engagement before a test starts?"
+  l: 1
+  a: >-
+    Written authorization from someone who owns the assets, in-scope and out-of-scope targets, testing windows, allowed techniques (social engineering, DoS, physical), data handling,
+    emergency contacts and stop conditions, how to handle critical findings found mid-test, and third-party permissions (cloud providers, hosting).
+- q: "How do you approach external reconnaissance on an organization?"
+  l: 2
+  a: >-
+    Passive first: certificate transparency for subdomains, DNS records, ASN and IP ranges, public code repositories for leaked secrets, cloud storage naming, employee names and email formats,
+    technology fingerprints. Then active, within scope: port scanning, service fingerprinting, and screenshotting web services to find admin panels and forgotten apps.
+- q: "What is the difference between a vulnerability scan, a penetration test and a red team exercise?"
+  l: 1
+  a: >-
+    A scan is automated discovery of known issues. A pentest is time-boxed, human-led testing to find and exploit as many weaknesses as possible in a defined scope. A red team emulates a realistic adversary
+    pursuing objectives over time, testing detection and response, usually with limited knowledge by defenders. Purple teaming runs it collaboratively to improve detections.
+- q: "Walk me through a common Active Directory attack path from a low-privileged user to Domain Admin."
+  l: 3
+  a: >-
+    Enumerate with BloodHound to find paths. Common steps: Kerberoast a service account with a weak password, or abuse ACLs (GenericAll, WriteDACL), find local admin reuse and dump credentials from a server where an admin logged in,
+    abuse misconfigured AD CS templates (ESC1) to request a certificate as an admin, or delegation misconfigurations. Then DCSync with replication rights. Explain detections and fixes for each step.
+  see: authentication-authorization#kerberos-ad
+- q: "How do you escalate privileges on a Linux host?"
+  l: 2
+  a: >-
+    Enumerate (linPEAS, manual): sudo rights (<code>sudo -l</code>, GTFOBins), SUID binaries, writable cron jobs or scripts run by root, writable service files, capabilities, credentials in files and history,
+    weak permissions on sensitive files, containers with Docker group membership, and kernel exploits as a last resort because they can crash systems.
+- q: "How do you escalate privileges on Windows?"
+  l: 2
+  a: >-
+    Unquoted service paths, weak service or registry permissions, AlwaysInstallElevated, stored credentials (unattend files, credential manager), token impersonation from service accounts
+    (SeImpersonatePrivilege, Potato attacks), DLL hijacking, and unpatched local privilege escalation bugs. Tools: winPEAS, Seatbelt, PowerUp.
+- q: "You found a critical vulnerability on day one of a two-week test. What do you do?"
+  l: 2
+  a: >-
+    Follow the rules of engagement: stop exploiting further if it risks damage, document evidence, and notify the client's contact immediately for critical issues (exposed data, RCE on the internet),
+    especially if there are signs of prior compromise. Continue the rest of the test as agreed.
+- q: "How do you write a pentest finding that gets fixed?"
+  l: 2
+  a: >-
+    Clear title, affected assets, risk rated in business context, concise description, step-by-step reproduction with evidence, root cause, specific remediation and references, and how to verify the fix.
+    An executive summary links findings to business risk. Avoid tool dumps and inflated severities.
+- q: "How do you test a web application for authorization flaws?"
+  l: 2
+  a: >-
+    Map every role and function, then replay requests from one role or tenant with another's session (Burp Autorize or AuthMatrix), change object IDs, call admin functions directly,
+    tamper with parameters such as role or price, and test multi-step workflows out of order. Automation helps, but understanding the business logic finds the best bugs.
+- q: "How do you attack a cloud environment during a pentest?"
+  l: 3
+  a: >-
+    Within scope and provider policy: find exposed storage and services, leaked keys, SSRF to metadata, then with a foothold enumerate IAM (Pacu, ScoutSuite, Prowler, ROADtools for Entra ID),
+    look for privilege escalation paths, cross-account trusts, secrets in functions and environment variables, and overly permissive roles on compute. Document the exact API calls for defenders.
+- q: "How do you avoid causing outages or harm during testing?"
+  l: 1
+  a: >-
+    Clear scope and windows, avoid DoS-prone actions unless agreed, throttle scanners, test destructive exploits in a lab first, avoid modifying production data, keep a log of actions with timestamps,
+    clean up artifacts and accounts, and have a stop process with the client contact.

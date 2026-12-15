@@ -1,0 +1,80 @@
+- q: "How should passwords be stored, and why not use SHA-256?"
+  l: 1
+  a: >-
+    Use a slow, salted, memory-hard password hash: Argon2id (preferred), scrypt or bcrypt, with a unique salt per password and tuned cost.
+    SHA-256 is designed to be fast, so GPUs try billions of guesses per second against leaked hashes. Salts defeat precomputed tables;
+    an optional server-side pepper kept in a secrets manager adds protection if only the database leaks.
+  see: cryptography#password-hashing
+- q: "Walk through a TLS 1.3 handshake."
+  l: 2
+  a: >-
+    ClientHello carries supported ciphers and an ephemeral key share. ServerHello picks parameters and sends its key share, so both derive shared secrets via (EC)DHE;
+    everything after is encrypted. The server sends its certificate and a signature proving it holds the private key, then Finished messages confirm the transcript.
+    One round trip, forward secrecy by default, and legacy options (RSA key exchange, CBC, static DH) are gone.
+  see: cryptography#tls-handshake
+- q: "What is forward secrecy and why does it matter?"
+  l: 2
+  a: >-
+    Each session uses ephemeral keys that are discarded afterward, so stealing the server's long-term private key later does not decrypt recorded past traffic.
+    It matters against adversaries who record traffic now and get keys later (and against harvest-now-decrypt-later for quantum).
+  see: cryptography#diffie-hellman
+- q: "Why is AES-GCM preferred over AES-CBC, and what is the danger of nonce reuse?"
+  l: 2
+  a: >-
+    GCM is authenticated encryption: it detects tampering, whereas CBC alone needs a separate MAC and has a history of padding-oracle attacks.
+    Reusing a nonce with the same GCM key is catastrophic: it leaks the XOR of plaintexts and lets an attacker forge messages. Use random 96-bit nonces with key rotation limits,
+    counters, or a nonce-misuse-resistant mode such as AES-GCM-SIV.
+  see: cryptography#aead-nonces
+- q: "Explain envelope encryption and why cloud KMS uses it."
+  l: 2
+  a: >-
+    Data is encrypted with a data encryption key (DEK); the DEK is encrypted by a key encryption key (KEK) held in a KMS or HSM. You store the wrapped DEK with the data.
+    The master key never leaves the KMS, bulk encryption is fast and local, rotation only rewraps DEKs, and access to decrypt is controlled and logged by KMS policy.
+  see: cloud-security#envelope-encryption
+- q: "What is the difference between a MAC and a digital signature?"
+  l: 2
+  a: >-
+    Both prove integrity and origin. A MAC (HMAC) uses a shared secret, so anyone who can verify can also forge; it gives no non-repudiation.
+    A signature uses a private key to sign and a public key to verify, so only the key holder can sign and anyone can verify. Use HMAC between two services you control,
+    signatures for software releases, tokens verified by many parties and documents.
+  see: cryptography#digital-signatures
+- q: "How does certificate validation work, and what goes wrong in practice?"
+  l: 2
+  a: >-
+    The client builds a chain from the leaf to a trusted root, checks signatures, validity dates, hostname (SAN), key usage and revocation where supported.
+    Common failures: disabling verification in code (<code>verify=False</code>), expired certificates causing outages, missing intermediates, trusting overly broad
+    internal CAs, and poor revocation checking. Automate issuance and renewal (ACME) and monitor Certificate Transparency logs for your domains.
+  see: cryptography#certificate-chain
+- q: "What is mTLS and when would you use it?"
+  l: 2
+  a: >-
+    Both sides present certificates, so the server also authenticates the client. Useful for service-to-service authentication in a mesh, device identity and partner APIs.
+    The hard parts are issuing short-lived certificates automatically, rotating them and mapping identities to authorization rules (SPIFFE IDs, for example).
+  see: cryptography#mtls
+- q: "What are the most common cryptography mistakes you see in code reviews?"
+  l: 2
+  a: >-
+    Rolling your own crypto or protocol, ECB mode, hardcoded keys and IVs, nonce reuse, fast hashes for passwords, <code>Math.random()</code> for tokens,
+    comparing MACs with non-constant-time equality, disabling TLS verification, JWT <code>alg: none</code> or algorithm confusion, and keys stored next to the data.
+    The fix is usually a high-level library (libsodium, Tink) plus a KMS.
+  see: cryptography#crypto-mistakes
+- q: "What is post-quantum cryptography and what should organizations do now?"
+  l: 3
+  a: >-
+    A large quantum computer would break RSA and elliptic-curve public-key crypto (Shor's algorithm); symmetric crypto mostly survives with larger keys.
+    NIST standardized ML-KEM (key exchange) and ML-DSA / SLH-DSA (signatures). Now: inventory where public-key crypto is used, prioritize long-lived secrets
+    (harvest now, decrypt later), adopt hybrid key exchange in TLS where supported, and build crypto agility so algorithms can be swapped.
+  see: cryptography#post-quantum
+- q: "How would you design key management and rotation for an application that encrypts customer data?"
+  l: 3
+  a: >-
+    Keys in a KMS or HSM, never in code; envelope encryption with per-tenant or per-dataset DEKs; separation of duties so app admins cannot export keys;
+    least-privilege decrypt permissions bound to workload identity; automatic KEK rotation with versioned keys; re-encryption jobs for sensitive data;
+    audit logging on every decrypt; and a tested plan for key compromise and for crypto-shredding (deleting a tenant's key to delete their data).
+  see: cryptography#key-management
+- q: "Why is randomness important in cryptography, and how can it fail?"
+  l: 2
+  a: >-
+    Keys, nonces, salts and session tokens must be unpredictable. Failures: using non-cryptographic PRNGs, seeding with time, low entropy at VM or device boot,
+    and cloned VMs sharing RNG state. Use the OS CSPRNG (<code>/dev/urandom</code>, <code>getrandom</code>, <code>secrets</code> in Python, <code>crypto.randomBytes</code>).
+  see: cryptography#randomness

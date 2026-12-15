@@ -1,0 +1,77 @@
+- q: "Explain the OAuth 2.0 authorization code flow with PKCE."
+  l: 2
+  a: >-
+    The client creates a random <code>code_verifier</code> and sends its hash (<code>code_challenge</code>) with the authorization request. The user signs in at the
+    authorization server and is redirected back with a short-lived code. The client exchanges the code plus the original verifier for tokens.
+    PKCE stops an attacker who intercepts the code from redeeming it. It is now recommended for all clients, not only mobile and SPAs.
+  see: authentication-authorization#auth-code-pkce
+- q: "OAuth 2.0 vs OpenID Connect vs SAML: what is each for?"
+  l: 1
+  a: >-
+    OAuth 2.0 is <b>delegated authorization</b>: an app gets an access token to call an API on a user's behalf. OIDC adds <b>authentication</b> on top with an ID token
+    (a JWT about the user). SAML is an older XML-based federation protocol for browser SSO, still common in enterprise apps. Using a plain OAuth access token as proof of login is a classic mistake.
+  see: authentication-authorization#saml-vs-oidc
+- q: "What should a service check when it validates a JWT?"
+  l: 2
+  a: >-
+    The signature with an expected algorithm (never trust the header's <code>alg</code>, reject <code>none</code>), the key from a trusted JWKS by <code>kid</code>,
+    <code>iss</code>, <code>aud</code> (the token was meant for this service), <code>exp</code> and <code>nbf</code> with small clock skew, and required scopes or roles.
+    Keep access tokens short-lived; JWTs cannot be revoked easily, so use refresh tokens with rotation and revocation.
+  see: authentication-authorization#token-validation
+- q: "Why are passkeys / FIDO2 considered phishing-resistant when SMS or push MFA is not?"
+  l: 2
+  a: >-
+    The authenticator signs a challenge bound to the site's origin, so a look-alike domain gets a useless signature, and there is no code for the user to type into a fake page.
+    OTP codes and push approvals can be relayed in real time by adversary-in-the-middle kits or worn down by push fatigue. Passkeys also remove shared secrets from the server.
+  see: authentication-authorization#passkeys
+- q: "RBAC vs ABAC vs ReBAC: when would you use each?"
+  l: 2
+  a: >-
+    RBAC grants permissions through roles; simple and auditable but suffers role explosion. ABAC evaluates attributes of user, resource and context (department, data classification, time)
+    for fine-grained rules. ReBAC decides from relationships (user is editor of folder that contains doc), as in Google Zanzibar, and suits sharing models.
+    Many systems combine them, with policy engines such as OPA or Cedar.
+  see: authentication-authorization#rbac-abac-rebac
+- q: "How do Kerberoasting and pass-the-hash work, and how do you defend against them?"
+  l: 3
+  a: >-
+    <b>Kerberoasting</b>: any domain user requests service tickets for accounts with SPNs; tickets are encrypted with the service account's password hash, so they can be cracked offline.
+    Defend with long random passwords or gMSAs, AES-only encryption, and alerting on unusual TGS requests. <b>Pass-the-hash</b>: NTLM accepts the hash itself as proof,
+    so a stolen hash is as good as the password. Defend with LAPS, tiered admin, Credential Guard, disabling NTLM where possible and restricting local admin reuse.
+  see: authentication-authorization#kerberos-ad
+- q: "How do attackers steal sessions or tokens even with MFA in place, and what helps?"
+  l: 2
+  a: >-
+    Adversary-in-the-middle phishing proxies capture session cookies after MFA, infostealer malware takes browser cookies and refresh tokens, and OAuth consent phishing gets apps granted access.
+    Helps: phishing-resistant MFA, token binding or device-bound sessions, short session lifetimes with continuous access evaluation, conditional access on device compliance,
+    admin consent workflows and detection of impossible travel or new device token use.
+  see: authentication-authorization#token-theft
+- q: "What is SCIM and why does identity lifecycle matter for security?"
+  l: 2
+  a: >-
+    SCIM is a standard API for provisioning and deprovisioning users and groups from the IdP into apps. Joiner-mover-leaver failures create orphaned accounts and privilege creep,
+    which attackers and ex-employees use. Automating deprovisioning from HR events and running regular access reviews closes the gap.
+  see: authentication-authorization#scim
+- q: "How should a service authenticate to another service or cloud API without long-lived secrets?"
+  l: 2
+  a: >-
+    Use workload identity: cloud instance or pod identities (IAM roles, managed identities, GKE Workload Identity), OIDC federation for CI/CD (GitHub Actions to AWS, for example),
+    SPIFFE/SPIRE or mTLS inside a mesh. Credentials are short-lived and issued automatically, so there is nothing to leak in a repo, and access is tied to what the workload is.
+  see: authentication-authorization#workload-identities
+- q: "Describe common OAuth or SAML implementation pitfalls you would test for."
+  l: 3
+  a: >-
+    OAuth: open or loosely matched redirect URIs, missing <code>state</code> (CSRF), implicit flow token leakage, tokens in URLs or logs, accepting tokens issued for a different audience,
+    overly broad scopes. SAML: signature wrapping, accepting unsigned assertions, not validating audience and recipient, XML parser issues (XXE), and trusting the IdP-supplied email for account linking.
+  see: authentication-authorization#oauth-saml-pitfalls
+- q: "How would you design privileged access management for cloud and production systems?"
+  l: 3
+  a: >-
+    No standing admin: just-in-time elevation with approval and time limits, separate admin identities on hardened devices, phishing-resistant MFA, break-glass accounts
+    that are vaulted and alarmed, session recording for sensitive access, and logs of every elevation feeding the SIEM. Review who can grant privileges, not just who holds them.
+  see: zero-trust#jit-access
+- q: "What is the difference between sessions with cookies and token-based authentication? Which would you use for a web app?"
+  l: 1
+  a: >-
+    Server sessions store state server-side and give the browser an opaque ID in a cookie; easy to revoke. Tokens (often JWTs) carry claims and are verified statelessly; good across services,
+    harder to revoke. For a browser web app, an HttpOnly, Secure, SameSite cookie is usually safer than putting tokens in localStorage, where XSS can read them. A backend-for-frontend pattern keeps tokens off the browser.
+  see: authentication-authorization#sessions-vs-tokens

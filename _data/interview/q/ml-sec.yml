@@ -1,0 +1,69 @@
+- q: "What are adversarial examples, and why do models fall for them?"
+  l: 2
+  a: >-
+    Inputs with small, often imperceptible perturbations that cause confident misclassification (a stop sign read as a speed limit). Models rely on brittle, high-dimensional features that do not match human perception,
+    and gradients show attackers which direction to push. Attacks: FGSM, PGD (white-box), transfer and query-based black-box attacks, and physical patches.
+  see: ai-security#adversarial-examples
+- q: "How do you defend against adversarial examples?"
+  l: 3
+  a: >-
+    Adversarial training (expensive, robust mostly to the attack trained on), input preprocessing (often broken by adaptive attacks), certified robustness methods for small perturbation bounds,
+    ensembles, and system-level controls: do not rely on a single model for high-stakes decisions, add human review and monitoring. Evaluate defenses against adaptive attacks, not only the original one.
+- q: "What is data poisoning? Give examples for classic ML and LLMs."
+  l: 2
+  a: >-
+    Manipulating training or fine-tuning data to degrade a model or plant a backdoor. Classic: mislabeled samples in a spam filter, or a trigger pattern that makes a classifier output a chosen label.
+    LLMs: poisoned web data or fine-tuning sets inserting backdoor behavior, or poisoned RAG documents (retrieval-time poisoning). Research suggests a small fixed number of poisoned documents can be enough.
+  see: ai-security#data-poisoning
+- q: "How do you defend against data poisoning?"
+  l: 2
+  a: >-
+    Provenance and integrity for datasets (trusted sources, hashes, signed datasets, access control on labeling pipelines), data validation and outlier detection, deduplication, limiting the influence of any single source,
+    evaluating for backdoors with held-out and trigger tests, and monitoring model behavior after updates. For RAG, control who can add content to indexed sources.
+- q: "What is model extraction (model stealing)?"
+  l: 2
+  a: >-
+    Querying a model's API to build a copy that mimics it, or to recover parameters or hidden information, stealing IP and enabling offline attacks. Controls: authentication, rate limits and quotas,
+    monitoring for systematic query patterns, returning labels instead of full probabilities where possible, watermarking, and terms of service enforcement.
+  see: ai-security#model-extraction
+- q: "Explain membership inference and model inversion attacks."
+  l: 3
+  a: >-
+    <b>Membership inference</b>: determining whether a specific record was in the training data, often via overconfidence on training examples (a privacy breach for medical data).
+    <b>Model inversion</b>: reconstructing representative or actual training inputs from model outputs. LLMs can also regurgitate memorized training data. Defenses: differential privacy, regularization,
+    deduplication, limiting output detail, and not training on sensitive data you cannot afford to leak.
+  see: ai-security#privacy-attacks
+- q: "Why is loading a model file from the internet a security risk?"
+  l: 2
+  a: >-
+    Many formats (pickle-based PyTorch <code>.pt</code>/<code>.bin</code>, joblib, some Keras Lambda layers) can run arbitrary code on load. Malicious models have been found on public hubs.
+    Use safetensors or other non-executable formats, scan models (picklescan, ModelScan), load in sandboxes, pin trusted versions and verify signatures or hashes, and maintain an AI BOM.
+  see: ai-security#ai-supply-chain
+- q: "What is differential privacy, in simple terms?"
+  l: 3
+  a: >-
+    A mathematical guarantee that the output of an analysis or model changes very little whether or not any one person's data is included, achieved by adding calibrated noise (for example DP-SGD in training).
+    The privacy budget epsilon trades privacy for accuracy. It limits membership inference and memorization but reduces utility.
+- q: "How would you secure an ML pipeline from data to deployment?"
+  l: 2
+  a: >-
+    Access control and integrity on data stores and labeling, reproducible training with tracked lineage (data, code, hyperparameters), isolated training infrastructure, scanned and signed model artifacts
+    in a registry, staged deployment with evaluation gates, secured inference endpoints (auth, rate limits, input validation), and monitoring for drift, abuse and performance changes.
+  see: machine-learning#mlops-pipeline
+- q: "What is MITRE ATLAS?"
+  l: 1
+  a: >-
+    Adversarial Threat Landscape for AI Systems: an ATT&CK-style knowledge base of tactics, techniques and case studies for attacks on ML and AI systems (for example ML model access, poisoning,
+    evasion, LLM prompt injection). Use it to structure AI threat models, red team plans and detections.
+  see: ai-security#ai-security-frameworks
+- q: "How do you detect that a deployed model is being attacked or is degrading?"
+  l: 2
+  a: >-
+    Monitor input distributions (drift and out-of-distribution detection), prediction confidence and class distributions, query patterns per client (extraction attempts), error and complaint rates,
+    and performance on labeled samples over time. Alert on sudden shifts and keep the ability to roll back to a previous model version.
+  see: machine-learning#drift
+- q: "What is evasion in a security ML model, such as a malware or fraud classifier?"
+  l: 2
+  a: >-
+    Attackers modify inputs to be classified as benign while keeping malicious function: padding malware with benign bytes, changing features fraudsters know are scored. Defenses: features that are costly for attackers to change,
+    ensembles and layered detection, adversarial retraining with new evasions, and not exposing scores directly to attackers.

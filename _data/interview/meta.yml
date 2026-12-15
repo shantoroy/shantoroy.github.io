@@ -1,0 +1,123 @@
+# Interview question bank under /resources/interview/.
+# Questions live once, per topic, in _data/interview/q/<topic id>.yml.
+# A role page shows its core topics, then its "also" topics. A question with r: [role ids] only appears on those roles' pages
+# (it always appears on its topic page).
+# Question fields: q (question), a (answer, html), l (level 1 = fundamentals, 2 = intermediate, 3 = advanced),
+# fu (optional follow-up), see (optional cheatsheet link: "<cheatsheet>#<concept id>"), r (optional role filter).
+# Question anchors are <topic id>-<position>, so add new questions at the end of a file to keep links and saved progress stable.
+
+topics:
+  - {id: fundamentals, name: "Security Fundamentals", icon: "🧱", desc: "CIA triad, least privilege, defense in depth, risk, vulnerabilities and common terms every role is asked."}
+  - {id: networking, name: "Networking", icon: "🌐", cheat: networking, desc: "TCP/IP, DNS, TLS on the wire, firewalls, packet analysis and network attacks."}
+  - {id: crypto, name: "Cryptography", icon: "🔐", cheat: cryptography, desc: "Hashing, encryption, signatures, TLS, PKI, key management and common crypto mistakes."}
+  - {id: iam, name: "Identity & Access", icon: "🔑", cheat: authentication-authorization, desc: "Authentication, MFA, OAuth 2.0, OIDC, SAML, JWTs, Kerberos and authorization models."}
+  - {id: appsec, name: "Application Security", icon: "🕸️", desc: "OWASP Top 10, injection, XSS, SSRF, CSRF, access control flaws and API security."}
+  - {id: devsecops, name: "DevSecOps & Supply Chain", icon: "🔧", desc: "Secure SDLC, SAST/DAST/SCA, CI/CD hardening, secrets, SBOMs and software supply chain attacks."}
+  - {id: cloud, name: "Cloud Security", icon: "☁️", cheat: cloud-security, desc: "Shared responsibility, cloud IAM, network controls, logging, posture management and cloud attacks."}
+  - {id: k8s, name: "Containers & Kubernetes", icon: "⎈", cheat: kubernetes, desc: "Container isolation, image security, Kubernetes RBAC, pod security, network policies and runtime threats."}
+  - {id: architecture, name: "Security Architecture & Zero Trust", icon: "🏛️", cheat: zero-trust, desc: "Zero trust, segmentation, secure design principles, defense in depth and architecture trade-offs."}
+  - {id: threat-modeling, name: "Threat Modeling", icon: "🧩", cheat: threat-modeling, desc: "STRIDE, data flow diagrams, attack trees, risk rating and running threat models with teams."}
+  - {id: detection, name: "Detection Engineering & SOC", icon: "📡", desc: "SIEM, logs, MITRE ATT&CK, Sigma rules, alert triage, tuning and detection coverage."}
+  - {id: ir, name: "Incident Response & Forensics", icon: "🚨", desc: "IR lifecycle, containment, evidence handling, memory and disk forensics, ransomware and BEC response."}
+  - {id: threat-intel, name: "Threat Intelligence", icon: "🛰️", desc: "Intel lifecycle, IOCs vs TTPs, Pyramid of Pain, attribution, reporting and CTI platforms."}
+  - {id: offensive, name: "Penetration Testing & Red Team", icon: "🗡️", desc: "Methodology, recon, exploitation, privilege escalation, Active Directory attacks and reporting."}
+  - {id: grc, name: "Governance, Risk & Compliance", icon: "📋", desc: "Risk management, frameworks (NIST CSF, ISO 27001, SOC 2), controls, audits, policies and privacy."}
+  - {id: llm, name: "LLM & Agent Security", icon: "🤖", cheat: ai-security, desc: "Prompt injection, jailbreaks, RAG and agent risks, MCP and tool security, output handling and guardrails."}
+  - {id: ml-sec, name: "ML Model Security", icon: "🧠", cheat: machine-learning, desc: "Adversarial examples, data poisoning, model extraction, privacy attacks and the ML supply chain."}
+  - {id: ai-redteam, name: "AI Red Teaming & Evals", icon: "🎯", desc: "Planning AI red team exercises, attack techniques, automated tooling, metrics and safety evaluations."}
+  - {id: ai-gov, name: "AI Governance & Risk", icon: "⚖️", desc: "NIST AI RMF, EU AI Act, ISO/IEC 42001, AI inventories, model risk and responsible AI controls."}
+  - {id: scenarios, name: "Design & Scenario Questions", icon: "🗺️", desc: "Open-ended design and \"what would you do\" questions, with how to structure a strong answer."}
+  - {id: behavioral, name: "Behavioral", icon: "💬", desc: "Experience, conflict, influence and judgment questions, with what interviewers listen for."}
+
+roles:
+  - id: ai-security-engineer
+    name: "AI Security Engineer"
+    icon: "🛡️"
+    desc: "Secures LLM apps, agents and ML systems: threat models them, builds guardrails, reviews designs and tests for prompt injection and data leaks."
+    focus: ["Prompt injection and agent tool risks, and how to design around them", "Threat modeling AI features with product teams", "Guardrails, evals and AI red teaming", "Classic AppSec and cloud skills applied to AI stacks"]
+    core: [llm, ml-sec, ai-redteam, appsec, threat-modeling, ai-gov]
+    also: [iam, cloud, devsecops, fundamentals, scenarios, behavioral]
+  - id: ai-red-teamer
+    name: "AI Red Teamer"
+    icon: "🎯"
+    desc: "Attacks AI models and AI products to find safety and security failures before release, and turns findings into measurable evals."
+    focus: ["Jailbreak and injection techniques, manual and automated", "Scoping, harm taxonomies and success metrics", "Attacking agents, RAG and tool use end to end", "Writing findings engineers can fix and re-test"]
+    core: [ai-redteam, llm, ml-sec, offensive]
+    also: [appsec, ai-gov, threat-modeling, fundamentals, scenarios, behavioral]
+  - id: ai-governance-analyst
+    name: "AI Governance & Risk Analyst"
+    icon: "⚖️"
+    desc: "Builds the AI risk program: inventories AI use, maps regulations and frameworks to controls, and runs AI risk assessments."
+    focus: ["NIST AI RMF, EU AI Act and ISO/IEC 42001", "AI inventories, risk tiers and impact assessments", "Enough technical depth to challenge AI risks credibly", "Policy, third-party AI risk and reporting to leadership"]
+    core: [ai-gov, grc, llm]
+    also: [ml-sec, threat-modeling, fundamentals, scenarios, behavioral]
+  - id: appsec-engineer
+    name: "Application Security Engineer"
+    icon: "🕸️"
+    desc: "Finds and fixes vulnerabilities in code and design: code review, threat modeling, security tooling in CI and developer enablement."
+    focus: ["OWASP Top 10 depth: root cause and fix, not just definitions", "Secure code review and SAST/DAST/SCA triage", "AuthN/AuthZ flaws and API security", "Working with developers and prioritizing fixes"]
+    core: [appsec, devsecops, threat-modeling, iam, crypto]
+    also: [llm, cloud, fundamentals, scenarios, behavioral]
+  - id: cloud-security-engineer
+    name: "Cloud Security Engineer"
+    icon: "☁️"
+    desc: "Secures AWS, Azure or Google Cloud environments: IAM, network design, guardrails, posture management, logging and cloud incident response."
+    focus: ["Cloud IAM and policy evaluation", "Preventive guardrails and policy as code", "Container and Kubernetes security", "Cloud logging, detection and response"]
+    core: [cloud, k8s, iam, architecture, devsecops]
+    also: [networking, crypto, detection, ir, fundamentals, scenarios, behavioral]
+  - id: devsecops-engineer
+    name: "DevSecOps Engineer"
+    icon: "🔧"
+    desc: "Builds security into the delivery pipeline: CI/CD hardening, scanning, secrets, supply chain integrity and secure infrastructure as code."
+    focus: ["Pipeline design with security gates that developers accept", "Supply chain: SBOMs, signing, provenance", "Secrets management and workload identity", "Containers, Kubernetes and IaC scanning"]
+    core: [devsecops, k8s, cloud, appsec]
+    also: [iam, crypto, fundamentals, scenarios, behavioral]
+  - id: security-architect
+    name: "Security Architect"
+    icon: "🏛️"
+    desc: "Designs secure systems and sets technical direction: reference architectures, zero trust, identity strategy and design reviews."
+    focus: ["Zero trust and segmentation strategy", "Identity architecture and federation", "Design reviews and trade-offs under constraints", "Mapping architecture to risk and compliance"]
+    core: [architecture, threat-modeling, iam, cloud, crypto]
+    also: [networking, grc, llm, ai-gov, fundamentals, scenarios, behavioral]
+  - id: soc-analyst
+    name: "SOC Analyst"
+    icon: "📡"
+    desc: "Monitors and triages alerts, investigates suspicious activity and escalates incidents in a security operations center."
+    focus: ["Alert triage and log analysis", "Networking and common attacker techniques", "MITRE ATT&CK and escalation decisions", "Clear notes and handoffs"]
+    core: [detection, networking, ir, threat-intel, fundamentals]
+    also: [offensive, iam, scenarios, behavioral]
+  - id: detection-engineer
+    name: "Detection Engineer"
+    icon: "🔎"
+    desc: "Builds, tests and tunes detections as code, measures ATT&CK coverage and improves signal quality for the SOC."
+    focus: ["Detection logic, data sources and false-positive tuning", "Detection as code and testing", "ATT&CK coverage and threat-informed priorities", "Cloud and identity telemetry"]
+    core: [detection, threat-intel, ir, cloud]
+    also: [offensive, networking, iam, fundamentals, scenarios, behavioral]
+  - id: incident-responder
+    name: "Incident Responder / DFIR"
+    icon: "🚨"
+    desc: "Leads investigations and response: scoping, containment, forensics, eradication, recovery and post-incident reviews."
+    focus: ["IR lifecycle and decision making under pressure", "Disk, memory and log forensics", "Ransomware, BEC and cloud incidents", "Communication with legal and leadership"]
+    core: [ir, detection, threat-intel, networking]
+    also: [cloud, offensive, iam, fundamentals, scenarios, behavioral]
+  - id: penetration-tester
+    name: "Penetration Tester / Red Teamer"
+    icon: "🗡️"
+    desc: "Tests applications, networks and organizations the way attackers do, within agreed scope, and reports clear, fixable findings."
+    focus: ["Methodology, scoping and rules of engagement", "Web, network and Active Directory exploitation", "Privilege escalation and lateral movement", "Reporting and risk communication"]
+    core: [offensive, appsec, networking, iam]
+    also: [cloud, crypto, llm, fundamentals, scenarios, behavioral]
+  - id: grc-analyst
+    name: "GRC Analyst"
+    icon: "📋"
+    desc: "Runs risk assessments, control testing, audits and policy, and maps the security program to frameworks and regulations."
+    focus: ["Risk assessment and treatment", "Frameworks and audits: NIST CSF, ISO 27001, SOC 2", "Control design and evidence", "Third-party risk and AI governance basics"]
+    core: [grc, fundamentals, ai-gov]
+    also: [architecture, iam, threat-modeling, scenarios, behavioral]
+  - id: threat-intel-analyst
+    name: "Threat Intelligence Analyst"
+    icon: "🛰️"
+    desc: "Collects and analyzes threat data, tracks adversaries and turns intelligence into detections, priorities and briefings."
+    focus: ["Intel lifecycle and requirements", "TTP analysis and ATT&CK mapping", "Analytic rigor: confidence, bias, attribution", "Writing for executives and for the SOC"]
+    core: [threat-intel, detection, ir]
+    also: [offensive, networking, llm, fundamentals, scenarios, behavioral]

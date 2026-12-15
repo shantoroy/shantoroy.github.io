@@ -1,0 +1,68 @@
+- q: "SAST vs DAST vs SCA vs IAST: what does each find and miss?"
+  l: 1
+  a: >-
+    <b>SAST</b> analyzes source code for patterns such as injection; early and broad but noisy and blind to runtime config. <b>DAST</b> attacks the running app from outside;
+    finds real exploitable issues but limited coverage and late. <b>SCA</b> finds known-vulnerable and badly licensed dependencies. <b>IAST</b> instruments the running app during tests
+    for precise results. None finds most business-logic or authorization flaws; those need threat modeling, tests and review.
+- q: "How would you add security to a CI/CD pipeline without slowing developers down?"
+  l: 2
+  a: >-
+    Fast checks in the pull request (secrets scanning, SCA, focused SAST with a tuned rule set, IaC scanning), with only high-confidence, high-severity findings blocking.
+    Slower scans run asynchronously or nightly. Findings go to the developer's normal tools with fix guidance. Provide paved-road templates and pre-approved base images
+    so the secure path is the easy path, and measure false-positive rate and time to fix.
+- q: "How do you secure the CI/CD system itself?"
+  l: 3
+  a: >-
+    Treat it as production: least-privilege pipeline tokens, OIDC federation instead of stored cloud keys, protected branches with required reviews, separate untrusted PR builds
+    from privileged deploy jobs (beware <code>pull_request_target</code> in GitHub Actions), pin third-party actions by commit SHA, ephemeral and isolated runners,
+    secrets scoped to environments with approvals, and audit logs. Codecov, SolarWinds and tj-actions show attackers target the build system.
+  see: kubernetes#supply-chain
+- q: "What is an SBOM and what can you actually do with one?"
+  l: 2
+  a: >-
+    A Software Bill of Materials lists components and versions in a build (SPDX or CycloneDX). Uses: answering "are we affected?" within minutes when a new CVE like Log4Shell drops,
+    license compliance, and customer or regulatory requirements. Its value depends on being generated automatically at build time and stored where you can query it, plus VEX
+    statements to say which vulnerabilities are not exploitable.
+- q: "Explain software supply chain attacks such as dependency confusion and typosquatting, and the defenses."
+  l: 2
+  a: >-
+    <b>Dependency confusion</b>: an attacker publishes a public package with your internal package's name and a higher version, and the build pulls it.
+    <b>Typosquatting</b>: look-alike names (<code>reqeusts</code>). Also maintainer account takeover and malicious updates (xz-utils backdoor).
+    Defenses: private registries with scoped namespaces, lockfiles with hashes, pinned versions, reviewing new dependencies, provenance checks and monitoring install scripts.
+- q: "What are SLSA and artifact signing (for example Sigstore), and what problem do they solve?"
+  l: 3
+  a: >-
+    SLSA is a framework of levels for build integrity: scripted builds, provenance, hardened isolated builders, so you can trust that an artifact came from a given source and pipeline.
+    Sigstore (cosign, Fulcio, Rekor) signs artifacts with short-lived certificates tied to an OIDC identity and records them in a transparency log. Together, deploy-time policy can
+    require "signed by our pipeline, built from main" before anything runs.
+- q: "How do you handle a secret that was committed to a public repository?"
+  l: 1
+  a: >-
+    Revoke and rotate it immediately; deleting the commit is not enough because it is already scraped within minutes. Check the provider's logs for use of the credential since exposure,
+    scope the impact, then clean history if needed and add prevention: pre-commit and server-side secret scanning with push protection, and moving to short-lived workload credentials.
+- q: "How would you approach infrastructure-as-code security?"
+  l: 2
+  a: >-
+    Scan Terraform, CloudFormation, Bicep and Helm in PRs (Checkov, tfsec/Trivy, KICS), enforce policy as code (OPA/Conftest, Sentinel) for non-negotiables such as no public buckets,
+    review plans for IAM changes, protect state files (they contain secrets), use modules with secure defaults, and detect drift between code and the running environment.
+  see: cloud-security#policy-as-code
+- q: "What makes a good security champion program?"
+  l: 2
+  a: >-
+    Volunteers in each engineering team with time allocated by their managers, training that is practical for their stack, a direct channel to the security team, recognition,
+    and a clear scope (threat modeling triage, first review of findings). It scales security knowledge; it fails when champions become unpaid ticket routers.
+- q: "How do you decide whether a vulnerable dependency actually needs an urgent fix?"
+  l: 2
+  a: >-
+    Check reachability: is the vulnerable function used, is the component loaded in production, is the input attacker-controlled? Check exploit status (KEV, EPSS, public PoC)
+    and exposure of the service. Document non-exploitable cases (VEX) instead of ignoring them, and fix the rest by SLA. Keeping dependencies regularly updated makes urgent upgrades small.
+- q: "What metrics would you report for an application security program?"
+  l: 2
+  a: >-
+    Mean time to remediate by severity, SLA compliance, open critical findings trend, percent of repos with scanning and paved-road adoption, recurring vulnerability classes
+    (to target training or libraries), false-positive rate of blocking checks, and coverage of threat models for high-risk services. Avoid vanity counts of findings found.
+- q: "What is shift left, and what are its limits?"
+  l: 1
+  a: >-
+    Moving security earlier in the lifecycle (design reviews, IDE and PR checks) where fixes are cheaper. Limits: dumping noisy tools on developers creates fatigue, and some issues only show
+    at runtime (configuration, real data flows, attacks). Mature programs "shift left and shield right": early checks plus runtime protection and monitoring.

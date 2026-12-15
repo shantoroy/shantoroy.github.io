@@ -1,0 +1,64 @@
+- q: "Describe the incident response lifecycle."
+  l: 1
+  a: >-
+    NIST SP 800-61: preparation; detection and analysis; containment, eradication and recovery; post-incident activity. Rev. 3 aligns it with the NIST CSF 2.0 functions
+    (govern, identify, protect, detect, respond, recover). The key is preparation: playbooks, contacts, logging and practiced roles before anything happens.
+- q: "You get a call: ransomware is encrypting file servers right now. What do you do in the first hour?"
+  l: 2
+  a: >-
+    Activate the IR plan and roles. Contain fast: isolate affected hosts and network segments, disable compromised accounts, block known C2, protect backups (take them offline if threatened).
+    Preserve evidence (do not wipe or power off everything blindly; capture memory where possible). Scope via EDR: patient zero, accounts used, data exfiltration signs. Inform leadership, legal and,
+    if needed, insurers and outside counsel. Decide recovery priorities based on business-critical systems.
+- q: "What is order of volatility, and why does it matter?"
+  l: 2
+  a: >-
+    Collect the most volatile evidence first because it disappears soonest: CPU and memory, network connections and running processes, temporary files, disk, then logs and backups.
+    Memory holds decrypted payloads, injected code, keys and connections that never touch disk.
+- q: "What is chain of custody?"
+  l: 1
+  a: >-
+    A record of who collected evidence, when, how, where it was stored and every hand-off, with hashes to prove it was not altered. It matters if the incident leads to legal action,
+    HR action or law enforcement involvement, and it is good practice for credible findings anyway.
+- q: "Contain first or investigate first? How do you decide?"
+  l: 3
+  a: >-
+    It depends on impact and attacker activity. If data is being destroyed or exfiltrated, contain immediately. If the attacker is quiet and well established, premature containment can tip them off,
+    so scope first and then contain everything at once (credential resets, host isolation, blocking) to avoid playing whack-a-mole. Make the decision explicit and record it.
+- q: "How would you investigate a business email compromise?"
+  l: 2
+  a: >-
+    Review sign-in logs for the account (IPs, devices, MFA), mailbox audit logs (MailItemsAccessed), inbox rules and forwarding, OAuth app grants, sent items and deleted items.
+    Contain: revoke sessions and refresh tokens, reset credentials, remove rules and malicious apps, enforce MFA. Check for fraudulent payment requests and notify finance and partners. Search for the same phishing lure across the tenant.
+- q: "What artifacts would you look at on a Windows host to establish what an attacker did?"
+  l: 3
+  a: >-
+    Event logs, Prefetch, Amcache and Shimcache (execution), registry run keys, services and scheduled tasks (persistence), LNK files and jump lists, ShellBags, SRUM (network and resource use),
+    browser history, the MFT and USN journal (file timeline), PowerShell history and logs, plus memory analysis with Volatility. Build a super-timeline to correlate.
+- q: "What are the main steps of memory forensics?"
+  l: 3
+  a: >-
+    Acquire memory safely (WinPmem, LiME, EDR capture, or cloud snapshot of a VM), hash it, then analyze with Volatility 3: process lists and trees, hidden or injected code (malfind),
+    network connections, loaded DLLs and drivers, command lines, handles and credentials. Compare against a known-good baseline and extract suspicious binaries for analysis.
+- q: "How is incident response in the cloud different from on-premises?"
+  l: 2
+  a: >-
+    The control plane is the main battlefield: API calls, identities and keys. Evidence comes from audit logs, flow logs and snapshots rather than physical disks. Containment uses IAM
+    (revoke sessions, deny policies, quarantine roles) and security groups. Resources are ephemeral, so logging and automated evidence capture must exist beforehand. Know the provider's responsibilities and support processes.
+  see: cloud-security#cloud-incident-response
+- q: "What makes a good post-incident review?"
+  l: 2
+  a: >-
+    Blameless, timely and fact-based: a timeline, what went well, what did not, root and contributing causes, and specific actions with owners and dates. Track the actions to completion and feed lessons
+    into detections, playbooks and architecture. Share a summary widely so others learn.
+  see: sre#postmortems
+- q: "When do you involve legal, communications or law enforcement?"
+  l: 2
+  a: >-
+    Legal early for any incident involving personal data, regulated data or potential notification obligations (GDPR 72 hours, SEC material incident disclosure, sector rules), and to direct the
+    investigation under privilege where appropriate. Communications before any external statement. Law enforcement per legal advice, often for ransomware and fraud. The IR plan should define these triggers.
+- q: "What metrics would you use to judge an incident response program?"
+  l: 2
+  a: >-
+    Mean time to detect, acknowledge, contain and recover; dwell time; percent of incidents found internally vs externally; playbook coverage for top scenarios; exercise frequency and findings closed;
+    and recurrence of the same root causes.
+  see: sre#incident-metrics

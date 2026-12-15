@@ -1,0 +1,71 @@
+- q: "What isolates containers from each other and from the host, and why is that weaker than a VM?"
+  l: 2
+  a: >-
+    Linux namespaces (what a process can see), cgroups (resources), capabilities, seccomp and LSMs such as AppArmor or SELinux. All containers share the host kernel, so a kernel exploit or
+    a privileged container can escape to the host. VMs have a hypervisor boundary. For untrusted workloads use sandboxed runtimes (gVisor, Kata) or separate nodes.
+- q: "How would you secure container images?"
+  l: 1
+  a: >-
+    Minimal or distroless base images from trusted sources, multi-stage builds without compilers or secrets, run as non-root, pinned digests, vulnerability scanning in CI and in the registry,
+    signing (cosign) with admission policies that only allow signed images from your registry, and regular rebuilds to pick up patches.
+  see: kubernetes#supply-chain
+- q: "Name the most dangerous Kubernetes pod settings and why."
+  l: 2
+  a: >-
+    <code>privileged: true</code>, <code>hostPID</code> / <code>hostNetwork</code> / <code>hostIPC</code>, <code>hostPath</code> mounts (especially <code>/</code> or the container runtime socket),
+    added capabilities such as <code>SYS_ADMIN</code>, running as root with <code>allowPrivilegeEscalation</code>. Each can lead to node compromise. Enforce the Pod Security Standards
+    <i>restricted</i> profile via Pod Security Admission or Kyverno/Gatekeeper.
+  see: kubernetes#pod-security
+- q: "How does Kubernetes RBAC work, and what are risky permissions?"
+  l: 2
+  a: >-
+    Roles and ClusterRoles define verbs on resources; RoleBindings and ClusterRoleBindings grant them to users, groups or service accounts. Risky: <code>*</code> wildcards,
+    <code>create pods</code> (can mount any service account or hostPath), <code>get secrets</code> cluster-wide, <code>escalate</code>, <code>bind</code>, <code>impersonate</code>,
+    and <code>nodes/proxy</code>. Disable service account token automounting where unused.
+  see: kubernetes#rbac
+- q: "What do Kubernetes NetworkPolicies do, and what is a sensible default?"
+  l: 2
+  a: >-
+    By default every pod can talk to every pod. NetworkPolicies (enforced by the CNI) restrict ingress and egress by labels, namespaces and CIDRs. Sensible default: default-deny ingress and egress per namespace,
+    then allow required flows explicitly, including DNS, and block egress to the cloud metadata IP for pods that do not need it.
+  see: kubernetes#network-policies
+- q: "Are Kubernetes Secrets secure?"
+  l: 2
+  a: >-
+    By default they are base64-encoded, not encrypted, and readable by anyone with <code>get secrets</code> in the namespace. Improve with encryption at rest via KMS in etcd, tight RBAC,
+    external secret stores (External Secrets Operator, CSI Secrets Store) and workload identity to cloud secret managers, and avoid exposing secrets as environment variables that leak into logs and crash dumps.
+  see: kubernetes#configmaps-secrets
+- q: "What does an admission controller do, and how would you use one for security?"
+  l: 2
+  a: >-
+    It intercepts API requests after authentication and authorization and can validate or mutate them before they are stored. Use Kyverno, OPA Gatekeeper or ValidatingAdmissionPolicy to enforce
+    non-root, no privileged pods, resource limits, approved registries, signed images and required labels. Run in audit mode first, then enforce.
+  see: kubernetes#admission-control
+- q: "How would you detect an attacker inside a Kubernetes cluster?"
+  l: 3
+  a: >-
+    Kubernetes audit logs (exec into pods, secret reads, new ClusterRoleBindings, anonymous access), runtime detection with eBPF tools such as Falco or Tetragon (shells in containers,
+    unexpected binaries, writes to sensitive paths, outbound connections to new destinations), cloud provider control-plane logs, and image drift detection. Map detections to the
+    ATT&CK containers matrix.
+- q: "Walk through the 4 Cs of cloud native security."
+  l: 1
+  a: >-
+    <b>Cloud</b> (account, IAM, network), <b>Cluster</b> (API server access, RBAC, admission, etcd encryption, node hardening), <b>Container</b> (image, runtime settings, non-root),
+    <b>Code</b> (application vulnerabilities, dependencies, secrets). Each layer depends on the ones outside it, so a weak cloud IAM setup undermines a perfect cluster.
+  see: kubernetes#four-cs
+- q: "How do you give a pod access to a cloud API without static credentials?"
+  l: 2
+  a: >-
+    Workload identity: IRSA or EKS Pod Identity on AWS, Azure Workload Identity, GKE Workload Identity. The pod's service account token is exchanged for short-lived cloud credentials scoped to one role.
+    Block pods from reaching the node metadata endpoint so they cannot borrow the node's broader identity.
+  see: cloud-security#workload-identity-federation
+- q: "What are the main risks of a managed Kubernetes control plane being publicly reachable?"
+  l: 2
+  a: >-
+    The API server is then reachable by anyone on the internet, exposed to credential stuffing, leaked kubeconfigs and any future API server vulnerability.
+    Prefer private endpoints or authorized network ranges, SSO-based authentication with short-lived tokens, no static admin certificates shared between people, and audit logging.
+- q: "How would you handle a critical CVE in a base image used by 300 services?"
+  l: 3
+  a: >-
+    Determine exploitability in context (is the vulnerable package present and reachable?), patch the base image once, then let automation rebuild and redeploy dependents (Renovate,
+    image update pipelines). Track rollout by querying the registry or SBOM data, and apply compensating controls (network policy, WAF rule, runtime detection) for services that lag. This is why owning a small set of golden images pays off.

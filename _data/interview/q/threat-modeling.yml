@@ -1,0 +1,68 @@
+- q: "What is threat modeling, and what are the four key questions?"
+  l: 1
+  a: >-
+    A structured way to find and address design-level threats before they become vulnerabilities. Adam Shostack's four questions: What are we working on? What can go wrong?
+    What are we going to do about it? Did we do a good enough job? Everything else (STRIDE, DFDs, attack trees) is a tool for answering those.
+  see: threat-modeling#four-questions
+- q: "Explain STRIDE with an example for each letter."
+  l: 1
+  a: >-
+    <b>S</b>poofing (forged login with stolen token) → authentication. <b>T</b>ampering (modifying a request or config) → integrity.
+    <b>R</b>epudiation (no audit trail for a payout) → logging. <b>I</b>nformation disclosure (verbose error leaks data) → confidentiality.
+    <b>D</b>enial of service (unbounded uploads) → availability. <b>E</b>levation of privilege (user calls admin API) → authorization.
+  see: threat-modeling#stride
+- q: "How do you draw a data flow diagram for threat modeling, and what are trust boundaries?"
+  l: 1
+  a: >-
+    Show external entities, processes, data stores and data flows between them, then draw trust boundaries wherever the level of trust changes: internet to app, app to database,
+    tenant to tenant, your system to a third party or LLM. Threats concentrate where flows cross boundaries, so that is where you spend time.
+  see: threat-modeling#data-flow-diagrams
+- q: "How do you threat model when developers say they have no time?"
+  l: 2
+  a: >-
+    Make it lightweight and targeted: a 45-minute session on the risky parts of a design, triggered by criteria (new external exposure, sensitive data, auth changes, new third party).
+    Use templates and prior models, have the team draw the diagram, write mitigations as tickets in their backlog, and train champions to run simple ones themselves.
+  see: threat-modeling#threat-modeling-sdlc
+- q: "STRIDE vs PASTA vs attack trees vs LINDDUN: when would you use each?"
+  l: 2
+  a: >-
+    STRIDE for quick, broad design reviews. PASTA for risk-centric, business-aligned analysis with attacker simulation, good for critical systems. Attack trees to go deep on one goal
+    (steal funds, take over an admin account). LINDDUN for privacy threats. Pick the method that fits the question and the time you have.
+  see: threat-modeling#pasta
+- q: "How do you rate and prioritize threats you have identified?"
+  l: 2
+  a: >-
+    Estimate likelihood (attacker capability and access, exposure, existing controls) and impact (data, money, safety, reputation) on a simple scale, or use CVSS for specific vulnerabilities.
+    Consistency matters more than precision. Then decide per threat: mitigate, eliminate (remove the feature), transfer or accept with an owner.
+  see: threat-modeling#risk-rating
+- q: "Threat model a password reset flow."
+  l: 2
+  a: >-
+    Assets: account access. Threats: user enumeration via different responses, guessable or long-lived reset tokens, token leakage via Referer or logs, host header injection poisoning the reset link,
+    no rate limiting, reset not invalidating sessions, email account takeover, and support desk social engineering. Mitigations: generic responses, random single-use short-lived tokens, fixed base URL,
+    rate limits, invalidate sessions, notify the user, and stronger checks for privileged accounts.
+- q: "How do you threat model an LLM-powered feature?"
+  l: 3
+  a: >-
+    Add the model, prompts, retrieval sources, tools and memory to the DFD and treat the model as an untrusted component influenced by any text it reads. Key threats: direct and indirect prompt injection,
+    sensitive data leaking from context or training data, tool misuse with the user's or service's privileges, insecure handling of model output, and cost or availability abuse.
+    Check for the "lethal trifecta": private data, untrusted content and an exfiltration channel together.
+  see: threat-modeling#threat-modeling-ai
+- q: "What makes a threat model useful rather than a document nobody reads?"
+  l: 2
+  a: >-
+    It is owned by the engineering team, kept short, lives near the code or design doc, produces tracked mitigations, and gets updated when the design changes.
+    Measure it by mitigations shipped and incidents avoided, not page count.
+- q: "Build an attack tree for 'attacker transfers money from a customer account'."
+  l: 3
+  a: >-
+    Root goal with OR branches: take over the account (phishing, credential stuffing, SIM swap, session theft, support social engineering), abuse the application (IDOR on transfer API,
+    race condition, CSRF), compromise internal staff tools, or attack the payment integration. Annotate leaves with cost and likelihood, then put controls on the cheapest paths first
+    (MFA and risk-based step-up, transfer limits and holds, authorization checks).
+  see: threat-modeling#attack-trees
+- q: "How do you map threats to MITRE ATT&CK or the kill chain, and why?"
+  l: 2
+  a: >-
+    Map each threat to the techniques an attacker would use to reach it, so mitigations connect to detections: if you cannot prevent credential dumping, can you detect it?
+    The kill chain also shows where to break the attack earliest. This bridges design-time threat modeling and SOC coverage.
+  see: threat-modeling#kill-chain-attack

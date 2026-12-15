@@ -1,0 +1,73 @@
+- q: "Explain the shared responsibility model with examples for IaaS, PaaS and SaaS."
+  l: 1
+  a: >-
+    The provider secures the cloud (facilities, hardware, hypervisor, managed service internals); the customer secures what they put in it. In IaaS you patch the OS and configure networking;
+    in PaaS you own code, data and access settings; in SaaS mostly identity, data and configuration. In every model, identity, data and configuration are yours, and that is where most breaches happen.
+  see: cloud-security#shared-responsibility
+- q: "How is an AWS IAM request evaluated when identity policies, resource policies, SCPs and permission boundaries all apply?"
+  l: 3
+  a: >-
+    Default deny. Any explicit deny anywhere wins. Then the request must be allowed by every applicable guardrail (SCPs / RCPs at the organization, permission boundaries, session policies)
+    and by an identity or resource policy. Cross-account access needs both the caller's identity policy and the target's resource policy to allow it. Guardrails only limit; they never grant.
+  see: cloud-security#policy-evaluation
+- q: "What are the most common causes of cloud breaches?"
+  l: 1
+  a: >-
+    Leaked or long-lived credentials (keys in repos, stolen tokens), misconfiguration (public storage, open management ports, overly permissive IAM), vulnerable internet-facing workloads
+    leading to credential theft via metadata, and compromised identities without MFA. Typical chain: initial access, credential theft, privilege escalation through IAM, then data access or crypto mining.
+  see: cloud-security#cloud-breach-anatomy
+- q: "How would you prevent public S3 buckets or storage accounts across hundreds of accounts?"
+  l: 2
+  a: >-
+    Preventive guardrails at the organization level: account-level Block Public Access enforced by SCP, Azure Policy and Google org policies that deny public access; IaC policy checks in PRs;
+    detective controls with CSPM and config rules; and an exception process for legitimately public content served through a CDN with origin access control instead of public buckets.
+  see: cloud-security#storage-exposure
+- q: "What logs would you enable first in a new cloud environment, and why?"
+  l: 2
+  a: >-
+    Control-plane audit logs everywhere (CloudTrail organization trail, Azure Activity and Entra logs, Google Cloud Audit Logs, including data access for sensitive services), sent to a separate,
+    locked-down log account with immutability. Then identity provider sign-in logs, VPC/NSG flow logs for key networks, DNS logs, storage access logs for sensitive buckets and threat detection services
+    (GuardDuty, Defender for Cloud, Security Command Center).
+  see: cloud-security#cloud-audit-logs
+- q: "CSPM, CWPP, CIEM, CNAPP: what do these acronyms mean?"
+  l: 1
+  a: >-
+    <b>CSPM</b> finds misconfigurations against benchmarks. <b>CWPP</b> protects workloads (VMs, containers, serverless) with vulnerability scanning and runtime detection.
+    <b>CIEM</b> analyzes cloud identities and effective permissions to cut excess privilege. <b>CNAPP</b> combines them, plus IaC scanning, with attack-path context.
+  see: cloud-security#cnapp-acronyms
+- q: "An access key for a production AWS account shows up on GitHub. Walk me through your response."
+  l: 2
+  a: >-
+    Deactivate the key immediately (and check whether AWS already quarantined it), identify the principal and its permissions, query CloudTrail for every API call made with that key ID since the commit,
+    look for persistence (new users, keys, roles, trust policy changes, Lambda functions) and data access, contain any created resources, rotate related secrets, then fix the root cause by moving that workload to role-based credentials.
+  see: cloud-security#cloud-incident-response
+- q: "How do you design network security for a multi-tier application in a VPC or VNet?"
+  l: 2
+  a: >-
+    Public subnets only for load balancers; app and data tiers in private subnets; security groups referencing each other rather than CIDR ranges; private endpoints for managed services;
+    controlled egress through NAT with filtering or a proxy; WAF and DDoS protection on the edge; no SSH/RDP from the internet (use Session Manager, Bastion or IAP); and flow logs.
+  see: cloud-security#vpc-design
+- q: "How would you secure access to managed services such as storage and databases without going over the internet?"
+  l: 2
+  a: >-
+    Private endpoints or Private Link / Private Service Connect into your VNet, endpoint policies that limit which buckets or accounts can be reached (stops exfiltration to attacker-owned buckets),
+    resource policies requiring access via those endpoints, and disabling public network access on the service. Combine with identity-based policies; network alone is not enough.
+  see: cloud-security#private-connectivity
+- q: "How do attackers escalate privileges in AWS IAM, and how do you find those paths?"
+  l: 3
+  a: >-
+    Classic paths: <code>iam:PassRole</code> plus a compute service to run as a more privileged role, creating new policy versions or attaching policies, updating a role's trust policy,
+    creating access keys for other users, or modifying Lambda code that runs with a stronger role. Find them with tools such as PMapper, Cloudsplaining or CIEM attack-path analysis,
+    and block them with permission boundaries and SCPs.
+- q: "What is policy as code, and how would you use it for cloud governance?"
+  l: 2
+  a: >-
+    Writing guardrails as versioned, testable code: OPA/Rego, Sentinel, Cedar, Azure Policy, Google org policy constraints. Use it in three places: PR checks on IaC, admission or deploy-time enforcement,
+    and continuous evaluation of running resources. Start with a small set of high-value rules and a documented exception path.
+  see: cloud-security#policy-as-code
+- q: "How do you manage secrets for applications in the cloud?"
+  l: 1
+  a: >-
+    Store them in a secrets manager (AWS Secrets Manager, Azure Key Vault, Google Secret Manager or Vault), retrieved at runtime with workload identity, never in images, code or plain environment files committed to repos.
+    Rotate automatically, scope access per application, audit reads, and prefer eliminating secrets entirely through identity federation.
+  see: cloud-security#secrets-management

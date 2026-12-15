@@ -1,5 +1,11 @@
-{%- comment -%} "Resources" link and "Lab ▾" dropdown. Pass cta=true to style it like the highlighted nav buttons. {%- endcomment -%}
-<a href="/resources/"{% if page.url contains '/resources/' %} aria-current="page"{% endif %}{% if include.cta %} class="cta"{% endif %}>Resources</a>
+{%- comment -%} "Resources ▾" and "Lab ▾" dropdowns. Pass cta=true to style it like the highlighted nav buttons. {%- endcomment -%}
+<details class="labm{% if include.cta %} labm-cta{% endif %}">
+  <summary{% if page.url contains '/resources/' %} aria-current="page"{% endif %}>Resources <span aria-hidden="true">▾</span></summary>
+  <div class="labm-menu" role="menu">
+    <a role="menuitem" href="/resources/"{% if page.url contains '/resources/' %}{% unless page.url contains '/resources/interview/' %} aria-current="page"{% endunless %}{% endif %}><span class="labm-i">📚</span><span><b>Cheat sheets</b><small>Visual concept guides: GenAI, AI security, cloud, crypto, networking and more.</small></span></a>
+    <a role="menuitem" href="/resources/interview/"{% if page.url contains '/resources/interview/' %} aria-current="page"{% endif %}><span class="labm-i">🎯</span><span><b>Interview Questions</b><small>Q&amp;A for AI security and cybersecurity roles, with a practice mode.</small></span></a>
+  </div>
+</details>
 <details class="labm{% if include.cta %} labm-cta{% endif %}">
   <summary>Lab <span aria-hidden="true">▾</span></summary>
   <div class="labm-menu" role="menu">
@@ -7,14 +13,14 @@
     <a role="menuitem" href="{{ l.url }}"{% if l.url == page.url %} aria-current="page"{% endif %}><span class="labm-i">{{ l.icon }}</span><span><b>{{ l.name }}</b><small>{{ l.desc }}</small></span></a>
     {%- endfor %}
     <a role="menuitem" class="labm-all" href="/lab/">All labs →</a>
-    <a role="menuitem" class="labm-all labm-res" href="/resources/">📚 Resources: concept cheatsheets →</a>
-  </div>
+      </div>
 </details>
 <style>
   .labm { position: relative; }
+  .links .icon-btn { white-space: nowrap; }
   .labm > summary { list-style: none; cursor: pointer; padding: 6px 12px; border-radius: 8px; font-size: .9rem; color: var(--muted); user-select: none; white-space: nowrap; }
   .labm > summary::-webkit-details-marker { display: none; }
-  .labm > summary:hover, .labm[open] > summary { color: var(--text); background: var(--card); }
+  .labm > summary:hover, .labm[open] > summary, .labm > summary[aria-current] { color: var(--text); background: var(--card); }
   .labm.labm-cta > summary { color: #fff; background: var(--grad); font-weight: 600; }
   .labm-menu { position: absolute; right: 0; top: calc(100% + 8px); width: 330px; padding: 8px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg2); box-shadow: 0 16px 40px rgba(0,0,0,.35); z-index: 80; display: grid; gap: 2px; }
   .labm-menu a { display: flex !important; gap: 10px; align-items: flex-start; padding: 9px 10px !important; border-radius: 10px; color: var(--text) !important; background: none !important; text-align: left; }
@@ -23,14 +29,16 @@
   .labm-i { font-size: 1.2rem; line-height: 1.3; }
   .labm-menu .labm-all { justify-content: center; font-size: .82rem; color: var(--accent2) !important; border-top: 1px solid var(--border); border-radius: 0 0 10px 10px; margin-top: 4px; }
   .labm-menu .labm-res { border-top: 0; margin-top: 0; border-radius: 10px; }
-  @media (max-width: 1100px) { .links .labm-menu { position: static; width: auto; box-shadow: none; margin-top: 6px; } }
+  @media (max-width: 1100px) { .links.open .labm-menu { position: static; width: auto; box-shadow: none; margin-top: 6px; } }
   @media (max-width: 640px) { .links:has(.labm) > a.keep[href="/"] { display: none; } .labm > summary { padding: 6px 8px; } }
-  @media (max-width: 760px) { .labm-menu { position: fixed; left: 12px; right: 12px; width: auto; top: 64px; } .links .labm-menu { position: static; } }
+  @media (max-width: 480px) { .links:has(.labm) > a.keep[href="/blog/"] { display: none; } }
+  @media (max-width: 760px) { .labm-menu { position: fixed; left: 12px; right: 12px; width: auto; top: 64px; max-height: calc(100vh - 80px); overflow: auto; } .links.open .labm-menu { position: static; } }
 </style>
 <script>
 (function () {
-  var d = document.currentScript.previousElementSibling.previousElementSibling;
-  document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && d.open) { d.open = false; d.querySelector('summary').focus(); } });
+  var ds = [].slice.call(document.currentScript.parentNode.querySelectorAll(':scope > details.labm'));
+  ds.forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) ds.forEach(function (o) { if (o !== d) o.open = false; }); }); });
+  document.addEventListener('click', function (e) { ds.forEach(function (d) { if (d.open && !d.contains(e.target)) d.open = false; }); });
+  document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; ds.forEach(function (d) { if (d.open) { d.open = false; d.querySelector('summary').focus(); } }); });
 })();
 </script>

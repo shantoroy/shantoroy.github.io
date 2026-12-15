@@ -1,0 +1,76 @@
+- q: "Explain SQL injection and the correct fix. Why isn't escaping or a WAF enough?"
+  l: 1
+  a: >-
+    User input is concatenated into a query, so it is parsed as SQL. The fix is parameterized queries (prepared statements) or a safe ORM API, so data never becomes code,
+    plus a least-privilege database user. Escaping is easy to get wrong across contexts and encodings; WAFs are bypassable. Watch for dynamic table or column names and
+    <code>ORDER BY</code>, which cannot be parameterized and need allow-lists.
+- q: "What are the types of XSS and how do you prevent them?"
+  l: 1
+  a: >-
+    <b>Stored</b> (payload saved and served to others), <b>reflected</b> (echoed from the request) and <b>DOM-based</b> (client-side JS writes untrusted data into the DOM).
+    Prevent with context-aware output encoding (frameworks such as React do this by default; avoid <code>dangerouslySetInnerHTML</code> and <code>innerHTML</code>),
+    sanitizing HTML you must allow (DOMPurify), a strict CSP with nonces, and HttpOnly cookies to limit the damage.
+- q: "What is SSRF, and why is it especially dangerous in the cloud?"
+  l: 2
+  a: >-
+    The server fetches a URL the attacker controls, so the attacker reaches internal services from a trusted position. In the cloud the classic target is the instance metadata
+    service, which returns temporary credentials (Capital One, 2019). Defenses: allow-list destinations, resolve and block private and link-local ranges (watch DNS rebinding and redirects),
+    send fetches through an egress proxy, enforce IMDSv2 / metadata headers, and give the workload minimal IAM permissions.
+  see: cloud-security#metadata-ssrf
+- q: "What is CSRF, and do SameSite cookies make CSRF tokens unnecessary?"
+  l: 2
+  a: >-
+    CSRF makes a victim's browser send an authenticated, state-changing request to a site where they are logged in. SameSite=Lax (now the default in most browsers) blocks most cross-site
+    POSTs, but not same-site subdomain attacks, GET requests that change state, or older clients. Defense in depth: SameSite cookies, anti-CSRF tokens or double-submit cookies for
+    state changes, checking Origin, and never changing state on GET.
+- q: "What is broken object-level authorization (IDOR) and how do you prevent it at scale?"
+  l: 2
+  a: >-
+    The API takes an object ID and returns or changes it without checking the caller owns it (<code>/api/invoices/1043</code> → 1044). It is the top API risk.
+    Prevent with authorization checks in a central layer (policy middleware, query scoping by tenant and user), deny by default, non-guessable IDs as a secondary measure only,
+    and automated tests that try other users' objects.
+- q: "How would you secure a REST or GraphQL API?"
+  l: 2
+  a: >-
+    Strong authentication (OAuth/OIDC tokens, mTLS for services), object- and function-level authorization on every resolver or endpoint, schema validation, rate limiting and quotas,
+    no excessive data exposure (return only needed fields), pagination limits, and logging. For GraphQL add depth and complexity limits, disable introspection in production if not needed,
+    and watch batching attacks. Maintain an API inventory so shadow and deprecated APIs are not forgotten.
+- q: "Explain insecure deserialization and how it leads to remote code execution."
+  l: 3
+  a: >-
+    Native serialization formats (Java serialization, Python pickle, PHP unserialize, .NET BinaryFormatter) can instantiate arbitrary classes. Attackers chain existing classes
+    ("gadget chains") whose methods run during deserialization to reach code execution. Fix: do not deserialize untrusted data with native formats; use JSON with schemas,
+    sign and verify data if it must round-trip, and use type allow-lists. This is also why loading untrusted pickle-based ML models is dangerous.
+- q: "What are the most important HTTP security headers?"
+  l: 1
+  a: >-
+    <code>Content-Security-Policy</code> (limits script sources, the main XSS mitigation), <code>Strict-Transport-Security</code> (forces HTTPS),
+    <code>X-Content-Type-Options: nosniff</code>, <code>frame-ancestors</code> in CSP or <code>X-Frame-Options</code> (clickjacking), <code>Referrer-Policy</code>,
+    and cookie flags <code>Secure</code>, <code>HttpOnly</code>, <code>SameSite</code>. Headers are hardening; they do not fix vulnerable code.
+- q: "Walk me through how you would do a secure code review of a pull request."
+  l: 2
+  a: >-
+    Understand what the change does and its trust boundaries first. Then follow untrusted input from sources to sinks (queries, shell, file paths, templates, deserializers, outbound URLs),
+    check authn and authz on new endpoints, secrets in code, crypto use, error handling and logging of sensitive data, and new dependencies. Use SAST to cover breadth,
+    and spend human time on logic and authorization, which tools miss. Give fixes, not just findings.
+- q: "What is a race condition vulnerability? Give an example."
+  l: 3
+  a: >-
+    A check and a use happen separately, and concurrent requests slip between them (TOCTOU). Examples: redeeming a gift card or coupon many times by sending parallel requests,
+    withdrawing more than a balance, or a file checked and then replaced via a symlink. Fix with atomic database operations, row locks or unique constraints, and idempotency keys.
+- q: "How do you handle file uploads securely?"
+  l: 2
+  a: >-
+    Allow-list types by content, not just extension; limit size; generate your own file names and store outside the web root (object storage, not the app server);
+    serve from a separate domain with <code>Content-Disposition: attachment</code> and correct content type; scan for malware; strip metadata from images;
+    and process risky formats (images, PDFs, archives) in sandboxes to contain parser bugs, zip bombs and path traversal.
+- q: "Which OWASP Top 10 category do you think is most underestimated, and why?"
+  l: 2
+  a: >-
+    There is no single right answer; interviewers want reasoning. A strong pick is <b>broken access control</b> (number one and hard for scanners to find because it depends on business logic),
+    or <b>security misconfiguration</b> (cloud defaults, verbose errors, exposed admin consoles). Support it with an example you have seen and how you would find it systematically.
+- q: "How do you prioritize and communicate fixes when a pentest report lists 60 findings?"
+  l: 2
+  a: >-
+    De-duplicate and group by root cause (one missing authz middleware may explain 15 findings). Rank by exploitability, exposure and data sensitivity, not tool severity alone.
+    Fix systemic causes with secure defaults or libraries, set SLAs by risk, and give each team a short list with reproduction steps and fix guidance. Track to verified closure.

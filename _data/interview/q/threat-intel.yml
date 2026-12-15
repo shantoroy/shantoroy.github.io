@@ -1,0 +1,61 @@
+- q: "Explain the threat intelligence lifecycle."
+  l: 1
+  a: >-
+    Direction (intelligence requirements from stakeholders), collection, processing, analysis, dissemination and feedback. Requirements drive everything: without knowing what decisions intel supports,
+    teams end up collecting feeds nobody uses.
+- q: "Strategic, operational and tactical intelligence: what is the difference?"
+  l: 1
+  a: >-
+    <b>Strategic</b>: trends and risks for leaders (which groups target our sector and why). <b>Operational</b>: campaigns and adversary capabilities for defenders planning response.
+    <b>Tactical</b>: TTPs and indicators for SOC and detection engineers. Each needs a different format and level of detail.
+- q: "What is the Pyramid of Pain?"
+  l: 1
+  a: >-
+    David Bianco's model ranking indicators by how painful they are for an adversary to change: hash values (trivial), IPs, domains, network and host artifacts, tools, and TTPs at the top (tough).
+    Detecting TTPs forces attackers to change behavior, while blocking hashes barely slows them.
+- q: "How do you assess the reliability of a source and the confidence of an assessment?"
+  l: 2
+  a: >-
+    Rate source reliability and information credibility separately (for example the Admiralty scale), corroborate with independent sources, and express judgment with calibrated language
+    (likely, almost certainly) and explicit confidence levels. Separate facts from assessments in writing.
+- q: "How do you turn a threat report about a new campaign into action?"
+  l: 2
+  a: >-
+    Check relevance (sector, geography, technology we run), extract TTPs and map to ATT&CK, check detection coverage and visibility gaps, hunt for past activity, block high-confidence indicators with expiry,
+    write or tune detections, and brief stakeholders on what changed in our risk. Track which actions came from the report.
+- q: "What are the risks of attribution, and when does it matter?"
+  l: 3
+  a: >-
+    Attribution is hard: shared tools, false flags, contractors and overlapping clusters. Errors can mislead defense priorities or cause diplomatic and legal harm. For most companies,
+    attributing to a specific nation-state matters less than knowing the TTPs and intent. It matters for strategic decisions, law enforcement and government partners.
+- q: "What are STIX and TAXII?"
+  l: 2
+  a: >-
+    STIX is a JSON language for describing threat intelligence objects (indicators, threat actors, attack patterns, relationships). TAXII is a protocol for exchanging STIX over HTTPS.
+    Together they let platforms such as MISP and OpenCTI share intelligence automatically.
+- q: "How would you build intelligence requirements for a mid-size company?"
+  l: 2
+  a: >-
+    Interview stakeholders (CISO, SOC, IR, vulnerability management, fraud, leadership) about the decisions they make, write priority intelligence requirements (for example, "which ransomware groups
+    target healthcare and how do they get in?"), map them to sources and outputs, and review them quarterly.
+- q: "How do you analyze a phishing email for intelligence?"
+  l: 1
+  a: >-
+    Headers (sending infrastructure, SPF/DKIM/DMARC results), links and redirect chains, attachments in a sandbox, landing page kit and hosting, lures and targeting. Pivot on infrastructure
+    (passive DNS, certificates, WHOIS) to find related domains, then block, hunt for other recipients and feed detections.
+- q: "What cognitive biases affect threat intel analysts, and how do you counter them?"
+  l: 3
+  a: >-
+    Confirmation bias, anchoring on early hypotheses, mirror imaging, availability bias from recent headlines. Counter with structured analytic techniques (analysis of competing hypotheses,
+    key assumptions check), peer review and red-teaming of assessments.
+- q: "How are threat actors using AI, and how should intelligence teams track it?"
+  l: 2
+  a: >-
+    Observed uses include better phishing and translation, faster reconnaissance and scripting, deepfake voice and video for fraud and social engineering, and attacks on AI systems themselves
+    (prompt injection, model and API abuse). Track via vendor and government reports and AI provider threat reports, map to ATT&CK and MITRE ATLAS, and separate demonstrated use from speculation.
+  see: ai-security#ai-security-frameworks
+- q: "How do you measure the value of a CTI program?"
+  l: 2
+  a: >-
+    Requirements answered, detections and hunts created from intel, incidents where intel shortened detection or response, decisions influenced (patch priorities, controls funded),
+    and stakeholder feedback. Avoid counting indicators ingested.

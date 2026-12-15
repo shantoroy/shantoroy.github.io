@@ -1,0 +1,75 @@
+- q: "Design a secure architecture for an internal LLM assistant that answers questions from company documents."
+  l: 3
+  r: [ai-security-engineer, security-architect, ai-red-teamer, appsec-engineer, cloud-security-engineer]
+  a: >-
+    Clarify users, data sensitivity and actions. Design: SSO in front, retrieval filtered by the user's document permissions (sync ACLs into the index), private networking to the model endpoint, no training on prompts,
+    secrets kept out of prompts, input and output guardrails, rendered output sanitized (no auto-loading external images or links), read-only tools at first, logs with retention rules, and cost limits.
+    Then threat model indirect injection through documents and plan red teaming and evals before launch.
+  see: cloud-platforms#rag-chatbot
+- q: "How would you secure a company's move from on-premises to the cloud?"
+  l: 3
+  r: [cloud-security-engineer, security-architect, devsecops-engineer]
+  a: >-
+    Start with a landing zone: organization structure, centralized identity with SSO, guardrail policies, central logging and security tooling, network hub design, and IaC-only provisioning.
+    Classify workloads, migrate low-risk ones first, define security baselines per service, train teams, and set up cloud detection and incident response before sensitive data moves.
+  see: cloud-platforms#cloud-migration
+- q: "We have 2,000 open vulnerabilities and a team of three. What do you do?"
+  l: 2
+  r: [appsec-engineer, devsecops-engineer, cloud-security-engineer, security-architect, grc-analyst]
+  a: >-
+    Triage by real risk: exploitation (KEV, EPSS), exposure (internet-facing), asset criticality. Group by root cause and owner (one base image or library may cover hundreds). Fix systemic causes with automation
+    (auto-updates, golden images), set SLAs, give owners a short prioritized list, and report the trend of risk-weighted backlog rather than raw counts.
+- q: "Design logging and detection for a new SaaS product from scratch."
+  l: 3
+  r: [detection-engineer, soc-analyst, cloud-security-engineer, security-architect]
+  a: >-
+    Decide on the questions you must answer in an incident (who did what, from where, to which data). Collect identity, application audit events (logins, permission changes, exports, admin actions), cloud control plane,
+    network and endpoint telemetry into a central store with retention and integrity. Start with high-value detections (account takeover, privilege changes, mass export, new access keys), add runbooks, and test them.
+- q: "A user reports a suspicious email they clicked on an hour ago. Walk through what you do."
+  l: 1
+  r: [soc-analyst, incident-responder, detection-engineer, threat-intel-analyst]
+  a: >-
+    Get the email (headers, links, attachments), check whether credentials were entered or a file was run, analyze the URL or file in a sandbox, check the user's sign-ins and EDR on their device,
+    reset credentials and revoke sessions if credentials may be exposed, search for and purge the same email from other mailboxes, block indicators, and document. Thank the user; reporting should feel safe.
+- q: "An engineer wants to give an AI coding agent access to production. How do you respond?"
+  l: 2
+  r: [ai-security-engineer, security-architect, devsecops-engineer, cloud-security-engineer, ai-governance-analyst]
+  a: >-
+    Understand the goal, then offer a safe path: read-only or scoped access through a separate identity, no long-lived credentials, changes through PRs and the normal pipeline rather than direct writes,
+    human approval for risky actions, sandboxed execution, full logging of agent actions, and limits on what untrusted content the agent reads. Pilot it in staging first.
+  see: agentic-ai#human-in-the-loop
+- q: "How would you build a security program at a 50-person startup with no security team?"
+  l: 2
+  r: [security-architect, grc-analyst, cloud-security-engineer, appsec-engineer]
+  a: >-
+    Focus on what stops the most common attacks cheaply: SSO with phishing-resistant MFA everywhere, managed devices, cloud guardrails and logging, secrets management, dependency and secret scanning in CI,
+    backups, an incident plan, and vendor basics. Then the compliance customers ask for (often SOC 2). Prioritize by risk and sales needs, and automate evidence early.
+- q: "Your CEO receives a convincing deepfake voice call asking finance to wire money. How do you prepare for this?"
+  l: 2
+  r: [grc-analyst, incident-responder, threat-intel-analyst, ai-governance-analyst, soc-analyst]
+  a: >-
+    Process controls beat detection: out-of-band verification for payment changes and urgent requests, dual approval for transfers above thresholds, code words or callback to known numbers,
+    training for finance and executive assistants with realistic examples, and a clear way to report and pause suspicious requests without blame.
+- q: "Plan a red team exercise against a customer-facing AI agent before launch."
+  l: 3
+  r: [ai-red-teamer, ai-security-engineer, penetration-tester]
+  a: >-
+    Define the policy and harms, map the agent's tools and data access, build attack scenarios (jailbreaks for policy violations, direct and indirect injection to misuse tools, data exfiltration across users,
+    denial of wallet), run manual and automated rounds, measure success rates, report findings with severity and fixes, then convert them into regression evals for every release.
+- q: "How would you assess the security of a vendor's AI-powered product your company wants to buy?"
+  l: 2
+  r: [ai-governance-analyst, grc-analyst, ai-security-engineer, security-architect]
+  a: >-
+    Ask for architecture and data flow details, data retention and training terms, model providers used, security certifications, prompt injection and red team evidence, tenant isolation, admin and audit features,
+    and incident processes. Test in a sandbox with non-sensitive data if possible. Decide with risk tiering and contractual controls.
+- q: "Design access control for a new internal admin tool used by support staff."
+  l: 2
+  r: [appsec-engineer, security-architect, penetration-tester, cloud-security-engineer]
+  a: >-
+    SSO with MFA and device checks, roles mapped to support tiers, least privilege by default with just-in-time elevation for sensitive actions, customer consent or ticket reference for viewing customer data,
+    masking of sensitive fields, full audit logs with alerts on unusual volume, and regular access reviews. Admin tools are a favorite target for social engineering and insider abuse.
+- q: "You join a company and find no asset inventory. Where do you start?"
+  l: 1
+  a: >-
+    Combine existing sources quickly: cloud provider APIs, identity provider and SSO apps, EDR and MDM, DNS and certificate transparency for external assets, network scans, CMDB fragments and finance records for SaaS.
+    Prioritize internet-facing and critical assets, assign owners, and automate the inventory so it stays current rather than doing a one-time spreadsheet.

@@ -1,0 +1,68 @@
+- q: "What is zero trust, in one minute, without buzzwords?"
+  l: 1
+  a: >-
+    No implicit trust based on network location. Every access request is authenticated and authorized using identity, device health and context, with least privilege, and re-evaluated continuously.
+    Design as if the attacker is already inside: segment, encrypt, log and verify. It is a strategy and a roadmap, not a product.
+  see: zero-trust#what-is-zero-trust
+- q: "Explain the policy decision point and policy enforcement point in zero trust architecture."
+  l: 2
+  a: >-
+    The <b>PEP</b> sits in the access path (identity-aware proxy, ZTNA connector, API gateway, service mesh sidecar) and allows or blocks. The <b>PDP</b> (policy engine plus administrator)
+    makes the decision using identity, device posture, threat intel and resource sensitivity. Separating them lets you change policy centrally and enforce it in many places.
+  see: zero-trust#pdp-pep
+- q: "How would you start a zero trust program in a company with a flat network and a VPN?"
+  l: 3
+  a: >-
+    Start with identity: SSO for all apps, phishing-resistant MFA for admins then everyone, conditional access with device compliance. Inventory apps and data, then move the highest-value apps behind
+    ZTNA or an identity-aware proxy and retire broad VPN access group by group. In parallel, segment critical systems, remove standing admin and improve logging. Show progress against a maturity model (CISA ZTMM).
+  see: zero-trust#zt-roadmap
+- q: "What is micro-segmentation and how would you roll it out without breaking production?"
+  l: 3
+  a: >-
+    Fine-grained rules between workloads based on identity or labels, not just subnets. Rollout: map real traffic flows (flow logs, agent visibility), group workloads by application,
+    write allow rules, run in monitor mode, alert on violations, then enforce per application starting with crown jewels. Keep an owner and review cycle for each policy.
+  see: zero-trust#microsegmentation
+- q: "Name secure design principles you apply in architecture reviews."
+  l: 1
+  a: >-
+    Least privilege, defense in depth, fail securely (deny on error), complete mediation (check every access), economy of mechanism (simple designs), separation of duties,
+    minimize attack surface, secure defaults, don't trust the client, and assume breach. In reviews, tie each principle to a concrete question about the design.
+- q: "How do you run an architecture security review for a new system?"
+  l: 2
+  a: >-
+    Get the context (business purpose, data classification, users), a data flow diagram with trust boundaries, then go through identity, authorization, data protection, network exposure,
+    secrets, third parties, logging and resilience. Threat model the risky flows, agree on must-fix items and accepted risks with owners, and record decisions so the review is reusable.
+- q: "How would you design secure remote access for administrators to production?"
+  l: 2
+  a: >-
+    No direct inbound access: use identity-aware access (SSM Session Manager, Azure Bastion, IAP) or a hardened PAM gateway, with phishing-resistant MFA, privileged access workstations,
+    just-in-time role elevation, session recording and full audit logs. Break-glass accounts vaulted, monitored and tested.
+  see: zero-trust#jit-access
+- q: "How do you balance security with usability or delivery speed in an architecture decision?"
+  l: 2
+  a: >-
+    Frame options by risk reduced versus cost and friction, and look for designs that are both safer and easier (SSO, passkeys, paved-road templates). When you must accept risk, make it explicit,
+    time-bound and owned, and add compensating controls such as monitoring. Interviewers want to see you as an enabler with clear non-negotiables.
+- q: "What is SASE / SSE and when does it make sense?"
+  l: 2
+  a: >-
+    SSE bundles cloud-delivered security services: secure web gateway, CASB, ZTNA and often DLP and firewall as a service. SASE adds SD-WAN networking. It fits distributed workforces and SaaS-heavy companies
+    that want consistent policy without backhauling traffic to a data center. Watch vendor lock-in, data residency and the identity integration.
+  see: zero-trust#sase-sse
+- q: "How would you design a multi-tenant SaaS platform so one tenant cannot access another's data?"
+  l: 3
+  a: >-
+    Pick an isolation model per tier: silo (separate accounts or databases), pool (shared with tenant IDs) or bridge. In pooled designs enforce tenant scoping centrally (row-level security,
+    tenant-aware data access layer, scoped tokens), never trusting tenant IDs from the client. Use per-tenant encryption keys, rate limits and noisy-neighbor controls, and test cross-tenant access automatically.
+- q: "What are common zero trust failures you have seen or would watch for?"
+  l: 2
+  a: >-
+    Buying a product and calling it done, ZTNA policies so broad they recreate the VPN, ignoring service-to-service traffic, weak device posture signals, MFA with easy fallbacks such as SMS,
+    and no ongoing ownership of policies. Also forgetting legacy apps, which need a plan (proxying, isolation) rather than an exception that never expires.
+  see: zero-trust#zt-pitfalls
+- q: "How would you protect sensitive data across its lifecycle?"
+  l: 2
+  a: >-
+    Classify and discover it, minimize collection, encrypt in transit and at rest with managed keys, control access by identity and attributes, tokenize or mask where possible, monitor access,
+    apply DLP at egress points, set retention and deletion, and protect backups. Data-centric controls follow the data wherever it moves.
+  see: zero-trust#data-centric-security
