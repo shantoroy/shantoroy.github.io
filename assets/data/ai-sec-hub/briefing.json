@@ -1,18 +1,18 @@
 {
  "date": "2026-12-15",
  "aisec": [
-  "AI-driven NemesIIS attacks hit US government agencies and servers.",
-  "Zotero, Vite, and Shai-Hulud headlines point to supply-chain threats targeting AI assistants and coding agents.",
-  "Research examines security in agentic payments, LLM-agent replanning, and distributed secure inference."
+  "Research warns that restricting LLM agents can increase exposure through replanning, while compromised agents may undermine cooperative teams.",
+  "Agentic payment security, GraphRAG verification, and rollout selection studies examine risks to authorization, answer integrity, and training integrity.",
+  "New work explores multilingual document redaction, on-device model watermarking, and attestation for mixture-of-experts models."
  ],
  "ai": [
-  "Agentic computer use gains attention with OpenAI's Skydive and Gemini's agentic makeover.",
-  "Apple expands Siri AI, while Siri Recap and Live Rewind are delayed.",
-  "Headlines span Perplexity's $35B valuation, AI clones, video and 3D creation, and diamond-cooled AI chips."
+  "OpenAI’s Skydive brings high-speed voice-controlled computer use, while Gemini is getting an agentic makeover.",
+  "AI-generated Viking videos echo imagery associated with far-right movements; reports also spotlight AI clones of doctors.",
+  "Perplexity raised funding at a $35B valuation with Nvidia participating, while Apple’s Siri Recap and Live Rewind were delayed."
  ],
  "cyber": [
-  "A roundup covers a Microsoft IIS 0-Day, iPhone spyware, crypto wallet implants, and fake AI tools.",
-  "NemesIIS exploitation reaches US government servers as ransomware groups also begin exploiting the flaw.",
-  "A federal cybersecurity review is ordered as AI-fueled attacks hit states."
+  "China-linked hackers used Nepal-Tibet flood lures in a Sliver phishing campaign targeting more than 200.",
+  "Cloudflare plans to stop its 1.1.1.1 DNS service in Belgium on January 2 after a court order.",
+  "A security roundup highlights malicious code through a plugin notice board, an AI assistant asked to expose private data, and tampered hardware wallets."
  ]
 }
