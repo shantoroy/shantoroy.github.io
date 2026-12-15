@@ -1,7 +1,8 @@
 /* Data-driven animated diagrams for the Resources cheatsheets.
    Each figure.viz[data-viz=type][data-spec=JSON] gets T[type](body, spec) -> {play()}.
    Generic types: flow, seq, stack, cycle, log, bars, matrix, tabs.
-   Widgets: hash, subnet, errbudget, threshold, ztaccess, iameval, reconcile, risk, kmeans, backoff.
+   Widgets: hash, jwt, subnet, errbudget, threshold, ztaccess, iameval, reconcile, risk, kmeans, backoff, gd, cloudpick.
+   Flow nodes and stack rows take ic: "aws/lambda" for an official service icon from /resources/cloud-icons/.
    Plain SVG/HTML, themed by CSS variables; it plays once when scrolled into view. */
 (function () {
   var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -21,11 +22,31 @@
   }
   function fs(text, w, base) { base = base || 12; var need = String(text).length * base * .56; return need > w - 10 ? Math.max(8, (w - 10) / (String(text).length * .56)) : base; }
   function txt(x, y, t, cls, size, extra) { return '<text class="' + cls + '" x="' + x + '" y="' + y + '" text-anchor="middle" style="font-size:' + size.toFixed(1) + 'px"' + (extra || '') + '>' + esc(t) + '</text>'; }
-  function boxSvg(x, y, w, h, t, s, c, key) {
+  var ICONS = '/resources/cloud-icons/';
+  function icon(ic, x, y, z) { return '<image href="' + ICONS + esc(ic) + '.svg" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + z + '" height="' + z + '" preserveAspectRatio="xMidYMid meet"/>'; }
+  /* ic = "aws/lambda" etc. Tall boxes (h >= 58) put the icon above the label, others to its left. */
+  function boxSvg(x, y, w, h, t, s, c, key, ic) {
     var b = '<g data-n="' + esc(key) + '"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="9" fill="var(--bg2)"/>' +
       '<rect class="s-box nb" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="9"/>';
-    b += txt(x + w / 2, y + h / 2 + (s ? -1 : 4), t, 's-tx', fs(t, w, 12));
-    if (s) b += txt(x + w / 2, y + h / 2 + 12, s, 's-mu', fs(s, w, 9.5));
+    if (ic && h >= 58) {
+      var z = Math.min(30, h - (s ? 34 : 24));
+      b += icon(ic, x + (w - z) / 2, y + 6, z);
+      var ty = y + z + 21, words = String(t).split(' ');
+      if (fs(t, w, 11.5) < 9.5 && words.length > 1) {
+        /* two lines: split at the space nearest the middle */
+        var best = 1, bd = 1e9;
+        for (var k = 1; k < words.length; k++) { var dd = Math.abs(words.slice(0, k).join(' ').length - words.slice(k).join(' ').length); if (dd < bd) { bd = dd; best = k; } }
+        var l1 = words.slice(0, best).join(' '), l2 = words.slice(best).join(' '), sz = Math.min(fs(l1, w, 11), fs(l2, w, 11));
+        b += txt(x + w / 2, ty - 4, l1, 's-tx', sz) + txt(x + w / 2, ty + 8, l2, 's-tx', sz); ty += 8;
+      } else b += txt(x + w / 2, ty, t, 's-tx', fs(t, w, 11.5));
+      if (s) b += txt(x + w / 2, ty + 13, s, 's-mu', fs(s, w, 9.5));
+      return b + '</g>';
+    }
+    var ix = 0;
+    if (ic) { var zz = Math.min(24, h - 10); b += icon(ic, x + 6, y + (h - zz) / 2, zz); ix = zz + 6; }
+    var cx = x + ix + (w - ix) / 2, tw = w - ix;
+    b += txt(cx, y + h / 2 + (s ? -1 : 4), t, 's-tx', fs(t, tw, 12));
+    if (s) b += txt(cx, y + h / 2 + 12, s, 's-mu', fs(s, tw, 9.5));
     return b + '</g>';
   }
   function paint(g, c) {
@@ -64,7 +85,7 @@
       b += '<path class="s-flow ef" data-e="' + i + '" d="' + d + '" style="opacity:0"/>';
       if (e.l) { var lx = .25 * p1[0] + .5 * qx + .25 * p2[0], ly = .25 * p1[1] + .5 * qy + .25 * p2[1]; b += txt(lx + (e.lx || 0), ly - 5 + (e.ly || 0), e.l, 's-mu', 9.5, ' paint-order="stroke" stroke="var(--bg2)" stroke-width="4"'); }
     });
-    S.nodes.forEach(function (n) { b += boxSvg(n.x, n.y, n.w, n.h, n.t, n.s, null, n.id); });
+    S.nodes.forEach(function (n) { b += boxSvg(n.x, n.y, n.w, n.h, n.t, n.s, null, n.id, n.ic); });
     (S.labels || []).forEach(function (l) { b += txt(l.x, l.y, l.t, l.c === 'tx' ? 's-tx' : 's-mu', l.size || 10, l.b ? ' font-weight="700"' : ''); });
     b += '<circle class="fdot" r="6" fill="var(--accent2)" style="opacity:0"/>';
     var g = svg(W, H, b, S.label || S.cap);
@@ -121,7 +142,7 @@
     var R = S.rows, rh = S.rh || 30, gap = 5, x = S.side ? 96 : 30, w = S.side ? 230 : 300, H = R.length * (rh + gap) + 6, b = '';
     R.forEach(function (r, i) {
       var y = 4 + i * (rh + gap);
-      b += boxSvg(x, y, w, rh, r.t, r.s, null, 'r' + i);
+      b += boxSvg(x, y, w, rh, r.t, r.s, null, 'r' + i, r.ic);
       if (S.side) b += '<text class="s-mu" x="' + (x - 8) + '" y="' + (y + rh / 2 + 4) + '" text-anchor="end" style="font-size:' + fs(r.l || '', 90, 10).toFixed(1) + 'px">' + esc(r.l || '') + '</text>';
     });
     b += '<circle class="sdot" r="6" cx="' + (x + w + 14) + '" cy="-20" fill="var(--accent2)" style="transition:cy .5s ease,opacity .3s;opacity:0"/>';
@@ -530,6 +551,26 @@
 
   /* ---------- runner ---------- */
   var figs = [].slice.call(document.querySelectorAll('figure.viz[data-viz][data-spec]'));
+  /* ---------- cloudpick: choose a use case, see the AWS / Azure / Google Cloud services for it ---------- */
+  T.cloudpick = function (vb, S) {
+    var V = [['aws', 'AWS'], ['azr', 'Azure'], ['gcp', 'Google Cloud']], D = { aws: 'aws', azr: 'azure', gcp: 'gcp' };
+    vb.innerHTML = '<div class="wid cp"><div class="cpu" role="group" aria-label="Use case">' + S.uses.map(function (u, i) { return '<button class="vbtn" data-u="' + i + '">' + esc(u.t) + '</button>'; }).join('') +
+      '</div><div class="cpg">' + V.map(function (v) { return '<div class="cpc ' + v[0] + '"><small>' + v[1] + '</small><div class="cps" data-v="' + v[0] + '"></div></div>'; }).join('') + '</div><p class="vnote cpn" aria-live="polite"></p></div>';
+    var s = sched(), cur = 0;
+    function show(i) {
+      cur = i; var u = S.uses[i];
+      $$(vb, '[data-u]').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.u === i); });
+      V.forEach(function (v) {
+        $(vb, '[data-v="' + v[0] + '"]').innerHTML = (u[v[0] === 'azr' ? 'az' : v[0]] || []).map(function (x) {
+          return '<span class="svc"><img src="' + ICONS + D[v[0]] + '/' + esc(x[0]) + '.svg" alt="" width="28" height="28">' + esc(x[1]) + '</span>';
+        }).join('');
+      });
+      $(vb, '.cpn').innerHTML = u.n || '&nbsp;';
+    }
+    $$(vb, '[data-u]').forEach(function (b) { b.onclick = function () { s.clear(); show(+b.dataset.u); }; });
+    return { play: function () { s.clear(); show(0); if (!REDUCED) [1, 2].forEach(function (k) { if (S.uses[k]) s.at(k * 3200, function () { show(k); }); }); } };
+  };
+
   function init(f) {
     if (f._v) return f._v;
     var fn = T[f.dataset.viz]; if (!fn) return null;

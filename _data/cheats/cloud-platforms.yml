@@ -1,0 +1,1416 @@
+name: "Cloud Platforms"
+title: "AWS vs Azure vs Google Cloud Cheatsheet: Services Compared Side by Side, with Official Icons, Use Cases and Architecture Diagrams"
+desc: "A visual AWS, Microsoft Azure and Google Cloud cheatsheet: regions and zones, account hierarchies, pricing models, compute, containers, serverless, storage classes, databases, caching, VPC networking, load balancing, CDN, hybrid connectivity, private endpoints, data warehouses, streaming, messaging, ML and generative AI platforms, IAM, keys and secrets, threat detection, governance, monitoring, IaC, CI/CD, cost management, migration and reference architectures for web apps, serverless APIs and RAG chatbots."
+lede: "The three big clouds sell the same building blocks under different names. This page maps each AWS, Azure and Google Cloud service to its counterparts, explains what it is for, and draws the common architectures with each vendor's official icons."
+hint: "“Lambda”, “Cosmos DB” or “BigQuery”"
+about: ["Amazon Web Services", "Microsoft Azure", "Google Cloud", "Cloud computing", "Cloud architecture", "Cloud services comparison"]
+next: "<b>Put it into practice.</b> Secure what you build with the <a href='/resources/cloud-security/'>Cloud Security cheatsheet</a>, run containers well with <a href='/resources/kubernetes/'>Kubernetes</a>, and keep it reliable with <a href='/resources/sre/'>SRE</a>. For identity across all three clouds, see <a href='/resources/authentication-authorization/'>Authentication &amp; Authorization</a>."
+credit: "Service icons: AWS Architecture Icons, Microsoft Azure architecture icons and Google Cloud product icons, used unmodified to label architecture diagrams under each vendor's icon terms. AWS, Azure and Google Cloud are trademarks of their owners; this page is not affiliated with or endorsed by them. Service names and features change often, so check the vendor's documentation before you decide."
+glance:
+  - "<b>Same building blocks, different names.</b> Learn the categories (compute, storage, database, network, identity) and the mapping becomes easy."
+  - "<b>Spread across availability zones</b> for high availability, and across regions only when you need disaster recovery or users far away."
+  - "<b>Prefer managed services</b> (serverless, managed databases) when they fit: less patching, built-in scaling and backups."
+  - "<b>Identity is the control plane.</b> Use roles, managed identities and service accounts instead of long-lived keys."
+  - "<b>Keep databases and app servers in private subnets;</b> expose only load balancers, gateways or CDNs."
+  - "<b>Data out costs money.</b> Egress to the internet and between regions is billed; data in usually isn't."
+  - "<b>Commit for steady load, use spot for interruptible work,</b> and switch off what nobody uses."
+  - "<b>Define everything as code</b> (Terraform, CloudFormation, Bicep) so environments are repeatable and reviewable."
+chapters:
+  - id: ch-basics
+    t: "Cloud basics"
+    d: "Service models, how the clouds are laid out, how accounts are organised and how you pay."
+    concepts:
+      - id: service-models
+        t: "IaaS, PaaS, FaaS and SaaS"
+        tl: "The further right you go, the more the provider runs for you."
+        k: "iaas paas saas faas service models responsibility serverless managed"
+        f:
+          - ["IaaS", "Rent virtual machines, disks and networks. You manage the operating system and everything above it. Examples: Amazon EC2, Azure Virtual Machines, Compute Engine."]
+          - ["PaaS", "Give the platform your code or container; it runs, patches and scales it. Examples: Azure App Service, App Engine, Elastic Beanstalk, managed databases."]
+          - ["FaaS / serverless", "Upload a function that runs per event and scales to zero; you pay per request and execution time. Examples: AWS Lambda, Azure Functions, Cloud Run functions."]
+          - ["SaaS", "A finished application you configure and use, such as Microsoft 365, Google Workspace or Salesforce."]
+        viz:
+          type: matrix
+          cap: "Who runs each layer in each model."
+          corner: "Layer"
+          cols: ["On-prem", "IaaS", "PaaS", "FaaS", "SaaS"]
+          rows: ["App & data", "Runtime & scaling", "Operating system", "Virtual machines", "Hardware & DC"]
+          map:
+            u: {t: "You", c: warn}
+            c: {t: "Cloud", c: ok}
+            s: {t: "Config", c: accent2}
+          cells:
+            - [u, u, u, u, s]
+            - [u, u, c, c, c]
+            - [u, u, c, c, c]
+            - [u, c, c, c, c]
+            - [u, c, c, c, c]
+          n: "Security responsibility follows the same line: whatever you run, you must patch and configure."
+      - id: regions-zones
+        t: "Regions and availability zones"
+        tl: "Regions are geographic areas; zones are separate data centres inside one region."
+        k: "region availability zone az edge location pop local zone high availability"
+        tb:
+          h: ["Term", "AWS", "Azure", "Google Cloud"]
+          r:
+            - ["Geographic area", "Region", "Region (some in region pairs)", "Region"]
+            - ["Isolated data centre(s)", "Availability Zone", "Availability zone", "Zone"]
+            - ["Close to users", "Local Zones, Wavelength", "Extended zones", "Distributed Cloud Edge"]
+            - ["CDN / network edge", "CloudFront edge locations", "Front Door edge sites", "Points of presence (PoPs)"]
+        tip: "Zones in a region are a few km apart with independent power and networking, and low-latency links between them. Spreading across zones covers a data centre failure; a second region covers a regional outage or a disaster."
+        viz:
+          type: flow
+          cap: "A zone fails; the app keeps serving."
+          h: 200
+          groups:
+            - {x: 2, y: 2, w: 356, h: 196, t: "Region", dash: false}
+            - {x: 10, y: 66, w: 108, h: 124, t: "Zone 1"}
+            - {x: 126, y: 66, w: 108, h: 124, t: "Zone 2"}
+            - {x: 242, y: 66, w: 108, h: 124, t: "Zone 3"}
+          nodes:
+            - {id: lb, t: "Load balancer", x: 120, y: 18, w: 120}
+            - {id: a1, t: "App VM", x: 18, y: 84, w: 92}
+            - {id: a2, t: "App VM", x: 134, y: 84, w: 92}
+            - {id: a3, t: "App VM", x: 250, y: 84, w: 92}
+            - {id: d1, t: "DB primary", x: 18, y: 142, w: 92}
+            - {id: d2, t: "DB standby", x: 134, y: 142, w: 92}
+          edges:
+            - {f: lb, t: a1}
+            - {f: lb, t: a2}
+            - {f: lb, t: a3}
+            - {f: d1, t: d2, dash: true}
+          steps:
+            - {hl: [lb, a1, a2, a3], e: [0, 1, 2], d: 1, n: "The load balancer spreads requests across app servers in three zones."}
+            - {hl: [d1, d2], e: [3], d: 3, n: "The database copies every write to a standby in another zone (synchronous replication)."}
+            - {hl: [a1, d1], c: {a1: bad, d1: bad}, n: "Zone 1 loses power."}
+            - {hl: [lb, a2, a3, d2], e: [1, 2], d: 2, c: {d2: ok}, n: "Health checks stop sending traffic to zone 1, and the standby becomes primary. Users see a short blip, not an outage."}
+      - id: resource-hierarchy
+        t: "Accounts, subscriptions and projects"
+        tl: "Each cloud groups resources into containers that hold billing, access and policy."
+        k: "aws organizations account ou scp azure management group subscription resource group gcp organization folder project hierarchy landing zone"
+        map:
+          h: "Level"
+          r:
+            - ["Top", "organizations|AWS Organizations (root)", "Microsoft Entra tenant", "Organization (your domain)"]
+            - ["Grouping", "Organizational units (OUs)", "mgmtgroups|Management groups", "Folders"]
+            - ["Billing & isolation boundary", "Account", "subscriptions|Subscription", "project|Project"]
+            - ["Grouping resources", "Tags", "rg|Resource groups", "Labels"]
+            - ["Landing zone kit", "controltower|AWS Control Tower", "Azure landing zones", "Cloud Foundation setup"]
+        tip: "Policies set high in the tree (AWS SCPs, Azure Policy on a management group, GCP organization policies) are inherited by everything below. Use separate accounts, subscriptions or projects for prod and non-prod: it is the strongest isolation you get."
+        viz:
+          type: tabs
+          cap: "The three hierarchies. A policy set at the top flows down."
+          tabs:
+            - type: flow
+              b: "AWS"
+              h: 90
+              nodes:
+                - {id: o, t: "Organization", s: "root", ic: "aws/organizations", x: 4, y: 8, w: 80, h: 74}
+                - {id: u, t: "OU", s: "Prod", x: 96, y: 22, w: 76, h: 44}
+                - {id: a, t: "Account", s: "prod-payments", x: 184, y: 22, w: 84, h: 44}
+                - {id: r, t: "Resources", s: "EC2, S3, RDS", x: 280, y: 22, w: 76, h: 44}
+              edges:
+                - {f: o, t: u}
+                - {f: u, t: a}
+                - {f: a, t: r}
+              steps:
+                - {hl: [o], n: "A service control policy (SCP) at the root: deny any region outside the EU."}
+                - {hl: [o, u, a, r], e: [0, 1, 2], d: 1, n: "Every OU and account below inherits it. Even an account admin cannot create resources in us-east-1."}
+            - type: flow
+              b: "Azure"
+              h: 90
+              nodes:
+                - {id: m, t: "Management group", ic: "azure/mgmtgroups", x: 4, y: 8, w: 86, h: 74}
+                - {id: s, t: "Subscription", ic: "azure/subscriptions", x: 98, y: 8, w: 82, h: 74}
+                - {id: g, t: "Resource group", ic: "azure/rg", x: 188, y: 8, w: 84, h: 74}
+                - {id: r, t: "Resources", s: "VMs, SQL", x: 280, y: 22, w: 76, h: 44}
+              edges:
+                - {f: m, t: s}
+                - {f: s, t: g}
+                - {f: g, t: r}
+              steps:
+                - {hl: [m], n: "Azure Policy “Allowed locations: EU” and an RBAC role are assigned on a management group."}
+                - {hl: [m, s, g, r], e: [0, 1, 2], d: 1, n: "Subscriptions, resource groups and resources inherit both. Resource groups also let you delete a whole app in one go."}
+            - type: flow
+              b: "Google Cloud"
+              h: 90
+              nodes:
+                - {id: o, t: "Organization", s: "example.com", x: 4, y: 22, w: 84, h: 44}
+                - {id: f, t: "Folder", s: "Prod", x: 100, y: 22, w: 76, h: 44}
+                - {id: p, t: "Project", ic: "gcp/project", x: 188, y: 8, w: 80, h: 74}
+                - {id: r, t: "Resources", s: "VMs, buckets", x: 280, y: 22, w: 76, h: 44}
+              edges:
+                - {f: o, t: f}
+                - {f: f, t: p}
+                - {f: p, t: r}
+              steps:
+                - {hl: [o], n: "An organization policy at the top: resource locations limited to the EU; no service account keys."}
+                - {hl: [o, f, p, r], e: [0, 1, 2], d: 1, n: "Folders and projects inherit it, and IAM roles granted on a folder apply to every project inside."}
+      - id: pricing-models
+        t: "Pricing models"
+        tl: "Pay as you go, commit for a discount, or use spare capacity cheaply."
+        k: "on-demand reserved instances savings plans committed use discount spot preemptible pricing egress"
+        tb:
+          h: ["Model", "AWS", "Azure", "Google Cloud"]
+          r:
+            - ["Pay as you go", "On-Demand", "Pay-as-you-go", "On-demand"]
+            - ["Commit 1 or 3 years", "Savings Plans, Reserved Instances", "Savings plan for compute, Reservations", "Committed use discounts (CUDs)"]
+            - ["Automatic discount", "None", "None", "Sustained use discounts (some VM types)"]
+            - ["Spare capacity", "Spot Instances (2-minute notice)", "Spot VMs (30-second notice)", "Spot VMs (30-second notice)"]
+        tip: "Data transfer is the hidden line item. Traffic into the cloud is usually not charged; traffic out to the internet, across regions and sometimes across zones is."
+        viz:
+          type: bars
+          cap: "Relative cost of the same VM for a year, by pricing model (illustrative)."
+          unit: "%"
+          lw: 130
+          max: 100
+          rows:
+            - {l: "On-demand", v: 100, t: "100%"}
+            - {l: "1-year commit", v: 65, t: "≈ 60–70%", c: accent2}
+            - {l: "3-year commit", v: 45, t: "≈ 40–50%", c: ok}
+            - {l: "Spot / preemptible", v: 20, t: "≈ 10–40%", c: ok}
+          n: "Discounts vary by service, region and term. Spot is cheapest, but the VM can be reclaimed, so use it only for work that can stop and restart."
+      - id: shared-responsibility
+        t: "Shared responsibility"
+        tl: "The provider secures the cloud; you secure what you put in it."
+        k: "shared responsibility model security of the cloud in the cloud customer provider"
+        f:
+          - ["Provider", "Physical data centres, hardware, the hypervisor, the global network and the managed service software."]
+          - ["You, always", "Your data, identities and access, and how you configure each service: public buckets, open firewall rules and leaked keys are customer problems."]
+          - ["Depends on the service", "With VMs you patch the OS; with managed databases and serverless, the provider patches it."]
+        tip: "Most cloud breaches are misconfigurations, not provider failures. See the <a href='/resources/cloud-security/'>Cloud Security cheatsheet</a> for the controls."
+
+  - id: ch-compute
+    t: "Compute"
+    d: "Virtual machines, containers, Kubernetes, serverless functions and app platforms."
+    concepts:
+      - id: virtual-machines
+        t: "Virtual machines and autoscaling"
+        tl: "Full control of the OS; groups of identical VMs grow and shrink with load."
+        k: "ec2 virtual machines compute engine vm scale sets auto scaling managed instance group instance types"
+        map:
+          r:
+            - ["Virtual machines", "ec2|Amazon EC2", "vm|Azure Virtual Machines", "computeengine|Compute Engine"]
+            - ["Autoscaling group", "autoscaling|EC2 Auto Scaling", "vmss|Virtual Machine Scale Sets", "Managed instance groups (MIGs)"]
+            - ["Simple VPS", "lightsail|Amazon Lightsail", "B-series burstable VMs", "E2 shared-core VMs"]
+            - ["VMs in your data centre", "outposts|AWS Outposts", "arc|Azure Arc (manage)", "anthos|Google Distributed Cloud"]
+        f:
+          - ["Use when", "Legacy or vendor software that needs a full OS, custom kernels or licences, long-running stateful servers, or GPU work."]
+          - ["Families", "General purpose, compute-optimised, memory-optimised, storage-optimised and GPU/accelerator instances. Arm-based CPUs (Graviton, Cobalt, Axion) are often cheaper for the same work."]
+        viz:
+          type: flow
+          cap: "A scale set adds a VM when CPU stays high (Azure icons)."
+          h: 200
+          groups:
+            - {x: 186, y: 4, w: 170, h: 192, t: "Virtual Machine Scale Set"}
+          nodes:
+            - {id: u, t: "Users", x: 4, y: 80, w: 62, h: 40}
+            - {id: lb, t: "Load Balancer", ic: "azure/lb", x: 84, y: 64, w: 86, h: 72}
+            - {id: v1, t: "VM 1", ic: "azure/vm", x: 200, y: 22, w: 142, h: 36}
+            - {id: v2, t: "VM 2", ic: "azure/vm", x: 200, y: 66, w: 142, h: 36}
+            - {id: v3, t: "VM 3", ic: "azure/vm", x: 200, y: 110, w: 142, h: 36}
+            - {id: v4, t: "VM 4 (new)", ic: "azure/vm", x: 200, y: 154, w: 142, h: 36}
+          edges:
+            - {f: u, t: lb}
+            - {f: lb, t: v1}
+            - {f: lb, t: v2}
+            - {f: lb, t: v3}
+            - {f: lb, t: v4, dash: true}
+          steps:
+            - {hl: [u, lb, v1, v2, v3], e: [0, 1, 2, 3], d: 0, n: "Three identical VMs from the same image serve traffic behind the load balancer."}
+            - {hl: [v1, v2, v3], c: {v1: warn, v2: warn, v3: warn}, n: "Average CPU stays above 70% for 5 minutes."}
+            - {hl: [v4], e: [4], d: 4, c: {v4: ok, v1: null, v2: null, v3: null}, n: "The scale set adds VM 4; once its health check passes, the load balancer sends it traffic."}
+            - {hl: [v4], n: "When load drops, it removes VMs again. Keep VMs stateless so any one can be removed."}
+      - id: containers-kubernetes
+        t: "Containers and Kubernetes"
+        tl: "Package the app once; run it on managed Kubernetes or a serverless container service."
+        k: "containers docker kubernetes eks aks gke ecs fargate cloud run container apps registry"
+        map:
+          r:
+            - ["Managed Kubernetes", "eks|Amazon EKS", "aks|Azure Kubernetes Service (AKS)", "gke|Google Kubernetes Engine (GKE)"]
+            - ["Serverless containers", "fargate|AWS Fargate (with ECS or EKS)", "containerapps|Azure Container Apps", "cloudrun|Cloud Run"]
+            - ["Vendor orchestrator", "ecs|Amazon ECS", "aci|Azure Container Instances (single containers)", "GKE Autopilot (no node management)"]
+            - ["Image registry", "ecr|Amazon ECR", "acr|Azure Container Registry", "artifactregistry|Artifact Registry"]
+        f:
+          - ["Kubernetes or not?", "Choose managed Kubernetes for many services, portability and the Kubernetes ecosystem. Choose Fargate, Container Apps or Cloud Run when you just want containers to run and scale without running a cluster."]
+          - ["Scale to zero", "Cloud Run and Azure Container Apps can scale to zero between requests; ECS on Fargate keeps at least the tasks you ask for."]
+        viz:
+          type: flow
+          cap: "From a git push to running containers on AWS."
+          h: 96
+          nodes:
+            - {id: c, t: "CI pipeline", s: "docker build", x: 4, y: 26, w: 72, h: 44}
+            - {id: r, t: "Amazon ECR", s: "image registry", ic: "aws/ecr", x: 92, y: 4, w: 80, h: 88}
+            - {id: s, t: "Amazon ECS", s: "3 tasks", ic: "aws/ecs", x: 186, y: 4, w: 80, h: 88}
+            - {id: f, t: "AWS Fargate", s: "runs tasks", ic: "aws/fargate", x: 280, y: 4, w: 76, h: 88}
+          edges:
+            - {f: c, t: r}
+            - {f: r, t: s}
+            - {f: s, t: f}
+          steps:
+            - {hl: [c, r], e: [0], d: 0, n: "CI builds the image and pushes it to ECR, which scans it for known vulnerabilities."}
+            - {hl: [r, s], e: [1], d: 1, n: "The ECS service definition points at the new image tag and starts a rolling deployment."}
+            - {hl: [s, f], e: [2], d: 2, c: {f: ok}, n: "Fargate runs the containers on capacity you never see: no instances to patch or scale."}
+      - id: serverless-functions
+        t: "Serverless functions"
+        tl: "Code that runs when an event arrives, scales automatically and costs nothing when idle."
+        k: "serverless functions faas lambda azure functions cloud run functions cloud functions event driven cold start"
+        map:
+          r:
+            - ["Functions", "lambda|AWS Lambda", "functions|Azure Functions", "functions|Cloud Run functions"]
+            - ["Event router", "eventbridge|Amazon EventBridge", "eventgrid|Azure Event Grid", "eventarc|Eventarc"]
+            - ["Workflow of steps", "stepfunctions|AWS Step Functions", "logicapps|Logic Apps (and Durable Functions)", "workflows|Workflows"]
+            - ["Scheduled jobs", "EventBridge Scheduler", "Timer trigger", "scheduler|Cloud Scheduler"]
+        f:
+          - ["Good for", "Glue code, webhooks, file processing, scheduled tasks and APIs with spiky or low traffic."]
+          - ["Watch out for", "Cold starts (first request after idle is slower), time limits (Lambda: 15 minutes), per-invocation cost at very high steady load, and harder local testing."]
+        viz:
+          type: flow
+          cap: "An upload triggers a function on Google Cloud."
+          h: 96
+          nodes:
+            - {id: g, t: "Cloud Storage", s: "photo uploaded", ic: "gcp/gcs", x: 4, y: 4, w: 80, h: 88}
+            - {id: e, t: "Eventarc", s: "on upload", ic: "gcp/eventarc", x: 96, y: 4, w: 80, h: 88}
+            - {id: f, t: "Cloud Run functions", s: "make thumbnail", ic: "gcp/functions", x: 188, y: 4, w: 84, h: 88}
+            - {id: d, t: "Firestore", s: "save metadata", ic: "gcp/firestore", x: 284, y: 4, w: 72, h: 88}
+          edges:
+            - {f: g, t: e}
+            - {f: e, t: f}
+            - {f: f, t: d}
+          steps:
+            - {hl: [g, e], e: [0], d: 0, n: "A user uploads a photo; Cloud Storage emits an event."}
+            - {hl: [e, f], e: [1], d: 1, n: "Eventarc delivers it to the function. 1,000 uploads at once start many instances in parallel."}
+            - {hl: [f, d], e: [2], d: 2, c: {d: ok}, n: "The function writes a thumbnail and saves metadata, then exits. No uploads, no cost."}
+      - id: app-platforms
+        t: "App platforms (PaaS)"
+        tl: "Deploy code; the platform handles servers, scaling, TLS and patching."
+        k: "paas app service app engine elastic beanstalk static web apps amplify firebase hosting"
+        map:
+          r:
+            - ["Web apps and APIs", "beanstalk|AWS Elastic Beanstalk", "appservice|Azure App Service", "appengine|App Engine"]
+            - ["Static sites and SPAs", "AWS Amplify Hosting", "staticapps|Azure Static Web Apps", "Firebase Hosting"]
+            - ["Container-based web apps", "ecs|ECS on Fargate", "containerapps|Azure Container Apps", "cloudrun|Cloud Run"]
+        tip: "For new apps, many teams now skip classic PaaS and deploy a container to Cloud Run, Container Apps or ECS on Fargate: the same simplicity, with a portable artefact."
+      - id: batch-hpc
+        t: "Batch and HPC"
+        tl: "Queue thousands of jobs; the service provisions VMs, runs them and shuts down."
+        k: "batch hpc high performance computing aws batch azure batch google cloud batch spot rendering genomics"
+        map:
+          r:
+            - ["Managed batch", "batch|AWS Batch", "batch|Azure Batch", "batch|Batch"]
+            - ["HPC cluster tools", "AWS ParallelCluster", "Azure CycleCloud", "Cluster Toolkit"]
+            - ["Shared high-speed file system", "fsx|Amazon FSx for Lustre", "Azure Managed Lustre", "Managed Lustre"]
+        tip: "Batch jobs are the best use of spot capacity: if a VM is reclaimed, the job is retried."
+
+  - id: ch-storage
+    t: "Storage"
+    d: "Object, block and file storage, storage classes and backups."
+    concepts:
+      - id: object-storage
+        t: "Object storage"
+        tl: "Unlimited files (objects) in buckets, reached over HTTPS, with cheaper tiers for colder data."
+        k: "object storage s3 blob storage cloud storage bucket storage classes lifecycle glacier archive nearline coldline"
+        map:
+          r:
+            - ["Object storage", "s3|Amazon S3", "storage|Azure Blob Storage", "gcs|Cloud Storage"]
+            - ["Archive tier", "glacier|S3 Glacier storage classes", "Archive access tier", "Archive storage class"]
+        tb:
+          h: ["Tier", "AWS S3", "Azure Blob", "Cloud Storage"]
+          r:
+            - ["Hot", "Standard", "Hot", "Standard"]
+            - ["Infrequent (≈ monthly)", "Standard-IA (30-day minimum)", "Cool (30-day minimum)", "Nearline (30-day minimum)"]
+            - ["Rare (≈ quarterly)", "Glacier Instant / Flexible Retrieval (90 days)", "Cold (90 days)", "Coldline (90 days)"]
+            - ["Archive (≈ yearly)", "Glacier Deep Archive (180 days)", "Archive (180 days, hours to rehydrate)", "Archive (365 days)"]
+        tip: "Colder tiers store data for less but charge more to read it, and charge for the minimum days even if you delete early. Block public access at the account level, and turn on versioning for anything important."
+        viz:
+          type: stack
+          cap: "A lifecycle rule moves log files to colder S3 tiers as they age."
+          side: true
+          rh: 40
+          rows:
+            - {l: "Day 0", t: "S3 Standard", s: "read often, ms latency", ic: "aws/s3", n: "New logs land in S3 Standard, where they are read often."}
+            - {l: "After 30 days", t: "S3 Standard-IA", s: "cheaper storage, retrieval fee", ic: "aws/s3", n: "After 30 days a lifecycle rule moves them to Standard-IA."}
+            - {l: "After 90 days", t: "Glacier Flexible Retrieval", s: "minutes to hours to restore", ic: "aws/glacier", c: accent2, n: "After 90 days they move to Glacier: kept for audits, rarely read."}
+            - {l: "After 7 years", t: "Expire (delete)", s: "retention period ends", c: bad, n: "The same rule deletes them when the retention period ends."}
+      - id: block-file-storage
+        t: "Block and file storage"
+        tl: "Disks for VMs, and shared file systems mounted by many machines."
+        k: "block storage ebs managed disks persistent disk hyperdisk file storage efs fsx azure files filestore nfs smb"
+        map:
+          r:
+            - ["VM disks (block)", "ebs|Amazon EBS", "disks|Azure Managed Disks", "persistentdisk|Persistent Disk;hyperdisk|Hyperdisk"]
+            - ["Shared NFS files", "efs|Amazon EFS", "files|Azure Files (NFS)", "filestore|Filestore"]
+            - ["Windows SMB files", "fsx|Amazon FSx for Windows File Server", "files|Azure Files (SMB)", "NetApp Volumes (SMB)"]
+            - ["Enterprise NAS", "fsx|FSx for NetApp ONTAP", "Azure NetApp Files", "NetApp Volumes"]
+        f:
+          - ["Block", "A disk attached to one VM (sometimes a few). Low latency, you choose size and IOPS. Snapshots are the usual backup."]
+          - ["File", "A shared folder many servers mount at once over NFS or SMB. Good for lift-and-shift apps and shared content."]
+          - ["Object", "Files over HTTP at any scale, cheapest per GB, but no in-place edits. Use it for anything that is not a disk or a shared folder."]
+      - id: backup-dr
+        t: "Backup and disaster recovery"
+        tl: "Copies you can restore, and a plan for running somewhere else."
+        k: "backup disaster recovery rpo rto aws backup azure backup site recovery backup and dr elastic disaster recovery immutable"
+        map:
+          r:
+            - ["Central backup", "backup|AWS Backup", "backup|Azure Backup", "Backup and DR Service"]
+            - ["Replicate servers for DR", "drs|AWS Elastic Disaster Recovery", "Azure Site Recovery", "Backup and DR (with replication)"]
+            - ["Immutable backups", "AWS Backup Vault Lock", "Immutable vaults", "Backup vault (enforced retention)"]
+        f:
+          - ["RPO", "Recovery point objective: how much data you can afford to lose, measured in time. Hourly backups mean up to 1 hour lost."]
+          - ["RTO", "Recovery time objective: how long you can be down while you restore."]
+        tip: "Store backups in a separate account or subscription with immutable retention, so ransomware or a stolen admin key cannot delete them. Test restores regularly; an untested backup is a hope."
+
+  - id: ch-databases
+    t: "Databases"
+    d: "Relational, NoSQL, caches and search, and how to choose."
+    concepts:
+      - id: relational-databases
+        t: "Managed relational databases"
+        tl: "MySQL, PostgreSQL and SQL Server without patching, backups or failover to build yourself."
+        k: "relational database rds aurora azure sql database postgresql cloud sql alloydb spanner managed sql replicas failover"
+        map:
+          r:
+            - ["Managed MySQL / PostgreSQL", "rds|Amazon RDS", "postgres|Azure Database for PostgreSQL / MySQL", "cloudsql|Cloud SQL"]
+            - ["Cloud-native, high performance", "aurora|Amazon Aurora", "Azure SQL Hyperscale", "alloydb|AlloyDB for PostgreSQL"]
+            - ["SQL Server", "rds|RDS for SQL Server", "sqldb|Azure SQL Database / Managed Instance", "cloudsql|Cloud SQL for SQL Server"]
+            - ["Global, strongly consistent", "Aurora DSQL", "Cosmos DB for PostgreSQL", "spanner|Spanner"]
+            - ["Migration", "dms|AWS Database Migration Service", "Azure Database Migration Service", "dms|Database Migration Service"]
+        viz:
+          type: flow
+          cap: "High availability and a geo-replica for Azure SQL Database."
+          h: 168
+          groups:
+            - {x: 2, y: 2, w: 216, h: 164, t: "West Europe"}
+            - {x: 232, y: 2, w: 126, h: 164, t: "North Europe"}
+          nodes:
+            - {id: a, t: "App Service", ic: "azure/appservice", x: 12, y: 22, w: 84, h: 74}
+            - {id: p, t: "SQL primary", s: "zone-redundant", ic: "azure/sqldb", x: 120, y: 22, w: 90, h: 86}
+            - {id: g, t: "Geo-replica", s: "readable", ic: "azure/sqldb", x: 248, y: 22, w: 98, h: 86}
+            - {id: f, t: "Failover group listener", s: "one connection string", x: 12, y: 120, w: 198, h: 40}
+          edges:
+            - {f: a, t: p}
+            - {f: p, t: g, l: "async", dash: true}
+            - {f: f, t: g, dash: true}
+          steps:
+            - {hl: [a, p], e: [0], d: 0, n: "The app connects through the failover group listener; writes go to the primary, which keeps copies in three zones."}
+            - {hl: [p, g], e: [1], d: 1, n: "Changes stream asynchronously to a readable replica in another region (a few seconds behind)."}
+            - {hl: [p], c: {p: bad}, n: "A regional outage takes West Europe down."}
+            - {hl: [f, g], e: [2], d: 2, c: {g: ok}, n: "The failover group promotes North Europe. The connection string stays the same; recent writes may be lost (RPO of seconds)."}
+      - id: nosql-databases
+        t: "NoSQL databases"
+        tl: "Key-value, document, wide-column and graph stores for scale and flexible schemas."
+        k: "nosql dynamodb cosmos db firestore bigtable documentdb neptune key value document graph wide column"
+        map:
+          h: "Model"
+          r:
+            - ["Key-value / document, serverless", "dynamodb|Amazon DynamoDB", "cosmos|Azure Cosmos DB", "firestore|Firestore"]
+            - ["MongoDB-compatible", "documentdb|Amazon DocumentDB", "cosmos|Cosmos DB for MongoDB", "firestore|Firestore with MongoDB compatibility"]
+            - ["Wide-column, huge scale", "Amazon Keyspaces (Cassandra)", "cosmos|Cosmos DB for Apache Cassandra", "bigtable|Bigtable"]
+            - ["Graph", "neptune|Amazon Neptune", "cosmos|Cosmos DB for Apache Gremlin", "Spanner Graph"]
+        f:
+          - ["Design for access patterns", "NoSQL tables are designed around the queries you will run, not around entities. Pick a partition key with many distinct values so load spreads evenly."]
+          - ["Use when", "Single-digit-millisecond reads at any scale, flexible or nested data, and simple lookups by key. Stay relational when you need joins and ad hoc queries."]
+      - id: caching
+        t: "In-memory caches"
+        tl: "Keep hot data in RAM so the database is not hit for every request."
+        k: "cache redis valkey memcached elasticache azure managed redis memorystore cache aside ttl"
+        map:
+          r:
+            - ["Managed Redis / Valkey", "elasticache|Amazon ElastiCache", "redis|Azure Managed Redis", "memorystore|Memorystore"]
+            - ["DynamoDB / Cosmos accelerator", "DynamoDB Accelerator (DAX)", "Cosmos DB integrated cache", "None"]
+        viz:
+          type: seq
+          cap: "Cache-aside with ElastiCache in front of RDS."
+          actors: ["App", "ElastiCache", "RDS"]
+          msgs:
+            - {f: 0, t: 1, l: "GET user:42", n: "The app checks the cache first."}
+            - {f: 1, t: 0, l: "miss", r: true, c: warn, n: "Not there yet."}
+            - {f: 0, t: 2, l: "SELECT * FROM users WHERE id=42", n: "So it queries the database (about 5 ms)."}
+            - {f: 0, t: 1, l: "SET user:42 (TTL 5 min)", n: "It stores the result with an expiry time."}
+            - {f: 0, t: 1, l: "GET user:42", n: "The next request for the same user…"}
+            - {f: 1, t: 0, l: "hit (0.5 ms)", r: true, c: ok, n: "…comes from memory. On updates, delete the key so readers do not see stale data."}
+      - id: search-vector
+        t: "Search and vector databases"
+        tl: "Full-text search, and similarity search over embeddings for RAG."
+        k: "search opensearch elasticsearch azure ai search vertex ai search vector database embeddings pgvector rag"
+        map:
+          r:
+            - ["Full-text and vector search", "opensearch|Amazon OpenSearch Service", "search|Azure AI Search", "Vertex AI Search"]
+            - ["Vector search in your database", "Aurora / RDS PostgreSQL with pgvector", "Cosmos DB vector search", "alloydb|AlloyDB AI;cloudsql|Cloud SQL with pgvector"]
+            - ["Managed RAG index", "bedrock|Bedrock Knowledge Bases", "foundry|Foundry agents with AI Search", "Vertex AI RAG Engine"]
+        tip: "If you already run PostgreSQL, pgvector is often enough for a few million vectors. Move to a dedicated search service for hybrid keyword + vector ranking at larger scale."
+      - id: choosing-database
+        t: "Choosing a database"
+        tl: "Start from the access pattern, not from the product list."
+        k: "choose database which database decision relational nosql warehouse cache"
+        tb:
+          h: ["If you need…", "Pick"]
+          r:
+            - ["Transactions, joins, an ORM, a typical business app", "Managed PostgreSQL or MySQL (RDS, Azure Database, Cloud SQL)"]
+            - ["Key lookups at huge scale, millisecond latency", "DynamoDB, Cosmos DB, Firestore"]
+            - ["Time series or IoT at high write rates", "Timestream, Azure Data Explorer, Bigtable"]
+            - ["Analytics over terabytes", "A warehouse: Redshift, Fabric / Synapse, BigQuery (not your OLTP database)"]
+            - ["Global writes with strong consistency", "Spanner, Aurora DSQL, Cosmos DB (strong consistency, single write region)"]
+            - ["Session data and hot reads", "A Redis/Valkey cache"]
+
+  - id: ch-network
+    t: "Networking"
+    d: "Private networks, load balancers, DNS and CDN, hybrid links and private endpoints."
+    concepts:
+      - id: virtual-networks
+        t: "Virtual networks (VPC / VNet)"
+        tl: "Your private network in the cloud, split into public and private subnets."
+        k: "vpc vnet virtual network subnet public private internet gateway nat gateway route table security group nsg firewall rule"
+        map:
+          r:
+            - ["Private network", "vpc|Amazon VPC (regional)", "vnet|Azure Virtual Network (regional)", "vpc|VPC (global; subnets regional)"]
+            - ["Outbound internet for private subnets", "NAT gateway", "nat|Azure NAT Gateway", "nat|Cloud NAT"]
+            - ["Instance firewall", "Security groups (stateful)", "Network security groups", "VPC firewall rules / policies"]
+            - ["Admin access without public IPs", "ssm|Systems Manager Session Manager", "bastion|Azure Bastion", "iap|Identity-Aware Proxy (TCP forwarding)"]
+        tip: "A Google Cloud VPC spans all regions, so one network can hold subnets in Iowa and Belgium. AWS VPCs and Azure VNets are regional; you connect them with peering or a hub."
+        viz:
+          type: flow
+          cap: "A typical AWS VPC: only the load balancer faces the internet."
+          h: 212
+          groups:
+            - {x: 76, y: 2, w: 282, h: 208, t: "VPC 10.0.0.0/16", dash: false}
+            - {x: 84, y: 20, w: 108, h: 184, t: "Public subnet"}
+            - {x: 200, y: 20, w: 150, h: 184, t: "Private subnet"}
+          nodes:
+            - {id: i, t: "Internet", x: 4, y: 86, w: 62, h: 40}
+            - {id: lb, t: "Load balancer", ic: "aws/elb", x: 94, y: 36, w: 88, h: 72}
+            - {id: n, t: "NAT gateway", x: 94, y: 140, w: 88, h: 40}
+            - {id: e, t: "App instances", ic: "aws/ec2", x: 210, y: 52, w: 130, h: 40}
+            - {id: r, t: "RDS database", ic: "aws/rds", x: 210, y: 140, w: 130, h: 40}
+          edges:
+            - {f: i, t: lb}
+            - {f: lb, t: e}
+            - {f: e, t: r}
+            - {f: e, t: n, bend: -10}
+            - {f: n, t: i}
+          steps:
+            - {hl: [i, lb], e: [0], d: 0, n: "Requests reach the load balancer in the public subnet through the internet gateway."}
+            - {hl: [lb, e], e: [1], d: 1, n: "It forwards them to app instances in the private subnet. They have no public IPs."}
+            - {hl: [e, r], e: [2], d: 2, n: "The database's security group accepts traffic only from the app's security group."}
+            - {hl: [e, n, i], e: [3, 4], d: 3, n: "For OS updates, the app goes out through the NAT gateway. Nothing on the internet can start a connection to it."}
+      - id: load-balancing
+        t: "Load balancers"
+        tl: "Layer 7 for HTTP routing and TLS, layer 4 for raw TCP/UDP, global or regional."
+        k: "load balancer alb nlb application gateway front door azure load balancer cloud load balancing layer 7 layer 4 global"
+        map:
+          h: "Type"
+          r:
+            - ["Global HTTP(S) (L7, anycast)", "cloudfront|CloudFront + ALB;globalaccel|Global Accelerator", "frontdoor|Azure Front Door", "lb|Global external Application Load Balancer"]
+            - ["Regional HTTP(S) (L7)", "elb|Application Load Balancer", "appgw|Application Gateway", "lb|Regional Application Load Balancer"]
+            - ["TCP/UDP (L4)", "elb|Network Load Balancer", "lb|Azure Load Balancer", "lb|Network Load Balancer"]
+            - ["DNS-based routing", "route53|Route 53 routing policies", "trafficmgr|Traffic Manager", "dns|Cloud DNS routing policies"]
+        f:
+          - ["L7", "Understands HTTP: route by path or host, terminate TLS, attach a WAF, do header-based routing and sticky sessions."]
+          - ["L4", "Forwards TCP/UDP packets with very low latency and static IPs. Use for non-HTTP protocols and extreme throughput."]
+      - id: dns-cdn
+        t: "DNS and CDN"
+        tl: "Resolve names to the nearest endpoint, and serve content from edge caches."
+        k: "dns cdn route 53 azure dns cloud dns cloudfront front door cloud cdn edge cache ttl anycast"
+        map:
+          r:
+            - ["DNS", "route53|Amazon Route 53", "dns|Azure DNS", "dns|Cloud DNS"]
+            - ["CDN", "cloudfront|Amazon CloudFront", "frontdoor|Azure Front Door", "cdn|Cloud CDN"]
+            - ["Certificates", "acm|AWS Certificate Manager", "keyvault|Key Vault certificates (or Front Door managed)", "certmgr|Certificate Manager"]
+        viz:
+          type: seq
+          cap: "First and second visitor to a CDN-backed site."
+          actors: ["User", "DNS", "CDN edge", "Origin"]
+          msgs:
+            - {f: 0, t: 1, l: "shop.example.com?", n: "The browser looks up the site."}
+            - {f: 1, t: 0, l: "nearest edge IP", r: true, n: "DNS (or anycast) points it at a nearby edge location."}
+            - {f: 0, t: 2, l: "GET /hero.jpg", n: "The request reaches the edge, a few ms away."}
+            - {f: 2, t: 3, l: "miss: fetch from origin", c: warn, n: "Not cached yet, so the edge fetches it from the origin (bucket or load balancer)."}
+            - {f: 2, t: 0, l: "200 OK, cached 1 day", r: true, n: "It caches the response according to Cache-Control."}
+            - {f: 0, t: 2, l: "next user: GET /hero.jpg", n: "The next visitor in that area…"}
+            - {f: 2, t: 0, l: "hit (8 ms)", r: true, c: ok, n: "…gets it straight from the edge. Less latency, less origin load, less egress cost."}
+      - id: hybrid-connectivity
+        t: "Hybrid connectivity"
+        tl: "Link your data centre to the cloud privately, with a VPN as backup."
+        k: "hybrid connectivity direct connect expressroute interconnect site to site vpn transit gateway virtual wan hub and spoke"
+        map:
+          r:
+            - ["Dedicated private link", "directconnect|AWS Direct Connect", "expressroute|Azure ExpressRoute", "interconnect|Cloud Interconnect"]
+            - ["IPsec VPN over the internet", "vpn|AWS Site-to-Site VPN", "vpngw|Azure VPN Gateway", "vpn|Cloud VPN"]
+            - ["Hub for many networks", "transitgw|AWS Transit Gateway", "Azure Virtual WAN / hub VNet", "ncc|Network Connectivity Center"]
+        viz:
+          type: flow
+          cap: "Hub-and-spoke on Azure with a private circuit and a VPN backup."
+          h: 196
+          nodes:
+            - {id: o, t: "On-prem DC", x: 4, y: 76, w: 70, h: 44}
+            - {id: x, t: "ExpressRoute", s: "private, 10 Gbps", ic: "azure/expressroute", x: 92, y: 4, w: 88, h: 86}
+            - {id: v, t: "VPN Gateway", s: "backup", ic: "azure/vpngw", x: 92, y: 106, w: 88, h: 86}
+            - {id: h, t: "Hub VNet", s: "firewall, DNS", ic: "azure/vnet", x: 198, y: 54, w: 76, h: 88}
+            - {id: p, t: "Spoke: prod", x: 288, y: 30, w: 68, h: 44}
+            - {id: d, t: "Spoke: dev", x: 288, y: 122, w: 68, h: 44}
+          edges:
+            - {f: o, t: x}
+            - {f: o, t: v, dash: true}
+            - {f: x, t: h}
+            - {f: v, t: h, dash: true}
+            - {f: h, t: p}
+            - {f: h, t: d}
+          steps:
+            - {hl: [o, x, h], e: [0, 2], d: 0, n: "Traffic from the data centre takes the private ExpressRoute circuit: predictable latency, never on the public internet."}
+            - {hl: [h, p, d], e: [4, 5], d: 4, n: "The hub inspects it with a firewall and routes it to the right spoke network."}
+            - {hl: [x], c: {x: bad}, n: "The circuit's provider has an outage."}
+            - {hl: [o, v, h], e: [1, 3], d: 1, c: {v: ok}, n: "BGP fails over to the encrypted VPN tunnel. Slower, but the business keeps running."}
+      - id: private-endpoints
+        t: "Private endpoints"
+        tl: "Reach managed services on a private IP inside your network, not over the internet."
+        k: "private endpoint privatelink private link private service connect vpc endpoint data exfiltration"
+        map:
+          r:
+            - ["Private endpoint to a service", "privatelink|AWS PrivateLink (interface endpoints)", "privatelink|Azure Private Link", "psc|Private Service Connect"]
+            - ["Keep data inside a boundary", "VPC endpoint policies", "Private endpoints + disable public access", "VPC Service Controls"]
+        viz:
+          type: flow
+          cap: "Reaching Cloud SQL on a private IP with Private Service Connect."
+          h: 130
+          groups:
+            - {x: 2, y: 2, w: 214, h: 126, t: "Your VPC"}
+          nodes:
+            - {id: v, t: "Compute Engine", s: "app VM", ic: "gcp/computeengine", x: 12, y: 22, w: 84, h: 86}
+            - {id: p, t: "PSC endpoint", s: "10.0.5.9", ic: "gcp/psc", x: 120, y: 22, w: 86, h: 86}
+            - {id: s, t: "Cloud SQL", ic: "gcp/cloudsql", x: 270, y: 4, w: 86, h: 72}
+            - {id: i, t: "Public internet", x: 270, y: 88, w: 86, h: 38}
+          edges:
+            - {f: v, t: p}
+            - {f: p, t: s}
+            - {f: v, t: i, dash: true, bend: 30}
+          steps:
+            - {hl: [v, p], e: [0], d: 0, n: "The app connects to 10.0.5.9, an IP address inside its own VPC."}
+            - {hl: [p, s], e: [1], d: 1, c: {s: ok}, n: "Private Service Connect carries the traffic to Cloud SQL over Google's network."}
+            - {hl: [i], e: [2], c: {i: bad}, n: "Public access to the database is switched off, so there is nothing to attack from the internet."}
+      - id: api-gateways
+        t: "API gateways"
+        tl: "One front door for your APIs: auth, rate limits, keys and routing."
+        k: "api gateway api management apigee throttling rate limit api keys developer portal"
+        map:
+          r:
+            - ["Managed API gateway", "apigw|Amazon API Gateway", "apim|Azure API Management", "apigw|API Gateway"]
+            - ["Full API management", "API Gateway usage plans", "apim|API Management (portal, policies)", "apigee|Apigee"]
+            - ["GraphQL", "AWS AppSync", "API Management (GraphQL)", "Apigee (GraphQL)"]
+        tip: "Put authentication (JWT validation), rate limiting and request size limits at the gateway so every backend gets them, and still check authorisation in the service itself."
+
+  - id: ch-data
+    t: "Data, analytics and integration"
+    d: "Warehouses, pipelines, streaming, messaging and BI."
+    concepts:
+      - id: data-warehouse
+        t: "Data warehouses and lakehouses"
+        tl: "Columnar engines that scan terabytes in seconds for analytics."
+        k: "data warehouse lakehouse redshift athena bigquery synapse fabric databricks olap columnar"
+        map:
+          r:
+            - ["Cloud data warehouse", "redshift|Amazon Redshift", "synapse|Azure Synapse Analytics;Microsoft Fabric", "bigquery|BigQuery"]
+            - ["Query files in the lake (SQL)", "athena|Amazon Athena", "Fabric / Synapse serverless SQL", "bigquery|BigQuery external tables (BigLake)"]
+            - ["Spark / lakehouse", "emr|Amazon EMR;glue|AWS Glue", "databricks|Azure Databricks", "dataproc|Dataproc"]
+            - ["BI dashboards", "Amazon Quick Suite (QuickSight)", "Power BI", "looker|Looker"]
+            - ["Lake governance", "lakeformation|AWS Lake Formation", "Microsoft Purview", "dataplex|Dataplex Universal Catalog"]
+        tip: "BigQuery and Athena charge by data scanned (or by reserved slots). Partition and cluster tables, and select only the columns you need."
+        viz:
+          type: log
+          cap: "The same BigQuery query before and after partitioning."
+          nocolon: true
+          lines:
+            - ["ac", "SQL", " SELECT region, SUM(amount) FROM sales WHERE day = '2026-12-01' GROUP BY region"]
+            - ["bd", "before", " full table scan: 4.1 TB processed, 38 s"]
+            - ["th", "fix", " PARTITION BY day, CLUSTER BY region"]
+            - ["an", "after", " 11 GB processed (one partition), 1.4 s, about 370× cheaper"]
+      - id: data-pipelines
+        t: "Data pipelines (ETL / ELT)"
+        tl: "Move data from sources into the lake and warehouse, cleaned and on schedule."
+        k: "etl elt data pipeline glue data factory dataflow dataproc composer airflow orchestration batch"
+        map:
+          r:
+            - ["ETL service", "glue|AWS Glue", "datafactory|Azure Data Factory", "dataflow|Dataflow;datafusion|Cloud Data Fusion"]
+            - ["Airflow orchestration", "Amazon MWAA", "Data Factory workflow orchestration", "composer|Cloud Composer"]
+            - ["Change data capture", "dms|AWS DMS", "Fabric mirroring", "datastream|Datastream"]
+        viz:
+          type: tabs
+          cap: "The same daily sales pipeline on each cloud."
+          tabs:
+            - type: flow
+              b: "AWS"
+              h: 90
+              nodes:
+                - {id: a, t: "Amazon S3", s: "raw files", ic: "aws/s3", x: 4, y: 4, w: 80, h: 84}
+                - {id: b, t: "AWS Glue", s: "clean, join", ic: "aws/glue", x: 96, y: 4, w: 80, h: 84}
+                - {id: c, t: "Redshift", s: "warehouse", ic: "aws/redshift", x: 188, y: 4, w: 80, h: 84}
+                - {id: d, t: "Quick Suite", s: "dashboards", ic: "aws/quicksight", x: 280, y: 4, w: 76, h: 84}
+              edges: [{f: a, t: b}, {f: b, t: c}, {f: c, t: d}]
+              steps:
+                - {hl: [a, b], e: [0], d: 0, n: "Each night, Glue reads the day's CSV and JSON files from S3."}
+                - {hl: [b, c], e: [1], d: 1, n: "It deduplicates, joins and loads them into Redshift tables."}
+                - {hl: [c, d], e: [2], d: 2, c: {d: ok}, n: "Dashboards in Quick Suite refresh from Redshift by 7 a.m."}
+            - type: flow
+              b: "Azure"
+              h: 90
+              nodes:
+                - {id: a, t: "Blob Storage", s: "raw files", ic: "azure/storage", x: 4, y: 4, w: 80, h: 84}
+                - {id: b, t: "Data Factory", s: "clean, join", ic: "azure/datafactory", x: 96, y: 4, w: 80, h: 84}
+                - {id: c, t: "Synapse", s: "warehouse", ic: "azure/synapse", x: 188, y: 4, w: 80, h: 84}
+                - {id: d, t: "Power BI", s: "dashboards", x: 280, y: 22, w: 76, h: 48}
+              edges: [{f: a, t: b}, {f: b, t: c}, {f: c, t: d}]
+              steps:
+                - {hl: [a, b], e: [0], d: 0, n: "A Data Factory pipeline picks up new files from Blob Storage (or OneLake in Fabric)."}
+                - {hl: [b, c], e: [1], d: 1, n: "Mapping data flows transform them and load the warehouse."}
+                - {hl: [c, d], e: [2], d: 2, c: {d: ok}, n: "Power BI reports read the curated tables."}
+            - type: flow
+              b: "Google Cloud"
+              h: 90
+              nodes:
+                - {id: a, t: "Cloud Storage", s: "raw files", ic: "gcp/gcs", x: 4, y: 4, w: 80, h: 84}
+                - {id: b, t: "Dataflow", s: "Apache Beam", ic: "gcp/dataflow", x: 96, y: 4, w: 80, h: 84}
+                - {id: c, t: "BigQuery", s: "warehouse", ic: "gcp/bigquery", x: 188, y: 4, w: 80, h: 84}
+                - {id: d, t: "Looker", s: "dashboards", ic: "gcp/looker", x: 280, y: 4, w: 76, h: 84}
+              edges: [{f: a, t: b}, {f: b, t: c}, {f: c, t: d}]
+              steps:
+                - {hl: [a, b], e: [0], d: 0, n: "A Dataflow job reads new files from Cloud Storage."}
+                - {hl: [b, c], e: [1], d: 1, n: "It transforms them and writes to BigQuery; many teams instead load raw data and transform it in SQL (ELT)."}
+                - {hl: [c, d], e: [2], d: 2, c: {d: ok}, n: "Looker dashboards query BigQuery directly."}
+      - id: streaming
+        t: "Streaming data"
+        tl: "Ingest events continuously and process them within seconds."
+        k: "streaming kinesis msk kafka event hubs pub/sub dataflow stream analytics real time clickstream"
+        map:
+          r:
+            - ["Event stream", "kinesis|Amazon Kinesis Data Streams", "eventhubs|Azure Event Hubs", "pubsub|Pub/Sub"]
+            - ["Managed Kafka", "msk|Amazon MSK", "eventhubs|Event Hubs (Kafka API)", "Managed Service for Apache Kafka"]
+            - ["Stream processing", "Managed Service for Apache Flink", "streamanalytics|Azure Stream Analytics", "dataflow|Dataflow"]
+            - ["Real-time analytics store", "opensearch|OpenSearch", "adx|Azure Data Explorer (Fabric Real-Time Intelligence)", "bigquery|BigQuery (streaming)"]
+        viz:
+          type: flow
+          cap: "A clickstream on AWS: one stream, several consumers."
+          h: 176
+          nodes:
+            - {id: w, t: "Website", s: "click events", x: 4, y: 66, w: 70, h: 44}
+            - {id: k, t: "Kinesis Data Streams", s: "4 shards", ic: "aws/kinesis", x: 92, y: 44, w: 104, h: 88}
+            - {id: l, t: "Lambda", s: "fraud rules", ic: "aws/lambda", x: 224, y: 4, w: 132, h: 40}
+            - {id: s, t: "S3 via Firehose", s: "archive", ic: "aws/s3", x: 224, y: 68, w: 132, h: 40}
+            - {id: o, t: "OpenSearch", s: "live dashboard", ic: "aws/opensearch", x: 224, y: 132, w: 132, h: 40}
+          edges:
+            - {f: w, t: k}
+            - {f: k, t: l}
+            - {f: k, t: s}
+            - {f: k, t: o}
+          steps:
+            - {hl: [w, k], e: [0], d: 0, n: "The website sends every click to the stream. Events are kept for 24 hours (or longer), in order per shard."}
+            - {hl: [k, l], e: [1], d: 1, n: "A Lambda consumer flags suspicious behaviour within seconds."}
+            - {hl: [k, s, o], e: [2, 3], d: 2, c: {s: ok, o: ok}, n: "Other consumers read the same events independently: one archives to S3, one feeds a live dashboard."}
+      - id: messaging-events
+        t: "Queues, pub/sub and events"
+        tl: "Decouple services so they can fail, scale and change independently."
+        k: "messaging queue pub sub sqs sns eventbridge service bus event grid pub/sub eventarc cloud tasks dead letter"
+        map:
+          r:
+            - ["Queue (one consumer per message)", "sqs|Amazon SQS", "servicebus|Azure Service Bus queues", "tasks|Cloud Tasks;pubsub|Pub/Sub pull"]
+            - ["Pub/sub topic (fan-out)", "sns|Amazon SNS", "servicebus|Service Bus topics", "pubsub|Pub/Sub"]
+            - ["Event bus / routing", "eventbridge|Amazon EventBridge", "eventgrid|Azure Event Grid", "eventarc|Eventarc"]
+        viz:
+          type: tabs
+          cap: "Queue vs pub/sub."
+          tabs:
+            - type: flow
+              b: "Queue (Service Bus)"
+              h: 150
+              nodes:
+                - {id: p, t: "Order API", x: 4, y: 54, w: 76, h: 40}
+                - {id: q, t: "Service Bus queue", ic: "azure/servicebus", x: 104, y: 34, w: 100, h: 80}
+                - {id: a, t: "Worker 1", x: 248, y: 10, w: 104, h: 36}
+                - {id: b, t: "Worker 2", x: 248, y: 56, w: 104, h: 36}
+                - {id: d, t: "Dead-letter queue", x: 248, y: 104, w: 104, h: 36}
+              edges: [{f: p, t: q}, {f: q, t: a}, {f: q, t: b}, {f: q, t: d, dash: true}]
+              steps:
+                - {hl: [p, q], e: [0], d: 0, n: "The API drops each order on the queue and replies at once, even if the workers are busy."}
+                - {hl: [q, a, b], e: [1, 2], d: 1, n: "Each message goes to exactly one worker; add workers to go faster."}
+                - {hl: [d], e: [3], d: 3, c: {d: bad}, n: "A message that fails 10 times moves to the dead-letter queue for a human to inspect."}
+            - type: flow
+              b: "Pub/sub (Pub/Sub)"
+              h: 150
+              nodes:
+                - {id: p, t: "Order service", x: 4, y: 54, w: 76, h: 40}
+                - {id: t, t: "Topic: order-placed", ic: "gcp/pubsub", x: 104, y: 34, w: 110, h: 80}
+                - {id: a, t: "Email", x: 248, y: 10, w: 104, h: 36}
+                - {id: b, t: "Inventory", x: 248, y: 56, w: 104, h: 36}
+                - {id: c, t: "Analytics", x: 248, y: 104, w: 104, h: 36}
+              edges: [{f: p, t: t}, {f: t, t: a}, {f: t, t: b}, {f: t, t: c}]
+              steps:
+                - {hl: [p, t], e: [0], d: 0, n: "The order service publishes one event and does not know who listens."}
+                - {hl: [t, a, b, c], e: [1, 2, 3], d: 2, c: {a: ok, b: ok, c: ok}, n: "Every subscription gets its own copy. Adding a new consumer needs no change to the publisher."}
+      - id: workflow-orchestration
+        t: "Workflow orchestration"
+        tl: "Coordinate multi-step processes with retries, waits and human approvals."
+        k: "workflow orchestration step functions logic apps durable functions workflows saga retries state machine"
+        map:
+          r:
+            - ["Serverless state machine", "stepfunctions|AWS Step Functions", "logicapps|Logic Apps;functions|Durable Functions", "workflows|Workflows"]
+            - ["Low-code integration", "Amazon AppFlow", "logicapps|Logic Apps connectors", "Application Integration"]
+        f:
+          - ["Why not just code it?", "A workflow engine records each step's state, so a crash halfway resumes at the right step, retries with back-off, and can wait days for an approval without a server running."]
+          - ["Saga pattern", "For multi-service transactions (reserve stock, charge card, ship), each step has a compensating action that runs if a later step fails."]
+
+  - id: ch-ai
+    t: "AI and machine learning"
+    d: "ML platforms, generative AI services, ready-made AI APIs and accelerators."
+    concepts:
+      - id: ml-platforms
+        t: "ML platforms"
+        tl: "Notebooks, training, model registry, endpoints and monitoring in one service."
+        k: "machine learning platform sagemaker azure machine learning vertex ai mlops training endpoint feature store"
+        map:
+          r:
+            - ["End-to-end ML platform", "sagemaker|Amazon SageMaker AI", "ml|Azure Machine Learning", "vertexai|Vertex AI"]
+            - ["Managed notebooks", "SageMaker Unified Studio", "Azure ML notebooks", "Vertex AI Workbench / Colab Enterprise"]
+            - ["Pipelines (MLOps)", "SageMaker Pipelines", "Azure ML pipelines", "Vertex AI Pipelines"]
+        viz:
+          type: cycle
+          cap: "The ML lifecycle these platforms manage."
+          center: "MLOps loop"
+          items:
+            - {t: "Prepare data", n: "Pull and label data; store features so training and serving use the same values."}
+            - {t: "Train", n: "Run training jobs on managed GPU clusters; track every experiment's parameters and metrics."}
+            - {t: "Evaluate", n: "Compare against the current model on a held-out set, including fairness and safety checks."}
+            - {t: "Register", n: "Version the approved model in the registry with its lineage."}
+            - {t: "Deploy", n: "Serve it from an autoscaling endpoint, or score data in batch."}
+            - {t: "Monitor", s: "drift", n: "Watch for data drift and falling accuracy; that triggers retraining."}
+      - id: genai-platforms
+        t: "Generative AI platforms"
+        tl: "Hosted foundation models behind one API, plus RAG, agents and guardrails."
+        k: "generative ai bedrock azure openai microsoft foundry vertex ai gemini claude llm foundation models agents guardrails"
+        map:
+          r:
+            - ["Model platform", "bedrock|Amazon Bedrock", "foundry|Microsoft Foundry", "vertexai|Vertex AI (Model Garden)"]
+            - ["OpenAI models", "Open-weight models only", "openai|Azure OpenAI in Foundry", "Open-weight models only"]
+            - ["Agents runtime", "agentcore|Amazon Bedrock AgentCore", "foundry|Foundry Agent Service", "vertexai|Vertex AI Agent Engine"]
+            - ["Safety filters", "Bedrock Guardrails", "Azure AI Content Safety", "Model Armor"]
+            - ["Assistant for work", "q|Amazon Q", "Microsoft 365 Copilot", "Gemini Enterprise"]
+        viz:
+          type: matrix
+          cap: "Which model families each platform offers (check current catalogues; they change often)."
+          corner: "Models"
+          cols: ["AWS", "Azure", "Google"]
+          rows: ["Anthropic Claude", "OpenAI GPT", "Google Gemini", "Meta Llama", "Mistral", "Own models"]
+          map:
+            y: {t: "Yes", c: ok}
+            n: {t: "No", c: bad}
+          cells:
+            - [y, y, y]
+            - ["open-weight", y, "open-weight"]
+            - [n, n, y]
+            - [y, y, y]
+            - [y, y, y]
+            - ["Nova", "Phi, MAI", "Gemini, Gemma"]
+          reveal: col
+          n: "Claude, Llama and Mistral run on all three; GPT models are on Azure, Gemini only on Google Cloud."
+      - id: ai-services
+        t: "Ready-made AI APIs"
+        tl: "Pre-trained vision, document, speech and language models: call an API, no training."
+        k: "ai apis rekognition textract comprehend transcribe polly vision document intelligence document ai speech translation"
+        map:
+          h: "Task"
+          r:
+            - ["Images and video", "rekognition|Amazon Rekognition", "vision|Azure AI Vision", "visionapi|Cloud Vision API"]
+            - ["Documents, forms, invoices", "textract|Amazon Textract", "docintel|Azure AI Document Intelligence", "documentai|Document AI"]
+            - ["Text: entities, sentiment, PII", "comprehend|Amazon Comprehend", "language|Azure AI Language", "nlapi|Natural Language API"]
+            - ["Speech to text", "transcribe|Amazon Transcribe", "Azure AI Speech", "speech|Speech-to-Text"]
+            - ["Text to speech", "polly|Amazon Polly", "Azure AI Speech", "tts|Text-to-Speech"]
+            - ["Contact-centre bots", "Amazon Lex / Connect", "Copilot Studio", "dialogflow|Dialogflow CX"]
+        tip: "Before building a custom model, try these APIs, or ask a multimodal LLM. Many extraction tasks now need only a good prompt."
+      - id: ai-accelerators
+        t: "GPUs and AI chips"
+        tl: "NVIDIA GPUs everywhere, plus each cloud's own chips."
+        k: "gpu tpu trainium inferentia maia accelerator nvidia h100 h200 b200 ai hypercomputer"
+        tb:
+          h: ["", "AWS", "Azure", "Google Cloud"]
+          r:
+            - ["NVIDIA GPUs", "EC2 P and G instances", "ND and NC VM series", "A3 / A4 and G2 VMs"]
+            - ["Own training chip", "Trainium", "Maia (mainly internal)", "TPU"]
+            - ["Own inference chip", "Inferentia", "Maia", "TPU"]
+            - ["Managed big clusters", "SageMaker HyperPod", "Azure ML / CycleCloud", "AI Hypercomputer, GKE"]
+        tip: "GPU capacity is often the constraint, not the price. Reserve capacity (capacity blocks, reservations) for big training runs, and use spot for experiments that checkpoint."
+
+  - id: ch-security
+    t: "Identity, security and governance"
+    d: "Who can do what, keys and secrets, threat detection, network protection and guardrails."
+    concepts:
+      - id: cloud-iam
+        t: "Identity and access (IAM)"
+        tl: "Humans sign in with SSO; workloads get identities instead of keys."
+        k: "iam identity access management roles policies entra id rbac managed identity service account workload identity federation identity center"
+        map:
+          r:
+            - ["Permissions system", "iam|AWS IAM (policies, roles)", "Azure RBAC (role assignments)", "iam|Cloud IAM (roles, bindings)"]
+            - ["Workforce SSO", "identitycenter|IAM Identity Center", "Microsoft Entra ID", "Cloud Identity / Workforce Identity Federation"]
+            - ["Identity for workloads", "IAM roles for EC2, Lambda, EKS", "managedid|Managed identities", "Service accounts (attached, no keys)"]
+            - ["CI/CD and other clouds", "IAM roles via OIDC federation", "Workload identity federation", "wif|Workload Identity Federation"]
+            - ["Just-in-time admin", "Identity Center + approval tools", "pim|Privileged Identity Management", "Privileged Access Manager"]
+            - ["Customer sign-in", "cognito|Amazon Cognito", "Microsoft Entra External ID", "identityplatform|Identity Platform"]
+        viz:
+          type: tabs
+          cap: "Keyless access from code to data on each cloud."
+          tabs:
+            - type: flow
+              b: "AWS"
+              h: 96
+              nodes:
+                - {id: a, t: "AWS Lambda", ic: "aws/lambda", x: 8, y: 4, w: 88, h: 76}
+                - {id: r, t: "IAM role", s: "s3:GetObject", ic: "aws/iam", x: 136, y: 4, w: 88, h: 88}
+                - {id: b, t: "S3 bucket", ic: "aws/s3", x: 264, y: 4, w: 88, h: 76}
+              edges: [{f: a, t: r, l: "assumes"}, {f: r, t: b}]
+              steps:
+                - {hl: [a, r], e: [0], d: 0, n: "The function's execution role is fetched automatically as temporary credentials that rotate on their own."}
+                - {hl: [r, b], e: [1], d: 1, c: {b: ok}, n: "The role allows only s3:GetObject on one bucket. No access keys in code or environment variables."}
+            - type: flow
+              b: "Azure"
+              h: 96
+              nodes:
+                - {id: a, t: "App Service", ic: "azure/appservice", x: 8, y: 4, w: 88, h: 76}
+                - {id: r, t: "Managed identity", s: "Secrets User role", ic: "azure/managedid", x: 130, y: 4, w: 100, h: 88}
+                - {id: b, t: "Key Vault", ic: "azure/keyvault", x: 264, y: 4, w: 88, h: 76}
+              edges: [{f: a, t: r, l: "token"}, {f: r, t: b}]
+              steps:
+                - {hl: [a, r], e: [0], d: 0, n: "The app asks the local identity endpoint for a token. Azure manages the credential."}
+                - {hl: [r, b], e: [1], d: 1, c: {b: ok}, n: "An RBAC role assignment lets that identity read secrets from one vault."}
+            - type: flow
+              b: "Google Cloud"
+              h: 96
+              nodes:
+                - {id: a, t: "Cloud Run", ic: "gcp/cloudrun", x: 8, y: 4, w: 80, h: 76}
+                - {id: r, t: "Service account", s: "Data Viewer role", ic: "gcp/iam", x: 140, y: 4, w: 100, h: 88}
+                - {id: b, t: "BigQuery", ic: "gcp/bigquery", x: 264, y: 4, w: 88, h: 76}
+              edges: [{f: a, t: r, l: "runs as"}, {f: r, t: b}]
+              steps:
+                - {hl: [a, r], e: [0], d: 0, n: "The service runs as a dedicated service account; client libraries get short-lived tokens from the metadata server."}
+                - {hl: [r, b], e: [1], d: 1, c: {b: ok}, n: "An IAM binding grants it read access to one dataset. Never download service account key files."}
+      - id: keys-secrets
+        t: "Keys, secrets and certificates"
+        tl: "Managed key stores for encryption, and vaults for passwords and API keys."
+        k: "kms key vault cloud kms secrets manager secret manager envelope encryption cmk customer managed key hsm certificates"
+        map:
+          r:
+            - ["Encryption keys", "kms|AWS KMS", "keyvault|Azure Key Vault (keys)", "kms|Cloud KMS"]
+            - ["Secrets", "secrets|AWS Secrets Manager", "keyvault|Key Vault (secrets)", "secretmanager|Secret Manager"]
+            - ["Dedicated HSM", "AWS CloudHSM", "Managed HSM", "Cloud HSM"]
+            - ["TLS certificates", "acm|AWS Certificate Manager", "keyvault|Key Vault certificates", "certmgr|Certificate Manager"]
+        viz:
+          type: seq
+          cap: "Envelope encryption: the master key never leaves KMS."
+          actors: ["App", "KMS", "Storage"]
+          msgs:
+            - {f: 0, t: 1, l: "GenerateDataKey(master key)", n: "The app asks KMS for a new data key."}
+            - {f: 1, t: 0, l: "data key + encrypted copy", r: true, n: "KMS returns the key in plaintext and encrypted under the master key."}
+            - {f: 0, t: 0, l: "encrypt file with data key", n: "The app encrypts locally and fast, then forgets the plaintext key."}
+            - {f: 0, t: 2, l: "store ciphertext + encrypted key", n: "Both are stored together."}
+            - {f: 0, t: 1, l: "Decrypt(encrypted key)", c: ok, n: "To read, it asks KMS to unwrap the key. That call is checked by IAM and logged."}
+      - id: threat-detection
+        t: "Threat detection and posture"
+        tl: "Managed detectors, a findings hub and a SIEM to respond."
+        k: "threat detection guardduty security hub inspector macie defender for cloud sentinel security command center secops cspm siem"
+        map:
+          r:
+            - ["Threat detection", "guardduty|Amazon GuardDuty", "defender|Microsoft Defender for Cloud", "scc|Security Command Center"]
+            - ["Posture / findings hub", "securityhub|AWS Security Hub", "defender|Defender for Cloud (CSPM)", "scc|Security Command Center"]
+            - ["Vulnerability scanning", "inspector|Amazon Inspector", "Defender for Servers / Containers", "Artifact Analysis, SCC"]
+            - ["Sensitive data discovery", "macie|Amazon Macie", "Microsoft Purview", "Sensitive Data Protection"]
+            - ["SIEM / SOAR", "Security Lake + partner SIEM", "sentinel|Microsoft Sentinel", "secops|Google Security Operations"]
+        viz:
+          type: flow
+          cap: "AWS findings flow to one place, then to responders."
+          h: 160
+          nodes:
+            - {id: g, t: "GuardDuty", ic: "aws/guardduty", x: 4, y: 6, w: 118, h: 40}
+            - {id: i, t: "Inspector", ic: "aws/inspector", x: 4, y: 60, w: 118, h: 40}
+            - {id: m, t: "Macie", ic: "aws/macie", x: 4, y: 114, w: 118, h: 40}
+            - {id: h, t: "Security Hub", s: "dedupe, score", ic: "aws/securityhub", x: 148, y: 36, w: 88, h: 88}
+            - {id: e, t: "EventBridge", s: "→ SIEM, ticket", ic: "aws/eventbridge", x: 262, y: 36, w: 94, h: 88}
+          edges:
+            - {f: g, t: h}
+            - {f: i, t: h}
+            - {f: m, t: h}
+            - {f: h, t: e}
+          steps:
+            - {hl: [g, h], e: [0], d: 0, c: {g: bad}, n: "GuardDuty spots an EC2 instance talking to a known crypto-mining pool."}
+            - {hl: [i, m, h], e: [1, 2], d: 1, n: "Inspector (vulnerable packages) and Macie (exposed personal data) send their findings to the same hub."}
+            - {hl: [h, e], e: [3], d: 3, c: {e: ok}, n: "High-severity findings trigger an EventBridge rule: open a ticket, page on-call, or isolate the instance automatically."}
+      - id: network-protection
+        t: "WAF, DDoS and firewalls"
+        tl: "Layers that filter traffic before it reaches your code."
+        k: "waf ddos shield cloud armor azure firewall network firewall ngfw web application firewall owasp bot"
+        map:
+          r:
+            - ["Web application firewall", "waf|AWS WAF", "waf|Azure Web Application Firewall", "armor|Google Cloud Armor"]
+            - ["DDoS protection", "shield|AWS Shield (Standard / Advanced)", "ddos|Azure DDoS Protection", "armor|Cloud Armor (always-on L3/L4)"]
+            - ["Managed network firewall", "netfw|AWS Network Firewall", "firewall|Azure Firewall", "firewall|Cloud Next Generation Firewall"]
+            - ["Intrusion detection", "GuardDuty, Network Firewall IPS", "Azure Firewall Premium IDPS", "ids|Cloud IDS"]
+        viz:
+          type: stack
+          cap: "A request passes each layer on AWS."
+          side: true
+          rh: 38
+          rows:
+            - {l: "Edge", t: "AWS Shield", s: "absorbs volumetric DDoS", ic: "aws/shield", n: "Shield at the CloudFront and Route 53 edge absorbs floods of packets before they reach your region."}
+            - {l: "HTTP", t: "AWS WAF", s: "OWASP rules, rate limits, bots", ic: "aws/waf", n: "WAF on CloudFront or the load balancer blocks SQL injection, bad bots and abusive IPs."}
+            - {l: "Network", t: "AWS Network Firewall", s: "egress domain filter, IPS", ic: "aws/netfw", n: "The network firewall inspects traffic between subnets and to the internet; it stops malware calling home."}
+            - {l: "Instance", t: "Security groups", s: "allow only needed ports", c: ok, n: "Security groups let the app tier accept traffic only from the load balancer."}
+      - id: governance-guardrails
+        t: "Governance and guardrails"
+        tl: "Policies that stop risky configurations before they exist, and audit the rest."
+        k: "governance guardrails scp azure policy organization policy aws config compliance landing zone tagging"
+        map:
+          r:
+            - ["Preventive guardrails", "organizations|Service control policies", "policy|Azure Policy (deny)", "Organization Policy Service"]
+            - ["Detect config drift", "config|AWS Config rules", "policy|Azure Policy (audit)", "Cloud Asset Inventory"]
+            - ["Landing zone", "controltower|AWS Control Tower", "Azure landing zone accelerators", "Cloud Foundation Fabric / setup"]
+            - ["Regulated workloads", "AWS GovCloud, Audit Manager", "Azure Government, Policy initiatives", "assured|Assured Workloads"]
+        viz:
+          type: log
+          cap: "A deployment blocked by a guardrail on each cloud."
+          nocolon: true
+          lines:
+            - ["ac", "deploy", " storage account 'logs' in westus with public blob access on"]
+            - ["bd", "Azure Policy", " denied: 'Allowed locations' = EU; 'Storage accounts should disable public access'"]
+            - ["ac", "deploy", " aws s3api put-bucket-policy … Principal: *"]
+            - ["bd", "AWS", " denied by SCP + S3 Block Public Access at account level"]
+            - ["ac", "deploy", " gcloud iam service-accounts keys create …"]
+            - ["bd", "GCP", " denied: constraint iam.disableServiceAccountKeyCreation"]
+            - ["an", "result", " the risky change never exists, so nobody has to find and fix it later"]
+
+  - id: ch-ops
+    t: "Operations, DevOps and cost"
+    d: "Monitoring and audit logs, infrastructure as code, CI/CD, cost control, frameworks and migration."
+    concepts:
+      - id: monitoring-logging
+        t: "Monitoring, logging and audit"
+        tl: "Metrics, logs and traces for your apps, and an audit trail of every API call."
+        k: "monitoring logging cloudwatch cloudtrail azure monitor log analytics application insights cloud monitoring cloud logging audit logs tracing opentelemetry"
+        map:
+          r:
+            - ["Metrics, dashboards, alerts", "cloudwatch|Amazon CloudWatch", "monitor|Azure Monitor", "monitoring|Cloud Monitoring"]
+            - ["Logs", "CloudWatch Logs", "loganalytics|Log Analytics workspaces", "logging|Cloud Logging"]
+            - ["APM and tracing", "AWS X-Ray / CloudWatch Application Signals", "appinsights|Application Insights", "Cloud Trace"]
+            - ["Audit trail of API calls", "cloudtrail|AWS CloudTrail", "activitylog|Activity Log (+ Entra sign-in logs)", "auditlogs|Cloud Audit Logs"]
+        viz:
+          type: flow
+          cap: "From a slow request to a page on Azure."
+          h: 96
+          nodes:
+            - {id: a, t: "App Service", s: "OpenTelemetry", ic: "azure/appservice", x: 4, y: 4, w: 80, h: 88}
+            - {id: i, t: "App Insights", s: "traces, errors", ic: "azure/appinsights", x: 96, y: 4, w: 80, h: 88}
+            - {id: l, t: "Log Analytics", s: "KQL queries", ic: "azure/loganalytics", x: 188, y: 4, w: 80, h: 88}
+            - {id: m, t: "Azure Monitor", s: "pages on-call", ic: "azure/monitor", x: 280, y: 4, w: 76, h: 88}
+          edges: [{f: a, t: i}, {f: i, t: l}, {f: l, t: m}]
+          steps:
+            - {hl: [a, i], e: [0], d: 0, n: "The app sends traces, logs and metrics with the OpenTelemetry SDK."}
+            - {hl: [i, l], e: [1], d: 1, n: "Everything lands in a Log Analytics workspace you can query with KQL."}
+            - {hl: [l, m], e: [2], d: 2, c: {m: warn}, n: "An alert rule fires when p95 latency breaks the SLO for 10 minutes and pages on-call."}
+      - id: infrastructure-as-code
+        t: "Infrastructure as code"
+        tl: "Declare resources in files; review, version and apply them like code."
+        k: "infrastructure as code iac terraform opentofu cloudformation cdk bicep arm pulumi infrastructure manager drift"
+        map:
+          r:
+            - ["Native IaC", "cloudformation|AWS CloudFormation", "templates|ARM templates / Bicep", "Infrastructure Manager (runs Terraform)"]
+            - ["IaC in programming languages", "cdk|AWS CDK", "Bicep modules, Pulumi", "Pulumi, CDK for Terraform"]
+            - ["Works on all three", "Terraform / OpenTofu, Pulumi", "Terraform / OpenTofu, Pulumi", "Terraform / OpenTofu, Pulumi"]
+        viz:
+          type: log
+          cap: "terraform plan shows exactly what will change before anything does."
+          nocolon: true
+          lines:
+            - ["ac", "$", " terraform plan"]
+            - ["an", "+", " aws_s3_bucket.logs will be created"]
+            - ["ob", "~", " azurerm_linux_web_app.api will be updated in-place (sku B1 → P1v3)"]
+            - ["bd", "-/+", " google_sql_database_instance.main must be replaced (region changed)"]
+            - ["th", "review", " replacing the database would delete data: stop and fix the change before apply"]
+        tip: "Store state remotely with locking (S3 + lockfile, Azure Storage, Cloud Storage), never commit secrets to it, and run plan in CI on every pull request."
+      - id: ci-cd
+        t: "CI/CD"
+        tl: "Build, test and deploy automatically on every change."
+        k: "ci cd pipeline codepipeline codebuild azure devops github actions cloud build cloud deploy continuous delivery"
+        map:
+          r:
+            - ["Build", "codebuild|AWS CodeBuild", "devops|Azure Pipelines", "build|Cloud Build"]
+            - ["Release pipeline", "codepipeline|AWS CodePipeline", "devops|Azure DevOps / GitHub Actions", "deploy|Cloud Deploy"]
+            - ["Artefacts", "ecr|ECR, CodeArtifact", "acr|Container Registry, Azure Artifacts", "artifactregistry|Artifact Registry"]
+        viz:
+          type: flow
+          cap: "A release on Google Cloud: build once, promote the same image."
+          h: 96
+          nodes:
+            - {id: b, t: "Cloud Build", s: "test, build", ic: "gcp/build", x: 4, y: 4, w: 80, h: 88}
+            - {id: r, t: "Artifact Registry", s: "image:sha", ic: "gcp/artifactregistry", x: 96, y: 4, w: 82, h: 88}
+            - {id: d, t: "Cloud Deploy", s: "staging → prod", ic: "gcp/deploy", x: 190, y: 4, w: 80, h: 88}
+            - {id: c, t: "Cloud Run", s: "canary 10%", ic: "gcp/cloudrun", x: 282, y: 4, w: 74, h: 88}
+          edges: [{f: b, t: r}, {f: r, t: d}, {f: d, t: c}]
+          steps:
+            - {hl: [b, r], e: [0], d: 0, n: "Each merge runs tests and pushes an image tagged with the commit."}
+            - {hl: [r, d], e: [1], d: 1, n: "Cloud Deploy releases that exact image to staging, then to prod after approval."}
+            - {hl: [d, c], e: [2], d: 2, c: {c: ok}, n: "Prod starts with 10% of traffic; if errors stay low, it goes to 100%."}
+      - id: cost-management
+        t: "Cost management and FinOps"
+        tl: "See where money goes, set budgets, and remove waste."
+        k: "cost management finops cost explorer budgets azure cost management billing rightsizing savings tagging egress"
+        map:
+          r:
+            - ["Cost analysis", "costexplorer|AWS Cost Explorer", "cost|Microsoft Cost Management", "billing|Cloud Billing reports"]
+            - ["Budgets and alerts", "budgets|AWS Budgets", "cost|Cost Management budgets", "billing|Billing budgets"]
+            - ["Recommendations", "trustedadvisor|Trusted Advisor, Compute Optimizer", "advisor|Azure Advisor", "Recommender"]
+        viz:
+          type: bars
+          cap: "One team's monthly bill before and after a cost review (illustrative)."
+          unit: ""
+          lw: 120
+          max: 4200
+          sets:
+            - b: "Before: $8,600"
+              n: "Idle dev environments and internet egress are pure waste."
+              rows:
+                - {l: "VMs on-demand", v: 4200, t: "$4,200"}
+                - {l: "Dev envs 24/7", v: 1300, t: "$1,300", c: bad}
+                - {l: "Database", v: 1800, t: "$1,800"}
+                - {l: "Egress", v: 900, t: "$900", c: warn}
+                - {l: "Storage", v: 400, t: "$400"}
+            - b: "After: $5,000"
+              n: "Commitments, schedules, rightsizing, a CDN and lifecycle rules: 42% less for the same service."
+              rows:
+                - {l: "VMs + savings plan", v: 2700, t: "$2,700", c: ok}
+                - {l: "Dev envs off at night", v: 400, t: "$400", c: ok}
+                - {l: "Database rightsized", v: 1200, t: "$1,200", c: ok}
+                - {l: "Egress via CDN", v: 450, t: "$450", c: ok}
+                - {l: "Storage tiers", v: 250, t: "$250", c: ok}
+        tip: "Tag every resource with owner, environment and cost centre (labels on Google Cloud), and enforce it with policy. You cannot cut costs nobody owns."
+      - id: well-architected
+        t: "Well-Architected frameworks"
+        tl: "Each vendor's checklist for designing good workloads."
+        k: "well-architected framework pillars reliability security cost optimization operational excellence performance sustainability review"
+        tb:
+          h: ["", "AWS", "Azure", "Google Cloud"]
+          r:
+            - ["Framework", "AWS Well-Architected Framework", "Azure Well-Architected Framework", "Google Cloud Well-Architected Framework"]
+            - ["Pillars", "Operational excellence, security, reliability, performance efficiency, cost optimization, sustainability", "Reliability, security, cost optimization, operational excellence, performance efficiency", "Operational excellence; security, privacy and compliance; reliability; cost optimization; performance optimization"]
+            - ["Review tool", "AWS Well-Architected Tool", "Azure Well-Architected Review, Azure Advisor", "Architecture Center checklists"]
+        tip: "The pillars are nearly the same everywhere. Pick one framework, review each important workload against it once a year, and track the fixes like any other backlog."
+      - id: cloud-migration
+        t: "Migration strategies (the 7 Rs)"
+        tl: "Decide per application: move as is, tweak, rebuild, replace or retire."
+        k: "migration 7 rs rehost replatform refactor repurchase retire retain relocate lift and shift azure migrate application migration service"
+        tb:
+          h: ["Strategy", "Meaning"]
+          r:
+            - ["Rehost", "Lift and shift VMs as they are. Fastest, fewest benefits."]
+            - ["Relocate", "Move a whole VMware estate to the cloud-hosted VMware service."]
+            - ["Replatform", "Small changes for big wins, such as moving to a managed database."]
+            - ["Refactor", "Re-architect for cloud-native services. Most effort, most benefit."]
+            - ["Repurchase", "Replace with SaaS (for example, an on-prem CRM with a SaaS CRM)."]
+            - ["Retire", "Switch it off. Often 10% or more of a portfolio is unused."]
+            - ["Retain", "Leave it where it is for now."]
+        map:
+          h: "Tool"
+          r:
+            - ["Discover and assess", "AWS Migration Hub / Transform", "migrate|Azure Migrate", "Migration Center"]
+            - ["Move servers", "mgn|AWS Application Migration Service", "migrate|Azure Migrate", "migrate|Migrate to Virtual Machines"]
+            - ["Move databases", "dms|AWS DMS", "Azure Database Migration Service", "dms|Database Migration Service"]
+
+  - id: ch-arch
+    t: "Reference architectures and use cases"
+    d: "Pick services for a use case, then see common architectures drawn on all three clouds."
+    concepts:
+      - id: service-picker
+        t: "Which service for this use case?"
+        tl: "Click a use case to see the usual choice on each cloud."
+        k: "use cases service picker compare which service aws azure gcp equivalent"
+        f:
+          - ["How to read it", "These are sensible defaults, not the only answers. Each cloud usually has two or three ways to do the same job."]
+          - ["Equivalents are not identical", "Services that map to each other still differ in limits, pricing and features. Check the details before you port a design."]
+        viz:
+          type: cloudpick
+          cap: "Pick a use case."
+          uses:
+            - t: "Host a web app"
+              n: "Container or code to a managed platform; add a managed database."
+              aws: [["ecs", "ECS on Fargate"], ["aurora", "Aurora"]]
+              az: [["appservice", "App Service"], ["sqldb", "Azure SQL Database"]]
+              gcp: [["cloudrun", "Cloud Run"], ["cloudsql", "Cloud SQL"]]
+            - t: "Serverless REST API"
+              n: "Gateway + functions + a serverless NoSQL table."
+              aws: [["apigw", "API Gateway"], ["lambda", "Lambda"], ["dynamodb", "DynamoDB"]]
+              az: [["apim", "API Management"], ["functions", "Azure Functions"], ["cosmos", "Cosmos DB"]]
+              gcp: [["apigw", "API Gateway"], ["cloudrun", "Cloud Run"], ["firestore", "Firestore"]]
+            - t: "Chatbot over your docs (RAG)"
+              n: "Documents in storage, a vector index, and a hosted LLM."
+              aws: [["s3", "S3"], ["bedrock", "Bedrock Knowledge Bases"], ["opensearch", "OpenSearch Serverless"]]
+              az: [["storage", "Blob Storage"], ["search", "Azure AI Search"], ["foundry", "Microsoft Foundry"]]
+              gcp: [["gcs", "Cloud Storage"], ["vertexai", "Vertex AI"], ["alloydb", "AlloyDB AI"]]
+            - t: "Analytics dashboard"
+              n: "Land data in object storage, load a warehouse, visualise."
+              aws: [["glue", "Glue"], ["redshift", "Redshift"], ["quicksight", "Quick Suite"]]
+              az: [["datafactory", "Data Factory"], ["synapse", "Synapse / Fabric"]]
+              gcp: [["dataflow", "Dataflow"], ["bigquery", "BigQuery"], ["looker", "Looker"]]
+            - t: "Real-time event stream"
+              aws: [["kinesis", "Kinesis Data Streams"], ["lambda", "Lambda"]]
+              az: [["eventhubs", "Event Hubs"], ["streamanalytics", "Stream Analytics"]]
+              gcp: [["pubsub", "Pub/Sub"], ["dataflow", "Dataflow"]]
+              n: "A durable event stream plus a stream processor."
+            - t: "Run Kubernetes"
+              aws: [["eks", "EKS"], ["ecr", "ECR"]]
+              az: [["aks", "AKS"], ["acr", "Container Registry"]]
+              gcp: [["gke", "GKE (Autopilot)"], ["artifactregistry", "Artifact Registry"]]
+              n: "Managed control plane and an image registry with scanning."
+            - t: "Store backups for years"
+              aws: [["glacier", "S3 Glacier Deep Archive"], ["backup", "AWS Backup"]]
+              az: [["storage", "Blob Archive tier"], ["backup", "Azure Backup"]]
+              gcp: [["gcs", "Cloud Storage Archive"]]
+              n: "The cheapest tier, with immutable retention."
+            - t: "Train an ML model"
+              aws: [["sagemaker", "SageMaker AI"], ["s3", "S3"]]
+              az: [["ml", "Azure Machine Learning"], ["storage", "Blob Storage"]]
+              gcp: [["vertexai", "Vertex AI"], ["tpu", "Cloud TPU"]]
+              n: "A managed ML platform with GPU (or TPU) training jobs."
+            - t: "Connect the office network"
+              aws: [["vpn", "Site-to-Site VPN"], ["directconnect", "Direct Connect"]]
+              az: [["vpngw", "VPN Gateway"], ["expressroute", "ExpressRoute"]]
+              gcp: [["vpn", "Cloud VPN"], ["interconnect", "Cloud Interconnect"]]
+              n: "Start with a VPN; move to a dedicated link when traffic grows."
+            - t: "Store secrets"
+              aws: [["secrets", "Secrets Manager"], ["kms", "KMS"]]
+              az: [["keyvault", "Key Vault"]]
+              gcp: [["secretmanager", "Secret Manager"], ["kms", "Cloud KMS"]]
+              n: "A vault with rotation, read by workload identities, never hard-coded."
+      - id: three-tier-web
+        t: "Highly available web application"
+        tl: "CDN, load balancer, stateless app tier, cache and a multi-zone database."
+        k: "three tier web application architecture high availability cdn load balancer database cache reference architecture"
+        f:
+          - ["Pattern", "Static content at the edge, a load balancer across zones, stateless app servers that scale out, a cache for hot reads and a managed database with a standby in another zone."]
+          - ["Why it works", "Any single server or zone can fail without downtime, and each tier scales on its own."]
+        viz:
+          type: tabs
+          cap: "The same three-tier app on each cloud."
+          tabs:
+            - type: flow
+              b: "AWS"
+              h: 176
+              nodes:
+                - {id: d, t: "Route 53", ic: "aws/route53", x: 4, y: 4, w: 78, h: 74}
+                - {id: c, t: "CloudFront", ic: "aws/cloudfront", x: 96, y: 4, w: 78, h: 74}
+                - {id: l, t: "ALB", ic: "aws/elb", x: 188, y: 4, w: 76, h: 74}
+                - {id: a, t: "EC2 Auto Scaling", ic: "aws/autoscaling", x: 278, y: 4, w: 78, h: 74}
+                - {id: k, t: "ElastiCache", ic: "aws/elasticache", x: 188, y: 100, w: 76, h: 74}
+                - {id: b, t: "Aurora", s: "Multi-AZ", ic: "aws/aurora", x: 278, y: 100, w: 78, h: 74}
+              edges: [{f: d, t: c, dash: true}, {f: c, t: l}, {f: l, t: a}, {f: a, t: k}, {f: a, t: b}]
+              steps:
+                - {hl: [d, c], e: [0], d: 0, n: "Route 53 sends users to CloudFront, which serves static files from the edge."}
+                - {hl: [c, l, a], e: [1, 2], d: 1, n: "Dynamic requests go to the ALB and an Auto Scaling group spread over three zones."}
+                - {hl: [a, k, b], e: [3, 4], d: 4, c: {b: ok}, n: "The app reads hot data from ElastiCache and writes to Aurora, which keeps copies in three zones."}
+            - type: flow
+              b: "Azure"
+              h: 176
+              nodes:
+                - {id: d, t: "Azure DNS", ic: "azure/dns", x: 4, y: 4, w: 78, h: 74}
+                - {id: c, t: "Front Door", ic: "azure/frontdoor", x: 96, y: 4, w: 78, h: 74}
+                - {id: l, t: "App Gateway", ic: "azure/appgw", x: 188, y: 4, w: 76, h: 74}
+                - {id: a, t: "App Service", ic: "azure/appservice", x: 278, y: 4, w: 78, h: 74}
+                - {id: k, t: "Managed Redis", ic: "azure/redis", x: 188, y: 100, w: 76, h: 74}
+                - {id: b, t: "Azure SQL", s: "zone-redundant", ic: "azure/sqldb", x: 278, y: 100, w: 78, h: 74}
+              edges: [{f: d, t: c, dash: true}, {f: c, t: l}, {f: l, t: a}, {f: a, t: k}, {f: a, t: b}]
+              steps:
+                - {hl: [d, c], e: [0], d: 0, n: "Front Door caches static content at the edge and applies the WAF."}
+                - {hl: [c, l, a], e: [1, 2], d: 1, n: "Application Gateway (often optional behind Front Door) routes to App Service instances in several zones."}
+                - {hl: [a, k, b], e: [3, 4], d: 4, c: {b: ok}, n: "The app uses Azure Managed Redis for sessions and a zone-redundant Azure SQL Database."}
+            - type: flow
+              b: "Google Cloud"
+              h: 176
+              nodes:
+                - {id: d, t: "Cloud DNS", ic: "gcp/dns", x: 4, y: 4, w: 78, h: 74}
+                - {id: c, t: "Cloud CDN", ic: "gcp/cdn", x: 96, y: 4, w: 78, h: 74}
+                - {id: l, t: "Load Balancing", ic: "gcp/lb", x: 188, y: 4, w: 76, h: 74}
+                - {id: a, t: "Cloud Run", ic: "gcp/cloudrun", x: 278, y: 4, w: 78, h: 74}
+                - {id: k, t: "Memorystore", ic: "gcp/memorystore", x: 188, y: 100, w: 76, h: 74}
+                - {id: b, t: "Cloud SQL", s: "HA (regional)", ic: "gcp/cloudsql", x: 278, y: 100, w: 78, h: 74}
+              edges: [{f: d, t: c, dash: true}, {f: c, t: l}, {f: l, t: a}, {f: a, t: k}, {f: a, t: b}]
+              steps:
+                - {hl: [d, c], e: [0], d: 0, n: "One global anycast IP fronts the app; Cloud CDN caches static responses."}
+                - {hl: [c, l, a], e: [1, 2], d: 1, n: "The global load balancer routes to Cloud Run, which scales instances across zones."}
+                - {hl: [a, k, b], e: [3, 4], d: 4, c: {b: ok}, n: "Memorystore caches hot reads; Cloud SQL HA keeps a standby in a second zone."}
+      - id: serverless-api
+        t: "Serverless API"
+        tl: "No servers to manage: a gateway, functions, a NoSQL table and managed sign-in."
+        k: "serverless api architecture api gateway lambda dynamodb functions cosmos cloud run firestore cognito"
+        viz:
+          type: tabs
+          cap: "A serverless API on each cloud."
+          tabs:
+            - type: flow
+              b: "AWS"
+              h: 176
+              nodes:
+                - {id: u, t: "Mobile app", x: 4, y: 20, w: 64, h: 40}
+                - {id: g, t: "API Gateway", ic: "aws/apigw", x: 90, y: 4, w: 82, h: 74}
+                - {id: f, t: "Lambda", ic: "aws/lambda", x: 186, y: 4, w: 78, h: 74}
+                - {id: t, t: "DynamoDB", ic: "aws/dynamodb", x: 278, y: 4, w: 78, h: 74}
+                - {id: a, t: "Cognito", s: "sign-in, JWT", ic: "aws/cognito", x: 90, y: 98, w: 82, h: 74}
+              edges: [{f: u, t: a, dash: true}, {f: u, t: g}, {f: g, t: f}, {f: f, t: t}]
+              steps:
+                - {hl: [u, a], e: [0], d: 0, n: "The user signs in with Cognito and gets a JWT."}
+                - {hl: [u, g], e: [1], d: 1, n: "API Gateway validates the JWT and applies throttling."}
+                - {hl: [g, f, t], e: [2, 3], d: 2, c: {t: ok}, n: "A Lambda function handles the request and reads or writes DynamoDB. Cost follows usage, down to zero."}
+            - type: flow
+              b: "Azure"
+              h: 176
+              nodes:
+                - {id: u, t: "Mobile app", x: 4, y: 20, w: 64, h: 40}
+                - {id: g, t: "API Management", ic: "azure/apim", x: 84, y: 4, w: 92, h: 74}
+                - {id: f, t: "Functions", ic: "azure/functions", x: 188, y: 4, w: 78, h: 74}
+                - {id: t, t: "Cosmos DB", ic: "azure/cosmos", x: 278, y: 4, w: 78, h: 74}
+                - {id: a, t: "Entra External ID", s: "sign-in, JWT", x: 84, y: 108, w: 92, h: 48}
+              edges: [{f: u, t: a, dash: true}, {f: u, t: g}, {f: g, t: f}, {f: f, t: t}]
+              steps:
+                - {hl: [u, a], e: [0], d: 0, n: "Users sign in with Microsoft Entra External ID."}
+                - {hl: [u, g], e: [1], d: 1, n: "API Management (consumption tier) validates the token and applies rate limits."}
+                - {hl: [g, f, t], e: [2, 3], d: 2, c: {t: ok}, n: "Azure Functions (Flex Consumption) runs the logic against Cosmos DB in serverless mode."}
+            - type: flow
+              b: "Google Cloud"
+              h: 176
+              nodes:
+                - {id: u, t: "Mobile app", x: 4, y: 20, w: 64, h: 40}
+                - {id: g, t: "API Gateway", ic: "gcp/apigw", x: 90, y: 4, w: 82, h: 74}
+                - {id: f, t: "Cloud Run", ic: "gcp/cloudrun", x: 186, y: 4, w: 78, h: 74}
+                - {id: t, t: "Firestore", ic: "gcp/firestore", x: 278, y: 4, w: 78, h: 74}
+                - {id: a, t: "Identity Platform", s: "sign-in, JWT", ic: "gcp/identityplatform", x: 84, y: 98, w: 94, h: 74}
+              edges: [{f: u, t: a, dash: true}, {f: u, t: g}, {f: g, t: f}, {f: f, t: t}]
+              steps:
+                - {hl: [u, a], e: [0], d: 0, n: "Users sign in with Identity Platform (or Firebase Auth)."}
+                - {hl: [u, g], e: [1], d: 1, n: "API Gateway checks the JWT before calling the backend."}
+                - {hl: [g, f, t], e: [2, 3], d: 2, c: {t: ok}, n: "Cloud Run scales from zero and stores data in Firestore."}
+      - id: rag-chatbot
+        t: "RAG chatbot over company documents"
+        tl: "Index your documents, retrieve the relevant parts, and let an LLM answer with citations."
+        k: "rag chatbot architecture retrieval augmented generation bedrock knowledge bases azure ai search foundry vertex ai embeddings"
+        f:
+          - ["Flow", "Documents are split into chunks, embedded and indexed. At question time the app retrieves the best chunks and passes them to the model with the question."]
+          - ["Security", "Filter retrieval by the user's permissions, log prompts and answers, and treat retrieved text as untrusted (prompt injection). See the <a href='/resources/ai-security/'>AI Security cheatsheet</a>."]
+        viz:
+          type: tabs
+          cap: "A RAG app on each cloud."
+          tabs:
+            - type: flow
+              b: "AWS"
+              h: 176
+              nodes:
+                - {id: u, t: "User", x: 4, y: 64, w: 56, h: 40}
+                - {id: a, t: "Lambda", s: "chat API", ic: "aws/lambda", x: 78, y: 42, w: 80, h: 86}
+                - {id: k, t: "Knowledge Bases", s: "OpenSearch index", ic: "aws/opensearch", x: 182, y: 4, w: 88, h: 86}
+                - {id: m, t: "Bedrock", s: "Claude, Nova…", ic: "aws/bedrock", x: 182, y: 100, w: 88, h: 74}
+                - {id: s, t: "S3", s: "PDFs, wiki", ic: "aws/s3", x: 286, y: 4, w: 70, h: 86}
+              edges: [{f: s, t: k}, {f: u, t: a}, {f: a, t: k}, {f: a, t: m}]
+              steps:
+                - {hl: [s, k], e: [0], d: 0, n: "Bedrock Knowledge Bases chunks and embeds documents from S3 into a vector index."}
+                - {hl: [u, a, k], e: [1, 2], d: 2, n: "A question arrives; the app retrieves the most relevant chunks the user may see."}
+                - {hl: [a, m], e: [3], d: 3, c: {m: ok}, n: "Bedrock's model answers from those chunks with citations; Guardrails filter the output."}
+            - type: flow
+              b: "Azure"
+              h: 176
+              nodes:
+                - {id: u, t: "User", x: 4, y: 64, w: 56, h: 40}
+                - {id: a, t: "App Service", s: "chat API", ic: "azure/appservice", x: 78, y: 42, w: 80, h: 86}
+                - {id: k, t: "AI Search", s: "hybrid index", ic: "azure/search", x: 182, y: 4, w: 88, h: 86}
+                - {id: m, t: "Foundry", s: "GPT, Claude…", ic: "azure/foundry", x: 182, y: 100, w: 88, h: 74}
+                - {id: s, t: "Blob Storage", s: "PDFs, wiki", ic: "azure/storage", x: 286, y: 4, w: 70, h: 86}
+              edges: [{f: s, t: k}, {f: u, t: a}, {f: a, t: k}, {f: a, t: m}]
+              steps:
+                - {hl: [s, k], e: [0], d: 0, n: "An Azure AI Search indexer chunks and vectorises documents from Blob Storage."}
+                - {hl: [u, a, k], e: [1, 2], d: 2, n: "The app runs a hybrid (keyword + vector) query, filtered by the user's groups."}
+                - {hl: [a, m], e: [3], d: 3, c: {m: ok}, n: "A model deployed in Microsoft Foundry answers; Content Safety filters it."}
+            - type: flow
+              b: "Google Cloud"
+              h: 176
+              nodes:
+                - {id: u, t: "User", x: 4, y: 64, w: 56, h: 40}
+                - {id: a, t: "Cloud Run", s: "chat API", ic: "gcp/cloudrun", x: 78, y: 42, w: 80, h: 86}
+                - {id: k, t: "AlloyDB AI", s: "pgvector index", ic: "gcp/alloydb", x: 182, y: 4, w: 88, h: 86}
+                - {id: m, t: "Vertex AI", s: "Gemini, Claude…", ic: "gcp/vertexai", x: 182, y: 100, w: 88, h: 74}
+                - {id: s, t: "Cloud Storage", s: "PDFs, wiki", ic: "gcp/gcs", x: 286, y: 4, w: 70, h: 86}
+              edges: [{f: s, t: k}, {f: u, t: a}, {f: a, t: k}, {f: a, t: m}]
+              steps:
+                - {hl: [s, k], e: [0], d: 0, n: "A pipeline embeds document chunks with a Vertex AI embedding model and stores them in AlloyDB."}
+                - {hl: [u, a, k], e: [1, 2], d: 2, n: "The app runs a vector similarity query for each question."}
+                - {hl: [a, m], e: [3], d: 3, c: {m: ok}, n: "Gemini (or another Model Garden model) answers with the retrieved context."}
+      - id: multi-region-dr
+        t: "Disaster recovery across regions"
+        tl: "Four strategies trading cost for recovery time."
+        k: "disaster recovery multi region backup restore pilot light warm standby active active rto rpo failover"
+        tb:
+          h: ["Strategy", "What runs in the second region", "Typical RTO"]
+          r:
+            - ["Backup and restore", "Only backups", "Hours to a day"]
+            - ["Pilot light", "Replicated data; servers off", "Tens of minutes to hours"]
+            - ["Warm standby", "A small, always-on copy that scales up", "Minutes"]
+            - ["Active-active (multi-site)", "Full capacity serving traffic", "Near zero"]
+        viz:
+          type: bars
+          cap: "Recovery time vs running cost of the second region (illustrative)."
+          sets:
+            - b: "Recovery time"
+              n: "Faster recovery needs more already running in the second region."
+              rows:
+                - {l: "Backup & restore", v: 100, t: "hours–day", c: bad}
+                - {l: "Pilot light", v: 45, t: "≈ 1 hour", c: warn}
+                - {l: "Warm standby", v: 15, t: "minutes", c: accent2}
+                - {l: "Active-active", v: 2, t: "≈ 0", c: ok}
+            - b: "Extra cost"
+              n: "…and costs more. Match the strategy to what an hour of downtime really costs the business."
+              rows:
+                - {l: "Backup & restore", v: 5, t: "storage only", c: ok}
+                - {l: "Pilot light", v: 20, t: "data replication", c: accent2}
+                - {l: "Warm standby", v: 50, t: "small fleet", c: warn}
+                - {l: "Active-active", v: 100, t: "≈ 2× infra", c: bad}
+          lw: 120
+      - id: hybrid-multicloud
+        t: "Hybrid and multicloud"
+        tl: "Run or manage cloud services in your own data centre, or across clouds."
+        k: "hybrid multicloud outposts azure arc google distributed cloud anthos gke enterprise edge sovereign"
+        map:
+          r:
+            - ["Cloud hardware on-premises", "outposts|AWS Outposts", "Azure Local", "anthos|Google Distributed Cloud"]
+            - ["Manage servers and Kubernetes anywhere", "ssm|Systems Manager, EKS Anywhere", "arc|Azure Arc", "GKE Enterprise (fleets)"]
+            - ["Sovereign / disconnected", "AWS European Sovereign Cloud", "Sovereign cloud offerings", "Google Distributed Cloud air-gapped"]
+        tip: "Multicloud on purpose (best service per job, regulatory needs) is fine; multicloud by accident doubles the skills, tooling and security work. Standardise on identity, IaC and observability that span clouds."
+
+gloss:
+  - ["Availability zone", "One or more isolated data centres within a region, with independent power and networking.", "regions-zones"]
+  - ["Azure Policy", "Azure's service for denying or auditing resource configurations across management groups and subscriptions.", "governance-guardrails"]
+  - ["BigQuery", "Google Cloud's serverless data warehouse, billed by data scanned or reserved capacity.", "data-warehouse"]
+  - ["Cache-aside", "Read from the cache first; on a miss, read the database and store the result in the cache.", "caching"]
+  - ["CDN", "Content delivery network: edge servers that cache content close to users.", "dns-cdn"]
+  - ["Cold start", "Extra latency when a serverless platform starts a new instance for a request.", "serverless-functions"]
+  - ["Committed use discount", "Google Cloud's discount for committing to 1 or 3 years of usage; AWS and Azure offer savings plans and reservations.", "pricing-models"]
+  - ["Dead-letter queue", "Where messages go after failing processing too many times, for later inspection.", "messaging-events"]
+  - ["Egress", "Data leaving a cloud region or the cloud, usually charged per GB.", "pricing-models"]
+  - ["Envelope encryption", "Encrypting data with a data key that is itself encrypted by a master key in KMS.", "keys-secrets"]
+  - ["ExpressRoute", "Azure's private connection between your network and Azure; AWS Direct Connect and Cloud Interconnect are equivalents.", "hybrid-connectivity"]
+  - ["IaaS", "Infrastructure as a service: rented VMs, disks and networks; you manage the OS and up.", "service-models"]
+  - ["Landing zone", "A pre-configured multi-account or multi-subscription setup with identity, network and guardrails.", "resource-hierarchy"]
+  - ["Managed identity", "An Azure identity for a resource, with credentials Azure creates and rotates.", "cloud-iam"]
+  - ["Management group", "An Azure container above subscriptions for applying policy and access.", "resource-hierarchy"]
+  - ["NAT gateway", "Lets private resources make outbound internet connections without accepting inbound ones.", "virtual-networks"]
+  - ["Object storage", "Files stored as objects in buckets and accessed over HTTPS: S3, Blob Storage, Cloud Storage.", "object-storage"]
+  - ["PaaS", "Platform as a service: you deploy code; the platform runs and scales it.", "app-platforms"]
+  - ["Private endpoint", "A private IP in your network that connects to a managed service, avoiding the internet.", "private-endpoints"]
+  - ["Project", "Google Cloud's container for resources, billing and IAM, like an AWS account or Azure subscription.", "resource-hierarchy"]
+  - ["RAG", "Retrieval-augmented generation: retrieving relevant documents and giving them to an LLM to answer from.", "rag-chatbot"]
+  - ["Region", "A geographic area containing several availability zones.", "regions-zones"]
+  - ["RPO / RTO", "Recovery point objective (data you can lose) and recovery time objective (downtime you can accept).", "backup-dr"]
+  - ["Service control policy", "An AWS Organizations policy that caps what any identity in an account can do.", "governance-guardrails"]
+  - ["Spot VM", "Spare capacity sold at a steep discount that the provider can reclaim at short notice.", "pricing-models"]
+  - ["Storage class", "A tier of object storage priced for how often data is read: hot, cool, cold, archive.", "object-storage"]
+  - ["Subscription", "An Azure billing and isolation boundary holding resource groups.", "resource-hierarchy"]
+  - ["VPC", "Virtual private cloud: your isolated network in AWS or Google Cloud (VNet in Azure).", "virtual-networks"]
+  - ["Well-Architected Framework", "Each vendor's design guidance organised into pillars such as reliability, security and cost.", "well-architected"]
+  - ["Workload identity federation", "Letting workloads outside a cloud (CI, other clouds) get short-lived credentials without stored keys.", "cloud-iam"]

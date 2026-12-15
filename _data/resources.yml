@@ -5,6 +5,7 @@ topics:
   - {name: "Agentic AI", letter: "A", icon: "🤖", url: "/resources/agentic-ai/", data: "agentic-ai", desc: "Agents, tool use, planning, memory, MCP and multi-agent patterns."}
   - {name: "AI Security", letter: "A", icon: "🛡️", url: "/resources/ai-security/", data: "ai-security", desc: "Threats to LLM apps and agents, OWASP LLM Top 10, MITRE ATLAS and defenses."}
   - {name: "Authentication & Authorization", letter: "A", icon: "🔑", url: "/resources/authentication-authorization/", data: "authentication-authorization", desc: "SSO, SAML, OAuth 2.0, OIDC, JWTs, passkeys, Entra ID, Kerberos and RBAC/ABAC."}
+  - {name: "Cloud Platforms", letter: "C", icon: "🌩️", url: "/resources/cloud-platforms/", data: "cloud-platforms", desc: "AWS, Azure and Google Cloud services side by side with official icons: compute, storage, databases, networking, data, AI, security, DevOps and reference architectures."}
   - {name: "Cloud Security", letter: "C", icon: "☁️", url: "/resources/cloud-security/", data: "cloud-security", desc: "Shared responsibility, IAM, network controls, posture management and logging."}
   - {name: "Cryptography", letter: "C", icon: "🔐", url: "/resources/cryptography/", data: "cryptography", desc: "Hashing, symmetric and public-key crypto, TLS, PKI and post-quantum basics."}
   - {name: "Generative AI", letter: "G", icon: "✨", url: "/resources/genai/", concepts: 40, desc: "LLMs, tokens, embeddings, attention, transformers, diffusion, RAG, fine-tuning, agents, evals and risks, with animated diagrams."}

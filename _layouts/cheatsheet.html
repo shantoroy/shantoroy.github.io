@@ -29,7 +29,7 @@ tb ({h: [headers], r: [[cells]]}), tip (html), viz ({type, cap, ...spec for reso
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/resources/res.css?v=2">
-  <link rel="stylesheet" href="/resources/cheat.css?v=3">
+  <link rel="stylesheet" href="/resources/cheat.css?v=5">
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@graph": [
    {"@type": "TechArticle", "@id": "{{ url }}#article", "headline": {{ d.title | jsonify }}, "description": {{ d.desc | jsonify }}, "url": "{{ url }}", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Cheatsheet", "educationalLevel": "Beginner to intermediate", "dateModified": "{{ site.time | date_to_xmlschema }}",
@@ -91,6 +91,12 @@ tb ({h: [headers], r: [[cells]]}), tip (html), viz ({type, cap, ...spec for reso
               <tr>{% for x in r %}<td>{{ x }}</td>{% endfor %}</tr>{% endfor %}
             </table></div>
             {%- endif %}
+            {%- if c.map %}
+            <div class="tscroll"><table class="t svcmap">
+              <tr><th>{{ c.map.h | default: "Need" }}</th><th class="aws">AWS</th><th class="azr">Azure</th><th class="gcp">Google Cloud</th></tr>{% for r in c.map.r %}
+              <tr><td>{{ r[0] }}</td>{% for x in r offset: 1 limit: 3 %}{% if forloop.index == 1 %}{% assign v = 'aws' %}{% elsif forloop.index == 2 %}{% assign v = 'azure' %}{% else %}{% assign v = 'gcp' %}{% endif %}<td>{% assign items = x | split: ';' %}{% for it in items %}{% assign p = it | split: '|' %}{% if p[1] %}<span class="svc"><img src="/resources/cloud-icons/{{ v }}/{{ p[0] | strip }}.svg" alt="" width="22" height="22" loading="lazy">{{ p[1] }}</span>{% else %}<span class="svc">{{ p[0] }}</span>{% endif %}{% endfor %}</td>{% endfor %}</tr>{% endfor %}
+            </table></div>
+            {%- endif %}
             {%- if c.tip %}
             <p class="tip"><b>Tip:</b> {{ c.tip }}</p>
             {%- endif %}
@@ -113,7 +119,8 @@ tb ({h: [headers], r: [[cells]]}), tip (html), viz ({type, cap, ...spec for reso
       </section>
 
       <section class="next">
-        <p>{{ d.next }}</p>
+        <p>{{ d.next }}</p>{% if d.credit %}
+        <p class="icredit">{{ d.credit }}</p>{% endif %}
         <a href="/resources/">More cheatsheets →</a>
       </section>
     </div>
@@ -130,6 +137,6 @@ tb ({h: [headers], r: [[cells]]}), tip (html), viz ({type, cap, ...spec for reso
 })();
 </script>
 <script src="/resources/page.js?v=2" defer></script>
-<script src="/resources/cviz.js?v=2" defer></script>
+<script src="/resources/cviz.js?v=4" defer></script>
 </body>
 </html>
