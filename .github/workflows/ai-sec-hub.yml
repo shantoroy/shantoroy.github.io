@@ -2,7 +2,8 @@ name: AI & Cybersecurity Hub
 
 on:
   schedule:
-    - cron: "45 */8 * * *" # three times a day
+    - cron: "45 */8 * * *" # three times a day (00:45, 08:45, 16:45 UTC)
+    - cron: "15 1-23/2 * * *" # catch-up check: collects only if the data is over 7 hours old
   workflow_dispatch:
 
 permissions:
@@ -18,22 +19,40 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Check whether collection is needed
+        id: check
+        run: |
+          updated=$(sed -n 's/.*"updated": *"\([^"]*\)".*/\1/p' assets/data/ai-sec-hub/meta.json)
+          age=$(( ( $(date -u +%s) - $(date -u -d "$updated" +%s 2>/dev/null || echo 0) ) / 3600 ))
+          echo "Hub data last updated: ${updated:-unknown} (${age} h ago)"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$age" -lt 7 ]; then
+            echo "Data is fresh; skipping."
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-python@v5
+        if: steps.check.outputs.needed == 'true'
         with:
           python-version: "3.12"
       - uses: actions/setup-node@v4
+        if: steps.check.outputs.needed == 'true'
         with:
           node-version: "22"
       - name: Install Copilot CLI
+        if: steps.check.outputs.needed == 'true'
         run: npm install -g @github/copilot@1.0.124
       - name: Collect, classify and summarize
+        if: steps.check.outputs.needed == 'true'
         env:
           COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_PAT }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/ai_sec_hub.py
       - name: Render crawlable static content
+        if: steps.check.outputs.needed == 'true'
         run: python scripts/seo_static.py hub
       - name: Commit and push
+        if: steps.check.outputs.needed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -42,6 +61,7 @@ jobs:
           git commit -m "Update AI & cybersecurity hub data"
           for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done
       - name: Ping IndexNow
+        if: steps.check.outputs.needed == 'true'
         run: |
           sleep 200
           python scripts/indexnow.py
