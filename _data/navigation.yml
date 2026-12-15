@@ -12,6 +12,8 @@ main:
     url: /ai-sec-hub/
   - title: "Lab"
     url: /lab/
+  - title: "Resources"
+    url: /resources/
   # - title: "Portfolio"
   #   url: /profile/experience/
   - title: "About"
