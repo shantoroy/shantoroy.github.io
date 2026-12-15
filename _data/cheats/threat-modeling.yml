@@ -1,0 +1,346 @@
+name: "Threat Modeling"
+title: "Threat Modeling Cheatsheet: STRIDE, Data Flow Diagrams, Attack Trees, PASTA, Risk Rating & AI Threat Models Explained Visually"
+desc: "A visual threat modeling cheatsheet: the four key questions, when to threat model, data flow diagrams and trust boundaries, assets and attack surface, STRIDE per element, LINDDUN privacy threats, PASTA, attack trees, MITRE ATT&CK and kill chains, risk as likelihood times impact, DREAD and CVSS, mitigation strategies, threat modeling AI and agentic systems, and threat modeling in the SDLC."
+lede: "A practical guide to finding security problems while they are still cheap to fix: model the system, find threats with STRIDE and attack trees, rate the risk and decide what to do. Each concept has a definition, how to apply it and an animated or interactive diagram."
+hint: "“STRIDE”, “DFD” or “attack tree”"
+about: ["Threat modeling", "STRIDE", "Security architecture", "Risk assessment", "Secure design", "Application security"]
+next: "<b>Put it into practice.</b> Threat-model a real AI stack in the <a href='/ai-security-lab/'>AI Security Lab</a>, and design the controls in the <a href='/system-design/'>System Design Lab</a>. Modeling LLM apps? Read <a href='/resources/ai-security/'>AI Security</a> next."
+glance:
+  - "<b>Four questions:</b> What are we working on? What can go wrong? What are we going to do about it? Did we do a good job?"
+  - "<b>Start with a simple data flow diagram</b> and draw the trust boundaries. Most threats live where data crosses one."
+  - "<b>Use STRIDE per element</b> as a checklist so you do not rely on inspiration."
+  - "<b>Rate risk as likelihood × impact</b>, and fix the top of the list first. You will never fix everything."
+  - "<b>Every threat needs a decision:</b> mitigate, eliminate, transfer or accept, with an owner."
+  - "<b>Threat model early and often:</b> at design time, and again whenever the architecture changes."
+  - "<b>Keep it lightweight.</b> A 45-minute whiteboard session beats a 60-page document nobody reads."
+  - "<b>AI agents add new boundaries:</b> prompts, retrieved content, tools and memory are all untrusted inputs."
+chapters:
+  - id: ch-basics
+    t: "Foundations"
+    d: "What threat modeling is, the four questions, and when to do it."
+    concepts:
+      - id: what-is-threat-modeling
+        t: "What is threat modeling?"
+        tl: "Thinking like an attacker about a design, before attackers do."
+        k: "threat modeling definition secure design shift left architecture review"
+        f:
+          - ["Definition", "A structured way to identify what could go wrong with a system's security or privacy, decide what matters most, and plan mitigations, ideally while it is still a design."]
+          - ["Why", "Design flaws (missing authorisation, trusting the client, no isolation) are expensive to fix after release and are not found by scanners."]
+          - ["Outputs", "A diagram, a list of threats with ratings and decisions, and tickets for mitigations."]
+      - id: four-questions
+        t: "The four key questions"
+        tl: "The whole method in four questions (Adam Shostack)."
+        k: "four questions shostack threat modeling manifesto what can go wrong"
+        f:
+          - ["Questions", "<ol><li>What are we working on? (model)</li><li>What can go wrong? (threats)</li><li>What are we going to do about it? (mitigations)</li><li>Did we do a good enough job? (validate)</li></ol>"]
+          - ["Frameworks fit in", "STRIDE, attack trees and kill chains answer question 2; risk rating and controls answer question 3."]
+        viz:
+          type: cycle
+          cap: "Repeat whenever the system changes."
+          center: "Threat model"
+          bw: 116
+          items:
+            - {t: "What are we building?", s: "diagram it", n: "1. Model the system: a data flow diagram with trust boundaries."}
+            - {t: "What can go wrong?", s: "find threats", n: "2. Find threats: STRIDE per element, attack trees, past incidents."}
+            - {t: "What will we do?", s: "decide & fix", n: "3. Decide: mitigate, eliminate, transfer or accept each threat."}
+            - {t: "Did we do well?", s: "validate", n: "4. Validate: were mitigations built and tested? Did we miss anything?"}
+      - id: when-to-threat-model
+        t: "When to threat model"
+        tl: "Early, small and often."
+        k: "when to threat model sdlc design review triggers continuous"
+        f:
+          - ["Triggers", "#New system or feature|New external integration|Change in data sensitivity|New trust boundary|Auth or payment changes|Adding AI or agents|After an incident"]
+          - ["Size it", "A small change gets 30 minutes at a whiteboard. A new platform gets a full workshop with security, engineering and product."]
+          - ["Who", "The people who build it. Security facilitates; the team owns the model."]
+  - id: ch-model
+    t: "Modeling the system"
+    d: "Diagrams, boundaries and what you are protecting."
+    concepts:
+      - id: data-flow-diagrams
+        t: "Data flow diagrams & trust boundaries"
+        tl: "Draw how data moves, then mark where trust changes."
+        k: "data flow diagram dfd trust boundary process data store external entity"
+        f:
+          - ["Elements", "<ul><li><b>External entity</b> (box): users, third-party services.</li><li><b>Process</b> (circle): code that handles data.</li><li><b>Data store</b> (parallel lines): databases, files, queues.</li><li><b>Data flow</b> (arrow): data moving between them.</li><li><b>Trust boundary</b> (dashed line): where the level of trust changes.</li></ul>"]
+          - ["Focus", "Flows that cross a trust boundary are where to look hardest: authentication, validation, encryption and authorisation all belong there."]
+        viz:
+          type: flow
+          h: 200
+          cap: "A web app with two trust boundaries."
+          groups:
+            - {x: 104, y: 4, w: 254, h: 192, t: "COMPANY NETWORK", c: accent2}
+            - {x: 238, y: 26, w: 114, h: 164, t: "DATA ZONE", c: warn}
+          nodes:
+            - {id: user, t: "User", s: "browser", x: 4, y: 74, w: 82}
+            - {id: web, t: "Web app", s: "process", x: 120, y: 74, w: 98}
+            - {id: db, t: "Orders DB", s: "data store", x: 246, y: 44, w: 98}
+            - {id: pay, t: "Payment API", s: "external", x: 246, y: 128, w: 98}
+          edges:
+            - {f: user, t: web, l: "HTTPS"}
+            - {f: web, t: db, l: "SQL"}
+            - {f: web, t: pay, l: "card token"}
+          steps:
+            - {hl: [user, web], e: [0], d: 0, c: {user: warn}, n: "Boundary 1: internet → app. Authenticate, validate every input, rate-limit."}
+            - {hl: [web, db], e: [1], d: 1, c: {db: warn}, n: "Boundary 2: app → data zone. Least-privilege DB account, parameterised queries."}
+            - {hl: [web, pay], e: [2], d: 2, n: "Third-party flow: send tokens, not card numbers; verify the API's responses."}
+      - id: assets-attack-surface
+        t: "Assets, entry points & attack surface"
+        tl: "What attackers want, and every way in."
+        k: "assets entry points attack surface crown jewels adversary"
+        f:
+          - ["Assets", "What is worth protecting: customer data, credentials, money movement, availability, reputation, model weights."]
+          - ["Entry points", "APIs, UIs, file uploads, message queues, admin panels, CI/CD, third-party integrations, support staff, and for AI: prompts, documents and tools."]
+          - ["Attack surface", "The sum of all entry points. Removing an unused endpoint or permission is often the cheapest mitigation."]
+          - ["Adversaries", "Who would attack, and how capable: opportunistic bots, criminals, insiders, competitors, nation states."]
+  - id: ch-threats
+    t: "Finding threats"
+    d: "Methods that turn “what could go wrong?” into a systematic list."
+    concepts:
+      - id: stride
+        t: "STRIDE"
+        tl: "Six threat types, each the opposite of a security property."
+        k: "stride spoofing tampering repudiation information disclosure denial of service elevation of privilege microsoft"
+        tb:
+          h: ["Threat", "Violates", "Example", "Typical mitigation"]
+          r:
+            - ["<b>S</b>poofing", "Authentication", "Using a stolen session cookie", "MFA, strong session handling"]
+            - ["<b>T</b>ampering", "Integrity", "Changing the price in a request", "Server-side validation, signing"]
+            - ["<b>R</b>epudiation", "Non-repudiation", "“I never approved that transfer”", "Audit logs, signatures"]
+            - ["<b>I</b>nformation disclosure", "Confidentiality", "Verbose errors leak data", "Encryption, access control"]
+            - ["<b>D</b>enial of service", "Availability", "Flooding an expensive endpoint", "Rate limits, quotas, scaling"]
+            - ["<b>E</b>levation of privilege", "Authorisation", "User calls an admin API", "Server-side authorisation checks"]
+        f:
+          - ["Origin", "Developed at Microsoft in 1999 by Loren Kohnfelder and Praerit Garg."]
+      - id: stride-per-element
+        t: "STRIDE per element"
+        tl: "Each DFD element type is exposed to some STRIDE threats, not all."
+        k: "stride per element dfd checklist applicable threats"
+        f:
+          - ["How", "Walk every element on your diagram and ask only the STRIDE questions that apply to its type. It keeps sessions systematic and fast."]
+        viz:
+          type: matrix
+          cap: "Which threats apply to which element type."
+          corner: "Element"
+          cols: ["S", "T", "R", "I", "D", "E"]
+          rows: ["External entity", "Process", "Data store", "Data flow"]
+          reveal: row
+          map:
+            Y: {t: "✓", c: warn}
+            L: {t: "logs", c: accent2}
+            X: {t: ""}
+          legend:
+            Y: {t: "Applies", c: warn}
+            L: {t: "If it stores audit logs", c: accent2}
+          cells:
+            - [Y, X, Y, X, X, X]
+            - [Y, Y, Y, Y, Y, Y]
+            - [X, Y, L, Y, Y, X]
+            - [X, Y, X, Y, Y, X]
+          n: "Processes face all six. Data flows face tampering, disclosure and denial of service."
+      - id: linddun
+        t: "LINDDUN (privacy threats)"
+        tl: "STRIDE's counterpart for privacy."
+        k: "linddun privacy threat modeling linking identifying non-repudiation detecting disclosure unawareness non-compliance"
+        tb:
+          h: ["Threat", "Meaning"]
+          r:
+            - ["Linking", "Combining data to learn more about a person"]
+            - ["Identifying", "Learning who someone is from “anonymous” data"]
+            - ["Non-repudiation", "A person cannot deny an action they would want to (e.g. a whistleblower)"]
+            - ["Detecting", "Inferring something just from data existing"]
+            - ["Data disclosure", "Excessive collection, storage or sharing"]
+            - ["Unawareness & unintervenability", "People do not know or cannot control what happens to their data"]
+            - ["Non-compliance", "Breaking privacy laws or policies"]
+      - id: attack-trees
+        t: "Attack trees"
+        tl: "The attacker's goal at the root, ways to reach it as branches."
+        k: "attack tree goal and or nodes schneier attack paths"
+        f:
+          - ["How", "Put the attacker's goal at the top. Break it into sub-goals: <b>OR</b> nodes (any child works) and <b>AND</b> nodes (all children needed). Leaves are concrete attacks you can rate and mitigate."]
+          - ["Use", "Great for one high-value goal (“steal customer data”, “transfer money”) and for finding the cheapest path for an attacker."]
+        viz:
+          type: flow
+          h: 214
+          cap: "Goal: take over a customer's account."
+          nodes:
+            - {id: g, t: "Take over account", x: 112, y: 4, w: 136}
+            - {id: a, t: "Steal password", s: "OR", x: 4, y: 80, w: 110}
+            - {id: b, t: "Bypass MFA", s: "needed too (AND)", x: 126, y: 80, w: 110}
+            - {id: c, t: "Hijack session", s: "OR", x: 248, y: 80, w: 108}
+            - {id: a1, t: "Phishing", x: 4, y: 166, w: 80}
+            - {id: a2, t: "Reused password", x: 92, y: 166, w: 104}
+            - {id: c1, t: "XSS steals cookie", x: 210, y: 166, w: 146}
+          edges:
+            - {f: a, t: g}
+            - {f: b, t: g}
+            - {f: c, t: g}
+            - {f: a1, t: a}
+            - {f: a2, t: a}
+            - {f: c1, t: c}
+          steps:
+            - {hl: [g], n: "The root is the attacker's goal."}
+            - {hl: [a, b], e: [0, 1], d: 0, n: "Path 1: steal the password AND get past MFA."}
+            - {hl: [a1, a2], e: [3, 4], d: 4, c: {a2: bad}, n: "Reused passwords from other breaches are cheap. Mitigate: breached-password checks."}
+            - {hl: [b], c: {b: ok}, n: "Phishing-resistant MFA (passkeys) cuts this whole branch."}
+            - {hl: [c, c1], e: [5, 2], d: 5, c: {c1: bad}, n: "Path 2 skips MFA entirely: steal the session. Mitigate: HttpOnly cookies, CSP."}
+      - id: pasta
+        t: "PASTA"
+        tl: "A risk-centric, seven-stage threat modeling process."
+        k: "pasta process for attack simulation and threat analysis risk centric seven stages"
+        f:
+          - ["What", "<b>Process for Attack Simulation and Threat Analysis</b>: ties threats to business impact and simulates attacks. Heavier than STRIDE; suits high-risk systems."]
+        viz:
+          type: stack
+          cap: "Seven stages from business goals to risk decisions."
+          side: true
+          ms: 1000
+          rows:
+            - {t: "Define objectives", s: "business & compliance", l: "1", n: "Stage 1: business objectives, compliance needs, risk appetite."}
+            - {t: "Define technical scope", s: "components, dependencies", l: "2", n: "Stage 2: what is in scope: infrastructure, software, dependencies."}
+            - {t: "Decompose the application", s: "DFDs, trust boundaries", l: "3", n: "Stage 3: break the app down into flows, actors and boundaries."}
+            - {t: "Threat analysis", s: "threat intelligence", l: "4", n: "Stage 4: which threats and actors are realistic, from intelligence."}
+            - {t: "Vulnerability analysis", s: "weaknesses, CVEs", l: "5", n: "Stage 5: map known weaknesses onto the model."}
+            - {t: "Attack modeling", s: "attack trees, simulation", l: "6", n: "Stage 6: model and simulate attacks that chain those weaknesses."}
+            - {t: "Risk & impact analysis", s: "decide, mitigate", l: "7", c: ok, n: "Stage 7: rate business impact and choose countermeasures."}
+      - id: kill-chain-attack
+        t: "Kill chains & MITRE ATT&CK"
+        tl: "Model attacks as stages, and break the chain at any link."
+        k: "cyber kill chain mitre att&ck tactics techniques lockheed martin"
+        f:
+          - ["Cyber Kill Chain", "Lockheed Martin's seven stages: reconnaissance, weaponisation, delivery, exploitation, installation, command and control, actions on objectives."]
+          - ["MITRE ATT&amp;CK", "A detailed knowledge base of real adversary <b>tactics</b> (the why: initial access, persistence, exfiltration…) and <b>techniques</b> (the how). Use it to check your detections and mitigations cover realistic behaviour. <b>MITRE ATLAS</b> does the same for AI systems."]
+          - ["Use in modeling", "Ask, for each stage: would we prevent it, detect it, or neither?"]
+  - id: ch-rating
+    t: "Rating & prioritising"
+    d: "Deciding which threats matter most."
+    concepts:
+      - id: risk-rating
+        t: "Risk = likelihood × impact"
+        tl: "A simple matrix beats arguing about every threat."
+        k: "risk rating likelihood impact risk matrix heat map prioritisation"
+        f:
+          - ["Likelihood", "How easy and attractive is the attack? Consider skill needed, exposure (internet-facing?), existing controls and known exploitation."]
+          - ["Impact", "What happens if it works? Data exposed, money lost, safety, legal and reputational harm, number of users affected."]
+          - ["Keep it consistent", "Define what 1–5 means for your organisation with examples, so different teams rate alike."]
+        viz:
+          type: risk
+          cap: "Drag likelihood and impact, or watch three example threats."
+          items:
+            - {t: "SQL injection in a public login form", l: 4, i: 5}
+            - {t: "Verbose stack traces on an internal admin page", l: 2, i: 2}
+            - {t: "Stolen laptop with an encrypted disk", l: 3, i: 1}
+      - id: dread-cvss
+        t: "DREAD, CVSS & other scoring"
+        tl: "Scoring systems for threats and vulnerabilities."
+        k: "dread cvss scoring damage reproducibility exploitability affected users discoverability epss"
+        tb:
+          h: ["Method", "Scores", "Notes"]
+          r:
+            - ["DREAD", "Damage, Reproducibility, Exploitability, Affected users, Discoverability", "Quick but subjective; Microsoft stopped using it"]
+            - ["CVSS v4.0", "Base, threat, environmental and supplemental metrics → 0–10", "Standard for vulnerabilities (CVEs)"]
+            - ["EPSS", "Probability a CVE will be exploited in the next 30 days", "Great for prioritising patching"]
+            - ["OWASP Risk Rating", "Likelihood factors × impact factors", "Good for application threats"]
+        tip: "A score is an input to a decision, not the decision. A “medium” on your payment path can outrank a “critical” on an isolated test box."
+  - id: ch-respond
+    t: "Responding to threats"
+    d: "Turning a list of threats into decisions and controls."
+    concepts:
+      - id: mitigation-strategies
+        t: "Risk treatment options"
+        tl: "Every threat gets one of four answers, and an owner."
+        k: "mitigate eliminate transfer accept risk treatment avoid"
+        tb:
+          h: ["Option", "Meaning", "Example"]
+          r:
+            - ["Mitigate", "Add controls to reduce likelihood or impact", "Add MFA; parameterise queries"]
+            - ["Eliminate / avoid", "Remove the feature or component", "Drop an unused file-upload endpoint"]
+            - ["Transfer", "Shift the risk to someone else", "Use a payment provider; buy cyber insurance"]
+            - ["Accept", "Live with it, documented and approved", "Low risk on an internal tool, revisited yearly"]
+        tip: "Accepted risks need a named owner with authority, a reason and a review date. Otherwise “accept” quietly means “ignore”."
+      - id: control-types
+        t: "Security control types"
+        tl: "Prevent, detect, respond, and layer them."
+        k: "security controls preventive detective corrective deterrent compensating defence in depth"
+        f:
+          - ["By function", "<ul><li><b>Preventive</b>: stop it (authorisation checks, input validation).</li><li><b>Detective</b>: notice it (alerts, audit logs).</li><li><b>Corrective</b>: fix it (rollback, restore, revoke).</li><li><b>Deterrent</b> and <b>compensating</b> controls fill gaps.</li></ul>"]
+          - ["Good mitigations", "Specific, testable and in the backlog: “Order API checks order.owner == session.user (ticket SEC-142)”, not “improve security”."]
+        viz:
+          type: flow
+          h: 150
+          cap: "Layered controls for one threat: an account takeover."
+          nodes:
+            - {id: p, t: "Prevent", s: "passkeys, rate limits", x: 4, y: 54, w: 108}
+            - {id: d, t: "Detect", s: "impossible travel alert", x: 126, y: 54, w: 108}
+            - {id: r, t: "Respond", s: "revoke sessions", x: 248, y: 54, w: 108}
+          edges:
+            - {f: p, t: d}
+            - {f: d, t: r}
+          steps:
+            - {hl: [p], c: {p: ok}, n: "Prevent: phishing-resistant login and rate limits stop most attempts."}
+            - {hl: [d], e: [0], d: 0, c: {d: warn}, n: "Detect: one gets through with a stolen session. A login from a new country triggers an alert."}
+            - {hl: [r], e: [1], d: 1, c: {r: ok}, n: "Respond: sessions revoked and the user re-verified within minutes."}
+  - id: ch-practice
+    t: "In practice"
+    d: "Applying threat modeling to AI systems and to everyday engineering."
+    concepts:
+      - id: threat-modeling-ai
+        t: "Threat modeling AI & agents"
+        tl: "New elements, new boundaries, same four questions."
+        k: "threat modeling ai llm agents maestro owasp prompt injection tools memory trust boundary"
+        f:
+          - ["New elements", "Model, system prompt, retrieval store, tools, memory, other agents, and the humans approving actions."]
+          - ["New boundaries", "Treat <b>every piece of text the model reads</b> as crossing a trust boundary: user prompts, retrieved documents, web pages, emails and tool outputs."]
+          - ["Ask", "<ul><li>What can an injected instruction make the agent do?</li><li>Which tools can read private data, and which can send data out?</li><li>Can memory be poisoned for later sessions or other users?</li><li>What is the worst action reachable without a human?</li></ul>"]
+          - ["Frameworks", "#OWASP Top 10 for LLM Apps|OWASP Agentic Top 10|MITRE ATLAS|CSA MAESTRO|NIST AI 100-2"]
+        viz:
+          type: flow
+          h: 196
+          cap: "An agent's trust boundaries: every red flow is untrusted text."
+          groups:
+            - {x: 112, y: 4, w: 246, h: 188, t: "AGENT RUNTIME", c: accent2}
+          nodes:
+            - {id: u, t: "User", x: 4, y: 20, w: 90}
+            - {id: web, t: "Web, email, docs", x: 4, y: 140, w: 96}
+            - {id: ag, t: "LLM agent", s: "plans, calls tools", x: 128, y: 78, w: 104}
+            - {id: mem, t: "Memory", x: 262, y: 20, w: 88}
+            - {id: tools, t: "Tools", s: "email, DB, payments", x: 262, y: 140, w: 88}
+          edges:
+            - {f: u, t: ag, l: "prompt"}
+            - {f: web, t: ag, l: "content"}
+            - {f: mem, t: ag, l: "recall"}
+            - {f: ag, t: tools, l: "actions"}
+          steps:
+            - {hl: [u, ag], e: [0], d: 0, c: {u: warn}, n: "Direct injection and jailbreaks via the prompt."}
+            - {hl: [web, ag], e: [1], d: 1, c: {web: bad}, n: "Indirect injection: content the agent reads on the user's behalf."}
+            - {hl: [mem, ag], e: [2], d: 2, c: {mem: warn}, n: "Memory poisoning: injected “facts” resurface in later sessions."}
+            - {hl: [ag, tools], e: [3], d: 3, c: {tools: bad}, n: "Excessive agency: what is the worst action reachable without a human?"}
+      - id: threat-modeling-sdlc
+        t: "Threat modeling in the SDLC"
+        tl: "Make it a habit, not an audit."
+        k: "threat modeling sdlc devsecops continuous threat modeling as code tools"
+        f:
+          - ["Habits", "<ul><li>A “security considerations” section in every design doc.</li><li>Quick sessions in sprint planning for risky stories.</li><li>Store models next to the code and update them with architecture changes.</li><li>Turn each threat into a ticket or a test.</li></ul>"]
+          - ["Tools", "#OWASP Threat Dragon|Microsoft Threat Modeling Tool|pytm (as code)|Threagile|IriusRisk|whiteboard + sticky notes"]
+          - ["Card games", "Elevation of Privilege (STRIDE cards) and Cornucopia make sessions engaging for developers."]
+gloss:
+  - ["Asset", "Something of value an attacker might target.", "assets-attack-surface"]
+  - ["Attack surface", "All the points where an attacker can try to get in.", "assets-attack-surface"]
+  - ["Attack tree", "A tree of ways to reach an attacker's goal.", "attack-trees"]
+  - ["ATT&CK", "MITRE's knowledge base of adversary tactics and techniques.", "kill-chain-attack"]
+  - ["CVSS", "Common Vulnerability Scoring System, rating severity from 0 to 10.", "dread-cvss"]
+  - ["Data flow diagram", "A diagram of processes, stores, entities and data flows.", "data-flow-diagrams"]
+  - ["DREAD", "A scoring model: damage, reproducibility, exploitability, affected users, discoverability.", "dread-cvss"]
+  - ["Elevation of privilege", "Gaining capabilities you should not have.", "stride"]
+  - ["EPSS", "Exploit Prediction Scoring System: likelihood a CVE is exploited soon.", "dread-cvss"]
+  - ["Kill chain", "The stages of an attack from reconnaissance to objectives.", "kill-chain-attack"]
+  - ["LINDDUN", "A privacy threat modeling framework.", "linddun"]
+  - ["Mitigation", "A control that reduces a threat's likelihood or impact.", "mitigation-strategies"]
+  - ["PASTA", "Process for Attack Simulation and Threat Analysis.", "pasta"]
+  - ["Repudiation", "Denying having performed an action, with no proof otherwise.", "stride"]
+  - ["Residual risk", "Risk remaining after mitigations.", "mitigation-strategies"]
+  - ["Risk acceptance", "A documented decision to live with a risk.", "mitigation-strategies"]
+  - ["Spoofing", "Pretending to be someone or something else.", "stride"]
+  - ["STRIDE", "Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege.", "stride"]
+  - ["Tampering", "Unauthorised modification of data or code.", "stride"]
+  - ["Threat", "A potential way something can go wrong.", "what-is-threat-modeling"]
+  - ["Trust boundary", "A line where data or control passes between different trust levels.", "data-flow-diagrams"]

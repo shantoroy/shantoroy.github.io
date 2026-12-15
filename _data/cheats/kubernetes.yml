@@ -1,0 +1,477 @@
+name: "Kubernetes"
+title: "Kubernetes Cheatsheet: Architecture, Pods, Deployments, Services, Scheduling, Autoscaling & Security Explained Visually"
+desc: "A visual Kubernetes cheatsheet: cluster architecture, what happens on kubectl apply, reconciliation, pods, rolling updates, workload types, probes, services, ingress and Gateway API, network policies, ConfigMaps and Secrets, persistent volumes, the scheduler, requests and limits, autoscaling, the 4 Cs, RBAC, Pod Security Standards, admission control and supply chain."
+lede: "How Kubernetes runs containers at scale: the control plane, workloads, networking, storage, scheduling, scaling and how to secure a cluster. Each concept has a definition, how it works, the YAML you will meet and an animated or interactive diagram."
+hint: "“Service”, “RBAC” or “probe”"
+about: ["Kubernetes", "Container orchestration", "Cloud native", "Kubernetes security", "DevOps", "Platform engineering"]
+next: "<b>Put it into practice.</b> Design scalable services in the <a href='/system-design/'>System Design Lab</a>, and keep them reliable with the <a href='/resources/sre/'>SRE cheatsheet</a>. Securing clusters in the cloud? See <a href='/resources/cloud-security/'>Cloud Security</a>."
+glance:
+  - "<b>You declare desired state; controllers make it so.</b> Kubernetes is a set of reconciliation loops."
+  - "<b>Pods are disposable.</b> Never rely on one pod or its IP; run them through Deployments and Services."
+  - "<b>Set CPU and memory requests on every container</b>, and memory limits. The scheduler and autoscalers depend on them."
+  - "<b>Readiness ≠ liveness.</b> Readiness gates traffic; liveness restarts. A bad liveness probe causes restart storms."
+  - "<b>By default every pod can reach every pod.</b> Add NetworkPolicies, starting with default-deny."
+  - "<b>Secrets are base64, not encrypted.</b> Enable encryption at rest, restrict RBAC, or use an external secret store."
+  - "<b>Least privilege everywhere:</b> narrow RBAC, no cluster-admin for apps, and the restricted Pod Security Standard."
+  - "<b>Pin images by digest and sign them.</b> What runs should be exactly what you built and scanned."
+chapters:
+  - id: ch-architecture
+    t: "Architecture"
+    d: "The control plane, the nodes, and the loop that ties them together."
+    concepts:
+      - id: cluster-architecture
+        t: "Cluster architecture"
+        tl: "A control plane that decides, and worker nodes that run."
+        k: "control plane api server etcd scheduler controller manager kubelet kube-proxy node"
+        f:
+          - ["Control plane", "<ul><li><b>kube-apiserver</b>: the front door; every read and write goes through it.</li><li><b>etcd</b>: key-value store holding all cluster state.</li><li><b>kube-scheduler</b>: picks a node for each new pod.</li><li><b>kube-controller-manager</b>: runs the controllers (Deployments, nodes, jobs…).</li></ul>"]
+          - ["Each node", "<ul><li><b>kubelet</b>: starts and watches the node's pods.</li><li><b>Container runtime</b>: containerd or CRI-O.</li><li><b>kube-proxy</b> or an eBPF CNI: implements Services.</li></ul>"]
+          - ["Managed", "EKS, AKS and GKE run the control plane for you; you manage nodes (or not, with Fargate, Autopilot and similar)."]
+        viz:
+          type: flow
+          h: 216
+          cap: "Everything talks to the API server; nothing talks to etcd directly."
+          groups:
+            - {x: 2, y: 2, w: 172, h: 212, t: "CONTROL PLANE"}
+            - {x: 192, y: 2, w: 166, h: 212, t: "WORKER NODE"}
+          nodes:
+            - {id: api, t: "API server", x: 40, y: 22, w: 96}
+            - {id: etcd, t: "etcd", s: "cluster state", x: 10, y: 82, w: 74}
+            - {id: sch, t: "Scheduler", x: 92, y: 82, w: 76}
+            - {id: cm, t: "Controllers", x: 40, y: 152, w: 96}
+            - {id: kl, t: "kubelet", x: 226, y: 22, w: 100}
+            - {id: rt, t: "containerd", s: "runs pods", x: 226, y: 92, w: 100}
+            - {id: kp, t: "kube-proxy", s: "Services", x: 226, y: 160, w: 100}
+          edges:
+            - {f: api, t: etcd, both: true}
+            - {f: sch, t: api}
+            - {f: cm, t: api}
+            - {f: kl, t: api}
+            - {f: kl, t: rt}
+          steps:
+            - {hl: [api, etcd], e: [0], d: 0, n: "The API server is the only component that reads and writes etcd."}
+            - {hl: [sch, api], e: [1], d: 1, n: "The scheduler watches for unscheduled pods and writes back a node choice."}
+            - {hl: [cm, api], e: [2], d: 2, n: "Controllers watch objects and push the cluster toward the desired state."}
+            - {hl: [kl, api], e: [3], d: 3, n: "Each kubelet watches for pods assigned to its node…"}
+            - {hl: [kl, rt], e: [4], d: 4, c: {rt: ok}, n: "…and asks the container runtime to start them."}
+      - id: kubectl-apply
+        t: "What happens on kubectl apply"
+        tl: "From YAML to running containers, step by step."
+        k: "kubectl apply request flow authentication authorization admission etcd scheduling"
+        f:
+          - ["Request path", "Authentication → authorisation (RBAC) → mutating admission → schema validation → validating admission → stored in etcd."]
+          - ["Then", "Controllers create ReplicaSets and Pods, the scheduler assigns nodes, kubelets start containers and report status back. Every step is a watch on the API server."]
+        viz:
+          type: seq
+          cap: "A Deployment, from apply to running."
+          actors: ["kubectl", "API server", "Controllers", "Scheduler", "kubelet"]
+          msgs:
+            - {f: 0, t: 1, l: "apply deploy.yaml", n: "kubectl sends the Deployment to the API server."}
+            - {f: 1, t: 1, l: "authn, RBAC, admission → etcd", n: "Checked, possibly mutated, validated and saved."}
+            - {f: 2, t: 1, l: "create ReplicaSet + 3 Pods", n: "The Deployment controller sees it and creates a ReplicaSet, which creates 3 Pods."}
+            - {f: 3, t: 1, l: "bind pods → nodes", n: "The scheduler picks a node for each pending pod."}
+            - {f: 4, t: 1, l: "status: Running", r: true, c: ok, n: "Kubelets pull images, start containers and report Running."}
+      - id: reconciliation
+        t: "Desired state & reconciliation"
+        tl: "Controllers compare what you asked for with what exists, forever."
+        k: "reconciliation loop desired state actual state controller self healing declarative"
+        f:
+          - ["Definition", "You declare <b>desired state</b> (“3 replicas of web:v2”). Controllers continually compare it with <b>actual state</b> and act to close the gap. This is why Kubernetes heals itself."]
+          - ["Declarative", "You describe the end state, not the steps. Re-applying the same YAML is safe, which is what makes GitOps (Argo CD, Flux) work."]
+          - ["Operators", "Custom controllers plus custom resources (CRDs) that encode how to run complex software such as databases."]
+        viz:
+          type: reconcile
+          cap: "Kill a pod or change the replica count. The controller fixes it."
+  - id: ch-workloads
+    t: "Workloads"
+    d: "Pods and the controllers that manage them."
+    concepts:
+      - id: pods
+        t: "Pods"
+        tl: "The smallest unit: one or more containers sharing network and storage."
+        k: "pod containers sidecar init container shared network ephemeral"
+        f:
+          - ["Definition", "A <b>pod</b> wraps one or more containers that share an IP address, ports and volumes and are always scheduled together."]
+          - ["Patterns", "#Single container (most common)|Sidecar (proxy, log shipper)|Init container (setup before start)"]
+          - ["Lifecycle", "Pods are ephemeral: when one dies it is replaced with a new pod with a new IP. Do not create bare pods; use a controller."]
+      - id: rolling-updates
+        t: "Deployments & rolling updates"
+        tl: "Replace pods gradually, with no downtime and an easy rollback."
+        k: "deployment rolling update maxsurge maxunavailable rollback replicaset"
+        f:
+          - ["How", "Changing the pod template creates a new ReplicaSet. Kubernetes scales it up and the old one down a few pods at a time, waiting for each new pod to be <b>ready</b>."]
+          - ["Knobs", "<code>maxSurge</code>: extra pods allowed during the update. <code>maxUnavailable</code>: pods that may be down. <code>kubectl rollout undo</code> rolls back."]
+          - ["Beyond", "Canary and blue-green releases with tools such as Argo Rollouts or Flagger."]
+        viz:
+          type: bars
+          cap: "3 replicas, maxSurge 1, maxUnavailable 0."
+          unit: " pods"
+          max: 4
+          lw: 70
+          sets:
+            - b: "Start"
+              n: "3 pods run v1."
+              rows:
+                - {l: "v1", v: 3}
+                - {l: "v2", v: 0}
+            - b: "Surge"
+              n: "One v2 pod is added (surge). Old pods stay until it is ready."
+              rows:
+                - {l: "v1", v: 3}
+                - {l: "v2", v: 1, c: ok}
+            - b: "Swap"
+              n: "v2 is ready, so one v1 pod is removed and another v2 added."
+              rows:
+                - {l: "v1", v: 2}
+                - {l: "v2", v: 2, c: ok}
+            - b: "Done"
+              n: "All 3 pods run v2. Capacity never dropped below 3."
+              rows:
+                - {l: "v1", v: 0}
+                - {l: "v2", v: 3, c: ok}
+      - id: workload-types
+        t: "Workload types"
+        tl: "Pick the controller that matches how the app runs."
+        k: "deployment statefulset daemonset job cronjob replicaset workload types"
+        tb:
+          h: ["Controller", "Use for", "Key trait"]
+          r:
+            - ["Deployment", "Stateless apps, APIs, web servers", "Interchangeable pods, rolling updates"]
+            - ["StatefulSet", "Databases, queues, clustered apps", "Stable names (db-0, db-1) and their own volumes"]
+            - ["DaemonSet", "Log agents, monitoring, CNI", "One pod on every (or selected) node"]
+            - ["Job", "Batch tasks, migrations", "Runs to completion, retries on failure"]
+            - ["CronJob", "Scheduled tasks", "Creates Jobs on a cron schedule"]
+      - id: probes
+        t: "Liveness, readiness & startup probes"
+        tl: "Tell Kubernetes when to send traffic, and when to restart."
+        k: "liveness probe readiness probe startup probe health check restart"
+        tb:
+          h: ["Probe", "If it fails…", "Check"]
+          r:
+            - ["Readiness", "Pod removed from Service endpoints (no traffic)", "Can I serve requests right now?"]
+            - ["Liveness", "Container restarted", "Am I stuck beyond recovery?"]
+            - ["Startup", "Other probes wait until it passes", "Have I finished slow startup?"]
+        tip: "Never make liveness depend on a database or other service. When that dependency blips, every pod restarts at once."
+        viz:
+          type: log
+          cap: "A pod whose dependency goes down, as kubelet sees it."
+          nocolon: true
+          lines:
+            - ["an", "10:00", " readiness OK · liveness OK · serving traffic"]
+            - ["ob", "10:03", " readiness FAIL (db timeout) → removed from Service endpoints"]
+            - ["an", "10:03", " liveness OK → no restart; the process is healthy, just waiting"]
+            - ["an", "10:05", " db back · readiness OK → traffic resumes"]
+            - ["bd", "bad", " if liveness had checked the db: every pod restarts at 10:03"]
+  - id: ch-networking
+    t: "Networking"
+    d: "Stable addresses for moving pods, traffic from outside, and who may talk to whom."
+    concepts:
+      - id: services
+        t: "Services"
+        tl: "A stable name and IP in front of a changing set of pods."
+        k: "service clusterip nodeport loadbalancer headless selector endpoints dns"
+        f:
+          - ["How", "A Service selects pods by label and gives them one virtual IP and DNS name (<code>api.shop.svc.cluster.local</code>). kube-proxy or an eBPF CNI load-balances connections across ready pods."]
+        tb:
+          h: ["Type", "Reachable from"]
+          r:
+            - ["ClusterIP (default)", "Inside the cluster only"]
+            - ["NodePort", "A port on every node's IP"]
+            - ["LoadBalancer", "A cloud load balancer with an external IP"]
+            - ["Headless", "No virtual IP; DNS returns pod IPs (StatefulSets)"]
+        viz:
+          type: flow
+          h: 190
+          cap: "Pods come and go; the Service name stays the same."
+          nodes:
+            - {id: c, t: "frontend pod", x: 4, y: 76, w: 94}
+            - {id: s, t: "Service “api”", s: "10.96.4.12", x: 124, y: 76, w: 100}
+            - {id: p1, t: "api-7f9 · ready", x: 252, y: 8, w: 104}
+            - {id: p2, t: "api-c21 · ready", x: 252, y: 76, w: 104}
+            - {id: p3, t: "api-x4d · starting", x: 252, y: 144, w: 104}
+          edges:
+            - {f: c, t: s, l: "http://api"}
+            - {f: s, t: p1}
+            - {f: s, t: p2}
+            - {f: s, t: p3, dash: true}
+          steps:
+            - {hl: [c, s], e: [0], d: 0, n: "The frontend calls http://api. DNS returns the Service's virtual IP."}
+            - {hl: [p1], e: [1], d: 1, n: "Request 1 goes to a ready pod."}
+            - {hl: [p2], e: [2], d: 2, n: "Request 2 goes to another ready pod."}
+            - {hl: [p3], c: {p3: warn}, n: "The new pod is not ready yet, so it gets no traffic."}
+            - {hl: [p3], e: [3], d: 3, c: {p3: ok}, n: "Once its readiness probe passes, it joins the rotation."}
+      - id: ingress-gateway
+        t: "Ingress & Gateway API"
+        tl: "HTTP routing from the outside world to Services."
+        k: "ingress gateway api ingress controller nginx routing tls httproute"
+        f:
+          - ["Ingress", "Rules that route HTTP by host and path to Services, implemented by an <b>ingress controller</b> (ingress-nginx, Traefik, cloud controllers). Handles TLS termination."]
+          - ["Gateway API", "The newer, more expressive successor: <b>GatewayClass</b>, <b>Gateway</b> and <b>HTTPRoute</b> objects, with role separation between platform and app teams, plus traffic splitting and header matching built in."]
+        viz:
+          type: flow
+          h: 172
+          cap: "One entry point, routed by host and path."
+          nodes:
+            - {id: net, t: "Internet", x: 4, y: 66, w: 76}
+            - {id: lb, t: "Cloud LB", x: 96, y: 66, w: 74}
+            - {id: ic, t: "Ingress / Gateway", s: "TLS, routing", x: 184, y: 66, w: 82, h: 46}
+            - {id: web, t: "web svc", s: "/", x: 284, y: 8, w: 72}
+            - {id: api, t: "api svc", s: "/api", x: 284, y: 120, w: 72}
+          edges:
+            - {f: net, t: lb}
+            - {f: lb, t: ic}
+            - {f: ic, t: web}
+            - {f: ic, t: api}
+          steps:
+            - {hl: [net, lb], e: [0], d: 0, n: "https://shop.example.com/api/cart arrives at the cloud load balancer."}
+            - {hl: [ic], e: [1], d: 1, n: "The ingress controller terminates TLS and checks its routing rules."}
+            - {hl: [api], e: [3], d: 3, c: {api: ok}, n: "Path /api matches, so it goes to the api Service."}
+            - {hl: [web], e: [2], d: 2, c: {web: ok}, n: "Everything else, like /products, goes to web."}
+      - id: network-policies
+        t: "Network policies"
+        tl: "Firewall rules between pods, by label."
+        k: "network policy default deny ingress egress cilium calico microsegmentation"
+        f:
+          - ["Default", "With no policies, every pod can reach every other pod in every namespace. One compromised pod can scan everything."]
+          - ["How", "A NetworkPolicy selects pods by label and lists allowed ingress and egress sources (pods, namespaces, IP blocks, ports). Once a pod is selected, anything not allowed is denied. Your CNI (Calico, Cilium) must support it."]
+          - ["Start with", "A default-deny policy per namespace, then allow only the flows you need, including DNS egress."]
+        viz:
+          type: flow
+          h: 164
+          cap: "Default-deny, then allow only the needed paths."
+          nodes:
+            - {id: fe, t: "frontend", x: 4, y: 60, w: 92}
+            - {id: be, t: "backend", x: 134, y: 60, w: 92}
+            - {id: db, t: "database", x: 264, y: 60, w: 92}
+          edges:
+            - {f: fe, t: be, l: "allow :8080"}
+            - {f: be, t: db, l: "allow :5432"}
+            - {f: fe, t: db, bend: 52, l: "denied"}
+          steps:
+            - {hl: [fe, be], e: [0], d: 0, c: {be: ok}, n: "frontend → backend on 8080: explicitly allowed."}
+            - {hl: [be, db], e: [1], d: 1, c: {db: ok}, n: "backend → database on 5432: allowed."}
+            - {hl: [fe, db], e: [2], d: 2, dc: bad, c: {db: bad}, n: "frontend → database: no rule allows it, so it is dropped. A compromised frontend cannot reach the data directly."}
+  - id: ch-config
+    t: "Configuration & storage"
+    d: "Settings, secrets and data that outlive a pod."
+    concepts:
+      - id: configmaps-secrets
+        t: "ConfigMaps & Secrets"
+        tl: "Keep configuration out of the image."
+        k: "configmap secret environment variables volume base64 encryption at rest external secrets"
+        f:
+          - ["ConfigMap", "Non-sensitive settings, mounted as files or injected as environment variables."]
+          - ["Secret", "Sensitive values such as passwords and tokens. Stored <b>base64-encoded, not encrypted</b> by default."]
+          - ["Protect secrets", "<ul><li>Enable encryption at rest for etcd, ideally with a cloud KMS.</li><li>Restrict <code>get</code>/<code>list</code> on Secrets with RBAC.</li><li>Prefer mounting as files over env vars (env vars leak into logs and crash dumps).</li><li>Or sync from a vault: External Secrets Operator, Secrets Store CSI driver.</li></ul>"]
+      - id: persistent-volumes
+        t: "Persistent volumes"
+        tl: "Storage that survives pod restarts and rescheduling."
+        k: "persistent volume pv pvc storageclass csi dynamic provisioning"
+        f:
+          - ["Pieces", "<ul><li><b>PersistentVolumeClaim (PVC)</b>: the app's request (“10 GiB, ReadWriteOnce”).</li><li><b>StorageClass</b>: what kind of disk, and how to create it.</li><li><b>PersistentVolume (PV)</b>: the actual disk, created on demand by a CSI driver.</li></ul>"]
+          - ["Access modes", "#ReadWriteOnce|ReadOnlyMany|ReadWriteMany|ReadWriteOncePod"]
+        viz:
+          type: flow
+          h: 128
+          cap: "Dynamic provisioning: the claim creates the disk."
+          nodes:
+            - {id: pod, t: "Pod", x: 4, y: 44, w: 64}
+            - {id: pvc, t: "PVC", s: "10Gi RWO", x: 84, y: 40, w: 76}
+            - {id: sc, t: "StorageClass", s: "gp3, encrypted", x: 176, y: 40, w: 90}
+            - {id: pv, t: "PV + disk", s: "via CSI", x: 282, y: 40, w: 74}
+          edges:
+            - {f: pod, t: pvc}
+            - {f: pvc, t: sc}
+            - {f: sc, t: pv}
+          steps:
+            - {hl: [pod, pvc], e: [0], d: 0, n: "The pod mounts a claim, not a specific disk."}
+            - {hl: [pvc, sc], e: [1], d: 1, n: "The claim names a StorageClass."}
+            - {hl: [pv], e: [2], d: 2, c: {pv: ok}, n: "The CSI driver creates a cloud disk and binds it as a PV. It survives pod restarts."}
+  - id: ch-scheduling
+    t: "Scheduling & scaling"
+    d: "Where pods run, how much they get, and how the cluster grows."
+    concepts:
+      - id: scheduler
+        t: "How the scheduler picks a node"
+        tl: "Filter out nodes that cannot run the pod, then score the rest."
+        k: "scheduler filter score affinity taints tolerations node selector topology spread"
+        f:
+          - ["Filter", "Remove nodes without enough requested CPU or memory, with taints the pod does not tolerate, or that break node selectors and affinity rules."]
+          - ["Score", "Rank the rest: spread replicas across zones, balance resource use, prefer nodes that already have the image. Highest score wins."]
+          - ["Controls", "#nodeSelector|Node affinity|Pod (anti-)affinity|Taints & tolerations|Topology spread constraints"]
+        viz:
+          type: bars
+          cap: "Placing a pod requesting 2 CPU and 4 GiB."
+          max: 100
+          lw: 64
+          sets:
+            - b: "1. Filter"
+              n: "node-a lacks memory; node-d has a GPU-only taint. Two nodes remain."
+              rows:
+                - {l: "node-a", v: 1, t: "✗ 1 GiB free", c: bad}
+                - {l: "node-b", v: 100, t: "✓ fits", c: ok}
+                - {l: "node-c", v: 100, t: "✓ fits", c: ok}
+                - {l: "node-d", v: 1, t: "✗ taint", c: bad}
+            - b: "2. Score"
+              n: "node-c wins: it is in a zone with no replica yet, and has more free resources."
+              rows:
+                - {l: "node-b", v: 61, t: "61"}
+                - {l: "node-c", v: 88, t: "88", c: ok}
+      - id: requests-limits
+        t: "Requests, limits & QoS"
+        tl: "What a container is guaranteed, and the most it may use."
+        k: "requests limits cpu memory qos guaranteed burstable besteffort oomkilled throttling"
+        f:
+          - ["Requests", "What the scheduler reserves. Used for placement and autoscaling."]
+          - ["Limits", "The ceiling. Over the <b>CPU</b> limit: throttled (slow). Over the <b>memory</b> limit: <b>OOMKilled</b>."]
+          - ["Advice", "Always set requests. Set memory limits (equal to requests for predictability). Many teams skip CPU limits to avoid needless throttling."]
+        tb:
+          h: ["QoS class", "When", "Evicted"]
+          r:
+            - ["Guaranteed", "Requests = limits for CPU and memory", "Last"]
+            - ["Burstable", "Some requests or limits set", "Middle"]
+            - ["BestEffort", "Nothing set", "First"]
+      - id: autoscaling
+        t: "Autoscaling"
+        tl: "More pods for more load, and more nodes for more pods."
+        k: "autoscaling hpa vpa cluster autoscaler karpenter keda scale"
+        tb:
+          h: ["Autoscaler", "Scales", "Based on"]
+          r:
+            - ["HPA", "Number of pods", "CPU, memory or custom metrics"]
+            - ["VPA", "Pod requests (size)", "Observed usage"]
+            - ["KEDA", "Pods, down to zero", "Events: queue length, Kafka lag, cron"]
+            - ["Cluster Autoscaler / Karpenter", "Number of nodes", "Pods that cannot be scheduled"]
+        f:
+          - ["HPA formula", "<code>desired = ceil(current × currentMetric / target)</code>"]
+        viz:
+          type: bars
+          cap: "HPA with a 60% CPU target."
+          max: 100
+          lw: 92
+          sets:
+            - b: "Load spike"
+              n: "Average CPU is 85% across 3 pods. ceil(3 × 85 / 60) = 5."
+              rows:
+                - {l: "Avg CPU", v: 85, t: "85%", c: bad}
+                - {l: "Target", v: 60, t: "60%"}
+                - {l: "Replicas", v: 30, t: "3"}
+            - b: "Scaled out"
+              n: "With 5 pods the same load averages 51%, under target. Unschedulable pods would trigger new nodes."
+              rows:
+                - {l: "Avg CPU", v: 51, t: "51%", c: ok}
+                - {l: "Target", v: 60, t: "60%"}
+                - {l: "Replicas", v: 50, t: "5", c: ok}
+  - id: ch-security
+    t: "Security"
+    d: "Locking down the cluster, the workloads and what gets deployed."
+    concepts:
+      - id: four-cs
+        t: "The 4 Cs of cloud-native security"
+        tl: "Cloud, cluster, container, code: each layer relies on the one outside it."
+        k: "4cs cloud cluster container code layers defence in depth"
+        f:
+          - ["Idea", "You cannot fix weak cloud security with strong code, or the reverse. Secure every layer."]
+        viz:
+          type: stack
+          cap: "Outer layers protect inner ones."
+          rows:
+            - {t: "Cloud", s: "IAM, network, private control plane", n: "Cloud: private API endpoint, least-privilege node roles, encrypted disks, audit logs."}
+            - {t: "Cluster", s: "RBAC, admission, network policies", n: "Cluster: RBAC, admission policies, network policies, encrypted Secrets, audit logging."}
+            - {t: "Container", s: "minimal, non-root, signed images", n: "Container: small base images, non-root, read-only filesystem, no privileged mode, signed."}
+            - {t: "Code", s: "dependencies, secrets, app security", n: "Code: dependency scanning, no secrets in code, TLS, input validation."}
+      - id: rbac
+        t: "RBAC"
+        tl: "Who can do which verbs on which resources, in which namespace."
+        k: "rbac role clusterrole rolebinding clusterrolebinding serviceaccount verbs least privilege"
+        f:
+          - ["Objects", "<ul><li><b>Role</b> / <b>ClusterRole</b>: a set of allowed verbs (get, list, create…) on resources.</li><li><b>RoleBinding</b> / <b>ClusterRoleBinding</b>: grants a role to users, groups or ServiceAccounts.</li></ul>"]
+          - ["Dangerous grants", "#cluster-admin|* verbs or resources|secrets get/list|pods/exec|create pods|escalate / bind / impersonate"]
+          - ["Check", "<code>kubectl auth can-i --list --as=system:serviceaccount:dev:ci-bot</code>"]
+        viz:
+          type: flow
+          h: 160
+          cap: "Allowed only where a binding grants it."
+          nodes:
+            - {id: sa, t: "ServiceAccount", s: "dev/ci-bot", x: 4, y: 58, w: 100}
+            - {id: rb, t: "RoleBinding", s: "namespace dev", x: 130, y: 58, w: 100}
+            - {id: r, t: "Role", s: "get, list pods", x: 256, y: 58, w: 100}
+          edges:
+            - {f: sa, t: rb}
+            - {f: rb, t: r}
+          steps:
+            - {hl: [sa, rb], e: [0], d: 0, n: "The binding names the subject: dev/ci-bot."}
+            - {hl: [rb, r], e: [1], d: 1, n: "…and the Role it gets: get and list pods in dev."}
+            - {hl: [r], c: {r: ok}, n: "kubectl get pods -n dev → allowed."}
+            - {hl: [r], c: {r: bad}, n: "kubectl get secrets -n dev, or anything in prod → forbidden. No rule, no access."}
+      - id: pod-security
+        t: "Pod Security Standards"
+        tl: "Built-in profiles that block risky pod settings."
+        k: "pod security standards admission privileged baseline restricted securitycontext non-root"
+        tb:
+          h: ["Profile", "Allows", "Use for"]
+          r:
+            - ["Privileged", "Anything, including host access", "System components only"]
+            - ["Baseline", "Blocks known escalations (hostPath, privileged, host network)", "Most workloads, minimum bar"]
+            - ["Restricted", "Also requires non-root, dropped capabilities, seccomp", "Target for all apps"]
+        f:
+          - ["Enable", "Label namespaces, e.g. <code>pod-security.kubernetes.io/enforce: restricted</code>. Use <code>warn</code> and <code>audit</code> modes first."]
+          - ["securityContext", "<code>runAsNonRoot: true</code>, <code>allowPrivilegeEscalation: false</code>, <code>readOnlyRootFilesystem: true</code>, <code>capabilities: drop: [ALL]</code>."]
+      - id: admission-control
+        t: "Admission control & policy"
+        tl: "The last checkpoint before an object is stored."
+        k: "admission controller webhook opa gatekeeper kyverno validating mutating policy"
+        f:
+          - ["Mutating", "Changes requests on the way in: inject sidecars, add default labels or resource requests."]
+          - ["Validating", "Accepts or rejects: no <code>:latest</code> tags, images only from your registry, required labels, signed images only."]
+          - ["Tools", "#OPA Gatekeeper|Kyverno|ValidatingAdmissionPolicy (CEL)|Sigstore policy-controller"]
+        viz:
+          type: flow
+          h: 150
+          cap: "Two requests, one rejected by policy."
+          nodes:
+            - {id: a, t: "Authn & RBAC", x: 4, y: 52, w: 82}
+            - {id: m, t: "Mutating", s: "add defaults", x: 96, y: 52, w: 80}
+            - {id: v, t: "Validating", s: "policy", x: 186, y: 52, w: 80}
+            - {id: e, t: "etcd", s: "stored", x: 276, y: 52, w: 80}
+          edges:
+            - {f: a, t: m}
+            - {f: m, t: v}
+            - {f: v, t: e}
+          steps:
+            - {hl: [a], c: {v: null, e: null}, n: "Request 1: a Deployment using registry.acme.io/web@sha256:…"}
+            - {hl: [m], e: [0], d: 0, n: "Mutation adds default resource requests and labels."}
+            - {hl: [v], e: [1], d: 1, c: {v: ok}, n: "Policy checks pass: trusted registry, pinned digest, non-root."}
+            - {hl: [e], e: [2], d: 2, c: {e: ok}, n: "Stored. Controllers take it from here."}
+            - {hl: [v], e: [1], d: 1, c: {v: bad, e: null}, n: "Request 2 uses docker.io/random/miner:latest. Rejected: untrusted registry and floating tag."}
+      - id: supply-chain
+        t: "Image & supply-chain security"
+        tl: "Run only what you built, scanned and signed."
+        k: "image scanning signing cosign sigstore sbom digest slsa registry"
+        f:
+          - ["Practices", "<ul><li>Minimal base images (distroless, Chainguard, Alpine).</li><li>Scan images in CI and in the registry for CVEs.</li><li>Generate an SBOM for each image.</li><li><b>Sign</b> images (Sigstore cosign) and verify signatures at admission.</li><li>Deploy by <b>digest</b> (<code>@sha256:…</code>), not mutable tags.</li></ul>"]
+          - ["Frameworks", "#SLSA|SBOM (SPDX, CycloneDX)|Sigstore|in-toto"]
+gloss:
+  - ["Admission controller", "A plugin or webhook that mutates or validates API requests before storage.", "admission-control"]
+  - ["API server", "The control plane component every client and controller talks to.", "cluster-architecture"]
+  - ["ConfigMap", "An object holding non-sensitive configuration.", "configmaps-secrets"]
+  - ["Controller", "A loop that drives actual state toward desired state.", "reconciliation"]
+  - ["CRD", "Custom Resource Definition: extends the API with new object types.", "reconciliation"]
+  - ["DaemonSet", "Runs one pod per node.", "workload-types"]
+  - ["Deployment", "Manages stateless pods with rolling updates.", "rolling-updates"]
+  - ["etcd", "The key-value store holding cluster state.", "cluster-architecture"]
+  - ["HPA", "Horizontal Pod Autoscaler: scales replica count on metrics.", "autoscaling"]
+  - ["Ingress", "HTTP routing rules from outside the cluster to Services.", "ingress-gateway"]
+  - ["kubelet", "The node agent that runs and monitors pods.", "cluster-architecture"]
+  - ["Namespace", "A logical partition of cluster resources for scoping names, RBAC and quotas.", "rbac"]
+  - ["NetworkPolicy", "Label-based firewall rules for pod traffic.", "network-policies"]
+  - ["Node", "A machine (VM or physical) that runs pods.", "cluster-architecture"]
+  - ["OOMKilled", "A container killed for exceeding its memory limit.", "requests-limits"]
+  - ["Pod", "The smallest deployable unit: one or more containers sharing a network.", "pods"]
+  - ["PVC", "PersistentVolumeClaim: a request for storage.", "persistent-volumes"]
+  - ["RBAC", "Role-based access control for the Kubernetes API.", "rbac"]
+  - ["Readiness probe", "A check that decides whether a pod receives traffic.", "probes"]
+  - ["Secret", "An object for sensitive data; base64-encoded by default.", "configmaps-secrets"]
+  - ["Service", "A stable virtual IP and DNS name for a set of pods.", "services"]
+  - ["StatefulSet", "Manages pods that need stable identity and storage.", "workload-types"]
+  - ["Taint", "A node mark that repels pods without a matching toleration.", "scheduler"]

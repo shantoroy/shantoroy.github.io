@@ -1,0 +1,363 @@
+name: "Cloud Security"
+title: "Cloud Security Cheatsheet: Shared Responsibility, IAM, VPCs, KMS, CSPM & Cloud Attacks Explained Visually"
+desc: "A visual cloud security cheatsheet: shared responsibility, anatomy of a cloud breach, IAM across AWS, Azure and GCP, policy evaluation, least privilege, workload identity federation, secrets, VPC design, security groups, envelope encryption, CSPM and CNAPP, audit logs, metadata SSRF, incident response and policy as code."
+lede: "How to secure workloads in AWS, Azure and Google Cloud: who is responsible for what, identity, networks, encryption, posture management, detection and the attacks that actually happen. Each concept has a definition, how it works and an animated diagram."
+hint: "“IAM”, “KMS” or “SSRF”"
+about: ["Cloud security", "AWS security", "Azure security", "Google Cloud security", "Identity and access management", "Cloud security posture management"]
+next: "<b>Put it into practice.</b> Design secure, scalable systems in the <a href='/system-design/'>System Design Lab</a>, and prep for cloud security certifications in <a href='/certprep/'>CertPrep</a>. Related: <a href='/resources/zero-trust/'>Zero Trust</a> and <a href='/resources/kubernetes/'>Kubernetes</a> cheatsheets."
+glance:
+  - "<b>The provider secures the cloud; you secure what you put in it.</b> Your data and identities are always your job."
+  - "<b>Most cloud breaches start with misconfigurations or leaked credentials</b>, not exotic exploits."
+  - "<b>Identity is the perimeter.</b> Lock down root and admin accounts, enforce MFA, and replace long-lived keys with short-lived roles."
+  - "<b>Default deny, and an explicit deny always wins.</b>"
+  - "<b>Block public storage access at the account or organisation level</b>, then make exceptions deliberately."
+  - "<b>Turn on audit logs everywhere</b>, send them to a separate locked-down account, and alert on them."
+  - "<b>Encrypt by default with managed keys</b>, and restrict who can use the keys, not just the data."
+  - "<b>Catch it before deploy:</b> scan infrastructure-as-code and enforce guardrails with policy as code."
+chapters:
+  - id: ch-fundamentals
+    t: "Fundamentals"
+    d: "Who is responsible for what, and how cloud breaches usually unfold."
+    concepts:
+      - id: shared-responsibility
+        t: "Shared responsibility model"
+        tl: "The split moves with the service model, but data and identity stay yours."
+        k: "shared responsibility model iaas paas saas provider customer"
+        f:
+          - ["Definition", "Cloud providers secure the physical data centres, hardware and core services (“security <b>of</b> the cloud”). Customers secure their data, identities, configurations and applications (“security <b>in</b> the cloud”)."]
+          - ["Service models", "<ul><li><b>IaaS</b>: virtual machines and networks (EC2, Azure VMs, Compute Engine). You run the OS.</li><li><b>PaaS</b>: managed runtimes and databases (App Service, Cloud Run, RDS).</li><li><b>SaaS</b>: finished applications (Microsoft 365, Salesforce).</li></ul>"]
+          - ["Common mistake", "Assuming “managed” means “secured”. A managed database with a public endpoint and a weak password is your problem."]
+        viz:
+          type: matrix
+          cap: "Who secures each layer, by service model."
+          corner: "Layer"
+          cols: ["On-prem", "IaaS", "PaaS", "SaaS"]
+          rows: ["Data", "Identity & access", "Application", "Runtime & OS", "Network controls", "Virtualisation", "Physical"]
+          map:
+            Y: {t: "You", c: accent}
+            S: {t: "Shared", c: warn}
+            P: {t: "Provider", c: ok}
+          legend:
+            Y: {t: "Customer", c: accent}
+            S: {t: "Shared", c: warn}
+            P: {t: "Provider", c: ok}
+          cells:
+            - [Y, Y, Y, Y]
+            - [Y, Y, Y, Y]
+            - [Y, Y, Y, P]
+            - [Y, Y, P, P]
+            - [Y, Y, S, P]
+            - [Y, P, P, P]
+            - [Y, P, P, P]
+          notes: ["On-prem: you own everything.", "IaaS: the provider takes the hardware and hypervisor; you still run the OS.", "PaaS: the provider runs the OS and runtime too.", "SaaS: you still own your data and who can access it."]
+      - id: cloud-breach-anatomy
+        t: "Anatomy of a cloud breach"
+        tl: "Credential in, privileges up, data out."
+        k: "cloud breach attack chain kill chain credentials privilege escalation exfiltration"
+        f:
+          - ["Typical path", "Attackers rarely break the cloud provider. They log in with something you leaked, look around with the API, escalate through over-broad permissions and copy data out."]
+          - ["Where to break the chain", "Short-lived credentials and secret scanning (initial access), least privilege (escalation), egress controls and data perimeters (exfiltration), and alerts on unusual API calls (all stages)."]
+        viz:
+          type: stack
+          cap: "Each stage leaves traces in audit logs."
+          side: true
+          rows:
+            - {t: "Leaked access key", s: "public repo, laptop, CI logs", l: "Initial access", n: "An access key is pushed to a public repo. Bots find such keys within minutes."}
+            - {t: "List users, roles, buckets", s: "GetCallerIdentity, List*", l: "Discovery", n: "The attacker enumerates what the key can see and do."}
+            - {t: "Abuse iam:PassRole / attach policy", s: "over-broad permissions", l: "Escalation", n: "A permission like iam:PassRole or AttachUserPolicy lets them become admin."}
+            - {t: "New user, keys, Lambda", s: "backdoors", l: "Persistence", n: "They create new keys or functions so they can come back."}
+            - {t: "Copy buckets, snapshots", s: "or mine crypto", l: "Impact", c: bad, n: "Data is copied out, or the account is used for crypto-mining or ransom."}
+  - id: ch-identity
+    t: "Identity & access (IAM)"
+    d: "Who can do what to which resource, and how the cloud decides."
+    concepts:
+      - id: iam-basics
+        t: "IAM building blocks"
+        tl: "Principals, permissions and policies, in every cloud."
+        k: "iam principal role policy service account managed identity entra rbac"
+        f:
+          - ["Pieces", "<ul><li><b>Principal</b>: who is asking (user, group, role, service account).</li><li><b>Action</b>: what they want (<code>s3:GetObject</code>).</li><li><b>Resource</b>: what it applies to.</li><li><b>Condition</b>: when (source IP, MFA, tags, time).</li></ul>"]
+          - ["Policy types", "<b>Identity-based</b> policies attach to a principal. <b>Resource-based</b> policies attach to a resource (a bucket policy). Organisation guardrails limit everything below them."]
+        tb:
+          h: ["Concept", "AWS", "Azure", "Google Cloud"]
+          r:
+            - ["Human identity", "IAM Identity Center user", "Entra ID user", "Cloud Identity user"]
+            - ["Workload identity", "IAM role", "Managed identity", "Service account"]
+            - ["Granting access", "IAM policy (JSON)", "RBAC role assignment", "IAM role binding"]
+            - ["Org guardrails", "SCPs / RCPs", "Azure Policy, management groups", "Organisation policies"]
+            - ["Audit log", "CloudTrail", "Activity & Entra logs", "Cloud Audit Logs"]
+      - id: policy-evaluation
+        t: "How a request is evaluated"
+        tl: "Explicit deny wins; otherwise you need an allow that no guardrail blocks."
+        k: "policy evaluation explicit deny implicit deny scp permission boundary allow"
+        f:
+          - ["Order (simplified, AWS)", "<ol><li>Any <b>explicit Deny</b>? → denied.</li><li>Organisation guardrail (SCP) allows it? If not → denied.</li><li>Permission boundary or session policy allows it? If not → denied.</li><li>An identity or resource policy <b>allows</b> it? → allowed. Otherwise <b>implicit deny</b>.</li></ol>"]
+          - ["Remember", "Guardrails never grant access; they only set the maximum. Cross-account access needs both sides to allow it."]
+        viz:
+          type: iameval
+          cap: "Toggle the policies and watch the decision. Simplified, single account."
+      - id: least-privilege
+        t: "Least privilege"
+        tl: "Grant only what is used, only for as long as it is needed."
+        k: "least privilege unused permissions access analyzer wildcard right sizing jit"
+        f:
+          - ["Definition", "Every identity gets the minimum permissions to do its job. Wildcards like <code>\"Action\": \"*\"</code> or <code>s3:*</code> on <code>*</code> are the opposite."]
+          - ["How", "<ul><li>Start from zero and add.</li><li>Generate policies from activity logs; remove permissions unused for 90 days.</li><li>Use access analysers to find external and unused access.</li><li>Just-in-time elevation for admin tasks.</li></ul>"]
+        viz:
+          type: bars
+          cap: "Illustrative: one CI role before and after right-sizing."
+          lw: 120
+          sets:
+            - b: "Before"
+              n: "AdministratorAccess “to get it working”: 1,000+ actions granted, 14 ever used."
+              rows:
+                - {l: "Actions granted", v: 1200, t: "1,000+", c: bad}
+                - {l: "Actions used (90 days)", v: 14, t: "14"}
+            - b: "After"
+              n: "Generated from 90 days of logs: the same 14 plus a few, scoped to one bucket and one cluster."
+              rows:
+                - {l: "Actions granted", v: 18, t: "18", c: ok}
+                - {l: "Actions used (90 days)", v: 14, t: "14"}
+      - id: workload-identity-federation
+        t: "Workload identity federation"
+        tl: "No stored keys: trade a signed token for short-lived credentials."
+        k: "workload identity federation oidc github actions assume role sts short lived credentials"
+        f:
+          - ["Problem", "Long-lived access keys in CI systems, servers and laptops leak, and nobody rotates them."]
+          - ["Solution", "The workload proves who it is with a signed token from its own platform (GitHub Actions, Kubernetes, another cloud). The cloud checks the token's claims against a trust policy and returns credentials that expire in minutes to hours."]
+          - ["Lock it down", "Pin the trust policy to exact claims: repository, branch or environment, not “any repo in the org”."]
+        viz:
+          type: seq
+          cap: "GitHub Actions deploying to AWS without a stored key."
+          actors: ["CI job", "GitHub OIDC", "AWS STS", "S3"]
+          msgs:
+            - {f: 0, t: 1, l: "request ID token", n: "The job asks GitHub for a signed OIDC token."}
+            - {f: 1, t: 0, l: "JWT: repo=acme/web, ref=main", r: true, n: "The token states which repository and branch it is running for."}
+            - {f: 0, t: 2, l: "AssumeRoleWithWebIdentity", n: "The job presents the token to AWS."}
+            - {f: 2, t: 2, l: "trust policy: acme/web @ main?", n: "AWS checks the issuer, audience and claims against the role's trust policy."}
+            - {f: 2, t: 0, l: "credentials (expire in 1 h)", r: true, c: ok, n: "Short-lived credentials come back. Nothing long-lived to leak."}
+            - {f: 0, t: 3, l: "upload build", n: "The deploy runs with exactly that role's permissions."}
+      - id: secrets-management
+        t: "Secrets management"
+        tl: "Keep secrets out of code, rotate them, and audit who reads them."
+        k: "secrets management vault secrets manager key vault rotation scanning"
+        f:
+          - ["Where secrets go", "A secrets manager (AWS Secrets Manager, Azure Key Vault, Google Secret Manager, HashiCorp Vault), fetched at run time by an identity with permission to read only that secret."]
+          - ["Practices", "<ul><li>Prefer no secret at all: federation and managed identities.</li><li>Automatic rotation; short-lived, dynamic credentials where possible.</li><li>Secret scanning in repos, CI logs and container images.</li><li>Alert on unusual secret access.</li></ul>"]
+          - ["If one leaks", "Revoke first, then investigate. Deleting the commit does not help: assume it was copied within minutes."]
+  - id: ch-network
+    t: "Network security"
+    d: "Segmenting cloud networks and controlling what can talk to what."
+    concepts:
+      - id: vpc-design
+        t: "VPC design & subnets"
+        tl: "Public at the edge, private in the middle, isolated at the core."
+        k: "vpc vnet subnet public private nat gateway internet gateway tiers"
+        f:
+          - ["Tiers", "<ul><li><b>Public subnets</b>: load balancers only, with a route to the internet gateway.</li><li><b>Private subnets</b>: app servers; outbound via a NAT gateway, no inbound from the internet.</li><li><b>Isolated subnets</b>: databases; no internet route at all.</li></ul>"]
+          - ["Also", "Spread each tier across availability zones; use separate VPCs or accounts for production; log traffic with flow logs."]
+        viz:
+          type: flow
+          h: 212
+          cap: "Traffic only flows inward one tier at a time."
+          groups:
+            - {x: 96, y: 4, w: 262, h: 204, t: "VPC 10.0.0.0/16"}
+          nodes:
+            - {id: net, t: "Internet", x: 4, y: 20, w: 80}
+            - {id: lb, t: "Load balancer", s: "public subnet", x: 120, y: 20, w: 108}
+            - {id: app, t: "App servers", s: "private subnet", x: 120, y: 96, w: 108}
+            - {id: db, t: "Database", s: "isolated subnet", x: 120, y: 160, w: 108, h: 40}
+            - {id: nat, t: "NAT gateway", s: "egress only", x: 250, y: 96, w: 100}
+          edges:
+            - {f: net, t: lb, l: "443"}
+            - {f: lb, t: app, l: "8080"}
+            - {f: app, t: db, l: "5432"}
+            - {f: app, t: nat}
+          steps:
+            - {hl: [net, lb], e: [0], d: 0, n: "Only the load balancer accepts traffic from the internet, on 443."}
+            - {hl: [lb, app], e: [1], d: 1, n: "App servers accept traffic only from the load balancer's security group."}
+            - {hl: [app, db], e: [2], d: 2, n: "The database accepts only the app tier, and has no internet route at all."}
+            - {hl: [app, nat], e: [3], d: 3, n: "Outbound updates leave via NAT. Nothing can connect in that way."}
+      - id: security-groups-nacls
+        t: "Security groups vs network ACLs"
+        tl: "Stateful per-resource firewalls vs stateless subnet filters."
+        k: "security groups nacl network acl nsg firewall rules stateful stateless"
+        tb:
+          h: ["", "Security group (AWS) / NSG (Azure)", "Network ACL (AWS)"]
+          r:
+            - ["Applies to", "Instance or network interface", "Whole subnet"]
+            - ["State", "Stateful: replies allowed automatically", "Stateless: allow both directions"]
+            - ["Rules", "Allow only (NSGs also deny)", "Allow and deny, numbered order"]
+            - ["Typical use", "Main control: reference other groups", "Coarse backstop, block known bad ranges"]
+        tip: "Reference security groups instead of IP ranges (“allow app-sg to db-sg on 5432”). Rules then follow resources as they scale."
+      - id: private-connectivity
+        t: "Private endpoints & egress control"
+        tl: "Reach cloud services without touching the internet."
+        k: "private endpoint privatelink private service connect vpc endpoint egress data perimeter"
+        f:
+          - ["Private endpoints", "AWS PrivateLink and VPC endpoints, Azure Private Endpoint, Google Private Service Connect: call storage, databases and APIs over private addresses."]
+          - ["Data perimeter", "Combine endpoint policies and organisation guardrails so data can only be read by your identities, from your networks, into your accounts."]
+          - ["Egress", "Restrict outbound traffic with firewalls or proxies and domain allow-lists. Malware and attackers need to get out."]
+      - id: waf-ddos
+        t: "WAF & DDoS protection"
+        tl: "Filter bad requests and absorb floods at the edge."
+        k: "waf web application firewall ddos shield cloud armor front door rate limiting"
+        f:
+          - ["WAF", "Inspects HTTP requests for attacks (SQL injection, XSS, bad bots) using managed rule sets and custom rules: AWS WAF, Azure WAF, Google Cloud Armor, Cloudflare."]
+          - ["DDoS", "Provider edge networks absorb volumetric floods; paid tiers add response teams and cost protection."]
+          - ["Limits", "A WAF reduces noise; it does not fix vulnerable code. Rate-limit expensive endpoints and logins."]
+  - id: ch-data
+    t: "Data protection"
+    d: "Encryption, keys, and keeping storage private."
+    concepts:
+      - id: envelope-encryption
+        t: "KMS & envelope encryption"
+        tl: "Encrypt data with a data key; encrypt the data key with a master key."
+        k: "kms envelope encryption data key cmk key management hsm"
+        f:
+          - ["How it works", "The key service (AWS KMS, Azure Key Vault, Cloud KMS) holds a <b>master key</b> that never leaves it. For each object it issues a <b>data key</b>; you encrypt the data locally and store the data key in encrypted form next to it."]
+          - ["Why", "Fast local encryption of large data, keys that never leave hardware, and access you can revoke and audit by controlling who may use the master key."]
+          - ["Options", "#Provider-managed keys|Customer-managed keys (CMK)|Customer-supplied keys|External key stores / HYOK"]
+        viz:
+          type: flow
+          h: 180
+          cap: "Revoke access to the master key and every data key becomes useless."
+          nodes:
+            - {id: kms, t: "KMS", s: "master key stays inside", x: 4, y: 64, w: 104}
+            - {id: dk, t: "Data key", s: "plain + encrypted", x: 136, y: 64, w: 96}
+            - {id: data, t: "Encrypt file", s: "AES-256-GCM", x: 260, y: 8, w: 96}
+            - {id: store, t: "Store together", s: "ciphertext + wrapped key", x: 252, y: 124, w: 104}
+          edges:
+            - {f: kms, t: dk, l: "GenerateDataKey"}
+            - {f: dk, t: data, l: "plain key"}
+            - {f: data, t: store}
+            - {f: dk, t: store, l: "wrapped key", bend: 14}
+          steps:
+            - {hl: [kms, dk], e: [0], d: 0, n: "Ask KMS for a data key: it returns a plaintext copy and one encrypted under the master key."}
+            - {hl: [dk, data], e: [1], d: 1, n: "Encrypt the file locally with the plaintext key, then wipe it from memory."}
+            - {hl: [data, store], e: [2, 3], d: 2, n: "Store the ciphertext next to the encrypted data key."}
+            - {hl: [kms], c: {store: ok}, n: "To decrypt, send the wrapped key to KMS. It checks your permission and logs the call."}
+      - id: storage-exposure
+        t: "Preventing storage exposure"
+        tl: "Public buckets are still a leading cause of cloud data leaks."
+        k: "public bucket s3 blob storage exposure block public access presigned url"
+        tb:
+          h: ["Control", "What it does"]
+          r:
+            - ["Block public access (account / org level)", "Overrides any bucket or object that tries to be public"]
+            - ["Bucket owner enforced / no ACLs", "One permission model: policies, not legacy ACLs"]
+            - ["Pre-signed or SAS URLs", "Time-limited links instead of public objects"]
+            - ["Default encryption + versioning", "Protects against disclosure and ransomware-style deletes"]
+            - ["Data security posture (DSPM)", "Finds sensitive data and who can reach it"]
+  - id: ch-detect
+    t: "Posture, detection & response"
+    d: "Finding misconfigurations, spotting attacks and responding fast."
+    concepts:
+      - id: cnapp-acronyms
+        t: "CSPM, CWPP, CIEM, CNAPP"
+        tl: "The cloud security tool acronyms, decoded."
+        k: "cspm cwpp ciem cnapp dspm kspm posture management tools"
+        tb:
+          h: ["Acronym", "Stands for", "Finds"]
+          r:
+            - ["CSPM", "Cloud Security Posture Management", "Misconfigurations against benchmarks (CIS, NIST)"]
+            - ["CWPP", "Cloud Workload Protection Platform", "Vulnerabilities and threats in VMs, containers, functions"]
+            - ["CIEM", "Cloud Infrastructure Entitlement Management", "Excessive and unused permissions"]
+            - ["DSPM", "Data Security Posture Management", "Sensitive data and its exposure"]
+            - ["KSPM", "Kubernetes Security Posture Management", "Cluster misconfigurations"]
+            - ["CNAPP", "Cloud-Native Application Protection Platform", "All of the above, linked into attack paths"]
+        tip: "Attack-path views beat long finding lists: “internet-exposed VM with a critical CVE and an admin role” matters more than 500 low findings."
+      - id: cloud-audit-logs
+        t: "Cloud audit logs"
+        tl: "Every API call, recorded. Your best evidence in an incident."
+        k: "cloudtrail activity log audit logs detection guardduty defender siem"
+        f:
+          - ["What", "Control-plane logs of every API call: who, what, when, from where (CloudTrail, Azure Activity and Entra logs, Google Cloud Audit Logs). Add data-plane logs (object reads) for sensitive stores."]
+          - ["Do", "Enable in every account and region; ship to a separate logging account with immutable storage; feed a SIEM and the provider's threat detection (GuardDuty, Defender for Cloud, Security Command Center)."]
+        viz:
+          type: log
+          cap: "A compromised key, as seen in the audit log."
+          nocolon: true
+          lines:
+            - ["", "02:14", " GetCallerIdentity · key AKIA…7Q · from 185.220.x.x (new country)"]
+            - ["ob", "02:15", " ListUsers, ListRoles, ListBuckets · 312 calls in 40 s"]
+            - ["bd", "02:17", " CreateAccessKey for user “backup-svc”"]
+            - ["bd", "02:21", " GetObject × 48,000 on “customer-exports”"]
+            - ["bd", "02:30", " PutBucketPolicy · Principal “*” on “customer-exports”"]
+            - ["an", "alert", " Unusual API pattern + public bucket policy → page on-call"]
+      - id: metadata-ssrf
+        t: "SSRF to the metadata service"
+        tl: "Trick a server into fetching its own cloud credentials."
+        k: "ssrf metadata service imds imdsv2 169.254.169.254 credentials capital one"
+        f:
+          - ["How", "Every VM can query a local metadata service (<code>169.254.169.254</code>) for its role's temporary credentials. If an app fetches attacker-supplied URLs (server-side request forgery), the attacker can make it fetch those credentials. This was central to the 2019 Capital One breach."]
+          - ["Defences", "Require <b>IMDSv2</b> (session tokens, hop limit 1) or the equivalent; validate and allow-list outbound URLs; give instance roles minimal permissions; alert when instance credentials are used from outside your network."]
+        viz:
+          type: seq
+          cap: "One URL parameter away from your cloud keys."
+          actors: ["Attacker", "Web app (VM)", "Metadata 169.254…", "Storage"]
+          msgs:
+            - {f: 0, t: 1, l: "/preview?url=169.254.169.254/…", c: bad, n: "The app has a “fetch this URL” feature. The attacker points it at the metadata service."}
+            - {f: 1, t: 2, l: "GET …/iam/security-credentials/role", n: "The server makes the request from inside the VM."}
+            - {f: 2, t: 1, l: "AccessKeyId, Secret, Token", r: true, c: bad, n: "The metadata service hands over the role's temporary credentials."}
+            - {f: 1, t: 0, l: "credentials in the preview", r: true, c: bad, n: "The app returns them to the attacker."}
+            - {f: 0, t: 3, l: "list & download buckets", c: bad, n: "The attacker uses them from their own machine."}
+          end: "IMDSv2 needs a PUT with a token and a hop limit, which simple SSRF cannot do."
+      - id: cloud-incident-response
+        t: "Cloud incident response"
+        tl: "Contain through the API, preserve evidence, then rebuild."
+        k: "incident response cloud contain revoke keys snapshot forensics playbook"
+        f:
+          - ["Cloud differences", "Everything is an API call: you can isolate a VM, revoke sessions or snapshot a disk in seconds, but resources are short-lived, so evidence disappears if you are not logging."]
+          - ["Prepare", "Playbooks per scenario (leaked key, public bucket, crypto-mining); a break-glass account; forensic tooling in a separate account."]
+        viz:
+          type: cycle
+          cap: "A leaked-key playbook."
+          center: "Leaked key"
+          items:
+            - {t: "Detect", s: "alert fires", n: "Detect: secret scanner or unusual API calls raise an alert."}
+            - {t: "Contain", s: "revoke, isolate", n: "Contain: deactivate the key, revoke active sessions, isolate touched resources."}
+            - {t: "Investigate", s: "logs, snapshots", n: "Investigate: trace every call made with the key; snapshot affected disks."}
+            - {t: "Eradicate", s: "remove backdoors", n: "Eradicate: delete keys, users and functions the attacker created."}
+            - {t: "Recover & learn", s: "fix root cause", n: "Recover and learn: restore, then remove long-lived keys so it cannot recur."}
+      - id: policy-as-code
+        t: "IaC scanning & policy as code"
+        tl: "Stop misconfigurations before they are deployed."
+        k: "infrastructure as code terraform policy as code opa checkov tfsec guardrails"
+        f:
+          - ["How", "Define infrastructure in code (Terraform, Bicep, CloudFormation, Pulumi), scan it in pull requests, and enforce rules with policy engines (OPA/Rego, Sentinel, Kyverno, cloud-native policies)."]
+          - ["Layers", "<b>Preventive</b>: block in CI or with org guardrails. <b>Detective</b>: CSPM finds drift in what is deployed. <b>Corrective</b>: auto-remediate known-bad settings."]
+          - ["Tools", "#Checkov|Trivy|tfsec|OPA / Conftest|Sentinel|KICS"]
+        viz:
+          type: log
+          cap: "A pull request blocked by a scanner."
+          chips: [["ac", "📝 Plan"], ["bd", "⛔ Fail"], ["an", "✅ Pass"]]
+          lines:
+            - ["ac", "$", "terraform plan → 1 bucket, 1 security group"]
+            - ["bd", "FAIL", "storage bucket “reports” allows public read (block public access is off)"]
+            - ["bd", "FAIL", "security group allows 0.0.0.0/0 on port 22"]
+            - ["ac", "fix", "enable public access block; restrict SSH to the bastion's group"]
+            - ["an", "PASS", "0 failed checks · merge allowed"]
+gloss:
+  - ["Access analyzer", "A tool that finds external, public and unused access in policies.", "least-privilege"]
+  - ["CIEM", "Cloud Infrastructure Entitlement Management: finds excessive permissions.", "cnapp-acronyms"]
+  - ["CloudTrail", "AWS's log of API calls.", "cloud-audit-logs"]
+  - ["CNAPP", "Cloud-Native Application Protection Platform combining posture, workload and identity security.", "cnapp-acronyms"]
+  - ["CSPM", "Cloud Security Posture Management: finds misconfigurations.", "cnapp-acronyms"]
+  - ["Data key", "A key that encrypts data and is itself encrypted by a master key.", "envelope-encryption"]
+  - ["Envelope encryption", "Encrypting data with a data key, and that key with a master key.", "envelope-encryption"]
+  - ["Explicit deny", "A policy statement that blocks an action regardless of any allow.", "policy-evaluation"]
+  - ["IMDSv2", "The token-based version of the AWS instance metadata service.", "metadata-ssrf"]
+  - ["KMS", "Key Management Service: managed, hardware-backed key storage.", "envelope-encryption"]
+  - ["Least privilege", "Granting only the permissions needed, for as long as needed.", "least-privilege"]
+  - ["Managed identity", "An Azure identity for workloads, with no secrets to manage.", "iam-basics"]
+  - ["NAT gateway", "Lets private resources reach out to the internet without being reachable.", "vpc-design"]
+  - ["OIDC federation", "Exchanging a signed identity token for short-lived cloud credentials.", "workload-identity-federation"]
+  - ["Permission boundary", "A cap on what identity policies can grant to a principal.", "policy-evaluation"]
+  - ["Policy as code", "Security rules written as code and enforced automatically.", "policy-as-code"]
+  - ["PrivateLink", "Private connectivity to services without the public internet.", "private-connectivity"]
+  - ["SCP", "Service control policy: an AWS Organizations guardrail.", "policy-evaluation"]
+  - ["Security group", "A stateful virtual firewall attached to cloud resources.", "security-groups-nacls"]
+  - ["Shared responsibility", "The split of security duties between provider and customer.", "shared-responsibility"]
+  - ["SSRF", "Server-side request forgery: making a server fetch attacker-chosen URLs.", "metadata-ssrf"]
+  - ["VPC", "Virtual private cloud: an isolated network in the cloud.", "vpc-design"]

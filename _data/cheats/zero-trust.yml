@@ -1,0 +1,377 @@
+name: "Zero Trust"
+title: "Zero Trust Cheatsheet: NIST 800-207, Policy Engines, Phishing-Resistant MFA, Microsegmentation, ZTNA & SASE Explained Visually"
+desc: "A visual zero trust cheatsheet: perimeter vs zero trust, NIST SP 800-207 tenets, assume breach, policy decision and enforcement points, an interactive access decision, the CISA maturity model, phishing-resistant MFA, conditional access, device trust, workload identity with SPIFFE, just-in-time access, microsegmentation, ZTNA vs VPN, SASE and SSE, data-centric security, continuous monitoring and an adoption roadmap."
+lede: "Zero trust replaces “inside the network = trusted” with checking every request, every time: who, on what device, from where, to what. Each concept has a definition, how it works and an animated or interactive diagram."
+hint: "“ZTNA”, “MFA” or “segmentation”"
+about: ["Zero trust", "Zero trust architecture", "NIST SP 800-207", "ZTNA", "Identity and access management", "Microsegmentation"]
+next: "<b>Put it into practice.</b> Apply least privilege and segmentation in the cloud with the <a href='/resources/cloud-security/'>Cloud Security cheatsheet</a>, and extend zero trust to AI agents in the <a href='/ai-security-lab/'>AI Security Lab</a>. Background on mTLS and certificates: <a href='/resources/cryptography/#mtls'>Cryptography</a>."
+glance:
+  - "<b>Never trust, always verify.</b> Being on the corporate network or VPN earns no trust by itself."
+  - "<b>Every request is authenticated, authorised and encrypted</b>, per session, based on identity, device and context."
+  - "<b>Identity is the new perimeter:</b> users, devices and workloads all need strong identities."
+  - "<b>Use phishing-resistant MFA</b> (passkeys, FIDO2 security keys). SMS codes and push prompts can be phished or fatigued."
+  - "<b>Least privilege, just in time.</b> Standing admin access is a gift to attackers."
+  - "<b>Assume breach:</b> segment so one compromised machine cannot reach everything, and watch continuously."
+  - "<b>Zero trust is a strategy, not a product.</b> Vendors sell pieces; you still need the architecture and policies."
+  - "<b>Start with your most valuable data and riskiest users</b>, then expand in steps."
+chapters:
+  - id: ch-principles
+    t: "Principles"
+    d: "What zero trust means, and why the old perimeter model fails."
+    concepts:
+      - id: what-is-zero-trust
+        t: "What is zero trust?"
+        tl: "No implicit trust based on network location. Verify every request."
+        k: "zero trust definition never trust always verify perimeter castle moat beyondcorp"
+        f:
+          - ["Definition", "A security strategy where no user, device or workload is trusted because of where it sits on the network. Access to each resource is granted per session, based on a policy that checks identity, device health and context."]
+          - ["Why now", "Cloud apps, remote work, SaaS and third parties dissolved the perimeter. Attackers who phish one user or breach one VPN account should not inherit access to everything."]
+          - ["History", "Coined by John Kindervag at Forrester (2010); popularised by Google's BeyondCorp; defined for government by NIST SP 800-207 (2020) and mandated for US federal agencies in 2022."]
+        viz:
+          type: tabs
+          cap: "Same attacker, two architectures."
+          tabs:
+            - type: flow
+              b: "Castle & moat"
+              h: 164
+              nodes:
+                - {id: a, t: "Attacker", s: "phished VPN login", x: 4, y: 60, w: 96}
+                - {id: v, t: "VPN", x: 124, y: 62, w: 64}
+                - {id: m, t: "Email", x: 224, y: 4, w: 132}
+                - {id: h, t: "HR database", x: 224, y: 62, w: 132}
+                - {id: b, t: "Backups", x: 224, y: 120, w: 132}
+              edges:
+                - {f: a, t: v}
+                - {f: v, t: m}
+                - {f: v, t: h}
+                - {f: v, t: b}
+              steps:
+                - {hl: [a, v], e: [0], d: 0, c: {a: bad}, n: "The attacker logs in to the VPN with a phished password."}
+                - {hl: [m, h, b], e: [1, 2, 3], d: 2, c: {m: bad, h: bad, b: bad}, n: "Inside the moat, everything trusts them: email, HR data, backups."}
+            - type: flow
+              b: "Zero trust"
+              h: 164
+              nodes:
+                - {id: a, t: "Attacker", s: "phished password", x: 4, y: 60, w: 96}
+                - {id: p, t: "Policy check", s: "per request", x: 120, y: 58, w: 84}
+                - {id: m, t: "Email", x: 236, y: 4, w: 120}
+                - {id: h, t: "HR database", x: 236, y: 62, w: 120}
+                - {id: b, t: "Backups", x: 236, y: 120, w: 120}
+              edges:
+                - {f: a, t: p}
+                - {f: p, t: m}
+                - {f: p, t: h}
+                - {f: p, t: b}
+              steps:
+                - {hl: [a, p], e: [0], d: 0, n: "The attacker has the password, but every request is checked."}
+                - {hl: [p], c: {p: bad}, n: "No passkey and an unmanaged device: denied for every resource."}
+                - {hl: [m, h, b], c: {m: ok, h: ok, b: ok}, n: "Even with a valid session, HR data and backups would need extra, separate approval."}
+      - id: nist-tenets
+        t: "NIST SP 800-207 tenets"
+        tl: "The seven basic ideas behind a zero trust architecture."
+        k: "nist sp 800-207 tenets zero trust architecture principles"
+        tb:
+          h: ["#", "Tenet (summarised)"]
+          r:
+            - ["1", "All data sources and computing services are resources"]
+            - ["2", "All communication is secured, whatever the network location"]
+            - ["3", "Access to each resource is granted per session"]
+            - ["4", "Access is decided by dynamic policy: identity, application, device state, behaviour and environment"]
+            - ["5", "The integrity and security posture of all assets is monitored and measured"]
+            - ["6", "Authentication and authorisation are dynamic and strictly enforced before access"]
+            - ["7", "Collect as much information as possible about assets, network and communications, and use it to improve security"]
+      - id: assume-breach
+        t: "Assume breach"
+        tl: "Design as if the attacker is already inside."
+        k: "assume breach blast radius lateral movement least privilege segmentation detection"
+        f:
+          - ["Meaning", "Plan for the day prevention fails: minimise the <b>blast radius</b> of any single compromised account, device or service, and detect misuse fast."]
+          - ["In practice", "<ul><li>Least privilege and segmentation to stop lateral movement.</li><li>Encrypt internal traffic too.</li><li>Log and analyse every access decision.</li><li>Practise incident response.</li></ul>"]
+  - id: ch-architecture
+    t: "Architecture"
+    d: "The components that make and enforce every access decision."
+    concepts:
+      - id: pdp-pep
+        t: "Policy decision & enforcement points"
+        tl: "One place decides; many places enforce."
+        k: "policy decision point pdp policy enforcement point pep policy engine policy administrator nist"
+        f:
+          - ["Components (NIST)", "<ul><li><b>Policy engine</b>: decides allow or deny using policy and signals.</li><li><b>Policy administrator</b>: sets up or tears down the session.</li><li>Together they form the <b>policy decision point (PDP)</b>.</li><li><b>Policy enforcement point (PEP)</b>: the gate in front of the resource (proxy, gateway, agent).</li></ul>"]
+          - ["Signals", "#Identity & MFA strength|Device health (EDR, patch level)|Location & network|Behaviour & risk score|Threat intelligence|Data sensitivity"]
+        viz:
+          type: flow
+          h: 196
+          cap: "Every request goes through the gate; the gate asks the brain."
+          nodes:
+            - {id: u, t: "User + device", x: 4, y: 128, w: 96}
+            - {id: pep, t: "Enforcement point", s: "PEP: proxy / gateway", x: 126, y: 128, w: 112}
+            - {id: app, t: "Resource", s: "payroll app", x: 266, y: 128, w: 90}
+            - {id: pdp, t: "Policy decision point", s: "engine + administrator", x: 120, y: 18, w: 124}
+            - {id: sig, t: "Signals", s: "IdP, EDR, SIEM", x: 266, y: 18, w: 90}
+          edges:
+            - {f: u, t: pep}
+            - {f: pep, t: pdp, l: "allow? · yes, 1 h", both: true, lx: 46}
+            - {f: sig, t: pdp}
+            - {f: pep, t: app}
+          steps:
+            - {hl: [u, pep], e: [0], d: 0, n: "A user requests the payroll app. The request hits the enforcement point first."}
+            - {hl: [pep, pdp], e: [1], d: 1, n: "The PEP asks the PDP: should this session be allowed?"}
+            - {hl: [sig, pdp], e: [2], d: 2, n: "The PDP checks signals: passkey login, managed laptop, no alerts, normal hours."}
+            - {hl: [pdp, pep], e: [1], c: {pdp: ok}, n: "Decision: allow, for this app only, for one hour."}
+            - {hl: [pep, app], e: [3], d: 3, c: {app: ok}, n: "The PEP opens an encrypted session to that one resource."}
+      - id: access-decision
+        t: "A risk-based access decision"
+        tl: "Signals in; allow, step up or deny out."
+        k: "access decision risk based adaptive authentication step up conditional access policy"
+        f:
+          - ["Adaptive", "Decisions are not just yes or no. Medium risk can mean <b>step-up</b> (stronger MFA), <b>read-only</b> access, or a shorter session."]
+          - ["Sensitivity matters", "The same signals can allow access to the wiki and deny it to the finance system."]
+        viz:
+          type: ztaccess
+          cap: "Toggle the signals and watch the decision. Illustrative policy."
+      - id: maturity-model
+        t: "CISA Zero Trust Maturity Model"
+        tl: "Five pillars, four stages, measured separately."
+        k: "cisa zero trust maturity model pillars identity devices networks applications data stages"
+        f:
+          - ["Pillars", "#Identity|Devices|Networks|Applications & workloads|Data"]
+          - ["Cross-cutting", "#Visibility & analytics|Automation & orchestration|Governance"]
+          - ["Stages", "<b>Traditional</b> → <b>Initial</b> → <b>Advanced</b> → <b>Optimal</b> (version 2.0, 2023). Most organisations progress unevenly across pillars."]
+        viz:
+          type: bars
+          cap: "Illustrative: one organisation's maturity by pillar."
+          max: 4
+          lw: 108
+          rows:
+            - {l: "Identity", v: 3, t: "Advanced", c: ok}
+            - {l: "Devices", v: 2, t: "Initial"}
+            - {l: "Networks", v: 1, t: "Traditional", c: bad}
+            - {l: "Workloads", v: 2, t: "Initial"}
+            - {l: "Data", v: 1, t: "Traditional", c: bad}
+          n: "Strong identity, but a flat network and unclassified data. Those are the next investments."
+  - id: ch-identity
+    t: "Identity & devices"
+    d: "Proving who and what is asking, strongly and continuously."
+    concepts:
+      - id: phishing-resistant-mfa
+        t: "Phishing-resistant MFA"
+        tl: "Not all second factors are equal."
+        k: "mfa phishing resistant fido2 passkeys webauthn totp sms push fatigue"
+        tb:
+          h: ["Method", "Phishing-resistant?", "Weakness"]
+          r:
+            - ["SMS / voice codes", "No", "SIM swapping, real-time phishing proxies"]
+            - ["Authenticator app codes (TOTP)", "No", "Codes can be typed into a fake site"]
+            - ["Push approval", "No", "MFA fatigue: users approve spam prompts"]
+            - ["Push with number matching", "Partly", "Still phishable through a proxy"]
+            - ["FIDO2 security keys / passkeys", "Yes", "Bound to the real site's domain"]
+            - ["Smart cards (PIV/CAC)", "Yes", "Hardware and card readers to manage"]
+        f:
+          - ["Why passkeys win", "The browser only signs a challenge for the real domain, so a look-alike phishing site gets nothing usable."]
+      - id: conditional-access
+        t: "Conditional access policies"
+        tl: "If these conditions, then these requirements."
+        k: "conditional access policy entra okta context aware access rules"
+        f:
+          - ["Shape", "<b>If</b> user/group + app + device state + location + risk, <b>then</b> allow / require MFA / require compliant device / block / limit session."]
+          - ["Start with", "Block legacy authentication; require phishing-resistant MFA for admins; require managed devices for sensitive apps; block high-risk sign-ins."]
+        viz:
+          type: log
+          cap: "Example policies, evaluated top to bottom."
+          nocolon: true
+          lines:
+            - ["bd", "block", " legacy protocols (IMAP, POP, basic auth) → everyone"]
+            - ["ac", "require", " passkey or security key → admins, any app"]
+            - ["ac", "require", " compliant managed device → finance & HR apps"]
+            - ["ob", "step-up", " sign-in risk medium → MFA again, 1-hour session"]
+            - ["bd", "block", " sign-in risk high or impossible travel → everyone"]
+            - ["an", "allow", " everything else with MFA, 8-hour session"]
+      - id: device-trust
+        t: "Device trust & posture"
+        tl: "A valid password on an infected laptop is still a risk."
+        k: "device trust posture mdm edr compliance managed device health attestation"
+        f:
+          - ["Signals", "Managed by MDM; disk encrypted; OS and browser patched; EDR running with no active alerts; screen lock; hardware-backed attestation."]
+          - ["Decisions", "Unmanaged devices (BYOD) get browser-only or read-only access; non-compliant managed devices get a fix-it prompt instead of access."]
+          - ["Tools", "#Intune|Jamf|Kandji|CrowdStrike|Defender for Endpoint|Device certificates"]
+      - id: workload-identity
+        t: "Workload identity (SPIFFE)"
+        tl: "Services prove who they are with short-lived certificates, not shared secrets."
+        k: "workload identity spiffe spire svid mtls service to service machine identity"
+        f:
+          - ["Problem", "Services calling services with static API keys or trusted IP ranges: keys leak, IPs change, and nothing proves which workload is calling."]
+          - ["SPIFFE / SPIRE", "Each workload gets an identity (<code>spiffe://acme.com/payments/api</code>) and a short-lived certificate (SVID) after the platform attests what it is. Services then use <b>mTLS</b> and authorise by identity."]
+          - ["Also", "Cloud workload identities (IAM roles, managed identities) and service meshes (Istio, Linkerd) provide the same idea."]
+        viz:
+          type: seq
+          cap: "Getting and using a workload identity."
+          actors: ["payments-api", "SPIRE agent", "orders-api"]
+          msgs:
+            - {f: 0, t: 1, l: "who am I?", n: "The workload asks the local agent for its identity."}
+            - {f: 1, t: 1, l: "attest: k8s ns, service account, image", n: "The agent verifies what the workload really is from the platform, not from anything it claims."}
+            - {f: 1, t: 0, l: "SVID cert · expires in 1 h", r: true, c: ok, n: "It issues a short-lived certificate for spiffe://acme.com/payments/api."}
+            - {f: 0, t: 2, l: "mTLS with SVID", n: "payments-api connects to orders-api with mutual TLS."}
+            - {f: 2, t: 2, l: "policy: payments may GET /orders", c: ok, n: "orders-api authorises by identity, not by IP address."}
+      - id: jit-access
+        t: "Just-in-time & privileged access"
+        tl: "No standing admin rights: request, approve, expire."
+        k: "just in time access jit jea pam privileged access management standing privileges break glass"
+        f:
+          - ["Idea", "Admins hold no permanent privileges. They request elevated access for a task, get it approved (or auto-approved by policy), and it expires automatically."]
+          - ["Benefits", "Fewer powerful credentials to steal, a full audit trail, and an approval step that stops many mistakes."]
+          - ["Break glass", "Keep a few emergency accounts, heavily monitored, for when the access system itself is down."]
+        viz:
+          type: seq
+          cap: "One hour of production access, then gone."
+          actors: ["Engineer", "Access portal", "Approver", "Production"]
+          msgs:
+            - {f: 0, t: 1, l: "need db-admin, 1 h, INC-4821", n: "The engineer requests a role, for a duration, with a reason."}
+            - {f: 1, t: 2, l: "approve?", n: "Policy routes it to an approver (or auto-approves low-risk requests)."}
+            - {f: 2, t: 1, l: "approved", r: true, c: ok, n: "Approved and recorded."}
+            - {f: 1, t: 3, l: "grant role (expires 14:00)", n: "Temporary access is granted."}
+            - {f: 0, t: 3, l: "fix the incident", n: "Every action in the session is logged."}
+            - {f: 1, t: 3, l: "14:00 revoke", c: ok, n: "At expiry the access disappears automatically. Nothing left to steal."}
+  - id: ch-network
+    t: "Network"
+    d: "Shrinking what a compromised device or account can reach."
+    concepts:
+      - id: microsegmentation
+        t: "Microsegmentation"
+        tl: "Tiny zones with explicit rules, so attackers cannot move sideways."
+        k: "microsegmentation lateral movement east west traffic segmentation identity based"
+        f:
+          - ["Definition", "Splitting the network, down to individual workloads, and allowing only the flows each one needs. Rules follow identities and labels, not just IP ranges."]
+          - ["How", "Host firewalls and agents, cloud security groups, Kubernetes network policies, service meshes, or dedicated platforms (Illumio, Guardicore and others)."]
+          - ["Start", "Map real traffic first (flow logs), protect the crown jewels, run new rules in monitor mode before enforcing."]
+        viz:
+          type: flow
+          h: 180
+          cap: "A compromised web server tries to move sideways."
+          nodes:
+            - {id: w, t: "Web server", s: "compromised", x: 4, y: 70, w: 100}
+            - {id: api, t: "Orders API", x: 250, y: 4, w: 106}
+            - {id: hr, t: "HR database", x: 250, y: 70, w: 106}
+            - {id: bk, t: "Backup server", x: 250, y: 136, w: 106}
+          edges:
+            - {f: w, t: api, l: "allowed :443"}
+            - {f: w, t: hr, l: "denied"}
+            - {f: w, t: bk, l: "denied"}
+          steps:
+            - {hl: [w], c: {w: bad}, n: "An attacker exploits the web server."}
+            - {hl: [w, api], e: [0], d: 0, n: "It can still call the Orders API on 443: the only flow it needs."}
+            - {hl: [hr], e: [1], d: 1, dc: bad, c: {hr: ok}, n: "Attempts to reach the HR database are blocked and alerted on."}
+            - {hl: [bk], e: [2], d: 2, dc: bad, c: {bk: ok}, n: "So is the backup server, which ransomware crews target first."}
+      - id: ztna-vs-vpn
+        t: "ZTNA vs VPN"
+        tl: "Access to one app at a time, instead of the whole network."
+        k: "ztna zero trust network access vpn software defined perimeter remote access"
+        tb:
+          h: ["", "Traditional VPN", "ZTNA"]
+          r:
+            - ["Grants access to", "A network segment", "Specific applications"]
+            - ["Checked", "At connect time", "Every session, continuously"]
+            - ["Apps exposed to internet", "VPN concentrator is", "No: apps stay hidden behind a broker"]
+            - ["Device posture", "Often not checked", "Part of every decision"]
+            - ["Lateral movement", "Easy once connected", "Limited to allowed apps"]
+        viz:
+          type: seq
+          cap: "ZTNA: the app is never directly reachable."
+          actors: ["User", "ZTNA broker", "Identity provider", "Wiki app"]
+          msgs:
+            - {f: 0, t: 1, l: "open wiki.acme.internal", n: "The user opens an internal app. Its address is not reachable from the internet."}
+            - {f: 1, t: 2, l: "authenticate (passkey)", n: "The broker sends them to the identity provider."}
+            - {f: 2, t: 1, l: "token + device posture OK", r: true, c: ok, n: "Strong identity and a healthy managed device."}
+            - {f: 1, t: 3, l: "outbound tunnel to this app only", n: "A connector inside the network has an outbound link to the broker; it serves only this app."}
+            - {f: 3, t: 0, l: "wiki page", r: true, c: ok, n: "The user gets the wiki, and nothing else on that network."}
+      - id: sase-sse
+        t: "SASE & SSE"
+        tl: "Network security delivered from the cloud, close to users."
+        k: "sase sse secure access service edge security service edge swg casb fwaas sd-wan"
+        tb:
+          h: ["Component", "Does"]
+          r:
+            - ["ZTNA", "Per-app private access"]
+            - ["SWG (secure web gateway)", "Filters web traffic, blocks malware and risky sites"]
+            - ["CASB", "Visibility and control over SaaS use, including shadow IT and AI apps"]
+            - ["FWaaS", "Firewall as a cloud service"]
+            - ["SD-WAN", "Smart networking between branches and the cloud"]
+        f:
+          - ["Terms", "<b>SSE</b> (Security Service Edge) = ZTNA + SWG + CASB (+ FWaaS). <b>SASE</b> (Secure Access Service Edge) = SSE + SD-WAN networking."]
+  - id: ch-data-ops
+    t: "Data, monitoring & adoption"
+    d: "Protecting the data itself, watching continuously and rolling it out."
+    concepts:
+      - id: data-centric-security
+        t: "Data-centric security"
+        tl: "Protect the data wherever it goes, not just the systems holding it."
+        k: "data centric security classification labels dlp rights management encryption"
+        f:
+          - ["Building blocks", "<ul><li><b>Classification and labels</b> (public, internal, confidential, restricted).</li><li><b>DLP</b> to stop sensitive data leaving by email, upload, USB or AI prompts.</li><li><b>Encryption and rights management</b> that travel with the file.</li><li><b>Access reviews</b> for who can reach sensitive stores.</li></ul>"]
+          - ["Policy link", "Labels feed access decisions: “Restricted” data needs a managed device and a passkey, from anywhere."]
+      - id: continuous-monitoring
+        t: "Continuous verification"
+        tl: "Trust is re-checked during the session, not just at login."
+        k: "continuous verification monitoring ueba continuous access evaluation session revocation risk"
+        f:
+          - ["Idea", "Signals keep flowing after login. If risk rises (device alert, impossible travel, odd behaviour), sessions are cut or downgraded in near real time."]
+          - ["Standards", "Continuous Access Evaluation Profile (CAEP) and the Shared Signals Framework let identity providers, devices and apps share these events."]
+        viz:
+          type: log
+          cap: "A session that loses trust halfway through."
+          nocolon: true
+          lines:
+            - ["an", "09:00", " j.lee signs in with a passkey on a managed laptop → allow, 8 h"]
+            - ["an", "10:30", " opens the finance app → allow (risk low)"]
+            - ["ob", "11:12", " EDR: suspicious process on the laptop → device risk HIGH"]
+            - ["bd", "11:12", " signal shared → finance session revoked, re-auth blocked"]
+            - ["th", "11:13", " device isolated; IT ticket opened; user can still reach email on phone"]
+      - id: zt-roadmap
+        t: "Adoption roadmap"
+        tl: "Five practical steps, repeated one protect surface at a time."
+        k: "zero trust roadmap implementation protect surface kipling method steps kindervag"
+        f:
+          - ["Approach", "John Kindervag's five-step method: start small with one valuable “protect surface” and expand."]
+        viz:
+          type: stack
+          cap: "Then pick the next protect surface and repeat."
+          side: true
+          rows:
+            - {t: "Define the protect surface", s: "data, apps, assets, services", l: "1", n: "1. Pick something valuable and small: e.g. the payroll system and its data."}
+            - {t: "Map transaction flows", s: "who talks to it, how", l: "2", n: "2. Map how users, services and data actually flow to and from it."}
+            - {t: "Build the architecture", s: "place enforcement points", l: "3", n: "3. Put enforcement points (gateways, segmentation) around it."}
+            - {t: "Write policy", s: "who, what, when, where, why, how", l: "4", n: "4. Write allow rules with the Kipling method: who, what, when, where, why and how."}
+            - {t: "Monitor & maintain", s: "logs, tuning", l: "5", c: ok, n: "5. Monitor every decision, tune policies, and move on to the next surface."}
+      - id: zt-pitfalls
+        t: "Common pitfalls"
+        tl: "Why zero trust programmes stall."
+        k: "zero trust pitfalls mistakes product legacy user experience inventory"
+        tb:
+          h: ["Pitfall", "Better"]
+          r:
+            - ["“We bought a zero trust product”", "Start from architecture and policy; tools implement them"]
+            - ["Big-bang rollout", "One protect surface or user group at a time"]
+            - ["No asset or identity inventory", "You cannot write policy for what you cannot see"]
+            - ["Ignoring legacy apps", "Put them behind proxies or ZTNA connectors"]
+            - ["Terrible user experience", "Passkeys and device trust can make it easier than VPNs"]
+            - ["Forgetting workloads and AI agents", "Give them identities and least privilege too"]
+gloss:
+  - ["Assume breach", "Designing as if attackers are already inside.", "assume-breach"]
+  - ["BeyondCorp", "Google's zero trust model for employee access without a VPN.", "what-is-zero-trust"]
+  - ["CASB", "Cloud access security broker: controls SaaS usage.", "sase-sse"]
+  - ["Conditional access", "Rules granting access only when conditions are met.", "conditional-access"]
+  - ["Device posture", "A device's security state: managed, patched, protected.", "device-trust"]
+  - ["FIDO2", "Standards behind passkeys and security keys.", "phishing-resistant-mfa"]
+  - ["JIT access", "Privileges granted only when needed, and only briefly.", "jit-access"]
+  - ["Lateral movement", "An attacker moving from one compromised system to others.", "microsegmentation"]
+  - ["Microsegmentation", "Fine-grained network zones with explicit allow rules.", "microsegmentation"]
+  - ["MFA fatigue", "Spamming push prompts until a user approves one.", "phishing-resistant-mfa"]
+  - ["Passkey", "A phishing-resistant FIDO credential that replaces passwords.", "phishing-resistant-mfa"]
+  - ["PDP", "Policy decision point: decides whether to allow access.", "pdp-pep"]
+  - ["PEP", "Policy enforcement point: the gate that applies the decision.", "pdp-pep"]
+  - ["Protect surface", "The small set of critical data, apps, assets and services to protect first.", "zt-roadmap"]
+  - ["SASE", "Secure Access Service Edge: SSE plus SD-WAN.", "sase-sse"]
+  - ["SPIFFE", "A standard for workload identities.", "workload-identity"]
+  - ["SSE", "Security Service Edge: ZTNA, SWG and CASB as a cloud service.", "sase-sse"]
+  - ["Step-up authentication", "Asking for stronger proof when risk rises.", "access-decision"]
+  - ["SVID", "A SPIFFE verifiable identity document, usually a short-lived certificate.", "workload-identity"]
+  - ["ZTNA", "Zero trust network access: per-application remote access.", "ztna-vs-vpn"]

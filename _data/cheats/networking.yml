@@ -1,0 +1,445 @@
+name: "Networking"
+title: "Networking Cheatsheet: OSI Model, IP & Subnetting, TCP/UDP, DNS, HTTP, Load Balancing & Routing Explained Visually"
+desc: "A visual computer networking cheatsheet: OSI and TCP/IP models, encapsulation, IPv4 and IPv6, a live subnet calculator, NAT, ARP, TCP vs UDP, the TCP handshake, ports, QUIC and HTTP/3, DNS resolution, DHCP, what happens when you load a URL, load balancing, CDNs, routing and BGP, firewalls, VPNs, common attacks, troubleshooting tools and latency numbers."
+lede: "How data gets from one machine to another: layers, addresses, transport, the core internet services, routing and how to debug it when it breaks. Each concept has a definition, how it works and an animated or interactive diagram."
+hint: "“DNS”, “subnet” or “TCP”"
+about: ["Computer networking", "TCP/IP", "OSI model", "DNS", "Subnetting", "Network security"]
+next: "<b>Put it into practice.</b> Design load balancers, caches and CDNs in the <a href='/system-design/'>System Design Lab</a>. Then see how modern networks drop implicit trust in the <a href='/resources/zero-trust/'>Zero Trust cheatsheet</a>, and how TLS works in <a href='/resources/cryptography/#tls-handshake'>Cryptography</a>."
+glance:
+  - "<b>Think in layers:</b> link (MAC), network (IP), transport (TCP/UDP), application (HTTP, DNS)."
+  - "<b>When something is broken, check DNS first.</b> Then troubleshoot bottom-up: link → IP → DNS → port → app."
+  - "<b>TCP is reliable and ordered; UDP is fast with no guarantees.</b> QUIC builds reliability on top of UDP."
+  - "<b>Private IPv4 ranges:</b> 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16."
+  - "<b>A /24 has 256 addresses (254 usable hosts).</b> Each bit shorter doubles it; each bit longer halves it."
+  - "<b>Latency has a floor:</b> light in fibre covers about 200 km per millisecond. Caches and CDNs beat physics by moving data closer."
+  - "<b>Encrypt everything in transit</b> and do not trust the network: anyone on the path may be listening."
+  - "<b>Most real outages are configuration changes:</b> DNS, BGP, firewall rules and expired certificates."
+chapters:
+  - id: ch-models
+    t: "Network models"
+    d: "The layered models every networking conversation refers to."
+    concepts:
+      - id: osi-model
+        t: "OSI & TCP/IP models"
+        tl: "Seven layers in theory, four in practice."
+        k: "osi model tcp/ip layers encapsulation pdu frame packet segment"
+        f:
+          - ["Why layers", "Each layer does one job and only talks to the layers above and below. You can swap Wi-Fi for Ethernet without changing HTTP."]
+          - ["Encapsulation", "Going down, each layer wraps the data in its own header: data → <b>segment</b> (TCP) → <b>packet</b> (IP) → <b>frame</b> (Ethernet) → bits. The receiver unwraps in reverse."]
+        tb:
+          h: ["OSI", "TCP/IP", "Examples"]
+          r:
+            - ["7 Application · 6 Presentation · 5 Session", "Application", "HTTP, DNS, TLS, SSH, SMTP"]
+            - ["4 Transport", "Transport", "TCP, UDP, QUIC"]
+            - ["3 Network", "Internet", "IP, ICMP, routing"]
+            - ["2 Data link · 1 Physical", "Link", "Ethernet, Wi-Fi, ARP, cables, radio"]
+        viz:
+          type: stack
+          cap: "Sending wraps the data; receiving unwraps it."
+          side: true
+          walk: downup
+          ms: 1000
+          rows:
+            - {t: "Application", s: "HTTP GET /index.html", l: "7", n: "Application: the browser creates an HTTP request.", u: "Application: the server reads the HTTP request."}
+            - {t: "Presentation", s: "TLS encryption, encoding", l: "6", n: "Presentation: TLS encrypts it.", u: "Presentation: TLS decrypts it."}
+            - {t: "Session", s: "connection state", l: "5", n: "Session: tied to an ongoing session.", u: "Session: matched to its session."}
+            - {t: "Transport", s: "TCP segment, ports 51000 → 443", l: "4", n: "Transport: TCP adds ports and sequence numbers → segment.", u: "Transport: TCP reassembles segments in order."}
+            - {t: "Network", s: "IP packet, 10.0.0.5 → 93.184.216.34", l: "3", n: "Network: IP adds source and destination addresses → packet.", u: "Network: IP checks the address is ours and strips the header."}
+            - {t: "Data link", s: "Ethernet frame, MAC addresses", l: "2", n: "Data link: Ethernet adds MAC addresses for the next hop → frame.", u: "Data link: the frame's MAC is checked and removed."}
+            - {t: "Physical", s: "bits on copper, fibre, radio", l: "1", c: accent2, n: "Physical: sent as electrical, light or radio signals.", u: "Physical: the signals arrive at the server."}
+  - id: ch-addressing
+    t: "Addressing"
+    d: "IP addresses, subnets, NAT and how IP maps to hardware addresses."
+    concepts:
+      - id: ip-addresses
+        t: "IPv4 & IPv6 addresses"
+        tl: "Every interface needs an address; IPv4 ran out, so we got NAT and IPv6."
+        k: "ipv4 ipv6 private ranges loopback rfc1918 address classes"
+        tb:
+          h: ["", "IPv4", "IPv6"]
+          r:
+            - ["Size", "32 bits (~4.3 billion)", "128 bits (3.4 × 10³⁸)"]
+            - ["Looks like", "192.168.1.20", "2001:db8::8a2e:370:7334"]
+            - ["Private", "10/8, 172.16/12, 192.168/16", "fc00::/7 (unique local)"]
+            - ["Loopback", "127.0.0.1", "::1"]
+            - ["NAT needed?", "Usually", "No: every device can have a global address"]
+        f:
+          - ["Special ranges", "<code>169.254.0.0/16</code> link-local (no DHCP answer), <code>100.64.0.0/10</code> carrier-grade NAT, <code>0.0.0.0</code> “any”."]
+      - id: subnetting
+        t: "Subnetting & CIDR"
+        tl: "The prefix length splits an address into network and host parts."
+        k: "subnetting cidr subnet mask prefix network broadcast hosts calculator"
+        f:
+          - ["CIDR", "<code>10.0.4.0/22</code>: the first 22 bits are the network, the remaining 10 bits number the hosts (2¹⁰ = 1024 addresses)."]
+          - ["Usable hosts", "2<sup>(32 − prefix)</sup> − 2: the first address is the network, the last is broadcast. Cloud providers reserve a few more per subnet."]
+          - ["Quick table", "#/8 = 16.7M|/16 = 65,536|/24 = 256|/26 = 64|/28 = 16|/30 = 4|/32 = 1 host"]
+        viz:
+          type: subnet
+          ip: "192.168.10.37"
+          prefix: 26
+          cap: "Type an address and drag the prefix. Blue = network bits, green = host bits."
+      - id: nat
+        t: "NAT (network address translation)"
+        tl: "Many private devices share one public address."
+        k: "nat pat masquerade port translation public private address router"
+        f:
+          - ["How", "The router rewrites the private source address and port to its public address and a free port, and remembers the mapping so replies find their way back. Strictly this is PAT (port address translation)."]
+          - ["Side effects", "Devices behind NAT cannot be reached from outside unless you add port forwarding. It is not a security control, though it often gets mistaken for one."]
+        viz:
+          type: seq
+          cap: "The router keeps a translation table."
+          actors: ["Laptop 192.168.1.20", "Router (NAT)", "Server"]
+          msgs:
+            - {f: 0, t: 1, l: "src 192.168.1.20:51000", n: "The laptop sends from its private address."}
+            - {f: 1, t: 1, l: "map :40001 ↔ .20:51000", n: "The router picks a public port and records the mapping."}
+            - {f: 1, t: 2, l: "src 203.0.113.7:40001", n: "The server only ever sees the router's public address."}
+            - {f: 2, t: 1, l: "dst 203.0.113.7:40001", r: true, n: "The reply comes back to the public port."}
+            - {f: 1, t: 0, l: "dst 192.168.1.20:51000", r: true, c: ok, n: "The router looks up the mapping and forwards it to the laptop."}
+      - id: arp-mac
+        t: "MAC addresses & ARP"
+        tl: "IP gets a packet to the right network; MAC gets it to the right device."
+        k: "mac address arp address resolution protocol switch broadcast arp spoofing"
+        f:
+          - ["MAC address", "A 48-bit hardware address (<code>3c:22:fb:9a:10:4e</code>) used on the local network segment."]
+          - ["ARP", "To send to an IP on the same network (or to the gateway), a host broadcasts “who has this IP?” and caches the answer."]
+          - ["Risk", "ARP has no authentication, so attackers can answer for someone else (<b>ARP spoofing</b>) and sit in the middle. Switches defend with dynamic ARP inspection."]
+        viz:
+          type: seq
+          cap: "Finding the gateway's MAC address."
+          actors: ["Laptop", "Everyone on LAN", "Gateway 192.168.1.1"]
+          msgs:
+            - {f: 0, t: 1, l: "ARP: who has 192.168.1.1?", n: "Broadcast to every device on the local network."}
+            - {f: 2, t: 0, l: "192.168.1.1 is at aa:bb:cc:01:02:03", r: true, n: "Only the owner replies, directly to the laptop."}
+            - {f: 0, t: 0, l: "cache it for a few minutes", c: ok, n: "The laptop caches the mapping and sends frames to that MAC."}
+  - id: ch-transport
+    t: "Transport"
+    d: "Getting data reliably, or quickly, between applications."
+    concepts:
+      - id: tcp-vs-udp
+        t: "TCP vs UDP"
+        tl: "Reliable and ordered, or fast and fire-and-forget."
+        k: "tcp udp reliable ordered connection congestion control datagram"
+        tb:
+          h: ["", "TCP", "UDP"]
+          r:
+            - ["Connection", "Yes, handshake first", "No"]
+            - ["Delivery", "Reliable, retransmits losses", "Best effort"]
+            - ["Order", "Guaranteed", "Not guaranteed"]
+            - ["Flow & congestion control", "Yes", "No (the app must handle it)"]
+            - ["Overhead", "Higher (20+ byte header)", "Low (8 byte header)"]
+            - ["Used by", "HTTP/1.1, HTTP/2, SSH, databases", "DNS, VoIP, games, video, QUIC"]
+      - id: tcp-handshake
+        t: "The TCP three-way handshake"
+        tl: "SYN, SYN-ACK, ACK: agree on sequence numbers before sending data."
+        k: "tcp handshake syn syn-ack ack sequence number fin connection setup syn flood"
+        f:
+          - ["Why", "Both sides agree on starting sequence numbers so every byte can be acknowledged and lost data re-sent."]
+          - ["Cost", "One round trip before any data. Plus TLS on top, which is why connection reuse and HTTP/3 matter."]
+          - ["Attack", "A <b>SYN flood</b> sends many SYNs and never completes them, filling the server's queue. SYN cookies defend against it."]
+        viz:
+          type: seq
+          cap: "Open, send, close."
+          actors: ["Client", "Server :443"]
+          msgs:
+            - {f: 0, t: 1, l: "SYN  seq=1000", n: "Client: I want to connect; my sequence starts at 1000."}
+            - {f: 1, t: 0, l: "SYN-ACK  seq=5000 ack=1001", r: true, n: "Server: OK; mine starts at 5000, and I got yours."}
+            - {f: 0, t: 1, l: "ACK  ack=5001", n: "Client: got yours. The connection is open (one round trip)."}
+            - {f: 0, t: 1, l: "data (TLS ClientHello…)", c: ok, n: "Now data flows, every byte acknowledged."}
+            - {f: 0, t: 1, l: "FIN", n: "Either side can close with FIN…"}
+            - {f: 1, t: 0, l: "ACK + FIN", r: true, n: "…and the other acknowledges and closes its side."}
+      - id: ports-sockets
+        t: "Ports & sockets"
+        tl: "An IP address finds the machine; a port finds the program."
+        k: "ports sockets well-known ports ephemeral 443 22 53 listening"
+        f:
+          - ["Socket", "A connection is identified by five things: protocol, source IP, source port, destination IP, destination port."]
+          - ["Ranges", "0–1023 well-known; 1024–49151 registered; 49152–65535 ephemeral (client side)."]
+        tb:
+          h: ["Port", "Service"]
+          r:
+            - ["22", "SSH"]
+            - ["25 / 587", "SMTP / mail submission"]
+            - ["53", "DNS"]
+            - ["80 / 443", "HTTP / HTTPS (443/UDP for HTTP/3)"]
+            - ["3389", "RDP"]
+            - ["5432 / 3306", "PostgreSQL / MySQL"]
+            - ["6443", "Kubernetes API"]
+      - id: quic-http3
+        t: "QUIC & HTTP/3"
+        tl: "Transport and encryption in one handshake, over UDP."
+        k: "quic http/3 http/2 head of line blocking 0-rtt udp connection migration"
+        f:
+          - ["What", "<b>QUIC</b> runs over UDP and builds in reliability, congestion control and TLS 1.3. <b>HTTP/3</b> is HTTP over QUIC."]
+          - ["Wins", "<ul><li>Fewer round trips to start.</li><li>No head-of-line blocking: one lost packet stalls only its own stream.</li><li>Connections survive network changes (Wi-Fi to mobile).</li></ul>"]
+        viz:
+          type: bars
+          cap: "Round trips before the first HTTP request can be sent (new connection)."
+          lw: 130
+          max: 3
+          sets:
+            - b: "Compare"
+              n: "On a 100 ms link, each round trip saved is 100 ms faster."
+              rows:
+                - {l: "TCP + TLS 1.2", v: 3, t: "3 RTT", c: bad}
+                - {l: "TCP + TLS 1.3", v: 2, t: "2 RTT", c: warn}
+                - {l: "QUIC (HTTP/3)", v: 1, t: "1 RTT", c: ok}
+                - {l: "QUIC resumed (0-RTT)", v: 0.05, t: "0 RTT", c: ok}
+  - id: ch-services
+    t: "Core internet services"
+    d: "The protocols behind every page load."
+    concepts:
+      - id: dns-resolution
+        t: "How DNS resolution works"
+        tl: "From a name to an address, through a chain of servers."
+        k: "dns resolution recursive resolver root tld authoritative a record cname ttl"
+        f:
+          - ["Roles", "<ul><li><b>Recursive resolver</b>: your ISP, company or 1.1.1.1 / 8.8.8.8. Does the legwork and caches.</li><li><b>Root servers</b>: point to TLD servers.</li><li><b>TLD servers</b>: <code>.com</code>, <code>.org</code>…</li><li><b>Authoritative server</b>: holds the domain's records.</li></ul>"]
+          - ["Record types", "#A (IPv4)|AAAA (IPv6)|CNAME (alias)|MX (mail)|TXT (verification, SPF)|NS (delegation)|CAA (allowed CAs)"]
+          - ["Security", "DNSSEC signs records; DNS over HTTPS/TLS encrypts queries. Watch for cache poisoning and dangling CNAMEs (subdomain takeover)."]
+        viz:
+          type: seq
+          cap: "A cold lookup. Later lookups hit the resolver's cache."
+          actors: ["Browser", "Resolver", "Root", ".com TLD", "Authoritative"]
+          msgs:
+            - {f: 0, t: 1, l: "shantoroy.com?", n: "The browser (via the OS) asks the recursive resolver."}
+            - {f: 1, t: 2, l: "shantoroy.com?", n: "Nothing cached, so the resolver asks a root server."}
+            - {f: 2, t: 1, l: "ask the .com servers", r: true, n: "The root refers it to the .com TLD servers."}
+            - {f: 1, t: 3, l: "shantoroy.com?", n: "The resolver asks .com."}
+            - {f: 3, t: 1, l: "ask ns1.host", r: true, n: "The TLD refers it to the domain's authoritative name servers."}
+            - {f: 1, t: 4, l: "shantoroy.com A?", n: "The resolver asks the authoritative server."}
+            - {f: 4, t: 1, l: "185.199.108.153 TTL 3600", r: true, c: ok, n: "The answer, with a TTL saying how long it may be cached."}
+            - {f: 1, t: 0, l: "185.199.108.153", r: true, c: ok, n: "Cached and returned. The next lookup within an hour is instant."}
+      - id: dhcp
+        t: "DHCP"
+        tl: "How a device gets its IP address, gateway and DNS server automatically."
+        k: "dhcp dora discover offer request acknowledge lease gateway"
+        f:
+          - ["DORA", "<b>D</b>iscover, <b>O</b>ffer, <b>R</b>equest, <b>A</b>cknowledge. The device receives an address <b>lease</b> plus gateway, subnet mask and DNS servers."]
+          - ["Risk", "A rogue DHCP server can hand out a malicious gateway or DNS server. Switches use DHCP snooping to block it."]
+        viz:
+          type: seq
+          cap: "DORA in four messages."
+          actors: ["New laptop", "DHCP server"]
+          msgs:
+            - {f: 0, t: 1, l: "DISCOVER (broadcast)", n: "Discover: “Is there a DHCP server out there?”"}
+            - {f: 1, t: 0, l: "OFFER 192.168.1.42", r: true, n: "Offer: “You can have 192.168.1.42.”"}
+            - {f: 0, t: 1, l: "REQUEST 192.168.1.42", n: "Request: “I'll take it.” (Broadcast, so other servers know.)"}
+            - {f: 1, t: 0, l: "ACK · gateway, DNS, lease 24 h", r: true, c: ok, n: "Acknowledge: confirmed, with gateway, DNS and lease time."}
+      - id: url-to-page
+        t: "What happens when you load a URL"
+        tl: "DNS, TCP, TLS, HTTP, then rendering."
+        k: "what happens when you type a url page load ttfb waterfall http request"
+        f:
+          - ["Steps", "<ol><li>DNS lookup for the host.</li><li>TCP (or QUIC) connection.</li><li>TLS handshake and certificate check.</li><li>HTTP request; server work; first byte back (TTFB).</li><li>Download HTML, then CSS, JS and images (often from a CDN).</li><li>Parse, lay out and paint.</li></ol>"]
+          - ["Speed-ups", "DNS caching, connection reuse, HTTP/2 and HTTP/3, CDNs, compression, caching headers."]
+        viz:
+          type: bars
+          cap: "Illustrative timings for a first visit."
+          unit: " ms"
+          lw: 96
+          sets:
+            - b: "First visit"
+              n: "Over half the time goes on setup before the server even starts working."
+              rows:
+                - {l: "DNS", v: 30}
+                - {l: "TCP connect", v: 40}
+                - {l: "TLS", v: 40}
+                - {l: "Wait (TTFB)", v: 90, c: warn}
+                - {l: "Download", v: 30}
+            - b: "Repeat visit"
+              n: "DNS cached and connection reused: only the request itself remains."
+              rows:
+                - {l: "DNS", v: 0.5, t: "0 ms", c: ok}
+                - {l: "TCP connect", v: 0.5, t: "0 ms", c: ok}
+                - {l: "TLS", v: 0.5, t: "0 ms", c: ok}
+                - {l: "Wait (TTFB)", v: 90, c: warn}
+                - {l: "Download", v: 30}
+      - id: load-balancing
+        t: "Load balancing"
+        tl: "Spread traffic across healthy servers."
+        k: "load balancer layer 4 layer 7 round robin least connections health check sticky sessions"
+        tb:
+          h: ["", "Layer 4 (transport)", "Layer 7 (application)"]
+          r:
+            - ["Decides on", "IP and port", "URL, headers, cookies"]
+            - ["Speed", "Very fast", "More work per request"]
+            - ["Can do", "Forward TCP/UDP", "Path routing, TLS termination, retries, WAF"]
+        f:
+          - ["Algorithms", "#Round robin|Least connections|Weighted|IP / consistent hash|Least response time"]
+          - ["Health checks", "The balancer probes each backend and stops sending to failing ones."]
+        viz:
+          type: flow
+          h: 184
+          cap: "A failing server is taken out of rotation."
+          nodes:
+            - {id: c, t: "Clients", x: 4, y: 72, w: 78}
+            - {id: lb, t: "Load balancer", s: "round robin", x: 108, y: 70, w: 106}
+            - {id: s1, t: "server 1", x: 262, y: 6, w: 94}
+            - {id: s2, t: "server 2", x: 262, y: 72, w: 94}
+            - {id: s3, t: "server 3", x: 262, y: 138, w: 94}
+          edges:
+            - {f: c, t: lb}
+            - {f: lb, t: s1}
+            - {f: lb, t: s2}
+            - {f: lb, t: s3}
+          steps:
+            - {hl: [c, lb], e: [0], d: 0, n: "Requests arrive at one address."}
+            - {hl: [s1], e: [1], d: 1, n: "Request 1 → server 1."}
+            - {hl: [s2], e: [2], d: 2, n: "Request 2 → server 2."}
+            - {hl: [s3], c: {s3: bad}, n: "Server 3 fails its health check and is marked down."}
+            - {hl: [s1], e: [1], d: 1, n: "Request 3 skips it → server 1. Users never notice."}
+      - id: cdn
+        t: "CDNs & caching"
+        tl: "Serve content from a nearby edge instead of a faraway origin."
+        k: "cdn content delivery network edge cache hit miss origin ttl anycast"
+        f:
+          - ["How", "A CDN runs servers in hundreds of cities. Users are routed (via DNS or anycast) to the nearest edge, which serves cached copies and fetches from the origin only on a miss."]
+          - ["Controls", "<code>Cache-Control</code> headers, TTLs, cache keys, purges. Also gives DDoS absorption, TLS termination and a WAF."]
+        viz:
+          type: flow
+          h: 150
+          cap: "The first user pays the trip to the origin; the rest do not."
+          nodes:
+            - {id: u, t: "User in Dhaka", x: 4, y: 50, w: 96}
+            - {id: e, t: "Edge: Singapore", s: "~40 ms away", x: 128, y: 50, w: 104}
+            - {id: o, t: "Origin: Virginia", s: "~250 ms away", x: 258, y: 50, w: 98}
+          edges:
+            - {f: u, t: e}
+            - {f: e, t: o}
+          steps:
+            - {hl: [u, e], e: [0], d: 0, n: "Request 1 reaches the nearest edge."}
+            - {hl: [e, o], e: [1], d: 1, c: {e: warn}, n: "Cache miss: the edge fetches from the origin and stores a copy."}
+            - {hl: [u, e], e: [0], d: 0, c: {e: ok}, n: "Request 2, from anyone nearby: cache hit, served from Singapore."}
+  - id: ch-routing
+    t: "Switching & routing"
+    d: "Moving frames inside a network and packets between networks."
+    concepts:
+      - id: switching-vlans
+        t: "Switching & VLANs"
+        tl: "Switches forward frames by MAC; VLANs split one switch into many networks."
+        k: "switch vlan mac table broadcast domain trunk 802.1q layer 2"
+        f:
+          - ["Switch", "Learns which MAC address is on which port and forwards frames only there. Unknown destinations and broadcasts go to every port."]
+          - ["VLAN", "Splits a physical network into separate broadcast domains (staff, guests, cameras). Traffic between VLANs must go through a router or firewall, where you can filter it. Trunk links carry many VLANs using 802.1Q tags."]
+      - id: routing
+        t: "Routing & longest prefix match"
+        tl: "Each router picks the most specific matching route."
+        k: "routing table longest prefix match default route next hop static ospf"
+        f:
+          - ["Routing table", "A list of destination prefixes and where to send matching packets (next hop or interface). <code>0.0.0.0/0</code> is the default route: “anything else”."]
+          - ["Longest prefix match", "If several routes match, the most specific (longest prefix) wins."]
+        tb:
+          h: ["Protocol", "Where", "How"]
+          r:
+            - ["Static", "Small or fixed networks", "Routes typed in by hand"]
+            - ["OSPF / IS-IS", "Inside one organisation", "Link-state: every router maps the network"]
+            - ["BGP", "Between organisations (the internet)", "Path-vector: policies between autonomous systems"]
+        viz:
+          type: log
+          cap: "Where does a packet to 10.1.2.7 go?"
+          nocolon: true
+          lines:
+            - ["", "dst", " 10.1.2.7"]
+            - ["ob", "match", " 0.0.0.0/0 → ISP (default)"]
+            - ["ob", "match", " 10.0.0.0/8 → core router"]
+            - ["ob", "match", " 10.1.0.0/16 → campus router"]
+            - ["an", "best", " 10.1.2.0/24 → eth2 (longest prefix, /24, wins)"]
+      - id: bgp
+        t: "BGP: routing the internet"
+        tl: "How tens of thousands of networks agree on paths."
+        k: "bgp autonomous system as path peering hijack rpki route leak"
+        f:
+          - ["What", "The internet is made of ~75,000 <b>autonomous systems</b> (ISPs, clouds, companies). BGP is how they announce which IP prefixes they can reach and choose paths between them."]
+          - ["Failure modes", "<b>Route leaks</b> and <b>hijacks</b>: a network announces prefixes it does not own, pulling traffic toward itself. Large outages have come from bad BGP changes."]
+          - ["Defence", "<b>RPKI</b> route origin validation: signed records of which AS may announce which prefix."]
+  - id: ch-security
+    t: "Security & troubleshooting"
+    d: "Protecting networks, and finding out what is wrong when they misbehave."
+    concepts:
+      - id: firewalls-vpns
+        t: "Firewalls & VPNs"
+        tl: "Filter traffic; tunnel it securely across untrusted networks."
+        k: "firewall stateful ngfw packet filter vpn ipsec wireguard tunnel"
+        tb:
+          h: ["Type", "Decides on"]
+          r:
+            - ["Packet filter", "IPs, ports, protocol, one packet at a time"]
+            - ["Stateful firewall", "Also connection state: replies allowed automatically"]
+            - ["Next-gen (NGFW)", "Applications, users, threats, TLS inspection"]
+            - ["WAF", "HTTP requests: SQL injection, XSS, bots"]
+        f:
+          - ["VPN", "Encrypts traffic in a tunnel: <b>IPsec</b> (site-to-site), <b>WireGuard</b> (modern, simple), TLS VPNs. Classic VPNs put users “on the network”; zero-trust access grants per application instead."]
+      - id: network-attacks
+        t: "Common network attacks"
+        tl: "What attackers do on and to networks."
+        k: "network attacks ddos mitm arp spoofing dns poisoning port scan syn flood"
+        tb:
+          h: ["Attack", "What happens", "Defence"]
+          r:
+            - ["DDoS", "Floods of traffic overwhelm a service", "CDN or scrubbing service, rate limits"]
+            - ["Man-in-the-middle", "Attacker relays and reads traffic", "TLS everywhere, certificate checks"]
+            - ["ARP spoofing", "Fake ARP replies redirect LAN traffic", "Dynamic ARP inspection, encryption"]
+            - ["DNS spoofing / poisoning", "Fake answers send users to the wrong IP", "DNSSEC, trusted resolvers, DoH/DoT"]
+            - ["Port scanning", "Mapping open services", "Close unused ports, segment, monitor"]
+            - ["SYN flood", "Half-open connections fill queues", "SYN cookies, edge protection"]
+      - id: troubleshooting-tools
+        t: "Troubleshooting toolkit"
+        tl: "Work bottom-up, one layer at a time."
+        k: "ping traceroute dig nslookup curl tcpdump ss netstat mtr troubleshooting"
+        f:
+          - ["Tools", "#ping|traceroute / mtr|dig / nslookup|curl -v|ss / netstat|tcpdump / Wireshark|nc (netcat)|openssl s_client"]
+        viz:
+          type: log
+          cap: "Debugging “the site is down” from the command line."
+          chips: [["ac", "⌨️ Command"], ["ob", "📋 Result"], ["an", "💡 Finding"]]
+          lines:
+            - ["ac", "$", "ping -c 3 8.8.8.8 → 3 replies, 12 ms (network is up)"]
+            - ["ac", "$", "dig +short app.example.com → 10.20.0.15"]
+            - ["ob", "!", "a private IP for a public site? Old DNS record."]
+            - ["ac", "$", "dig +short app.example.com @1.1.1.1 → 203.0.113.40 (correct)"]
+            - ["ac", "$", "curl -sv https://app.example.com → HTTP/2 200"]
+            - ["an", "→", "it was DNS: the local resolver cached a stale record. Flush it and lower the TTL before changes."]
+      - id: latency-numbers
+        t: "Latency numbers to know"
+        tl: "Distance sets a floor no optimisation can beat."
+        k: "latency round trip time rtt speed of light fibre ms numbers"
+        f:
+          - ["Rule of thumb", "Light in fibre travels about 200 km per millisecond, and real routes are longer than straight lines."]
+          - ["Design", "Keep chatty calls inside one region, put caches near users, and batch requests across long links."]
+        viz:
+          type: bars
+          cap: "Typical round-trip times, approximate."
+          unit: " ms"
+          lw: 132
+          rows:
+            - {l: "Same data centre", v: 0.5, c: ok}
+            - {l: "Across zones, one region", v: 2, c: ok}
+            - {l: "New York ↔ San Francisco", v: 65}
+            - {l: "New York ↔ London", v: 75}
+            - {l: "New York ↔ Sydney", v: 200, c: warn}
+            - {l: "Geostationary satellite", v: 600, c: bad}
+          n: "Each cross-ocean round trip costs 75–200 ms. Keep chatty calls local."
+gloss:
+  - ["Anycast", "One IP announced from many places; users reach the nearest.", "cdn"]
+  - ["ARP", "Address Resolution Protocol: maps IP addresses to MAC addresses.", "arp-mac"]
+  - ["Autonomous system", "A network under one routing policy, with its own AS number.", "bgp"]
+  - ["BGP", "Border Gateway Protocol: routes traffic between internet networks.", "bgp"]
+  - ["CDN", "Content delivery network: edge servers that cache content near users.", "cdn"]
+  - ["CIDR", "Notation like /24 giving the number of network bits.", "subnetting"]
+  - ["DHCP", "Automatically assigns IP settings to devices.", "dhcp"]
+  - ["DNS", "Translates names into IP addresses.", "dns-resolution"]
+  - ["Encapsulation", "Wrapping data in each layer's header as it goes down the stack.", "osi-model"]
+  - ["Gateway", "The router a device sends traffic to for other networks.", "routing"]
+  - ["HTTP/3", "HTTP running over QUIC.", "quic-http3"]
+  - ["Latency", "Time for data to travel; often measured as round-trip time.", "latency-numbers"]
+  - ["MAC address", "A hardware address used on the local network.", "arp-mac"]
+  - ["NAT", "Rewriting addresses so many private devices share a public IP.", "nat"]
+  - ["OSI model", "A seven-layer reference model for networking.", "osi-model"]
+  - ["Port", "A number identifying a program or service on a host.", "ports-sockets"]
+  - ["QUIC", "A UDP-based transport with built-in encryption and streams.", "quic-http3"]
+  - ["RTT", "Round-trip time: there and back.", "latency-numbers"]
+  - ["Subnet mask", "The mask marking which bits of an address are the network.", "subnetting"]
+  - ["TCP", "Reliable, ordered, connection-based transport.", "tcp-vs-udp"]
+  - ["TTL (DNS)", "How long a DNS answer may be cached.", "dns-resolution"]
+  - ["UDP", "Connectionless, best-effort transport.", "tcp-vs-udp"]
+  - ["VLAN", "A virtual LAN separating broadcast domains on shared switches.", "switching-vlans"]

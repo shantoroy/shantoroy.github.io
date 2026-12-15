@@ -1,0 +1,526 @@
+name: "Agentic AI"
+title: "Agentic AI Cheatsheet: Agents, Tool Calling, MCP, Memory, Multi-Agent Patterns & Evals Explained Visually"
+desc: "A visual Agentic AI cheatsheet: what agents are, workflows vs agents, tool calling, MCP, computer use, ReAct, planning, reflection, memory, context engineering, multi-agent patterns, A2A, human-in-the-loop, guardrails, evals and tracing."
+lede: "How AI agents actually work: the loop, the tools, memory, planning, multi-agent patterns and the guardrails that keep them safe. Each concept has a definition, how it works, the main types and an animated diagram."
+hint: "“MCP”, “memory” or “ReAct”"
+about: ["AI agents", "Agentic AI", "Tool calling", "Model Context Protocol", "Multi-agent systems", "Agent evaluation"]
+next: "<b>Put it into practice.</b> Design an agent with tools, memory and guardrails in the <a href='/system-design/agentic/'>Agentic System Design Lab</a>, then attack and defend one in the <a href='/ai-security-lab/'>AI Security Lab</a>. New to LLMs? Start with the <a href='/resources/genai/'>Generative AI cheatsheet</a>."
+glance:
+  - "<b>Agent = model + tools + a loop + a goal.</b> The model chooses its own next step until the task is done."
+  - "<b>If you can draw the steps in advance, build a workflow.</b> Use an agent only when the path depends on what it finds."
+  - "<b>Tool descriptions are prompts.</b> Clear names, parameters and examples matter more than clever wording."
+  - "<b>Errors compound.</b> Ten steps that each work 95% of the time all succeed only about 60% of the time."
+  - "<b>Always cap it:</b> maximum steps, tokens, money and time, plus a way to stop it."
+  - "<b>Least privilege for tools.</b> An agent can do anything its credentials allow, including what an attacker tells it to."
+  - "<b>Ask a human before irreversible actions:</b> payments, deletes, sending messages, production changes."
+  - "<b>Evaluate the path, not just the answer.</b> The right answer reached through the wrong tools is still a bug."
+chapters:
+  - id: ch-foundations
+    t: "Foundations"
+    d: "What makes software “agentic”, and when you actually need it."
+    concepts:
+      - id: what-is-an-agent
+        t: "What is an AI agent?"
+        tl: "A model that chooses its own actions in a loop to reach a goal."
+        k: "agent definition autonomous llm loop tools goal"
+        f:
+          - ["Definition", "An <b>AI agent</b> is a system where a language model decides what to do next: which tool to call, with what input, and when it is finished. It works in a loop: act, look at the result, decide again."]
+          - ["Building blocks", "<ul><li><b>Model</b>: the reasoning engine.</li><li><b>Instructions</b>: goal, rules and persona.</li><li><b>Tools</b>: APIs, code, search, files, other agents.</li><li><b>Memory</b>: context now and notes for later.</li><li><b>Environment</b>: where actions take effect.</li></ul>"]
+          - ["Agent vs chatbot", "A chatbot answers. An agent <b>does</b>: it books, edits, queries and deploys, then checks its own work."]
+        viz:
+          type: flow
+          h: 196
+          cap: "The model sits in a loop between the goal, its tools and its memory."
+          nodes:
+            - {id: goal, t: "Goal", s: "user's task", x: 6, y: 78}
+            - {id: llm, t: "LLM", s: "decides next step", x: 132, y: 78}
+            - {id: tools, t: "Tools", s: "APIs, code, web", x: 258, y: 14}
+            - {id: mem, t: "Memory", s: "context, notes", x: 258, y: 142}
+          edges:
+            - {f: goal, t: llm, n: "A goal arrives: “Find a cheaper flight and rebook me.”"}
+            - {f: llm, t: tools, l: "act", n: "The model picks a tool and its inputs, e.g. search_flights()."}
+            - {f: tools, t: llm, l: "observe", bend: 26, n: "The result comes back and is added to the context."}
+            - {f: llm, t: mem, l: "save", n: "Useful facts are written to memory for later steps."}
+            - {f: mem, t: llm, l: "recall", bend: 26, n: "It recalls what it knows, then decides again, until done."}
+      - id: workflow-vs-agent
+        t: "Workflows vs agents"
+        tl: "Steps you code in advance vs steps the model chooses."
+        k: "workflow agent prompt chaining routing orchestrator evaluator deterministic"
+        tb:
+          h: ["", "Workflow", "Agent"]
+          r:
+            - ["Control flow", "Written in your code", "Chosen by the model at run time"]
+            - ["Predictability", "High", "Lower; varies run to run"]
+            - ["Best for", "Known, repeatable processes", "Open-ended tasks with unknown paths"]
+            - ["Cost & latency", "Low and bounded", "Higher and variable"]
+            - ["Testing", "Unit tests per step", "Evals over many runs"]
+        f:
+          - ["Common workflow patterns", "#Prompt chaining|Routing|Parallelisation|Orchestrator–workers|Evaluator–optimiser"]
+        tip: "Most production “agents” are mostly workflows with one or two agentic steps. Start simple and add autonomy only where it earns its keep."
+        viz:
+          type: tabs
+          cap: "Same job, two designs. Switch tabs to compare."
+          tabs:
+            - type: flow
+              b: "Workflow"
+              h: 120
+              nodes:
+                - {id: a, t: "Ticket in", x: 4, y: 40, w: 78}
+                - {id: b, t: "Classify", x: 94, y: 40, w: 78}
+                - {id: c, t: "Draft reply", x: 184, y: 40, w: 78}
+                - {id: d, t: "Check tone", x: 274, y: 40, w: 82}
+              edges:
+                - {f: a, t: b, n: "Step 1 is always the same: classify the ticket."}
+                - {f: b, t: c, n: "Step 2: draft a reply using the template for that class."}
+                - {f: c, t: d, n: "Step 3: check tone. Same order, every time."}
+            - type: cycle
+              b: "Agent"
+              center: "Agent decides"
+              items:
+                - {t: "Read ticket", n: "The agent reads the ticket and decides what it needs."}
+                - {t: "Look up order", n: "It chooses to look up the order. A workflow would not know to."}
+                - {t: "Check policy", n: "It searches the refund policy because the order is late."}
+                - {t: "Reply / escalate", n: "It replies, or escalates if the case is unusual."}
+      - id: autonomy-levels
+        t: "Levels of autonomy"
+        tl: "How much the agent may do before a human steps in."
+        k: "autonomy levels human oversight copilot autopilot"
+        tb:
+          h: ["Level", "What the agent does", "Example"]
+          r:
+            - ["Suggest", "Proposes; a human acts", "Code completion, draft emails"]
+            - ["Approve each action", "Asks before every tool call", "Coding assistant asking to run a command"]
+            - ["Act within limits", "Runs safe actions freely, asks for risky ones", "Reads files freely, asks before writing"]
+            - ["Act and report", "Finishes the task; a human reviews after", "Overnight data clean-up with a report"]
+            - ["Fully autonomous", "Runs unattended inside a policy", "Monitoring agent that restarts failed jobs"]
+        tip: "Raise autonomy one level at a time, and only where evals show it is reliable and mistakes are cheap to undo."
+  - id: ch-tools
+    t: "Tools & actions"
+    d: "How agents touch the outside world: function calling, MCP, computers and code."
+    concepts:
+      - id: tool-calling
+        t: "Tool (function) calling"
+        tl: "The model asks for a tool; your code runs it."
+        k: "tool calling function calling json schema parallel tools api"
+        f:
+          - ["How it works", "<ol><li>You send the prompt plus a list of tools (name, description, JSON Schema for inputs).</li><li>The model replies with a <b>tool call</b> instead of text.</li><li>Your code runs it and sends back the result.</li><li>The model continues, or calls more tools.</li></ol>"]
+          - ["Key point", "The model never runs anything itself. Your application is always the one executing, so it is where you validate, authorise and log."]
+          - ["Variants", "#Parallel tool calls|Forced tool choice|Strict schemas|Tool result errors"]
+        viz:
+          type: seq
+          cap: "One tool call, end to end."
+          actors: ["User", "App", "LLM", "Weather API"]
+          msgs:
+            - {f: 0, t: 1, l: "Umbrella in Austin?", n: "The user asks a question."}
+            - {f: 1, t: 2, l: "prompt + tool list", n: "The app sends the prompt and the tools the model may use."}
+            - {f: 2, t: 1, l: "get_weather(Austin)", r: true, n: "The model answers with a structured tool call, not text."}
+            - {f: 1, t: 3, l: "GET /weather", n: "Your code validates the call and runs it."}
+            - {f: 3, t: 1, l: "18°C, 70% rain", r: true, n: "The API responds."}
+            - {f: 1, t: 2, l: "tool result", n: "The result goes back to the model."}
+            - {f: 2, t: 1, l: "“Take one.”", r: true, n: "The model writes the final answer."}
+            - {f: 1, t: 0, l: "Yes, 70% rain", r: true, n: "The app shows it to the user."}
+      - id: tool-design
+        t: "Designing good tools"
+        tl: "Tools are an interface for a model, so design them like one."
+        k: "tool design naming parameters errors granularity description"
+        f:
+          - ["Principles", "<ul><li><b>Clear names and descriptions</b>: say when to use it, and when not to.</li><li><b>Few, meaningful parameters</b> with types, enums and examples.</li><li><b>Right size</b>: <code>schedule_meeting</code> beats exposing five low-level calendar calls.</li><li><b>Return what the model needs</b>: concise, relevant fields, not a 5,000-line dump.</li></ul>"]
+          - ["Errors", "Return helpful errors the model can act on: “date must be YYYY-MM-DD; got 03/04”. A bare 500 makes it guess."]
+          - ["Safety", "Separate read tools from write tools, so you can allow one and gate the other."]
+        tip: "Test tools the way you test prompts: run the agent on real tasks and read the traces to see where it picks the wrong tool."
+      - id: mcp
+        t: "Model Context Protocol (MCP)"
+        tl: "A standard plug between AI apps and tools or data."
+        k: "mcp model context protocol server client host json-rpc stdio http"
+        f:
+          - ["Definition", "<b>MCP</b> is an open protocol, introduced by Anthropic in 2024, that standardises how AI applications connect to tools and data. Build a connector once as an MCP server and any MCP-capable app can use it."]
+          - ["Server offers", "#Tools: actions to call|Resources: data to read|Prompts: reusable templates"]
+          - ["Transports", "<b>stdio</b> for local servers started by the app; <b>Streamable HTTP</b> for remote servers, usually with OAuth."]
+          - ["Watch out", "Servers run with real permissions. Vet them like any dependency, scope their credentials, and watch for <b>tool poisoning</b>: hidden instructions in tool descriptions."]
+        viz:
+          type: flow
+          h: 208
+          cap: "One host, many servers, one protocol (JSON-RPC)."
+          groups:
+            - {x: 2, y: 40, w: 118, h: 128, t: "HOST"}
+          nodes:
+            - {id: app, t: "AI app", s: "one client per server", x: 10, y: 80, w: 102, h: 50}
+            - {id: gh, t: "GitHub server", s: "tool: create_issue", x: 222, y: 8, w: 132}
+            - {id: db, t: "Postgres server", s: "resource: schema", x: 222, y: 82, w: 132}
+            - {id: fs, t: "Docs server", s: "prompt: summarise", x: 222, y: 156, w: 132}
+          edges:
+            - {f: app, t: gh, l: "tools/call", n: "Tools: the app calls create_issue on the GitHub server."}
+            - {f: app, t: db, l: "resources/read", n: "Resources: it reads the database schema as context."}
+            - {f: app, t: fs, l: "prompts/get", n: "Prompts: it fetches a ready-made prompt template."}
+      - id: computer-use
+        t: "Computer-use & browser agents"
+        tl: "Agents that look at a screen and click like a person."
+        k: "computer use browser agent screenshot click gui automation operator"
+        f:
+          - ["How it works", "Take a screenshot → the model picks an action (<code>click(x, y)</code>, <code>type(text)</code>, <code>scroll</code>) → run it → take a new screenshot. Repeat."]
+          - ["When to use", "When there is no API: legacy apps, internal portals, websites. Prefer an API when one exists; it is faster and far more reliable."]
+          - ["Risks", "Every web page it reads can contain prompt injection. Run it in an isolated browser or VM, keep it signed out of anything it does not need, and require approval for purchases and messages."]
+        viz:
+          type: log
+          cap: "A browser agent's trace."
+          chips: [["ob", "👀 See"], ["ac", "🖱 Act"], ["an", "✅ Done"]]
+          lines:
+            - ["ob", "Screenshot", "Airline home page; “Find flights” form."]
+            - ["ac", "Action", "click(412, 288) · From field"]
+            - ["ac", "Action", "type(“AUS”) · then To: “SEA”"]
+            - ["ob", "Screenshot", "Date picker open on December."]
+            - ["ac", "Action", "click(560, 340) · Dec 19 · then “Search”"]
+            - ["an", "Paused", "6 flights found. Cheapest $212. Book it? (needs approval)"]
+      - id: code-execution
+        t: "Code execution & sandboxes"
+        tl: "Let the agent write and run code, without risking your machine."
+        k: "code execution sandbox interpreter container microvm firecracker isolation"
+        f:
+          - ["Why", "Code turns fuzzy reasoning into exact answers: maths, data analysis, file conversion, charts, tests."]
+          - ["Sandboxing", "<ul><li>Run in a container, gVisor or a microVM such as Firecracker.</li><li>No network by default; allow-list what is needed.</li><li>CPU, memory, disk and time limits.</li><li>No secrets inside; throw the sandbox away after each task.</li></ul>"]
+          - ["Watch out", "Agent-written code is untrusted code. Treat it like code from a stranger on the internet."]
+  - id: ch-planning
+    t: "Planning & reasoning"
+    d: "How agents decide what to do next, plan ahead and fix their own mistakes."
+    concepts:
+      - id: react
+        t: "The ReAct loop"
+        tl: "Reason, act, observe, repeat."
+        k: "react reason act observe loop thought action observation"
+        f:
+          - ["Definition", "<b>ReAct</b> (Reason + Act, Yao et al., 2022) interleaves reasoning with tool calls: the model thinks about what to do, acts, reads the result and thinks again. It is the default loop in most agent frameworks."]
+          - ["Stop conditions", "The model says it is done, a step or budget limit is hit, or a check (tests pass, user confirms) succeeds."]
+          - ["Failure modes", "Repeating the same call, drifting from the goal, or stopping too early. Fix with step caps, progress notes and explicit success criteria."]
+        viz:
+          type: cycle
+          cap: "Each lap adds new evidence to the context."
+          center: "ReAct"
+          items:
+            - {t: "Reason", s: "what next?", n: "Reason: “I need the order status before I can answer.”"}
+            - {t: "Act", s: "call a tool", n: "Act: get_order(8812)."}
+            - {t: "Observe", s: "read result", n: "Observe: shipped, but delivery is 4 days late."}
+            - {t: "Check", s: "done yet?", n: "Check: not done. The user also asked about a refund, so loop again."}
+          end: "Loop until the goal is met or a limit is hit."
+      - id: plan-and-execute
+        t: "Plan-and-execute"
+        tl: "Write the plan first, then run the steps."
+        k: "plan and execute planner executor replanning decomposition"
+        f:
+          - ["How it works", "A <b>planner</b> breaks the task into steps; an <b>executor</b> (often a cheaper model or plain code) runs them; the planner <b>replans</b> if a step fails or reveals something new."]
+          - ["Pros", "A plan you can show, review and approve; fewer expensive model calls; easier to run steps in parallel."]
+          - ["Cons", "Plans go stale. Without replanning, the agent marches on with a bad plan."]
+        viz:
+          type: flow
+          h: 172
+          cap: "Plan once, execute, replan when reality disagrees."
+          nodes:
+            - {id: task, t: "Task", s: "trip to Seattle", x: 4, y: 64, w: 86}
+            - {id: plan, t: "Planner", s: "writes 3 steps", x: 112, y: 64, w: 96}
+            - {id: s1, t: "1. Find flights", x: 238, y: 6, w: 118}
+            - {id: s2, t: "2. Find hotel", x: 238, y: 68, w: 118}
+            - {id: s3, t: "3. Summarise", x: 238, y: 130, w: 118}
+          edges:
+            - {f: task, t: plan}
+            - {f: plan, t: s1}
+            - {f: plan, t: s2}
+            - {f: plan, t: s3}
+            - {f: s2, t: plan, bend: -22, dash: true, l: "replan"}
+          steps:
+            - {hl: [task, plan], e: [0], d: 0, n: "The planner reads the task and writes a 3-step plan."}
+            - {hl: [s1], e: [1], d: 1, n: "Step 1 runs: flights found.", c: {s1: ok}}
+            - {hl: [s2], e: [2], d: 2, n: "Step 2 fails: every hotel is full that weekend.", c: {s2: bad}}
+            - {hl: [plan], e: [4], d: 4, n: "The executor reports back and the planner replans: try nearby Bellevue."}
+            - {hl: [s2], e: [2], d: 2, n: "New step 2 succeeds.", c: {s2: ok}}
+            - {hl: [s3], e: [3], d: 3, n: "Step 3 writes the summary.", c: {s3: ok}}
+      - id: reflection
+        t: "Reflection & self-critique"
+        tl: "Draft, critique, revise."
+        k: "reflection self critique evaluator optimizer revise feedback"
+        f:
+          - ["Definition", "The agent (or a second “critic” model) reviews its own output against the goal, lists problems and revises. Also called the <b>evaluator–optimiser</b> pattern."]
+          - ["Best with ground truth", "Reflection works best when the critique uses real signals: test results, linters, compilers, search results. A model grading itself with no evidence often just agrees with itself."]
+          - ["Cost", "Each round is another model call. Cap the rounds, usually at 1–3."]
+        viz:
+          type: log
+          cap: "Draft, critique and revise, checked by real tests."
+          chips: [["th", "✍️ Draft"], ["ob", "🔍 Critique"], ["an", "✅ Verify"]]
+          lines:
+            - ["th", "Draft", "def is_prime(n): return all(n % i for i in range(2, n))"]
+            - ["ob", "Critique", "Wrong for n < 2 (says 0 and 1 are prime) and slow: checks up to n."]
+            - ["th", "Revise", "def is_prime(n): return n > 1 and all(n % i for i in range(2, int(n**0.5) + 1))"]
+            - ["an", "Tests", "is_prime 0, 1, 2, 17, 18 → F, F, T, T, F ✓ all pass"]
+  - id: ch-memory
+    t: "Memory & context"
+    d: "What an agent knows at each step, and what it remembers between runs."
+    concepts:
+      - id: memory-types
+        t: "Types of agent memory"
+        tl: "From this turn's context to lessons that last for months."
+        k: "memory short-term long-term episodic semantic procedural working vector"
+        f:
+          - ["Short-term", "The context window: the conversation, tool results and scratchpad for this task. Lost when the task ends."]
+          - ["Long-term", "Stored outside the model and retrieved when relevant: <b>semantic</b> (facts, preferences), <b>episodic</b> (what happened in past runs), <b>procedural</b> (how to do things: instructions, skills)."]
+          - ["Storage", "#Vector database|Key-value store|Files / notes|Knowledge graph|SQL"]
+          - ["Risks", "Memory can be poisoned by injected content and can leak between users. Scope it per user and let people see and delete it."]
+        viz:
+          type: stack
+          cap: "Memory layers, from fleeting to lasting."
+          side: true
+          rows:
+            - {t: "Context window", s: "this step's prompt", l: "Working", n: "Working memory: everything in the prompt right now."}
+            - {t: "Conversation & scratchpad", s: "this task", l: "Short-term", n: "Short-term: the running conversation and notes for this task."}
+            - {t: "Facts & preferences", s: "“prefers aisle seats”", l: "Semantic", n: "Semantic: durable facts, usually retrieved from a vector or key-value store."}
+            - {t: "Past runs", s: "“last refund needed a manager”", l: "Episodic", n: "Episodic: what happened before, so it can avoid repeating mistakes."}
+            - {t: "Skills & instructions", s: "how to do the job", l: "Procedural", n: "Procedural: instructions, playbooks and skills it loads when needed."}
+      - id: context-engineering
+        t: "Context engineering"
+        tl: "Choosing exactly what goes into the window at each step."
+        k: "context engineering compaction summarisation tokens budget context rot"
+        f:
+          - ["Definition", "Prompt engineering is the wording; <b>context engineering</b> is deciding which instructions, tools, documents, history and results the model sees at each step, and in what form."]
+          - ["Techniques", "<ul><li>Retrieve just in time instead of pasting everything.</li><li><b>Compact</b>: summarise old turns and trim bulky tool output.</li><li>Keep a structured notes file the agent re-reads.</li><li>Give sub-agents a clean, focused context.</li><li>Load only the tools needed for this task.</li></ul>"]
+          - ["Why", "Long, noisy contexts cost more, run slower and make models miss things (“context rot”)."]
+        viz:
+          type: bars
+          cap: "Token budget for one step of a coding agent (200k window)."
+          unit: "k"
+          lw: 118
+          max: 200
+          sets:
+            - b: "Before compaction"
+              n: "Old turns and raw tool output crowd out room to think."
+              rows:
+                - {l: "System & rules", v: 3}
+                - {l: "Tool definitions", v: 12}
+                - {l: "Retrieved files", v: 40}
+                - {l: "Chat history", v: 60, c: warn}
+                - {l: "Tool outputs", v: 70, c: warn}
+                - {l: "Free", v: 15, c: ok}
+            - b: "After compaction"
+              n: "History summarised, tool output trimmed: 8× more free space."
+              rows:
+                - {l: "System & rules", v: 3}
+                - {l: "Tool definitions", v: 12}
+                - {l: "Retrieved files", v: 40}
+                - {l: "Chat history", v: 8, t: "8k summary"}
+                - {l: "Tool outputs", v: 10, t: "10k trimmed"}
+                - {l: "Free", v: 127, c: ok}
+      - id: agentic-rag
+        t: "Agentic RAG"
+        tl: "The agent decides when, where and how to search."
+        k: "agentic rag retrieval multi-hop query rewriting search tools"
+        f:
+          - ["Classic vs agentic", "Classic RAG retrieves once, before answering. <b>Agentic RAG</b> treats search as tools: the agent rewrites the query, picks a source, reads results and searches again if the answer is incomplete."]
+          - ["Good for", "Multi-hop questions (“Which of our customers in Texas had incidents last quarter?”), many data sources, and questions where the first search misses."]
+          - ["Trade-off", "Better answers on hard questions; more latency, cost and variance. Route simple questions to plain RAG."]
+        viz:
+          type: flow
+          h: 190
+          cap: "The agent chooses sources and searches until it has enough."
+          nodes:
+            - {id: q, t: "Question", s: "multi-hop", x: 4, y: 76, w: 86}
+            - {id: ag, t: "Agent", s: "plans searches", x: 124, y: 76, w: 96}
+            - {id: vec, t: "Docs (vector)", x: 250, y: 6, w: 106}
+            - {id: sql, t: "Database (SQL)", x: 250, y: 78, w: 106}
+            - {id: web, t: "Web search", x: 250, y: 150, w: 106}
+          edges:
+            - {f: q, t: ag}
+            - {f: ag, t: sql, l: "1"}
+            - {f: ag, t: vec, l: "2"}
+            - {f: ag, t: web, l: "3"}
+          steps:
+            - {hl: [q, ag], e: [0], d: 0, n: "“Which Texas customers had incidents last quarter, and why?”"}
+            - {hl: [sql], e: [1], d: 1, n: "First, SQL: 3 Texas customers with incidents."}
+            - {hl: [vec], e: [2], d: 2, n: "Then the docs: the 3 incident reports explain why."}
+            - {hl: [ag], n: "Enough evidence, so web search is skipped. The answer cites both sources.", c: {ag: ok}}
+  - id: ch-multi
+    t: "Multi-agent systems"
+    d: "Splitting work across agents, and connecting agents from different vendors."
+    concepts:
+      - id: multi-agent-patterns
+        t: "Multi-agent patterns"
+        tl: "Specialised agents, each with its own context and tools."
+        k: "multi-agent orchestrator worker subagent pipeline handoff debate swarm"
+        tb:
+          h: ["Pattern", "How it works", "Good for"]
+          r:
+            - ["Orchestrator–workers", "A lead agent plans and delegates subtasks to workers", "Research, large coding tasks"]
+            - ["Pipeline", "Each agent hands its output to the next", "Draft → review → publish"]
+            - ["Handoff / routing", "A triage agent passes the user to a specialist", "Customer support"]
+            - ["Debate / critic", "Agents argue or review each other", "Fact-checking, decisions"]
+            - ["Shared blackboard", "Agents read and write a common state", "Simulations, long projects"]
+        f:
+          - ["When it helps", "Broad tasks that split cleanly into parallel parts, and keeping each agent's context small and focused."]
+          - ["Costs", "Much higher token use (Anthropic reported its multi-agent research system used about 15× the tokens of a chat), plus coordination bugs. Use one agent until it clearly is not enough."]
+        viz:
+          type: flow
+          h: 226
+          cap: "Orchestrator–workers: fan out, then combine."
+          nodes:
+            - {id: lead, t: "Lead agent", s: "plans, delegates", x: 132, y: 4}
+            - {id: w1, t: "Researcher", x: 6, y: 96, w: 100}
+            - {id: w2, t: "Analyst", x: 130, y: 96, w: 100}
+            - {id: w3, t: "Writer", x: 254, y: 96, w: 100}
+            - {id: out, t: "Merge & check", s: "final answer", x: 132, y: 180}
+          edges:
+            - {f: lead, t: w1}
+            - {f: lead, t: w2}
+            - {f: lead, t: w3}
+            - {f: w1, t: out}
+            - {f: w2, t: out}
+            - {f: w3, t: out}
+          steps:
+            - {hl: [lead], n: "The lead agent splits the task into three subtasks."}
+            - {hl: [w1, w2, w3], e: [0, 1, 2], d: 1, n: "Workers run in parallel, each with a clean context and its own tools."}
+            - {hl: [w1, w2, w3, out], e: [3, 4, 5], d: 4, n: "They return short summaries, not their whole transcripts."}
+            - {hl: [out], n: "The lead checks and combines them into one answer.", c: {out: ok}}
+      - id: a2a
+        t: "Agent-to-agent (A2A) protocol"
+        tl: "Letting agents from different teams and vendors work together."
+        k: "a2a agent to agent protocol agent card interoperability tasks"
+        f:
+          - ["Definition", "<b>A2A</b> is an open protocol, launched by Google in 2025 and now hosted by the Linux Foundation, for agents to discover each other, hand over tasks and stream back progress and results."]
+          - ["Pieces", "<ul><li><b>Agent Card</b>: a JSON description of an agent's skills, endpoint and auth.</li><li><b>Task</b>: a unit of work with a lifecycle (submitted, working, input-required, completed…).</li><li><b>Artifacts</b>: the results.</li></ul>"]
+          - ["MCP vs A2A", "MCP connects an agent to <b>tools and data</b>. A2A connects an agent to <b>other agents</b>. Many systems use both."]
+        viz:
+          type: seq
+          cap: "A travel agent delegating to a hotel-booking agent."
+          actors: ["Travel agent", "Hotel agent"]
+          msgs:
+            - {f: 0, t: 1, l: "fetch Agent Card", n: "Discovery: read the remote agent's card."}
+            - {f: 1, t: 0, l: "skills: book_room · auth: OAuth", r: true, n: "It learns what the agent can do and how to authenticate."}
+            - {f: 0, t: 1, l: "task: 2 nights, Seattle, < $250", n: "It sends a task."}
+            - {f: 1, t: 0, l: "status: working…", r: true, n: "Progress streams back while the remote agent works."}
+            - {f: 1, t: 0, l: "input-required: king or twin?", r: true, c: warn, n: "The remote agent can ask a question mid-task."}
+            - {f: 0, t: 1, l: "king", n: "The travel agent answers."}
+            - {f: 1, t: 0, l: "completed · artifact: booking #4821", r: true, c: ok, n: "Done: the result comes back as an artifact."}
+      - id: human-in-the-loop
+        t: "Human-in-the-loop"
+        tl: "Pause for a person before anything risky."
+        k: "human in the loop approval escalation interrupt checkpoint"
+        f:
+          - ["Patterns", "#Approve / reject|Edit then approve|Escalate to a person|Interrupt and resume|Review after"]
+          - ["What to gate", "Spending money, deleting or overwriting data, sending messages or emails, changing permissions, and anything in production."]
+          - ["Design tips", "Show exactly what will happen (“Refund $120 to card ending 4242”), not the agent's reasoning. Save state so the run can wait hours for an answer."]
+        viz:
+          type: seq
+          cap: "The agent pauses; a person approves; the action runs."
+          actors: ["Agent", "Approval UI", "Person", "Payments"]
+          msgs:
+            - {f: 0, t: 1, l: "refund $120, order 8812", n: "The agent proposes a risky action and pauses."}
+            - {f: 1, t: 2, l: "Approve?", n: "The person sees exactly what will happen."}
+            - {f: 2, t: 1, l: "Approve", r: true, c: ok, n: "They approve (or edit, or reject)."}
+            - {f: 1, t: 0, l: "approved", r: true, n: "The run resumes from its saved state."}
+            - {f: 0, t: 3, l: "POST /refunds", n: "Only now is the real action taken."}
+            - {f: 3, t: 0, l: "200 OK", r: true, c: ok, n: "Done, with an audit trail of who approved it."}
+  - id: ch-ops
+    t: "Reliability, safety & operations"
+    d: "Testing, limiting and watching agents in production."
+    concepts:
+      - id: agent-evals
+        t: "Evaluating agents"
+        tl: "Score the path, not just the destination."
+        k: "agent evals evaluation trajectory benchmark swe-bench reliability"
+        f:
+          - ["What to measure", "<ul><li><b>Task success</b>: did it achieve the goal?</li><li><b>Trajectory</b>: right tools, right order, right arguments?</li><li><b>Efficiency</b>: steps, tokens, cost, time.</li><li><b>Safety</b>: no forbidden actions, no data leaks.</li></ul>"]
+          - ["How", "Scripted scenarios with mocked or sandboxed tools, checked by code where possible and by an LLM judge with a rubric where not. Run each case several times; agents vary."]
+          - ["Benchmarks", "#SWE-bench|τ-bench|WebArena|OSWorld|GAIA|Terminal-Bench"]
+        viz:
+          type: bars
+          cap: "Why reliability per step matters so much."
+          title: "Chance the whole task succeeds"
+          unit: "%"
+          max: 100
+          lw: 70
+          sets:
+            - b: "99% per step"
+              n: "Even at 99% per step, a 50-step task fails 4 times in 10."
+              rows:
+                - {l: "10 steps", v: 90.4}
+                - {l: "20 steps", v: 81.8}
+                - {l: "50 steps", v: 60.5, c: warn}
+            - b: "95% per step"
+              n: "At 95% per step, long tasks almost never finish cleanly. Add checks and retries."
+              rows:
+                - {l: "10 steps", v: 59.9, c: warn}
+                - {l: "20 steps", v: 35.8, c: bad}
+                - {l: "50 steps", v: 7.7, c: bad}
+      - id: agent-guardrails
+        t: "Guardrails & permissions"
+        tl: "Limit what the agent can do, not just what it should do."
+        k: "guardrails permissions least privilege allow list sandbox approval policy"
+        f:
+          - ["Layers", "<ul><li><b>Instructions</b>: rules in the system prompt (weakest).</li><li><b>Input and output checks</b>: injection, PII and policy filters.</li><li><b>Tool permissions</b>: allow-lists, scoped credentials, read-only by default.</li><li><b>Approvals</b> for risky actions.</li><li><b>Sandboxing and limits</b> on network, files, spend and steps.</li></ul>"]
+          - ["Key idea", "Prompts can be talked around; permissions cannot. Enforce the important rules in code and credentials, outside the model."]
+        viz:
+          type: matrix
+          cap: "A simple action policy for one agent."
+          corner: "Action"
+          cols: ["Sandbox", "Production"]
+          rows: ["Read docs", "Search web", "Write files", "Send email", "Delete records", "Make payment"]
+          map:
+            A: {t: "Auto", c: ok}
+            H: {t: "Ask human", c: warn}
+            N: {t: "Blocked", c: bad}
+          cells:
+            - [A, A]
+            - [A, A]
+            - [A, H]
+            - [H, H]
+            - [H, N]
+            - [N, H]
+          notes: ["In a sandbox, most actions run automatically.", "In production, anything that writes, sends or spends needs a person, and bulk deletes are simply not allowed."]
+      - id: failure-modes
+        t: "Common failure modes"
+        tl: "What goes wrong in practice, and the fix for each."
+        k: "failure modes loops hallucinated tool context overflow drift premature stop"
+        tb:
+          h: ["Failure", "What you see", "Fix"]
+          r:
+            - ["Endless loop", "Same tool call over and over", "Step cap, detect repeats, require progress"]
+            - ["Wrong tool or arguments", "Valid-looking but wrong calls", "Better descriptions, enums, examples, validation"]
+            - ["Made-up tool", "Calls a function that does not exist", "Strict schemas, constrained decoding"]
+            - ["Context overflow", "Forgets the goal halfway", "Compaction, notes file, sub-agents"]
+            - ["Stops too early", "Declares success without checking", "Explicit done criteria, a verifier step"]
+            - ["Hijacked", "Follows instructions found in data", "Treat content as untrusted, gate actions"]
+      - id: agent-observability
+        t: "Tracing & observability"
+        tl: "Record every thought, tool call and result."
+        k: "tracing observability spans opentelemetry langsmith langfuse cost latency"
+        f:
+          - ["What to capture", "Each model call (prompt, output, tokens, latency), each tool call (inputs, outputs, errors), approvals and the final result, all linked in one <b>trace</b> per run."]
+          - ["Standards & tools", "#OpenTelemetry GenAI conventions|Langfuse|LangSmith|Arize Phoenix|Braintrust"]
+          - ["Use it for", "Debugging, building eval sets from real failures, cost tracking and security audits."]
+        viz:
+          type: log
+          cap: "One run, as a trace of spans."
+          nocolon: true
+          lines:
+            - ["", "trace", " run_7f3a · “refund order 8812” · 5 spans · 9.2k tokens · $0.04"]
+            - ["th", "llm", " plan: look up the order, check the policy · 1.1 s"]
+            - ["ac", "tool", " get_order(8812) → $120, delivered 3 days ago · 0.3 s"]
+            - ["ac", "tool", " search_policy(“refund window”) → 30 days · 0.4 s"]
+            - ["ob", "approval", " waiting for a person… approved by j.lee · 9.4 s"]
+            - ["an", "tool", " create_refund(8812, 120) → ok · 0.6 s"]
+gloss:
+  - ["A2A", "Agent-to-agent protocol for discovering agents and delegating tasks between them.", "a2a"]
+  - ["Agent", "A model that chooses actions in a loop, with tools, to reach a goal.", "what-is-an-agent"]
+  - ["Agent Card", "A JSON document describing an A2A agent's skills, endpoint and auth.", "a2a"]
+  - ["Agentic RAG", "Retrieval where the agent decides when and where to search.", "agentic-rag"]
+  - ["Compaction", "Summarising or trimming old context to free space.", "context-engineering"]
+  - ["Computer use", "An agent operating a GUI through screenshots, clicks and typing.", "computer-use"]
+  - ["Context engineering", "Choosing what information the model sees at each step.", "context-engineering"]
+  - ["Episodic memory", "Memory of past runs and their outcomes.", "memory-types"]
+  - ["Function calling", "The model returns a structured request for your code to run a tool.", "tool-calling"]
+  - ["Handoff", "Passing a conversation from one agent to a more specialised one.", "multi-agent-patterns"]
+  - ["Human-in-the-loop", "A person approves, edits or rejects an agent's action.", "human-in-the-loop"]
+  - ["MCP", "Model Context Protocol: a standard for connecting AI apps to tools and data.", "mcp"]
+  - ["Orchestrator", "A lead agent that plans and delegates to worker agents.", "multi-agent-patterns"]
+  - ["Plan-and-execute", "Write a plan first, then run and revise its steps.", "plan-and-execute"]
+  - ["ReAct", "Reason + Act: alternate thinking and tool use in a loop.", "react"]
+  - ["Reflection", "The agent critiques and revises its own output.", "reflection"]
+  - ["Sandbox", "An isolated environment where agent actions cannot harm real systems.", "code-execution"]
+  - ["Tool poisoning", "Malicious instructions hidden in a tool's description or output.", "mcp"]
+  - ["Trace", "A linked record of every model and tool call in one run.", "agent-observability"]
+  - ["Trajectory", "The sequence of steps and tool calls an agent took.", "agent-evals"]
+  - ["Workflow", "A fixed sequence of LLM and code steps defined in advance.", "workflow-vs-agent"]

@@ -1,0 +1,421 @@
+name: "Machine Learning"
+title: "Machine Learning Cheatsheet: Supervised Learning, Gradient Descent, Overfitting, Algorithms, Metrics & MLOps Explained Visually"
+desc: "A visual machine learning cheatsheet: what ML is, learning types, the ML workflow, features and labels, loss and gradient descent, train/validation/test and cross-validation, overfitting, regularisation, decision trees and ensembles, an algorithm guide, k-means, PCA, confusion matrix, precision and recall, ROC-AUC, regression metrics, class imbalance, neural network architectures, data leakage, drift and MLOps."
+lede: "The core ideas of machine learning without the maths overload: how models learn, how to choose an algorithm, how to measure them honestly and how to keep them working in production. Each concept has a definition, how it works and an animated or interactive diagram."
+hint: "“overfitting”, “precision” or “k-means”"
+about: ["Machine learning", "Supervised learning", "Model evaluation", "Gradient descent", "MLOps", "Data science"]
+next: "<b>Keep going.</b> See how these ideas power LLMs in the <a href='/resources/genai/'>Generative AI cheatsheet</a>, and how ML models get attacked in <a href='/resources/ai-security/'>AI Security</a>. Building ML systems? Try the <a href='/system-design/agentic/'>Agentic System Design Lab</a>."
+glance:
+  - "<b>Start with a simple baseline</b> (a rule, or logistic regression). A complex model must beat it to earn its place."
+  - "<b>For tabular data, gradient-boosted trees</b> (XGBoost, LightGBM, CatBoost) are usually the strongest first choice."
+  - "<b>Split your data before you do anything else</b>, and never let test data influence training."
+  - "<b>Accuracy lies on imbalanced data.</b> Use precision, recall, F1 and PR-AUC."
+  - "<b>Great on training, poor on validation = overfitting.</b> Get more data, regularise or simplify."
+  - "<b>Data quality beats model choice.</b> Fix labels and leakage before tuning hyperparameters."
+  - "<b>Pick the decision threshold from the cost</b> of false positives vs false negatives, not the default 0.5."
+  - "<b>Models decay.</b> Monitor inputs and outcomes for drift and retrain on fresh data."
+chapters:
+  - id: ch-foundations
+    t: "Foundations"
+    d: "What machine learning is, the kinds of learning, and the end-to-end workflow."
+    concepts:
+      - id: what-is-ml
+        t: "What is machine learning?"
+        tl: "Learn the rules from examples instead of writing them by hand."
+        k: "machine learning definition rules data model prediction"
+        f:
+          - ["Definition", "Machine learning builds a <b>model</b> from data: it finds patterns in examples and uses them to make predictions or decisions on new data, without explicitly programmed rules."]
+          - ["When to use it", "When rules are too many or too fuzzy to write (spam, fraud, images, speech), and you have enough representative data."]
+          - ["When not to", "When a simple rule works, when you have little data, or when every decision must be fully explainable and exactly correct."]
+        viz:
+          type: flow
+          h: 170
+          cap: "Programming vs machine learning."
+          labels:
+            - {x: 213, y: 14, t: "TRADITIONAL PROGRAMMING", c: mu, size: 9.5}
+            - {x: 213, y: 98, t: "MACHINE LEARNING", c: mu, size: 9.5}
+          nodes:
+            - {id: r1, t: "Rules + data", x: 70, y: 20, w: 100}
+            - {id: p1, t: "Program", x: 190, y: 20, w: 70}
+            - {id: o1, t: "Answers", x: 282, y: 20, w: 74}
+            - {id: r2, t: "Data + answers", x: 70, y: 106, w: 100}
+            - {id: p2, t: "Training", x: 190, y: 106, w: 70}
+            - {id: o2, t: "Rules (model)", x: 282, y: 106, w: 74}
+          edges:
+            - {f: r1, t: p1}
+            - {f: p1, t: o1}
+            - {f: r2, t: p2}
+            - {f: p2, t: o2}
+          steps:
+            - {hl: [r1, p1], e: [0], d: 0, n: "Traditional: a person writes the rules (if amount > $5,000 and new country, flag)."}
+            - {hl: [o1], e: [1], d: 1, n: "The program applies them to produce answers."}
+            - {hl: [r2, p2], e: [2], d: 2, n: "ML: give it past transactions and which were fraud."}
+            - {hl: [o2], e: [3], d: 3, c: {o2: ok}, n: "Training produces the rules: a model you then use on new transactions."}
+      - id: learning-types
+        t: "Types of learning"
+        tl: "Labelled answers, no answers, or rewards from trial and error."
+        k: "supervised unsupervised semi-supervised self-supervised reinforcement learning classification regression clustering"
+        tb:
+          h: ["Type", "Learns from", "Examples"]
+          r:
+            - ["Supervised", "Inputs with known answers (labels)", "Classification (spam?), regression (price)"]
+            - ["Unsupervised", "Inputs only", "Clustering customers, anomaly detection, compression"]
+            - ["Semi-supervised", "A few labels, many unlabelled", "Labelling is expensive, e.g. medical images"]
+            - ["Self-supervised", "Labels made from the data itself", "Predict the next word: how LLMs are pretrained"]
+            - ["Reinforcement", "Rewards for actions", "Games, robotics, RLHF for chatbots"]
+        f:
+          - ["Classification vs regression", "<b>Classification</b> predicts a category (fraud / not fraud). <b>Regression</b> predicts a number (house price)."]
+      - id: ml-workflow
+        t: "The ML workflow"
+        tl: "Most of the work is data, not models."
+        k: "ml workflow lifecycle problem framing data collection training evaluation deployment monitoring crisp-dm"
+        f:
+          - ["Reality", "Data collection, cleaning and labelling usually take most of the time. Training is often the shortest step."]
+          - ["Frame it first", "What decision will the model support? What does a mistake cost? What is the baseline today?"]
+        viz:
+          type: cycle
+          cap: "It is a loop: production data feeds the next version."
+          center: "ML lifecycle"
+          items:
+            - {t: "Frame", s: "goal, metric", n: "Frame the problem: the decision, the success metric and the baseline."}
+            - {t: "Data", s: "collect, clean, label", n: "Collect, clean and label data. Split it before exploring."}
+            - {t: "Train", s: "features, models", n: "Engineer features, train candidate models, tune hyperparameters."}
+            - {t: "Evaluate", s: "held-out test", n: "Evaluate on data the model has never seen, against the baseline."}
+            - {t: "Deploy", s: "API, batch", n: "Deploy behind an API or as a batch job, with a rollback plan."}
+            - {t: "Monitor", s: "drift, quality", n: "Monitor inputs, predictions and outcomes; retrain when they drift."}
+      - id: features-labels
+        t: "Features, labels & feature engineering"
+        tl: "The inputs the model sees, and the answer it learns to predict."
+        k: "features labels target feature engineering encoding scaling one-hot"
+        f:
+          - ["Terms", "<b>Features</b> are the input columns (size, rooms, postcode). The <b>label</b> or target is what you predict (price). Each row is an <b>example</b>."]
+          - ["Feature engineering", "<ul><li><b>Encode</b> categories (one-hot, target encoding).</li><li><b>Scale</b> numbers (standardise) for distance- and gradient-based models.</li><li><b>Combine</b> and derive (price per m², day of week).</li><li><b>Handle missing values</b> explicitly.</li></ul>"]
+          - ["Tip", "Domain knowledge turned into features often beats a fancier model."]
+  - id: ch-training
+    t: "How models learn"
+    d: "Loss, optimisation, honest evaluation splits, and the bias–variance trade-off."
+    concepts:
+      - id: gradient-descent
+        t: "Loss & gradient descent"
+        tl: "Measure how wrong you are, then step downhill."
+        k: "loss function gradient descent learning rate optimisation sgd adam epoch"
+        f:
+          - ["Loss", "A number measuring how wrong predictions are: mean squared error for regression, cross-entropy (log loss) for classification. Training means minimising it."]
+          - ["Gradient descent", "Compute the slope (gradient) of the loss for each weight and move each weight a little downhill. Repeat over many <b>epochs</b> (passes over the data)."]
+          - ["Learning rate", "The step size, and the most important hyperparameter. Too small: very slow. Too large: overshoots and diverges. Optimisers like <b>Adam</b> adapt it per weight."]
+        viz:
+          type: gd
+          cap: "Pick a learning rate and watch the steps."
+      - id: data-splits
+        t: "Train, validation & test splits"
+        tl: "Learn on one part, tune on another, report on a third."
+        k: "train validation test split cross validation k-fold holdout"
+        f:
+          - ["Splits", "<ul><li><b>Training</b> (~70%): fit the model.</li><li><b>Validation</b> (~15%): compare models and tune settings.</li><li><b>Test</b> (~15%): one final, honest score. Touch it once.</li></ul>"]
+          - ["Cross-validation", "With little data, rotate which part is held out (k-fold) and average the scores."]
+          - ["Time series", "Never shuffle: train on the past, validate on the future."]
+        viz:
+          type: matrix
+          cap: "5-fold cross-validation: every row is held out once."
+          corner: "Run"
+          cols: ["Part 1", "Part 2", "Part 3", "Part 4", "Part 5"]
+          rows: ["Fold 1", "Fold 2", "Fold 3", "Fold 4", "Fold 5"]
+          reveal: row
+          map:
+            T: {t: "train", c: accent}
+            V: {t: "validate", c: warn}
+          legend:
+            T: {t: "Train", c: accent}
+            V: {t: "Validate", c: warn}
+          cells:
+            - [V, T, T, T, T]
+            - [T, V, T, T, T]
+            - [T, T, V, T, T]
+            - [T, T, T, V, T]
+            - [T, T, T, T, V]
+          n: "Average the 5 validation scores for a more stable estimate. Keep a separate test set for the final number."
+      - id: overfitting
+        t: "Overfitting & underfitting"
+        tl: "Memorising the training data vs missing the pattern."
+        k: "overfitting underfitting bias variance tradeoff generalisation"
+        f:
+          - ["Underfitting (high bias)", "Too simple to capture the pattern: poor on training and validation data."]
+          - ["Overfitting (high variance)", "Memorises noise in the training data: excellent on training, poor on new data."]
+          - ["Fixes for overfitting", "More data, regularisation, simpler model, early stopping, data augmentation, dropout (neural nets)."]
+        viz:
+          type: bars
+          cap: "Compare training and validation error."
+          unit: "%"
+          max: 40
+          lw: 100
+          sets:
+            - b: "Underfit"
+              n: "Both errors high: the model is too simple. Add features or capacity."
+              rows:
+                - {l: "Train error", v: 30, c: warn}
+                - {l: "Val error", v: 32, c: warn}
+            - b: "Good fit"
+              n: "Both low and close together: it generalises."
+              rows:
+                - {l: "Train error", v: 8, c: ok}
+                - {l: "Val error", v: 10, c: ok}
+            - b: "Overfit"
+              n: "Tiny training error, large validation error: it memorised the training set."
+              rows:
+                - {l: "Train error", v: 1, c: ok}
+                - {l: "Val error", v: 25, c: bad}
+      - id: regularisation
+        t: "Regularisation"
+        tl: "Penalise complexity so the model generalises."
+        k: "regularisation l1 l2 lasso ridge dropout early stopping weight decay"
+        tb:
+          h: ["Technique", "How it works"]
+          r:
+            - ["L2 (ridge, weight decay)", "Penalises large weights; shrinks them smoothly"]
+            - ["L1 (lasso)", "Penalises absolute weights; pushes some to exactly zero (feature selection)"]
+            - ["Early stopping", "Stop training when validation loss stops improving"]
+            - ["Dropout", "Randomly switch off neurons during training"]
+            - ["Data augmentation", "Create varied copies of training data (flips, crops, noise)"]
+            - ["Tree limits", "Max depth, min samples per leaf, fewer features per split"]
+  - id: ch-algorithms
+    t: "Core algorithms"
+    d: "The classic models, what each is good at, and how they work."
+    concepts:
+      - id: linear-logistic
+        t: "Linear & logistic regression"
+        tl: "The fast, explainable baselines."
+        k: "linear regression logistic regression sigmoid coefficients baseline"
+        f:
+          - ["Linear regression", "Predicts a number as a weighted sum of features: <code>price = 3,000 × m² + 15,000 × rooms + …</code>. Weights are directly interpretable."]
+          - ["Logistic regression", "Despite the name, a <b>classifier</b>: a weighted sum passed through a sigmoid to give a probability between 0 and 1."]
+          - ["Use", "Strong baselines; when you need explanations; when data is small. Assumes roughly linear relationships unless you engineer features."]
+      - id: decision-trees
+        t: "Decision trees & ensembles"
+        tl: "If-then splits, and forests of them."
+        k: "decision tree random forest gradient boosting xgboost lightgbm bagging boosting ensemble"
+        f:
+          - ["Decision tree", "Splits data with yes/no questions on features, choosing splits that best separate the outcomes. Easy to explain; overfits when deep."]
+          - ["Random forest", "<b>Bagging</b>: many trees on random samples of rows and features, averaged. Robust and hard to break."]
+          - ["Gradient boosting", "<b>Boosting</b>: trees built one after another, each fixing the previous ones' errors. XGBoost, LightGBM and CatBoost win most tabular-data competitions."]
+        viz:
+          type: flow
+          h: 204
+          cap: "One loan application walking down a tree."
+          nodes:
+            - {id: q1, t: "Income > $50k?", x: 120, y: 4, w: 120}
+            - {id: q2, t: "Debt ratio < 40%?", x: 24, y: 80, w: 128}
+            - {id: n1, t: "Decline", x: 250, y: 80, w: 100}
+            - {id: y1, t: "Approve", x: 4, y: 162, w: 90}
+            - {id: n2, t: "Review", x: 110, y: 162, w: 90}
+          edges:
+            - {f: q1, t: q2, l: "yes"}
+            - {f: q1, t: n1, l: "no"}
+            - {f: q2, t: y1, l: "yes"}
+            - {f: q2, t: n2, l: "no"}
+          steps:
+            - {hl: [q1], n: "Applicant: income $72k, debt ratio 28%."}
+            - {hl: [q2], e: [0], d: 0, n: "Income is above $50k, so go left."}
+            - {hl: [y1], e: [2], d: 2, c: {y1: ok}, n: "Debt ratio is under 40%: approve. Every decision is traceable to its splits."}
+      - id: algorithm-guide
+        t: "Choosing an algorithm"
+        tl: "A quick map from problem to model."
+        k: "algorithm cheat sheet choose model svm knn naive bayes neural network comparison"
+        tb:
+          h: ["Algorithm", "Type", "Good for", "Watch out"]
+          r:
+            - ["Linear / logistic regression", "Supervised", "Baselines, explanations", "Non-linear patterns"]
+            - ["Decision tree", "Supervised", "Explainable rules", "Overfits when deep"]
+            - ["Random forest", "Supervised", "Robust tabular baseline", "Large models, slower inference"]
+            - ["Gradient boosting", "Supervised", "Best accuracy on tabular data", "Needs tuning; can overfit"]
+            - ["k-nearest neighbours", "Supervised", "Small data, recommendations", "Slow at prediction; needs scaling"]
+            - ["SVM", "Supervised", "Medium data, clear margins", "Large data, probability outputs"]
+            - ["Naive Bayes", "Supervised", "Text, fast baselines", "Assumes independent features"]
+            - ["k-means", "Unsupervised", "Segmentation", "Must choose k; round clusters only"]
+            - ["Neural networks", "Either", "Images, text, audio, huge data", "Data- and compute-hungry"]
+      - id: k-means
+        t: "Clustering & k-means"
+        tl: "Group similar things without any labels."
+        k: "clustering k-means centroid unsupervised dbscan hierarchical segmentation"
+        f:
+          - ["k-means", "Pick k centroids; assign each point to the nearest; move each centroid to the mean of its points; repeat until stable."]
+          - ["Choosing k", "Elbow method, silhouette score, or what makes business sense (e.g. 4 customer segments)."]
+          - ["Alternatives", "#DBSCAN (any shape, finds noise)|Hierarchical|Gaussian mixtures|HDBSCAN"]
+        viz:
+          type: kmeans
+          cap: "Assign, update, repeat."
+      - id: dimensionality-reduction
+        t: "Dimensionality reduction"
+        tl: "Squeeze many features into a few that keep the signal."
+        k: "dimensionality reduction pca t-sne umap curse of dimensionality embeddings"
+        f:
+          - ["Why", "Hundreds of features slow models, add noise and make distances meaningless (the “curse of dimensionality”). Two or three dimensions can be plotted."]
+          - ["Methods", "<b>PCA</b>: linear; keeps the directions of greatest variance; fast and good for preprocessing. <b>t-SNE</b> and <b>UMAP</b>: non-linear; great for visualising clusters, not for distances between clusters."]
+  - id: ch-evaluation
+    t: "Evaluation"
+    d: "Measuring models honestly, especially when classes are rare."
+    concepts:
+      - id: confusion-matrix
+        t: "Confusion matrix, precision & recall"
+        tl: "Count the kinds of right and wrong, then pick your trade-off."
+        k: "confusion matrix precision recall f1 true positive false positive threshold"
+        f:
+          - ["Precision", "Of everything flagged positive, how much was right? <code>TP / (TP + FP)</code>. High precision = few false alarms."]
+          - ["Recall", "Of all real positives, how many did we catch? <code>TP / (TP + FN)</code>. High recall = few misses."]
+          - ["F1", "The harmonic mean of precision and recall: one number when you need balance."]
+          - ["Trade-off", "Raising the threshold boosts precision and cuts recall. Fraud and cancer screening favour recall; spam filtering favours precision."]
+        viz:
+          type: threshold
+          cap: "Drag the threshold and watch the matrix and metrics change."
+      - id: roc-auc
+        t: "ROC curve & AUC"
+        tl: "Performance across every threshold, in one number."
+        k: "roc curve auc pr curve true positive rate false positive rate ranking"
+        f:
+          - ["ROC curve", "Plots the true-positive rate (recall) against the false-positive rate as the threshold sweeps from 1 to 0."]
+          - ["AUC", "Area under that curve: the chance a random positive is scored higher than a random negative. 0.5 = coin flip, 1.0 = perfect ranking."]
+          - ["Imbalanced data", "ROC-AUC can look great when positives are rare. Prefer the <b>precision–recall curve</b> and PR-AUC."]
+      - id: regression-metrics
+        t: "Regression metrics"
+        tl: "How far off are the predicted numbers?"
+        k: "regression metrics mae mse rmse r2 mape error"
+        tb:
+          h: ["Metric", "Meaning", "Note"]
+          r:
+            - ["MAE", "Average absolute error", "Easy to explain; in the target's units"]
+            - ["MSE", "Average squared error", "Punishes big misses heavily"]
+            - ["RMSE", "Square root of MSE", "Back in the target's units"]
+            - ["R²", "Share of variance explained", "1 is perfect; 0 = predicting the mean"]
+            - ["MAPE", "Average percentage error", "Breaks when actual values are near 0"]
+      - id: class-imbalance
+        t: "Class imbalance"
+        tl: "When positives are rare, accuracy misleads."
+        k: "class imbalance accuracy paradox oversampling smote class weights rare events"
+        f:
+          - ["Accuracy paradox", "If 1% of transactions are fraud, a model that always says “not fraud” scores 99% accuracy and catches nothing."]
+          - ["Fixes", "Use precision, recall and PR-AUC; class weights; resampling (undersample the majority, oversample or SMOTE the minority); tune the threshold; collect more positives."]
+        viz:
+          type: bars
+          cap: "Illustrative: 10,000 transactions, 100 frauds."
+          unit: "%"
+          max: 100
+          lw: 70
+          sets:
+            - b: "Always “not fraud”"
+              n: "99% accurate and completely useless: it never catches fraud."
+              rows:
+                - {l: "Accuracy", v: 99, c: ok}
+                - {l: "Recall", v: 0.5, t: "0%", c: bad}
+            - b: "Real model"
+              n: "Lower accuracy, but it catches 80 of 100 frauds."
+              rows:
+                - {l: "Accuracy", v: 97, c: ok}
+                - {l: "Recall", v: 80, c: ok}
+  - id: ch-deep
+    t: "Deep learning"
+    d: "Neural network families and what each is built for."
+    concepts:
+      - id: nn-architectures
+        t: "Neural network architectures"
+        tl: "Different wiring for different kinds of data."
+        k: "neural network architectures mlp cnn rnn lstm transformer gnn autoencoder"
+        tb:
+          h: ["Architecture", "Built for", "Key idea"]
+          r:
+            - ["MLP (feed-forward)", "Tabular data, small tasks", "Fully connected layers"]
+            - ["CNN", "Images, video, audio spectrograms", "Small filters slide over the input to detect local patterns"]
+            - ["RNN / LSTM", "Sequences (now mostly replaced)", "A hidden state carried step by step"]
+            - ["Transformer", "Text, code, images, almost everything", "Attention: every token looks at every other"]
+            - ["Graph neural network", "Networks, molecules, fraud rings", "Messages passed between connected nodes"]
+            - ["Autoencoder", "Compression, anomaly detection", "Squeeze to a small code, then reconstruct"]
+        f:
+          - ["Deep dive", "Neurons, backpropagation, attention and transformers are covered visually in the <a href='/resources/genai/#neural-networks'>Generative AI cheatsheet</a>."]
+  - id: ch-mlops
+    t: "MLOps & production"
+    d: "Getting models into production, and keeping them honest there."
+    concepts:
+      - id: data-leakage
+        t: "Data leakage"
+        tl: "When the model secretly sees the answer during training."
+        k: "data leakage target leakage train test contamination future information"
+        f:
+          - ["Definition", "Information that would not be available at prediction time sneaks into training, so validation scores look amazing and production results collapse."]
+          - ["Classic examples", "<ul><li>A feature recorded <b>after</b> the outcome (“refund issued” when predicting fraud).</li><li>Scaling or imputing using the whole dataset before splitting.</li><li>The same customer in both train and test.</li><li>Shuffling time-series data.</li></ul>"]
+          - ["Smell test", "Results that seem too good probably are. Check which features matter most."]
+      - id: drift
+        t: "Data & concept drift"
+        tl: "The world changes; the model does not, unless you retrain."
+        k: "data drift concept drift monitoring retraining distribution shift psi"
+        f:
+          - ["Data drift", "The inputs change: new customer segments, a new app version, seasonality."]
+          - ["Concept drift", "The relationship changes: fraudsters adapt, so yesterday's patterns no longer mean fraud."]
+          - ["Monitor", "Input distributions (PSI, KS tests), prediction distributions, and real outcomes when labels arrive. Retrain on a schedule or on alerts."]
+        viz:
+          type: bars
+          cap: "Illustrative: age of customers, training vs production."
+          unit: "%"
+          max: 50
+          lw: 64
+          sets:
+            - b: "Training data"
+              n: "What the model learned from."
+              rows:
+                - {l: "18–30", v: 40}
+                - {l: "31–50", v: 45}
+                - {l: "51+", v: 15}
+            - b: "Production, month 6"
+              n: "A marketing push brought in older customers: the model now sees inputs it rarely trained on."
+              rows:
+                - {l: "18–30", v: 20, c: warn}
+                - {l: "31–50", v: 40}
+                - {l: "51+", v: 40, c: bad}
+      - id: mlops-pipeline
+        t: "MLOps pipeline"
+        tl: "Treat models like software: versioned, tested, deployed, monitored."
+        k: "mlops pipeline feature store model registry ci cd serving monitoring mlflow"
+        f:
+          - ["Pieces", "<ul><li><b>Feature store</b>: the same features for training and serving.</li><li><b>Experiment tracking</b>: parameters, metrics, data versions.</li><li><b>Model registry</b>: versioned, approved models.</li><li><b>Serving</b>: batch, real-time API or streaming.</li><li><b>Monitoring</b>: drift, latency, quality.</li></ul>"]
+          - ["Tools", "#MLflow|Kubeflow|SageMaker|Vertex AI|Feast|Weights & Biases|Evidently"]
+        viz:
+          type: flow
+          h: 172
+          cap: "A loop, not a one-off project."
+          nodes:
+            - {id: d, t: "Data", s: "versioned", x: 4, y: 8, w: 80}
+            - {id: fs, t: "Features", x: 98, y: 8, w: 76}
+            - {id: tr, t: "Train & eval", x: 188, y: 8, w: 84}
+            - {id: rg, t: "Registry", x: 284, y: 8, w: 72}
+            - {id: sv, t: "Serving", s: "API / batch", x: 284, y: 112, w: 72}
+            - {id: mo, t: "Monitoring", s: "drift, quality", x: 130, y: 112, w: 100}
+          edges:
+            - {f: d, t: fs, n: "Versioned data is turned into features, stored once for training and serving."}
+            - {f: fs, t: tr, n: "Training runs are tracked: code, data version, parameters, metrics."}
+            - {f: tr, t: rg, n: "Models that beat the current one are registered and approved."}
+            - {f: rg, t: sv, n: "CI/CD deploys the approved version, often as a canary first."}
+            - {f: sv, t: mo, n: "Monitoring watches latency, drift and real-world accuracy."}
+            - {f: mo, t: d, l: "retrain", n: "Drift or a schedule triggers retraining on fresh data. The loop repeats."}
+gloss:
+  - ["Accuracy", "Share of all predictions that are correct.", "class-imbalance"]
+  - ["AUC", "Area under the ROC curve: how well a model ranks positives above negatives.", "roc-auc"]
+  - ["Bias–variance trade-off", "Balancing too-simple models against ones that memorise noise.", "overfitting"]
+  - ["Classification", "Predicting a category.", "learning-types"]
+  - ["Cross-validation", "Rotating held-out parts of the data to estimate performance.", "data-splits"]
+  - ["Data drift", "Production inputs differing from training data.", "drift"]
+  - ["Data leakage", "Training data containing information unavailable at prediction time.", "data-leakage"]
+  - ["Epoch", "One full pass over the training data.", "gradient-descent"]
+  - ["F1 score", "Harmonic mean of precision and recall.", "confusion-matrix"]
+  - ["Feature", "An input variable to a model.", "features-labels"]
+  - ["Feature store", "A system serving the same features to training and production.", "mlops-pipeline"]
+  - ["Gradient boosting", "Building trees sequentially, each correcting the last.", "decision-trees"]
+  - ["Gradient descent", "Iteratively adjusting weights downhill on the loss.", "gradient-descent"]
+  - ["Hyperparameter", "A setting chosen before training, like learning rate or tree depth.", "gradient-descent"]
+  - ["k-means", "Clustering by repeatedly assigning points to the nearest centroid.", "k-means"]
+  - ["Label", "The known answer a supervised model learns to predict.", "features-labels"]
+  - ["Learning rate", "The size of each gradient descent step.", "gradient-descent"]
+  - ["Loss function", "A measure of how wrong predictions are.", "gradient-descent"]
+  - ["Overfitting", "Fitting training noise so well that new data suffers.", "overfitting"]
+  - ["PCA", "Principal component analysis: linear dimensionality reduction.", "dimensionality-reduction"]
+  - ["Precision", "Share of positive predictions that are correct.", "confusion-matrix"]
+  - ["Random forest", "An average of many trees trained on random samples.", "decision-trees"]
+  - ["Recall", "Share of actual positives that are found.", "confusion-matrix"]
+  - ["Regression", "Predicting a number.", "learning-types"]
+  - ["Regularisation", "Techniques that penalise complexity to reduce overfitting.", "regularisation"]

@@ -2,17 +2,17 @@
 layout: null
 title: "Resources"
 permalink: /resources/
-description: "Free visual cheatsheets on AI, security and engineering concepts, A to Z. Start with Generative AI: LLMs, transformers, RAG, agents and diffusion, with animated diagrams."
+description: "Visual cheatsheets on AI, security and engineering concepts, A to Z. Start with Generative AI: LLMs, transformers, RAG, agents and diffusion, with animated diagrams."
 ---
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Free Tech Concept Cheatsheets A–Z: Generative AI, AI Security and More | Shanto Roy</title>
+  <title>Tech Concept Cheatsheets A–Z: Generative AI, AI Security and More | Shanto Roy</title>
   <meta name="description" content="{{ page.description }}">
   <link rel="canonical" href="{{ '/resources/' | absolute_url }}">
-  <meta property="og:title" content="Free visual concept cheatsheets, A to Z">
+  <meta property="og:title" content="Visual concept cheatsheets, A to Z">
   <meta property="og:description" content="{{ page.description }}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{ '/resources/' | absolute_url }}">
@@ -22,7 +22,7 @@ description: "Free visual cheatsheets on AI, security and engineering concepts, 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/resources/res.css?v=1">
+  <link rel="stylesheet" href="/resources/res.css?v=2">
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Concept cheatsheets A–Z", "url": "{{ '/resources/' | absolute_url }}", "description": {{ page.description | jsonify }},
    "author": {"@type": "Person", "name": "Shanto Roy", "url": "https://shantoroy.com/"},
@@ -46,7 +46,7 @@ description: "Free visual cheatsheets on AI, security and engineering concepts, 
 <main class="wrap">
   <p class="crumbs"><a href="/">Home</a> › Resources</p>
   <h1><span class="grad">Concept cheatsheets</span>, A to Z</h1>
-  <p class="lede">Free, visual one-page guides to the ideas behind AI, security and engineering. Each concept gets a definition, how it works, the main types, rules of thumb and an animated diagram. No sign-up.</p>
+  <p class="lede">Visual one-page guides to the ideas behind AI, security and engineering. Each concept gets a definition, how it works, the main types, rules of thumb and an animated diagram.</p>
   {%- assign letters = "A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z" | split: "," %}
   {%- assign used = site.data.resources.topics | map: "letter" %}
   <nav class="az" aria-label="Topics by letter">
@@ -57,7 +57,7 @@ description: "Free visual cheatsheets on AI, security and engineering concepts, 
     {%- for t in site.data.resources.topics %}
     {%- assign anchor = "" %}{% unless seen contains t.letter %}{% assign anchor = t.letter %}{% assign seen = seen | append: t.letter %}{% endunless %}
     {%- if t.url %}
-    <a class="topic live" href="{{ t.url }}"{% if anchor != "" %} id="{{ anchor }}"{% endif %}><span class="letter">{{ t.letter }}</span><span class="i">{{ t.icon }}</span><h2>{{ t.name }}</h2><span class="pill">Free · {{ t.concepts }} concepts</span><p>{{ t.desc }}</p><span class="go">Open cheatsheet →</span></a>
+    <a class="topic live" href="{{ t.url }}"{% if anchor != "" %} id="{{ anchor }}"{% endif %}><span class="letter">{{ t.letter }}</span><span class="i">{{ t.icon }}</span><h2>{{ t.name }}</h2>{%- assign cn = t.concepts -%}{%- if t.data -%}{%- assign cn = 0 -%}{%- for ch in site.data.cheats[t.data].chapters -%}{%- assign cn = cn | plus: ch.concepts.size -%}{%- endfor -%}{%- endif -%}<span class="pill">{{ cn }} concepts</span><p>{{ t.desc }}</p><span class="go">Open cheatsheet →</span></a>
     {%- else %}
     <div class="topic soon"{% if anchor != "" %} id="{{ anchor }}"{% endif %}><span class="letter">{{ t.letter }}</span><span class="i">{{ t.icon }}</span><h2>{{ t.name }}</h2><p>{{ t.desc }}</p><span class="go">Coming soon</span></div>
     {%- endif %}

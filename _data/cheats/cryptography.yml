@@ -1,0 +1,426 @@
+name: "Cryptography"
+title: "Cryptography Cheatsheet: Hashing, AES, RSA, ECC, Diffie-Hellman, TLS 1.3, PKI & Post-Quantum Explained Visually"
+desc: "A visual cryptography cheatsheet: security goals, encoding vs encryption vs hashing, SHA-256 and the avalanche effect, password hashing, HMAC, AES and cipher modes, AEAD and nonces, public-key crypto, Diffie-Hellman, digital signatures, RSA vs ECC key sizes, the TLS 1.3 handshake, certificate chains, PKI, mTLS, key management and post-quantum cryptography."
+lede: "The cryptography every engineer uses daily: hashes, symmetric and public-key encryption, signatures, TLS, certificates and what quantum computers change. Each concept has a definition, how it works, what to use and an animated or interactive diagram."
+hint: "“TLS”, “hash” or “AES”"
+about: ["Cryptography", "Encryption", "Hash functions", "Public-key cryptography", "TLS", "Post-quantum cryptography"]
+next: "<b>Put it into practice.</b> See how encryption fits into real architectures in the <a href='/system-design/'>System Design Lab</a>, and how keys are managed in the cloud in the <a href='/resources/cloud-security/'>Cloud Security cheatsheet</a>. Prepping for Security+ or CISSP? Try <a href='/certprep/'>CertPrep</a>."
+glance:
+  - "<b>Never invent your own crypto.</b> Use vetted libraries (libsodium, Tink, your platform's crypto) with safe defaults."
+  - "<b>Encoding is not encryption, and hashing is not encryption.</b> Base64 hides nothing."
+  - "<b>Store passwords with a slow, salted hash:</b> Argon2id, scrypt or bcrypt. Never plain SHA-256 or MD5."
+  - "<b>Use authenticated encryption</b> (AES-GCM, ChaCha20-Poly1305). Never ECB. Never reuse a nonce with the same key."
+  - "<b>Public-key crypto for key exchange and signatures; symmetric for bulk data.</b> TLS uses both."
+  - "<b>The hard part is key management:</b> where keys live, who can use them, how they rotate."
+  - "<b>Compare secrets in constant time</b> and use a cryptographically secure random generator."
+  - "<b>Start the post-quantum move now:</b> inventory your crypto and prefer hybrid ML-KEM key exchange."
+chapters:
+  - id: ch-basics
+    t: "Foundations"
+    d: "What cryptography protects, and the difference between encoding, encryption and hashing."
+    concepts:
+      - id: security-goals
+        t: "Security goals & primitives"
+        tl: "Which building block gives you which guarantee."
+        k: "confidentiality integrity authenticity non-repudiation primitives"
+        f:
+          - ["Goals", "<ul><li><b>Confidentiality</b>: only intended parties can read it.</li><li><b>Integrity</b>: changes are detected.</li><li><b>Authenticity</b>: you know who sent it.</li><li><b>Non-repudiation</b>: the sender cannot later deny it.</li></ul>"]
+          - ["Key insight", "Encryption alone does not prove integrity. That is why modern ciphers are <b>authenticated</b> (AEAD)."]
+        viz:
+          type: matrix
+          cap: "Primitive vs guarantee."
+          corner: "Primitive"
+          cols: ["Confid.", "Integrity", "Authentic.", "Non-repud."]
+          rows: ["Hash (SHA-256)", "MAC (HMAC)", "Encryption only", "AEAD (AES-GCM)", "Signature"]
+          reveal: row
+          map:
+            Y: {t: "✓", c: ok}
+            X: {t: "–"}
+            P: {t: "partial", c: warn}
+          cells:
+            - [X, P, X, X]
+            - [X, Y, Y, X]
+            - [Y, X, X, X]
+            - [Y, Y, Y, X]
+            - [X, Y, Y, Y]
+          n: "A hash detects accidental change only. Anyone can recompute it, so it does not stop a deliberate attacker."
+      - id: encoding-encryption-hashing
+        t: "Encoding vs encryption vs hashing"
+        tl: "Reversible by anyone, reversible with a key, not reversible."
+        k: "encoding encryption hashing base64 difference reversible one-way"
+        tb:
+          h: ["", "Reversible?", "Needs a key?", "Used for"]
+          r:
+            - ["Encoding (Base64, hex, URL)", "Yes, by anyone", "No", "Moving data safely through systems"]
+            - ["Encryption (AES, RSA)", "Yes, with the key", "Yes", "Keeping data secret"]
+            - ["Hashing (SHA-256)", "No (one-way)", "No", "Integrity checks, fingerprints, passwords (slow hashes)"]
+        viz:
+          type: log
+          cap: "The same word, three ways."
+          lines:
+            - ["", "Input", "hello"]
+            - ["ob", "Base64", "aGVsbG8=  ← anyone can decode this"]
+            - ["th", "AES-GCM", "9b3e…41f0 (random each time)  ← needs the key"]
+            - ["an", "SHA-256", "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824  ← one-way"]
+      - id: kerckhoffs-principle
+        t: "Kerckhoffs's principle"
+        tl: "Security must rest on the key, not on keeping the design secret."
+        k: "kerckhoffs principle security through obscurity dont roll your own crypto"
+        f:
+          - ["Principle", "A system should stay secure even if everything about it, except the key, is public. Published, heavily analysed algorithms (AES, SHA-2, X25519) are trusted precisely because everyone has tried to break them."]
+          - ["In practice", "Do not design ciphers or protocols, and do not assemble primitives yourself (“encrypt then hash then…”). Use high-level APIs such as libsodium's <code>secretbox</code> or Tink's AEAD."]
+  - id: ch-hashing
+    t: "Hashing & integrity"
+    d: "Fingerprints for data, safe password storage, and keyed integrity checks."
+    concepts:
+      - id: hash-functions
+        t: "Cryptographic hash functions"
+        tl: "Any input to a fixed-size fingerprint; change one bit and everything changes."
+        k: "hash function sha-256 sha-3 blake avalanche collision preimage md5 sha-1"
+        f:
+          - ["Properties", "<ul><li><b>Deterministic</b> and fixed-size (SHA-256: 256 bits).</li><li><b>Preimage resistant</b>: cannot find an input for a given hash.</li><li><b>Collision resistant</b>: cannot find two inputs with the same hash.</li><li><b>Avalanche effect</b>: one changed bit flips about half the output.</li></ul>"]
+          - ["Use", "#SHA-256 / SHA-512|SHA-3|BLAKE2 / BLAKE3"]
+          - ["Avoid", "<b>MD5</b> and <b>SHA-1</b>: practical collisions exist. Fine for non-security checksums only."]
+        viz:
+          type: hash
+          text: "Transfer $100 to Alice"
+          cap: "Live SHA-256 in your browser. Edit either box."
+      - id: password-hashing
+        t: "Password hashing"
+        tl: "Slow, salted and memory-hard, so stolen hashes are hard to crack."
+        k: "password hashing argon2 bcrypt scrypt pbkdf2 salt pepper rainbow table"
+        f:
+          - ["Why slow", "Fast hashes like SHA-256 let attackers test billions of guesses per second on GPUs. Password hashes are deliberately slow and memory-hungry, so each guess costs real time and RAM."]
+          - ["Salt", "A unique random value per password, stored with the hash. Identical passwords get different hashes, and precomputed (rainbow) tables are useless."]
+          - ["Use", "#Argon2id (first choice)|scrypt|bcrypt|PBKDF2 (for FIPS)"]
+        viz:
+          type: flow
+          h: 176
+          cap: "Store the salt and the hash; never the password."
+          nodes:
+            - {id: pw, t: "Password", s: "hunter2", x: 4, y: 20, w: 92}
+            - {id: salt, t: "Random salt", s: "16 bytes", x: 4, y: 116, w: 92}
+            - {id: kdf, t: "Argon2id", s: "64 MB, ~0.5 s", x: 132, y: 66, w: 98}
+            - {id: db, t: "Database", s: "salt + hash", x: 264, y: 66, w: 92}
+          edges:
+            - {f: pw, t: kdf}
+            - {f: salt, t: kdf}
+            - {f: kdf, t: db}
+          steps:
+            - {hl: [pw, salt], e: [0, 1], d: 0, n: "Combine the password with a fresh random salt."}
+            - {hl: [kdf], c: {kdf: warn}, n: "Argon2id is tuned to be slow and use lots of memory: cheap once, expensive a billion times."}
+            - {hl: [db], e: [2], d: 2, c: {db: ok}, n: "Store the salt, parameters and hash. At login, repeat with the stored salt and compare."}
+      - id: hmac
+        t: "MACs & HMAC"
+        tl: "A hash with a secret key, so only key holders can produce it."
+        k: "mac hmac message authentication code webhook signature constant time"
+        f:
+          - ["Definition", "A <b>message authentication code</b> proves a message came from someone with the shared key and was not altered. <b>HMAC-SHA256</b> is the common choice."]
+          - ["Everyday use", "Webhook signatures (Stripe, GitHub), signed cookies, API request signing, JWTs with HS256."]
+          - ["Pitfalls", "Compare MACs in <b>constant time</b>, include a timestamp to block replays, and never use <code>hash(key + message)</code> instead of HMAC."]
+        viz:
+          type: seq
+          cap: "A signed webhook: tampering is detected."
+          actors: ["Sender", "Attacker", "Receiver"]
+          msgs:
+            - {f: 0, t: 0, l: "sig = HMAC(key, body)", n: "The sender signs the body with a secret shared only with the receiver."}
+            - {f: 0, t: 1, l: "{amount: 10} + sig", n: "The message passes through the network."}
+            - {f: 1, t: 2, l: "{amount: 9000} + same sig", c: bad, n: "An attacker changes the amount but cannot make a new signature without the key."}
+            - {f: 2, t: 2, l: "HMAC(key, body) ≠ sig", c: bad, n: "The receiver recomputes the MAC: it does not match."}
+            - {f: 2, t: 2, l: "reject 401", c: ok, n: "The tampered webhook is rejected."}
+  - id: ch-symmetric
+    t: "Symmetric encryption"
+    d: "One shared key to encrypt and decrypt: fast, and used for almost all bulk data."
+    concepts:
+      - id: aes-chacha
+        t: "AES & ChaCha20"
+        tl: "The two ciphers that protect most of the world's data."
+        k: "aes advanced encryption standard chacha20 block cipher stream cipher key size"
+        f:
+          - ["AES", "A <b>block cipher</b> standardised in 2001: 128-bit blocks, 128-, 192- or 256-bit keys. Hardware support (AES-NI) makes it very fast on servers and laptops."]
+          - ["ChaCha20", "A <b>stream cipher</b> that is fast in software, so it is popular on phones without AES hardware. Paired with Poly1305 for authentication."]
+          - ["Key size", "AES-128 is secure today. AES-256 adds margin, including against future quantum attacks."]
+      - id: cipher-modes
+        t: "Cipher modes: ECB, CBC, CTR, GCM"
+        tl: "How a block cipher handles more than one block."
+        k: "cipher modes ecb cbc ctr gcm iv penguin pattern"
+        tb:
+          h: ["Mode", "How", "Verdict"]
+          r:
+            - ["ECB", "Each block encrypted alone", "Never: equal blocks give equal ciphertext"]
+            - ["CBC", "Each block mixed with the previous ciphertext; random IV", "Legacy; needs a separate MAC; padding-oracle risk"]
+            - ["CTR", "Encrypts a counter to make a keystream", "Fast, but no integrity on its own"]
+            - ["GCM", "CTR plus a built-in authentication tag", "Default choice (AEAD)"]
+        viz:
+          type: matrix
+          cap: "ECB leaks patterns: the famous “ECB penguin” in miniature."
+          corner: "Block"
+          cols: ["Plaintext", "ECB", "GCM"]
+          rows: ["1", "2", "3", "4", "5"]
+          reveal: col
+          map:
+            x7f2: {t: "x7f2", c: bad}
+          cells:
+            - ["PAY BOB", "x7f2", "a91c"]
+            - ["$100", "3be0", "f04d"]
+            - ["PAY BOB", "x7f2", "6e2a"]
+            - ["$100", "3be0", "c3b7"]
+            - ["PAY BOB", "x7f2", "1d58"]
+          notes: ["Repeated plaintext blocks…", "…become repeated ciphertext under ECB. An observer sees the structure.", "GCM uses a unique nonce and counter, so every block looks random, and adds an integrity tag."]
+      - id: aead-nonces
+        t: "AEAD & nonces"
+        tl: "Encrypt and authenticate in one step, with a never-repeated nonce."
+        k: "aead authenticated encryption nonce iv reuse aes-gcm chacha20-poly1305 associated data"
+        f:
+          - ["AEAD", "<b>Authenticated Encryption with Associated Data</b> gives confidentiality and integrity together. It can also authenticate unencrypted “associated data” such as headers."]
+          - ["Nonce", "A number used once per key. With AES-GCM, <b>reusing a nonce</b> with the same key can reveal plaintext and let attackers forge messages."]
+          - ["Safe habits", "Let the library generate nonces; rotate keys long before 2³² random nonces; consider misuse-resistant AES-GCM-SIV or XChaCha20-Poly1305 (192-bit random nonces)."]
+  - id: ch-asymmetric
+    t: "Public-key cryptography"
+    d: "Key pairs that let strangers share secrets and prove who signed what."
+    concepts:
+      - id: public-key-crypto
+        t: "Public & private keys"
+        tl: "Anyone can lock with the public key; only the private key unlocks."
+        k: "public key private key asymmetric encryption rsa key pair"
+        f:
+          - ["Definition", "Each party has a <b>key pair</b>. The public key can be shared with everyone; the private key never leaves its owner. Encrypting with the public key means only the private key can decrypt."]
+          - ["In practice", "Public-key encryption is slow, so it is used to agree on or wrap a <b>symmetric key</b>, which then encrypts the data (hybrid encryption)."]
+        viz:
+          type: flow
+          h: 160
+          cap: "Alice encrypts for Bob without any shared secret."
+          nodes:
+            - {id: a, t: "Alice", s: "has Bob's public key", x: 4, y: 60, w: 104}
+            - {id: c, t: "Ciphertext", s: "safe in transit", x: 134, y: 60, w: 92}
+            - {id: b, t: "Bob", s: "private key", x: 252, y: 60, w: 104}
+            - {id: e, t: "Eve", s: "sees ciphertext", x: 134, y: 4, w: 92, h: 40}
+          edges:
+            - {f: a, t: c, l: "encrypt"}
+            - {f: c, t: b, l: "decrypt"}
+            - {f: c, t: e, dash: true}
+          steps:
+            - {hl: [a, c], e: [0], d: 0, n: "Alice encrypts with Bob's public key, which anyone can download."}
+            - {hl: [e], e: [2], d: 2, c: {e: bad}, n: "Eve intercepts it, but the public key cannot decrypt."}
+            - {hl: [b], e: [1], d: 1, c: {b: ok}, n: "Only Bob's private key can decrypt the message."}
+      - id: diffie-hellman
+        t: "Diffie–Hellman key exchange"
+        tl: "Agree on a shared secret over a public channel."
+        k: "diffie hellman key exchange ecdhe x25519 forward secrecy"
+        f:
+          - ["How", "Each side picks a secret number, sends a public value derived from it, and combines the other side's public value with its own secret. Both reach the same shared secret; an eavesdropper who saw only the public values cannot."]
+          - ["Forward secrecy", "Using fresh (<b>ephemeral</b>) keys per session (ECDHE, X25519) means stealing a server's long-term key later cannot decrypt past sessions."]
+          - ["Catch", "Plain DH does not authenticate anyone. It must be combined with signatures or certificates, or a man-in-the-middle can sit in between."]
+        viz:
+          type: seq
+          cap: "Eve sees every message, yet cannot compute the secret."
+          actors: ["Alice", "Eve (listening)", "Bob"]
+          msgs:
+            - {f: 0, t: 0, l: "secret a", n: "Alice picks a random secret a."}
+            - {f: 2, t: 2, l: "secret b", n: "Bob picks a random secret b."}
+            - {f: 0, t: 2, l: "A = g^a mod p", n: "Alice sends A. Eve sees it."}
+            - {f: 2, t: 0, l: "B = g^b mod p", r: true, n: "Bob sends B. Eve sees that too."}
+            - {f: 0, t: 0, l: "B^a = g^ab", c: ok, n: "Alice combines B with her secret."}
+            - {f: 2, t: 2, l: "A^b = g^ab", c: ok, n: "Bob gets the same value. Eve would need a or b: the discrete log problem."}
+      - id: digital-signatures
+        t: "Digital signatures"
+        tl: "Sign with the private key; anyone verifies with the public key."
+        k: "digital signature ecdsa ed25519 rsa-pss sign verify code signing"
+        f:
+          - ["How", "Hash the message, then sign the hash with the private key. Verifiers use the public key to check the signature matches this exact message."]
+          - ["Gives", "Integrity, authenticity and non-repudiation. Used in TLS certificates, software updates, code signing, JWTs (RS256, ES256), Git commits and blockchains."]
+          - ["Algorithms", "#Ed25519|ECDSA P-256|RSA-PSS|ML-DSA (post-quantum)"]
+        viz:
+          type: flow
+          h: 168
+          cap: "Change one byte and verification fails."
+          nodes:
+            - {id: doc, t: "Release v2.1", x: 4, y: 64, w: 90}
+            - {id: h, t: "Hash", s: "SHA-256", x: 118, y: 8, w: 84}
+            - {id: s, t: "Sign", s: "private key", x: 118, y: 118, w: 84}
+            - {id: v, t: "Verify", s: "public key", x: 240, y: 64, w: 116}
+          edges:
+            - {f: doc, t: h}
+            - {f: h, t: s}
+            - {f: s, t: v, l: "signature"}
+            - {f: doc, t: v, bend: -50}
+          steps:
+            - {hl: [doc, h], e: [0], d: 0, n: "The publisher hashes the release."}
+            - {hl: [h, s], e: [1], d: 1, n: "The hash is signed with the publisher's private key."}
+            - {hl: [s, v], e: [2, 3], d: 2, c: {v: ok}, n: "Users verify with the public key: valid, so it really came from the publisher."}
+            - {hl: [doc, v], e: [3], d: 3, c: {doc: bad, v: bad}, n: "If an attacker swaps the download, its hash differs and verification fails."}
+      - id: rsa-vs-ecc
+        t: "RSA vs elliptic curves"
+        tl: "Same security, far smaller keys with ECC."
+        k: "rsa ecc elliptic curve key size security level p-256 curve25519"
+        f:
+          - ["RSA", "Based on the difficulty of factoring large numbers. Widely supported; big keys and slower operations."]
+          - ["ECC", "Based on the elliptic-curve discrete log problem. Much smaller keys and faster: P-256, Curve25519 (X25519 for key exchange, Ed25519 for signatures)."]
+          - ["Guidance", "New systems: ECC. If you need RSA, use at least 2048-bit keys, preferably 3072."]
+        viz:
+          type: bars
+          cap: "Key sizes with comparable strength (NIST SP 800-57)."
+          unit: " bits"
+          lw: 70
+          sets:
+            - b: "128-bit security"
+              n: "A 256-bit elliptic-curve key matches a 3072-bit RSA key."
+              rows:
+                - {l: "AES", v: 128, c: ok}
+                - {l: "ECC", v: 256, c: ok}
+                - {l: "RSA", v: 3072, c: warn}
+            - b: "192-bit security"
+              n: "The gap widens: RSA needs 7680 bits for what ECC does in 384."
+              rows:
+                - {l: "AES", v: 192, c: ok}
+                - {l: "ECC", v: 384, c: ok}
+                - {l: "RSA", v: 7680, c: bad}
+  - id: ch-protocols
+    t: "Protocols & PKI"
+    d: "Putting the pieces together: TLS, certificates and trust."
+    concepts:
+      - id: tls-handshake
+        t: "The TLS 1.3 handshake"
+        tl: "One round trip to agree keys and prove the server's identity."
+        k: "tls 1.3 handshake https client hello server hello certificate key share 1-rtt"
+        f:
+          - ["What TLS gives", "Confidentiality and integrity for data in transit, plus server (and optionally client) authentication. It secures HTTPS, email, APIs and more."]
+          - ["TLS 1.3 vs 1.2", "One round trip instead of two; only forward-secret key exchanges; removed weak ciphers (RSA key transport, CBC, RC4, SHA-1); most of the handshake is encrypted."]
+          - ["0-RTT", "Resumed sessions can send data immediately, but that early data can be replayed: only use it for safe, idempotent requests."]
+        viz:
+          type: seq
+          cap: "TLS 1.3: keys are ready after one round trip."
+          actors: ["Browser", "Server"]
+          msgs:
+            - {f: 0, t: 1, l: "ClientHello: ciphers, X25519 key share", n: "The browser offers cipher suites and its half of a key exchange."}
+            - {f: 1, t: 0, l: "ServerHello: chosen cipher, key share", r: true, n: "The server picks a suite and sends its half. Both now derive the same keys."}
+            - {f: 1, t: 0, l: "🔒 Certificate + CertificateVerify", r: true, n: "Encrypted: the server's certificate, and a signature proving it holds the private key."}
+            - {f: 1, t: 0, l: "🔒 Finished", r: true, n: "A MAC over the whole handshake, so nothing was tampered with."}
+            - {f: 0, t: 0, l: "check cert chain + hostname", c: ok, n: "The browser checks the certificate chain, expiry and that the name matches."}
+            - {f: 0, t: 1, l: "🔒 Finished + HTTP request", c: ok, n: "Done in one round trip. Application data is encrypted from here."}
+      - id: certificate-chain
+        t: "Certificates & the chain of trust"
+        tl: "Trust flows down from a root your device already trusts."
+        k: "x.509 certificate chain of trust root ca intermediate leaf trust store"
+        f:
+          - ["Certificate", "An <b>X.509 certificate</b> binds a public key to a name (<code>shantoroy.com</code>), signed by a certificate authority (CA), with validity dates and allowed uses."]
+          - ["Chain", "Root CAs live in your OS or browser trust store. They sign intermediate CAs, which sign server (leaf) certificates. Servers send the leaf plus intermediates; clients build the path to a trusted root."]
+        viz:
+          type: stack
+          cap: "Verification walks up the chain to a trusted root."
+          walk: up
+          rows:
+            - {t: "Root CA", s: "self-signed, in the trust store", c: ok, n: "Root CA: already trusted by the device. Kept offline.", u: "Reached a root in the trust store: the chain is trusted."}
+            - {t: "Intermediate CA", s: "signed by the root", n: "Intermediate CA: signed by the root.", u: "The intermediate's signature checks out against the root's public key."}
+            - {t: "Leaf: shantoroy.com", s: "signed by the intermediate", n: "Leaf certificate: the one the server presents.", u: "Start at the leaf: name matches, not expired, signed by the intermediate."}
+      - id: pki-lifecycle
+        t: "PKI, ACME & revocation"
+        tl: "Issuing, logging, renewing and revoking certificates."
+        k: "pki acme lets encrypt certificate transparency ocsp crl revocation lifetime"
+        f:
+          - ["ACME", "The protocol behind Let's Encrypt: prove you control a domain (HTTP or DNS challenge) and get a certificate automatically. Automate renewal; lifetimes are shrinking (the CA/Browser Forum has approved a phase-down to 47 days by 2029)."]
+          - ["Certificate Transparency", "Public CAs must log every certificate in public CT logs, so you can monitor for certificates issued for your domains."]
+          - ["Revocation", "CRLs and OCSP mark compromised certificates. In practice revocation is unreliable, which is one reason for short lifetimes."]
+      - id: mtls
+        t: "Mutual TLS (mTLS)"
+        tl: "Both sides present certificates."
+        k: "mtls mutual tls client certificate service mesh spiffe zero trust"
+        f:
+          - ["Definition", "In normal TLS only the server proves its identity. In <b>mTLS</b> the client also presents a certificate, so both ends are authenticated."]
+          - ["Where", "Service-to-service traffic in microservices and service meshes (Istio, Linkerd), workload identity (SPIFFE/SPIRE), device authentication and zero-trust networks."]
+          - ["Hard part", "Issuing, rotating and revoking many short-lived certificates. Meshes and SPIRE automate it."]
+  - id: ch-practice
+    t: "Crypto in practice"
+    d: "Managing keys, randomness, common mistakes and the quantum transition."
+    concepts:
+      - id: key-management
+        t: "Key management lifecycle"
+        tl: "Crypto is only as strong as the way keys are handled."
+        k: "key management lifecycle rotation hsm kms generate store destroy"
+        f:
+          - ["Rules", "<ul><li>Keep keys in an HSM or KMS, not in code or config files.</li><li>Separate who manages keys from who uses them.</li><li>Rotate on a schedule and immediately on suspicion.</li><li>Log every use.</li></ul>"]
+        viz:
+          type: cycle
+          cap: "Every key goes through the same lifecycle."
+          center: "Key lifecycle"
+          items:
+            - {t: "Generate", s: "CSPRNG, in HSM", n: "Generate: with a secure random source, ideally inside an HSM or KMS."}
+            - {t: "Store", s: "HSM / KMS", n: "Store: in hardware or a managed service, never in source code."}
+            - {t: "Use", s: "least privilege", n: "Use: only by identities that need it, with every use logged."}
+            - {t: "Rotate", s: "schedule + on incident", n: "Rotate: new key version for new data; re-encrypt or retire old data."}
+            - {t: "Destroy", s: "crypto-shred", n: "Destroy: deleting the key makes all its data unreadable (crypto-shredding)."}
+      - id: randomness
+        t: "Secure randomness"
+        tl: "Predictable random numbers break everything built on them."
+        k: "csprng random number generator entropy math.random secrets module"
+        f:
+          - ["Use", "The OS cryptographic generator: <code>crypto.getRandomValues</code> (browser), <code>crypto.randomBytes</code> (Node), <code>secrets</code> (Python), <code>/dev/urandom</code> or <code>getrandom()</code>."]
+          - ["Never for secrets", "<code>Math.random</code>, Python's <code>random</code>, timestamps or PIDs: they are predictable."]
+          - ["Needs it", "Keys, nonces, salts, session IDs, password reset tokens, CSRF tokens."]
+      - id: crypto-mistakes
+        t: "Common crypto mistakes"
+        tl: "Most real-world crypto failures are misuse, not broken algorithms."
+        k: "crypto mistakes hardcoded keys ecb nonce reuse md5 jwt none timing attack"
+        tb:
+          h: ["Mistake", "Fix"]
+          r:
+            - ["Hard-coded keys in source", "KMS or secrets manager, fetched at run time"]
+            - ["ECB mode or unauthenticated CBC", "AES-GCM or ChaCha20-Poly1305"]
+            - ["Reused nonces", "Library-generated nonces; XChaCha20 or GCM-SIV"]
+            - ["MD5 / SHA-1 / plain SHA-256 for passwords", "Argon2id, scrypt or bcrypt"]
+            - ["JWT “alg: none” or alg confusion", "Pin the expected algorithm and key"]
+            - ["Disabling TLS certificate checks", "Fix the trust store; never ship verify=False"]
+            - ["== to compare MACs or tokens", "Constant-time comparison"]
+      - id: post-quantum
+        t: "Post-quantum cryptography"
+        tl: "Quantum computers would break today's public-key crypto, so the swap has started."
+        k: "post-quantum pqc ml-kem ml-dsa kyber dilithium shor grover harvest now decrypt later"
+        f:
+          - ["The threat", "A large quantum computer running <b>Shor's algorithm</b> would break RSA, Diffie–Hellman and elliptic curves. <b>Grover's algorithm</b> only weakens symmetric crypto (use 256-bit keys)."]
+          - ["Harvest now, decrypt later", "Attackers can record encrypted traffic today and decrypt it once quantum computers exist. Long-lived secrets need protecting now."]
+          - ["Standards", "NIST published <b>FIPS 203 (ML-KEM)</b> for key exchange and <b>FIPS 204 (ML-DSA)</b> and <b>FIPS 205 (SLH-DSA)</b> for signatures in 2024. Browsers already use hybrid <b>X25519 + ML-KEM-768</b> in TLS."]
+          - ["Start with", "An inventory of where you use public-key crypto, crypto-agility (swappable algorithms), and hybrid modes."]
+        viz:
+          type: matrix
+          cap: "Impact of a large quantum computer."
+          corner: "Algorithm"
+          cols: ["Used for", "Quantum impact"]
+          rows: ["RSA", "ECDH / ECDSA", "AES-128", "AES-256", "SHA-256", "ML-KEM / ML-DSA"]
+          reveal: row
+          map:
+            B: {t: "Broken (Shor)", c: bad}
+            W: {t: "Weakened (Grover)", c: warn}
+            O: {t: "Fine", c: ok}
+            R: {t: "Designed to resist", c: ok}
+          cells:
+            - ["key transport, signatures", B]
+            - ["key exchange, signatures", B]
+            - ["bulk encryption", W]
+            - ["bulk encryption", O]
+            - ["hashing", O]
+            - ["key exchange, signatures", R]
+          n: "Replace public-key algorithms first. Symmetric crypto mostly just needs 256-bit keys."
+gloss:
+  - ["AEAD", "Authenticated encryption with associated data: encryption plus integrity.", "aead-nonces"]
+  - ["AES", "Advanced Encryption Standard, the dominant symmetric block cipher.", "aes-chacha"]
+  - ["Argon2id", "A memory-hard password hashing function; the recommended default.", "password-hashing"]
+  - ["Avalanche effect", "A small input change flips about half the output bits.", "hash-functions"]
+  - ["Certificate authority", "An organisation that signs certificates binding keys to names.", "certificate-chain"]
+  - ["Certificate Transparency", "Public logs of all issued TLS certificates.", "pki-lifecycle"]
+  - ["Diffie–Hellman", "A method for two parties to agree on a secret over a public channel.", "diffie-hellman"]
+  - ["Digital signature", "Proof, made with a private key, that a message is authentic and unchanged.", "digital-signatures"]
+  - ["ECB", "A cipher mode that leaks patterns; never use it.", "cipher-modes"]
+  - ["Forward secrecy", "Past sessions stay safe even if long-term keys are stolen.", "diffie-hellman"]
+  - ["GCM", "Galois/Counter Mode: AES with built-in authentication.", "cipher-modes"]
+  - ["Hash function", "A one-way function mapping data to a fixed-size digest.", "hash-functions"]
+  - ["HMAC", "A keyed hash for message authentication.", "hmac"]
+  - ["HSM", "Hardware security module: tamper-resistant hardware for keys.", "key-management"]
+  - ["ML-KEM", "NIST's post-quantum key encapsulation standard (FIPS 203).", "post-quantum"]
+  - ["mTLS", "TLS where both client and server present certificates.", "mtls"]
+  - ["Nonce", "A number used only once with a given key.", "aead-nonces"]
+  - ["Private key", "The secret half of a key pair.", "public-key-crypto"]
+  - ["Public key", "The shareable half of a key pair.", "public-key-crypto"]
+  - ["Salt", "A random per-password value that makes identical passwords hash differently.", "password-hashing"]
+  - ["SHA-256", "A widely used 256-bit cryptographic hash function.", "hash-functions"]
+  - ["TLS", "Transport Layer Security, the protocol behind HTTPS.", "tls-handshake"]
+  - ["X.509", "The standard format for public-key certificates.", "certificate-chain"]

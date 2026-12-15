@@ -1,0 +1,135 @@
+{%- comment -%}
+Concept cheatsheet page. Content lives in _data/cheats/<page.topic>.yml.
+Concept fields: id, t (title), tl (tagline), k (search keywords), f (list of [term, html]; html starting with # is a |-separated chip list),
+tb ({h: [headers], r: [[cells]]}), tip (html), viz ({type, cap, ...spec for resources/cviz.js}).
+{%- endcomment -%}
+{%- assign d = site.data.cheats[page.topic] -%}
+{%- assign url = page.url | absolute_url -%}
+{%- assign nc = 0 -%}{%- assign nv = 0 -%}
+{%- for ch in d.chapters -%}{%- assign nc = nc | plus: ch.concepts.size -%}{%- for c in ch.concepts -%}{%- if c.viz -%}{%- assign nv = nv | plus: 1 -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ d.title }}</title>
+  <meta name="description" content="{{ d.desc }}">
+  <link rel="canonical" href="{{ url }}">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+  <meta name="author" content="Shanto Roy">
+  <meta property="og:title" content="{{ d.name }} Cheatsheet: {{ nc }} concepts explained visually">
+  <meta property="og:description" content="{{ d.desc }}">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ d.name }} Cheatsheet: {{ nc }} concepts explained visually">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="icon" href="/assets/images/sroy.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/resources/res.css?v=2">
+  <link rel="stylesheet" href="/resources/cheat.css?v=2">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@graph": [
+   {"@type": "TechArticle", "@id": "{{ url }}#article", "headline": {{ d.title | jsonify }}, "description": {{ d.desc | jsonify }}, "url": "{{ url }}", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Cheatsheet", "educationalLevel": "Beginner to intermediate", "dateModified": "{{ site.time | date_to_xmlschema }}",
+    "author": {"@type": "Person", "@id": "https://shantoroy.com/#person", "name": "Shanto Roy", "url": "https://shantoroy.com/"},
+    "about": {{ d.about | jsonify }}},
+   {"@type": "DefinedTermSet", "@id": "{{ url }}#glossary", "name": "{{ d.name }} glossary", "hasDefinedTerm": [{% for g in d.gloss %}{"@type": "DefinedTerm", "name": {{ g[0] | jsonify }}, "description": {{ g[1] | strip_html | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor %}]},
+   {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://shantoroy.com/"}, {"@type": "ListItem", "position": 2, "name": "Resources", "item": "{{ '/resources/' | absolute_url }}"}, {"@type": "ListItem", "position": 3, "name": {{ d.name | jsonify }}, "item": "{{ url }}"}]}
+  ]}
+  </script>
+  {% include analytics.html %}
+</head>
+<body>
+<div class="glow"></div>
+<header class="nav"><div class="wrap">
+  <a href="/" class="logo">shanto<span>.</span>roy</a>
+  <nav class="links">
+    <a href="/" class="keep">Portfolio</a>
+    <a href="/threat-intel/">Threat Intel</a>
+    <a href="/ai-sec-hub/">AI/CyberSec Hub</a>
+    {% include lab-menu.html %}
+    <a href="/blog/" class="keep">Blog</a>
+    <button class="icon-btn" id="theme" aria-label="Toggle light/dark theme">☀ Light</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="/">Home</a> › <a href="/resources/">Resources</a> › {{ d.name }}</p>
+  <h1><span class="grad">{{ d.name }}</span> cheatsheet</h1>
+  <p class="lede">{{ d.lede }}</p>
+  <div class="hero-stats"><span><b>{{ d.chapters.size }}</b> chapters</span><span><b>{{ nc }}</b> concepts</span><span><b>{{ nv }}</b> animated diagrams</span><span><b>A–Z</b> glossary</span></div>
+  <div class="find"><input id="find" type="search" placeholder="Filter concepts: try {{ d.hint }}" aria-label="Filter concepts"><small id="findn"></small></div>
+
+  <div class="layout">
+    <nav class="toc" id="toc" aria-label="Contents"><div class="prog"><i id="prog"></i></div><ol id="tocl"></ol></nav>
+    <div id="content">
+      <section class="glance" id="at-a-glance">
+        <h2>⚡ At a glance: rules of thumb</h2>
+        <ul>{% for g in d.glance %}
+          <li>{{ g }}</li>{% endfor %}
+        </ul>
+      </section>
+{% for ch in d.chapters %}
+      <section class="chapter" id="{{ ch.id }}">
+        <h2><span class="n">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>{{ ch.t }}</h2>
+        <p class="cdesc">{{ ch.d }}</p>
+{% for c in ch.concepts %}
+        <article class="concept" id="{{ c.id }}" data-k="{{ c.k }}">
+          <header><h3>{{ c.t }}<a class="anc" href="#{{ c.id }}" aria-label="Link to this concept">#</a></h3><p class="tl">{{ c.tl }}</p></header>
+          <div class="cgrid{% unless c.viz %} solo{% endunless %}">
+            <div>
+            {%- if c.f %}
+            <dl class="facts">{% for f in c.f %}{% assign c0 = f[1] | slice: 0 %}
+              <dt>{{ f[0] }}</dt><dd>{% if c0 == '#' %}<ul class="chips">{% assign chips = f[1] | remove_first: '#' | split: '|' %}{% for x in chips %}<li>{{ x }}</li>{% endfor %}</ul>{% else %}{{ f[1] }}{% endif %}</dd>{% endfor %}
+            </dl>
+            {%- endif %}
+            {%- if c.tb %}
+            <div class="tscroll"><table class="t">
+              <tr>{% for h in c.tb.h %}<th>{{ h }}</th>{% endfor %}</tr>{% for r in c.tb.r %}
+              <tr>{% for x in r %}<td>{{ x }}</td>{% endfor %}</tr>{% endfor %}
+            </table></div>
+            {%- endif %}
+            {%- if c.tip %}
+            <p class="tip"><b>Tip:</b> {{ c.tip }}</p>
+            {%- endif %}
+            </div>
+            {%- if c.viz %}
+            <figure class="viz" data-viz="{{ c.viz.type }}" data-spec="{{ c.viz | jsonify | escape }}"><div class="vb"></div><figcaption><span>{{ c.viz.cap }}</span><button class="vbtn replay">↻ Replay</button></figcaption></figure>
+            {%- endif %}
+          </div>
+        </article>
+{% endfor %}
+      </section>
+{% endfor %}
+      <section class="chapter" id="glossary">
+        <h2><span class="n">A–Z</span>Glossary</h2>
+        <p class="cdesc">Quick definitions. Links jump to the full concept.</p>
+        <nav class="gl-az" id="glaz" aria-label="Glossary letters"></nav>
+        <dl class="gloss" id="gloss">{% for g in d.gloss %}
+          <div><dt>{{ g[0] }}{% if g[2] %} <a href="#{{ g[2] }}">→</a>{% endif %}</dt><dd>{{ g[1] }}</dd></div>{% endfor %}
+        </dl>
+      </section>
+
+      <section class="next">
+        <p>{{ d.next }}</p>
+        <a href="/resources/">More cheatsheets →</a>
+      </section>
+    </div>
+  </div>
+</main>
+<button class="toc-btn" id="tocbtn" aria-controls="toc" aria-expanded="false">☰ Contents</button>
+<div class="wrap" style="padding:0 20px 32px">{% include support.html %}</div>
+<footer><div class="wrap">Built by <a href="/">Shanto Roy</a> · <a href="/resources/">Resources</a> · <a href="/lab/">Interactive labs</a> · <a href="/ai-sec-hub/">AI/CyberSec Hub</a> · <a href="/blog/">Blog</a></div></footer>
+<script>
+(function () {
+  var root = document.documentElement, b = document.getElementById('theme'), s = localStorage.getItem('theme'); if (s) root.dataset.theme = s;
+  function p() { b.textContent = root.dataset.theme === 'dark' ? '☀ Light' : '☾ Dark'; } p();
+  b.onclick = function () { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('theme', root.dataset.theme); p(); };
+})();
+</script>
+<script src="/resources/page.js?v=2" defer></script>
+<script src="/resources/cviz.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,387 @@
+name: "Site Reliability Engineering"
+title: "SRE Cheatsheet: SLIs, SLOs, Error Budgets, Observability, Resilience Patterns & Incident Response Explained Visually"
+desc: "A visual Site Reliability Engineering cheatsheet: what SRE is, SLIs, SLOs and SLAs, an interactive error budget calculator, toil, golden signals, metrics, logs and traces, burn-rate alerting, redundancy and failover, timeouts and retries with backoff, circuit breakers, load shedding, canary releases, feature flags, incident response, postmortems, MTTR, capacity planning, availability maths and chaos engineering."
+lede: "How to run reliable services at scale, the Google SRE way: define reliability with SLOs, observe it, design for failure, release safely and handle incidents well. Each concept has a definition, how it works and an animated or interactive diagram."
+hint: "“SLO”, “retry” or “postmortem”"
+about: ["Site reliability engineering", "SRE", "Service level objectives", "Error budgets", "Observability", "Incident management"]
+next: "<b>Put it into practice.</b> Design for scale and failure in the <a href='/system-design/'>System Design Lab</a>, and see how reliability applies to AI agents in the <a href='/system-design/agentic/'>Agentic System Design Lab</a>. Running on Kubernetes? See the <a href='/resources/kubernetes/'>Kubernetes cheatsheet</a>."
+glance:
+  - "<b>100% is the wrong reliability target.</b> Pick an SLO users would notice missing, and no higher."
+  - "<b>Error budget = 1 − SLO.</b> While there is budget left, ship; when it is gone, fix reliability first."
+  - "<b>Alert on symptoms users feel</b> (SLO burn rate), not on every CPU spike. Every page must be urgent and actionable."
+  - "<b>Most outages are caused by changes.</b> Roll out gradually, watch, and make rollback one click."
+  - "<b>Every network call needs a timeout.</b> Retries need backoff, jitter and a cap, or they make outages worse."
+  - "<b>Redundancy only helps if failover is tested.</b> Untested backups and failovers are hopes, not plans."
+  - "<b>Blameless postmortems:</b> fix the system that allowed the mistake, not the person who made it."
+  - "<b>Automate toil.</b> Google's SRE book caps operational work at about 50% of an SRE's time."
+chapters:
+  - id: ch-principles
+    t: "Principles"
+    d: "Defining reliability in numbers, and budgeting for failure."
+    concepts:
+      - id: what-is-sre
+        t: "What is SRE?"
+        tl: "Software engineering applied to operations problems."
+        k: "sre site reliability engineering devops google principles"
+        f:
+          - ["Definition", "Site Reliability Engineering, started at Google, treats operations as a software problem: measure reliability with SLOs, automate repetitive work, and balance new features against stability with error budgets."]
+          - ["SRE vs DevOps", "DevOps is a culture and set of practices for shared ownership. SRE is one concrete way to implement it, with specific practices and metrics."]
+          - ["Core practices", "#SLOs & error budgets|Monitoring & alerting|Eliminating toil|Release engineering|Incident response|Postmortems|Capacity planning"]
+      - id: sli-slo-sla
+        t: "SLIs, SLOs & SLAs"
+        tl: "What you measure, what you aim for, and what you promise."
+        k: "sli slo sla service level indicator objective agreement availability latency"
+        f:
+          - ["Good SLIs", "Measure what users experience, as a ratio of good events to total: “share of requests served successfully in under 300 ms”. Measure at the load balancer or client, not the server's CPU."]
+          - ["Setting SLOs", "Start from user expectations and current performance. Different user journeys (checkout vs reports) can have different SLOs."]
+        viz:
+          type: stack
+          cap: "Each layer builds on the one above."
+          side: true
+          ms: 1700
+          rows:
+            - {t: "SLI: indicator", s: "99.95% of requests OK in < 300 ms", l: "Measure", n: "SLI: a measurement. This week, 99.95% of checkout requests succeeded within 300 ms."}
+            - {t: "SLO: objective", s: "≥ 99.9% over 30 days", l: "Target", n: "SLO: your internal target. Stricter than the SLA so you have room to react."}
+            - {t: "SLA: agreement", s: "≥ 99.5% or service credits", l: "Promise", c: warn, n: "SLA: a contract with customers, with penalties. Set it looser than the SLO."}
+          end: "SLI measures, SLO guides engineering, SLA is the legal promise."
+      - id: error-budgets
+        t: "Error budgets"
+        tl: "The amount of unreliability you are allowed to spend."
+        k: "error budget slo downtime nines availability policy release freeze"
+        f:
+          - ["Definition", "If the SLO is 99.9%, the error budget is 0.1%: about 43 minutes of full downtime per 30 days, or the equivalent in failed requests."]
+          - ["Policy", "Agreed in advance: budget left → release freely; budget burning fast → slow down; budget gone → freeze risky changes and spend effort on reliability."]
+          - ["Why it works", "It turns “move fast vs be stable” from an argument into a number both product and SRE agreed to."]
+        viz:
+          type: errbudget
+          cap: "Pick an SLO, then add outage minutes."
+      - id: toil
+        t: "Toil"
+        tl: "Repetitive manual work that scales with the service."
+        k: "toil automation manual work operational load runbook"
+        f:
+          - ["Definition", "Work that is manual, repetitive, automatable, reactive, has no lasting value, and grows linearly as the service grows. Restarting a stuck job by hand every week is toil."]
+          - ["Not toil", "Incident response, design reviews, writing automation: overhead or engineering, even if tedious."]
+          - ["Fix", "Measure it, then automate the biggest sources: self-healing, auto-remediation, self-service tools, better defaults."]
+  - id: ch-observability
+    t: "Observability"
+    d: "Knowing what your system is doing, and being told when users are hurting."
+    concepts:
+      - id: golden-signals
+        t: "Golden signals, RED & USE"
+        tl: "A small set of metrics that cover most problems."
+        k: "golden signals latency traffic errors saturation red method use method"
+        tb:
+          h: ["Method", "Metrics", "Best for"]
+          r:
+            - ["Four golden signals", "Latency, traffic, errors, saturation", "Any user-facing service"]
+            - ["RED", "Rate, errors, duration", "Request-driven microservices"]
+            - ["USE", "Utilisation, saturation, errors", "Resources: CPU, disks, queues"]
+        tip: "Track latency as percentiles (p50, p95, p99), not averages. Averages hide the slow requests your unhappiest users see."
+      - id: metrics-logs-traces
+        t: "Metrics, logs & traces"
+        tl: "Numbers over time, events with detail, and requests across services."
+        k: "metrics logs traces distributed tracing opentelemetry spans prometheus pillars"
+        tb:
+          h: ["Signal", "Answers", "Tools"]
+          r:
+            - ["Metrics", "Is something wrong? How much?", "Prometheus, Datadog, CloudWatch"]
+            - ["Logs", "What exactly happened?", "Loki, Elasticsearch, Splunk"]
+            - ["Traces", "Where in the request path is time spent?", "Jaeger, Tempo, Honeycomb"]
+            - ["Profiles", "Which code uses the CPU or memory?", "Pyroscope, Parca"]
+        f:
+          - ["OpenTelemetry", "The vendor-neutral standard to collect all of these, linked by trace IDs."]
+        viz:
+          type: bars
+          cap: "One slow checkout request, broken down by its trace spans."
+          unit: " ms"
+          lw: 120
+          title: "Total 420 ms. Where did it go?"
+          rows:
+            - {l: "gateway", v: 12}
+            - {l: "auth-service", v: 20}
+            - {l: "cart-service", v: 60}
+            - {l: "pricing-service", v: 310, c: bad}
+            - {l: "  └ SQL: SELECT …", v: 280, c: bad}
+          n: "The trace points straight at a slow database query in pricing, not the gateway that reported the latency."
+      - id: burn-rate-alerts
+        t: "SLO burn-rate alerting"
+        tl: "Page when the budget is burning too fast, not when a graph twitches."
+        k: "burn rate alerting slo alerts multiwindow paging on-call alert fatigue"
+        f:
+          - ["Burn rate", "How fast you spend the error budget relative to the SLO window. A burn rate of 1 uses exactly the whole budget in 30 days; 14.4 uses 2% of a 30-day budget in one hour."]
+          - ["Multi-window", "Page on fast burns (e.g. 14.4× over 1 h and 5 min); open a ticket for slow burns (e.g. 1× over 3 days). This catches real problems with few false alarms (Google SRE Workbook)."]
+          - ["Alert hygiene", "Every page needs a runbook, an owner and a reason to wake someone. Delete alerts nobody acts on."]
+        viz:
+          type: bars
+          cap: "How long a 30-day budget lasts at each burn rate."
+          unit: " days"
+          max: 30
+          lw: 80
+          rows:
+            - {l: "1×", v: 30, t: "30 days · fine", c: ok}
+            - {l: "3×", v: 10, t: "10 days · ticket", c: warn}
+            - {l: "6×", v: 5, t: "5 days · page", c: bad}
+            - {l: "14.4×", v: 2.1, t: "~2 days · page now", c: bad}
+          n: "Fast burns page a human now; slow burns become tickets for working hours."
+  - id: ch-resilience
+    t: "Designing for reliability"
+    d: "Patterns that keep one failure from becoming an outage."
+    concepts:
+      - id: redundancy-failover
+        t: "Redundancy & failover"
+        tl: "Remove single points of failure, then test that failover works."
+        k: "redundancy failover active-active active-passive availability zones region n+1"
+        f:
+          - ["Patterns", "<ul><li><b>Active-active</b>: all copies serve traffic; losing one just reduces capacity.</li><li><b>Active-passive</b>: a standby takes over; simpler, but failover is slower and often untested.</li></ul>"]
+          - ["Capacity", "Plan for <b>N+1</b> or <b>N+2</b>: survive losing a zone during a deploy or maintenance."]
+          - ["Blast radius", "Zones protect against data-centre failures; regions against regional outages; cells and shuffle sharding limit how many customers one bad host or request can affect."]
+        viz:
+          type: flow
+          h: 170
+          cap: "Active-active across three zones."
+          nodes:
+            - {id: lb, t: "Load balancer", x: 4, y: 64, w: 98}
+            - {id: a, t: "Zone A", s: "33% traffic", x: 152, y: 4, w: 96}
+            - {id: b, t: "Zone B", s: "33% traffic", x: 152, y: 66, w: 96}
+            - {id: c, t: "Zone C", s: "33% traffic", x: 152, y: 128, w: 96}
+            - {id: db, t: "DB replicas", s: "sync across zones", x: 272, y: 66, w: 84}
+          edges:
+            - {f: lb, t: a}
+            - {f: lb, t: b}
+            - {f: lb, t: c}
+            - {f: a, t: db, none: true, dash: true}
+            - {f: b, t: db, none: true, dash: true}
+            - {f: c, t: db, none: true, dash: true}
+          steps:
+            - {hl: [a, b, c], e: [0, 1, 2], d: 1, n: "Normal: traffic is spread across three zones."}
+            - {hl: [b], c: {b: bad}, n: "Zone B loses power."}
+            - {hl: [a, c], e: [0, 2], d: 2, c: {a: warn, c: warn}, n: "Health checks fail and traffic shifts to A and C at 50% each. Each zone had headroom for that."}
+            - {hl: [b], e: [1], c: {b: ok, a: null, c: null}, d: 1, n: "B recovers and rejoins. No page needed, because the design absorbed it."}
+      - id: timeouts-retries
+        t: "Timeouts, retries & backoff"
+        tl: "Retry politely, or you will finish off a struggling service."
+        k: "timeouts retries exponential backoff jitter retry budget idempotency retry storm"
+        f:
+          - ["Timeouts", "Every network call needs one, shorter than the caller's own timeout. Without them, slow dependencies tie up every thread."]
+          - ["Retries", "Only for transient errors and <b>idempotent</b> operations (or with idempotency keys). Use <b>exponential backoff</b> (wait 0.1, 0.2, 0.4 s…) plus <b>jitter</b> (randomness) so clients do not retry in sync."]
+          - ["Retry budgets", "Cap retries to a small share of traffic (e.g. 10%), and retry at one layer only. Retries at every layer multiply: 3 layers × 3 tries = 27 calls."]
+        viz:
+          type: backoff
+          cap: "Same blip, two retry strategies."
+      - id: circuit-breaker
+        t: "Circuit breakers"
+        tl: "Stop calling a dependency that is failing; check back later."
+        k: "circuit breaker open closed half-open fail fast fallback resilience4j"
+        f:
+          - ["Why", "Calling a dead service wastes time and threads, and the extra load keeps it down. Failing fast lets you return a fallback immediately."]
+          - ["Fallbacks", "Cached data, a default, a simplified response, or a clear error. Decide this per feature."]
+        viz:
+          type: cycle
+          cap: "Three states, driven by recent failures."
+          center: "Breaker"
+          bw: 112
+          items:
+            - {t: "Closed", s: "calls flow", c: ok, n: "Closed: calls pass through; failures are counted."}
+            - {t: "Open", s: "fail fast", c: bad, n: "Open: too many failures (say 50% in 10 s). Calls fail instantly with a fallback; the dependency gets a rest."}
+            - {t: "Half-open", s: "trial calls", c: warn, n: "Half-open: after a cool-down, a few trial calls go through. Success closes it; failure opens it again."}
+          end: "Closed again: the dependency recovered and traffic resumes."
+      - id: load-shedding
+        t: "Rate limiting, load shedding & degradation"
+        tl: "When overloaded, serve some users well rather than everyone badly."
+        k: "rate limiting load shedding graceful degradation token bucket backpressure queue"
+        tb:
+          h: ["Technique", "What it does"]
+          r:
+            - ["Rate limiting (token bucket)", "Caps requests per client; returns 429 when exceeded"]
+            - ["Load shedding", "Rejects low-priority work early when capacity is near its limit"]
+            - ["Backpressure", "Bounded queues tell callers to slow down"]
+            - ["Graceful degradation", "Turns off non-essential features (recommendations) to keep core ones (checkout)"]
+            - ["Bulkheads", "Separate pools so one overloaded feature cannot starve the rest"]
+  - id: ch-releases
+    t: "Safe releases"
+    d: "Most outages start with a change, so make changes small, gradual and reversible."
+    concepts:
+      - id: progressive-delivery
+        t: "Canary & blue-green releases"
+        tl: "Expose a new version to a little traffic first, and watch."
+        k: "canary release blue green deployment progressive delivery rollback automated analysis"
+        f:
+          - ["Canary", "Send a small share of traffic to the new version, compare its errors and latency with the old one, then increase in steps. Roll back automatically if it is worse."]
+          - ["Blue-green", "Run the new version alongside the old, switch all traffic at once, and switch back instantly if needed."]
+          - ["Rollback", "Must be fast and rehearsed. Database migrations should be backwards-compatible so old code still works."]
+        viz:
+          type: bars
+          cap: "An automated canary that catches a bad release."
+          unit: "%"
+          max: 100
+          lw: 110
+          sets:
+            - b: "1%"
+              n: "1% of traffic on v2. Errors look the same as v1."
+              rows:
+                - {l: "Traffic on v2", v: 1, c: accent}
+                - {l: "v1 error rate", v: 2, t: "0.2%"}
+                - {l: "v2 error rate", v: 2, t: "0.2%", c: ok}
+            - b: "10%"
+              n: "10% on v2. Its error rate is now 4× v1's."
+              rows:
+                - {l: "Traffic on v2", v: 10, c: accent}
+                - {l: "v1 error rate", v: 2, t: "0.2%"}
+                - {l: "v2 error rate", v: 8, t: "0.8%", c: bad}
+            - b: "Rolled back"
+              n: "Analysis fails, traffic returns to v1. 90% of users never saw the bug."
+              rows:
+                - {l: "Traffic on v2", v: 0.5, t: "0%", c: ok}
+                - {l: "v1 error rate", v: 2, t: "0.2%"}
+                - {l: "v2 error rate", v: 0.5, t: "–"}
+      - id: feature-flags
+        t: "Feature flags"
+        tl: "Deploy code dark; release it with a switch."
+        k: "feature flags toggles dark launch kill switch release decouple deploy"
+        f:
+          - ["Idea", "Separate <b>deploying</b> code from <b>releasing</b> a feature. Turn features on for staff, then 1% of users, then everyone, and off again instantly."]
+          - ["Kill switches", "Flags that disable expensive or risky features during an incident."]
+          - ["Hygiene", "Old flags are technical debt and hidden risk. Give each an owner and an expiry date."]
+  - id: ch-incidents
+    t: "Incident response"
+    d: "Restoring service fast, communicating well and learning afterwards."
+    concepts:
+      - id: incident-lifecycle
+        t: "The incident lifecycle"
+        tl: "Mitigate first; find the root cause later."
+        k: "incident lifecycle detect triage mitigate resolve postmortem on-call"
+        f:
+          - ["Mitigate first", "Restore service before understanding why: roll back, fail over, add capacity, turn off the feature. Root cause can wait until users are safe."]
+          - ["Declare early", "Opening an incident is cheap; a slow, quiet response is expensive. Downgrade later if it was nothing."]
+        viz:
+          type: cycle
+          cap: "Every incident should feed back into prevention."
+          center: "Incident"
+          items:
+            - {t: "Detect", s: "alert or report", n: "Detect: an SLO alert fires, or a customer reports a problem."}
+            - {t: "Triage", s: "severity, IC", n: "Triage: set severity, name an incident commander, open a channel."}
+            - {t: "Mitigate", s: "stop the bleeding", n: "Mitigate: roll back the morning's deploy. Errors drop."}
+            - {t: "Resolve", s: "fix & verify", n: "Resolve: fix properly, verify with metrics, close the incident."}
+            - {t: "Learn", s: "postmortem", n: "Learn: blameless postmortem and action items that prevent a repeat."}
+      - id: incident-roles
+        t: "Incident roles & severity"
+        tl: "Clear roles keep a stressful call organised."
+        k: "incident commander roles severity sev1 communications scribe ics"
+        tb:
+          h: ["Role", "Does"]
+          r:
+            - ["Incident commander (IC)", "Coordinates, decides, delegates. Does not debug."]
+            - ["Operations lead", "Works the problem with responders"]
+            - ["Communications lead", "Updates stakeholders and the status page on a schedule"]
+            - ["Scribe", "Keeps the timeline of actions and findings"]
+        f:
+          - ["Severity", "Define levels in advance by user impact, e.g. <b>SEV1</b>: major outage or data loss; <b>SEV2</b>: significant degradation; <b>SEV3</b>: minor, with a workaround."]
+      - id: postmortems
+        t: "Blameless postmortems"
+        tl: "Ask how the system let it happen, not who did it."
+        k: "postmortem blameless root cause analysis timeline action items 5 whys"
+        f:
+          - ["Contents", "#Summary & impact|Timeline|Root causes & triggers|What went well|What went wrong|Where we got lucky|Action items with owners"]
+          - ["Blameless", "People act sensibly given what they knew. If one command could take down production, the fix is the system, not the person."]
+          - ["Follow through", "Track action items like any other work. Postmortems without completed actions repeat."]
+        viz:
+          type: log
+          cap: "The timeline section of a postmortem."
+          nocolon: true
+          lines:
+            - ["ac", "09:02", " Config change deployed to all regions at once (trigger)"]
+            - ["bd", "09:04", " Error rate 0.1% → 18%; burn-rate alert pages on-call"]
+            - ["ob", "09:11", " SEV1 declared, IC assigned, status page updated"]
+            - ["an", "09:19", " Mitigated: config rolled back; errors back to normal"]
+            - ["th", "action", " Stage config changes by region; validate configs in CI; alert sooner"]
+      - id: incident-metrics
+        t: "MTTD, MTTA & MTTR"
+        tl: "Where the time goes in an incident."
+        k: "mttd mtta mttr mtbf incident metrics detection acknowledge recovery"
+        f:
+          - ["Definitions", "<b>MTTD</b>: time to detect. <b>MTTA</b>: time to acknowledge. <b>MTTR</b>: time to restore (or resolve, so say which). <b>MTBF</b>: time between failures."]
+          - ["Caveat", "Averages over a few incidents are noisy. Use them to find the slowest phase, not to rank teams."]
+        viz:
+          type: bars
+          cap: "Illustrative: one incident's 41 minutes of user impact."
+          unit: " min"
+          lw: 120
+          rows:
+            - {l: "Detect (MTTD)", v: 12, c: warn}
+            - {l: "Acknowledge (MTTA)", v: 4}
+            - {l: "Diagnose", v: 15}
+            - {l: "Mitigate", v: 10, c: ok}
+          n: "Detection was the slowest phase, so better alerts would help most."
+  - id: ch-capacity
+    t: "Capacity & chaos"
+    d: "Planning for growth, doing the availability maths and breaking things on purpose."
+    concepts:
+      - id: availability-math
+        t: "Availability maths"
+        tl: "Dependencies in series multiply; redundant copies in parallel protect."
+        k: "availability math nines serial parallel dependencies composite sla"
+        f:
+          - ["In series", "If a request needs A <b>and</b> B, availability = A × B. Two 99.9% services in a chain give about 99.8%."]
+          - ["In parallel", "If it needs A <b>or</b> a copy of A, unavailability multiplies: 1 − (0.001 × 0.001) = 99.9999%, if failures are independent (they often are not)."]
+          - ["Lesson", "Your SLO cannot be higher than the product of your hard dependencies'. Add redundancy, caching or graceful degradation for critical ones."]
+        viz:
+          type: bars
+          cap: "Combining 99.9% components: downtime per 30 days."
+          lw: 136
+          title: "Expected downtime per month"
+          rows:
+            - {l: "One service", v: 43.2, t: "99.9% · 43 min"}
+            - {l: "2 in series (A and B)", v: 86.4, t: "99.8% · 86 min", c: warn}
+            - {l: "5 in series", v: 215.6, t: "99.5% · 3.6 h", c: bad}
+            - {l: "2 in parallel (A or A′)", v: 0.5, t: "99.9999% · 2.6 s", c: ok}
+          n: "Every hard dependency adds downtime. A redundant pair, if failures are independent, almost removes it."
+      - id: capacity-planning
+        t: "Capacity planning"
+        tl: "Have enough headroom for peaks, failures and growth."
+        k: "capacity planning headroom load testing little's law forecasting utilisation"
+        f:
+          - ["Inputs", "Demand forecasts, peak-to-average ratios, per-instance limits from <b>load tests</b>, and the redundancy you need (N+2)."]
+          - ["Little's law", "<code>concurrency = arrival rate × time in system</code>. 1,000 requests/s at 200 ms means ~200 requests in flight."]
+          - ["Utilisation", "Latency climbs steeply as utilisation nears 100%. Target well below it, e.g. 60–70% at peak."]
+      - id: chaos-engineering
+        t: "Chaos engineering"
+        tl: "Break things on purpose, carefully, to find weaknesses first."
+        k: "chaos engineering game day fault injection chaos monkey steady state hypothesis"
+        f:
+          - ["Method", "Define normal (steady state), predict that it will survive a failure, inject that failure in a small, controlled way, and see if you were right."]
+          - ["Start small", "Game days in staging, then limited production experiments with a big red stop button."]
+          - ["Tools", "#Chaos Monkey|Gremlin|LitmusChaos|Chaos Mesh|AWS Fault Injection Service"]
+        viz:
+          type: cycle
+          cap: "An experiment loop."
+          center: "Chaos experiment"
+          items:
+            - {t: "Steady state", s: "define normal", n: "Steady state: checkout success rate is 99.95%."}
+            - {t: "Hypothesis", s: "predict", n: "Hypothesis: losing one cache node will not change it."}
+            - {t: "Inject", s: "small blast radius", n: "Inject: kill one cache node, in one zone, for 10 minutes."}
+            - {t: "Observe", s: "compare", n: "Observe: success drops to 97%. The app had no fallback when the cache missed."}
+            - {t: "Improve", s: "fix & repeat", n: "Improve: add a fallback and a timeout, then run it again."}
+gloss:
+  - ["Backoff", "Waiting longer between each retry.", "timeouts-retries"]
+  - ["Blameless postmortem", "An incident review focused on systems, not individuals.", "postmortems"]
+  - ["Burn rate", "How fast an error budget is being consumed.", "burn-rate-alerts"]
+  - ["Canary", "Releasing to a small share of traffic first.", "progressive-delivery"]
+  - ["Chaos engineering", "Controlled failure experiments in production-like systems.", "chaos-engineering"]
+  - ["Circuit breaker", "Stops calls to a failing dependency for a while.", "circuit-breaker"]
+  - ["Error budget", "Allowed unreliability: 1 minus the SLO.", "error-budgets"]
+  - ["Feature flag", "A runtime switch that turns a feature on or off.", "feature-flags"]
+  - ["Golden signals", "Latency, traffic, errors and saturation.", "golden-signals"]
+  - ["Idempotent", "Safe to repeat: doing it twice has the same effect as once.", "timeouts-retries"]
+  - ["Incident commander", "The person coordinating an incident response.", "incident-roles"]
+  - ["Jitter", "Randomness added to retry delays so clients do not sync up.", "timeouts-retries"]
+  - ["Load shedding", "Rejecting some work to protect the rest under overload.", "load-shedding"]
+  - ["MTTR", "Mean time to restore (or resolve) service.", "incident-metrics"]
+  - ["Observability", "Understanding a system's internal state from its outputs.", "metrics-logs-traces"]
+  - ["p99 latency", "The latency 99% of requests beat; the slowest 1% are worse.", "golden-signals"]
+  - ["Runbook", "Step-by-step instructions for handling an alert or task.", "burn-rate-alerts"]
+  - ["SLA", "Service level agreement: a contractual promise to customers.", "sli-slo-sla"]
+  - ["SLI", "Service level indicator: a measure of user experience.", "sli-slo-sla"]
+  - ["SLO", "Service level objective: the target for an SLI.", "sli-slo-sla"]
+  - ["Toil", "Manual, repetitive, automatable operational work.", "toil"]
+  - ["Trace", "The path of one request across services, made of spans.", "metrics-logs-traces"]

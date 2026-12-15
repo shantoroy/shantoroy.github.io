@@ -86,7 +86,7 @@ figure.viz figcaption { display: flex; justify-content: space-between; gap: 10px
 
 /* bars (sampling, quantization) */
 .bars { display: grid; gap: 6px; }
-.bar { display: grid; grid-template-columns: 86px 1fr 52px; gap: 8px; align-items: center; font-size: .82rem; }
+.bar { display: grid; grid-template-columns: var(--lw, 86px) 1fr minmax(52px, auto); gap: 8px; align-items: center; font-size: .82rem; }
 .bar .tr { display: block; height: 16px; border-radius: 6px; background: var(--card2); overflow: hidden; }
 .bar .fl { display: block; height: 100%; width: 0; border-radius: 6px; background: var(--grad); transition: width .5s, opacity .3s; }
 .bar.out .fl { opacity: .25; } .bar.pick .fl { background: var(--ok); }
@@ -114,7 +114,8 @@ dl.gloss dt { font-weight: 700; } dl.gloss dd { color: var(--muted); font-size: 
 dl.gloss dt a { color: var(--accent2); font-size: .78rem; font-weight: 500; margin-left: 6px; }
 .next { border: 1px dashed color-mix(in srgb, var(--accent2) 45%, var(--border)); border-radius: 16px; padding: 20px 22px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; margin-bottom: 20px; }
 .next p { color: var(--muted); font-size: .92rem; max-width: 620px; } .next b { color: var(--text); }
-.next a { padding: 9px 14px; border-radius: 10px; background: var(--grad); color: #fff; font-weight: 600; font-size: .9rem; }
+.next p a { color: var(--accent2); font-weight: 600; } .next p a:hover { text-decoration: underline; }
+.next > a { padding: 9px 16px; border-radius: 10px; background: var(--grad); color: #fff; font-weight: 600; font-size: .9rem; white-space: nowrap; }
 
 @media (max-width: 1000px) {
   .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -123,5 +124,43 @@ dl.gloss dt a { color: var(--accent2); font-size: .78rem; font-weight: 500; marg
   .toc-btn { display: inline-flex; position: fixed; right: 16px; bottom: 16px; z-index: 61; height: 42px; padding: 0 16px; border-radius: 99px; align-items: center; gap: 6px; background: var(--accent); color: #fff; border: 0; font: inherit; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,.35); cursor: pointer; }
   .cgrid { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 640px) { .concept { padding: 18px 16px; } .glance { padding: 18px; } .bar { grid-template-columns: 70px 1fr 46px; } table.t td:first-child { white-space: normal; } }
+@media (max-width: 640px) { .concept { padding: 18px 16px; } .glance { padding: 18px; } .bar { grid-template-columns: min(var(--lw, 86px), 96px) 1fr minmax(46px, auto); } table.t td:first-child { white-space: normal; } }
 @media (prefers-reduced-motion: reduce) { .s-flow { animation: none; } .tok, .log div { animation-duration: .01s; } html { scroll-behavior: auto; } }
+
+/* shared cheatsheet engine (cviz.js) */
+.vnote { margin: 0; min-height: 2.6em; font-size: .84rem; text-align: center; color: var(--text); line-height: 1.45; }
+.vtitle { margin: 0; font-size: .8rem; color: var(--muted); }
+.tsub { display: flex; flex-direction: column; gap: 10px; }
+.mxw { overflow-x: auto; }
+table.mx { width: 100%; border-collapse: separate; border-spacing: 4px; font-size: .8rem; }
+table.mx th { font-size: .72rem; color: var(--muted); font-weight: 600; text-align: center; padding: 4px; }
+table.mx tr th:first-child { text-align: right; white-space: nowrap; }
+table.mx td { text-align: center; padding: 7px 4px; border-radius: 7px; border: 1px solid var(--border); background: var(--card2); transition: opacity .4s, outline-color .3s; outline: 2px solid transparent; }
+table.mx td.g { background: color-mix(in srgb, var(--ok) 22%, transparent); } table.mx td.r { background: color-mix(in srgb, var(--bad) 20%, transparent); }
+table.mx.risk td.on { outline-color: var(--text); font-weight: 800; }
+.mxl { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; font-size: .76rem; color: var(--muted); }
+.mxl i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.wid { display: flex; flex-direction: column; gap: 10px; font-size: .84rem; }
+.wid label { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: .78rem; }
+.vrow label { flex-direction: row; align-items: center; gap: 6px; }
+.win { font: 500 .85rem var(--mono); padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--card2); color: var(--text); width: 100%; }
+.vrow .win { width: auto; }
+.hx { display: flex; flex-direction: column; gap: 2px; } .hx small { color: var(--muted); font-size: .7rem; }
+.hx code { font: .74rem/1.5 var(--mono); word-break: break-all; padding: 6px 8px; border-radius: 8px; background: var(--card2); }
+.hx code b { color: var(--bad); }
+.bits { font: .78rem var(--mono); display: flex; flex-wrap: wrap; gap: 1px; justify-content: center; }
+.bits i { font-style: normal; width: 1.05em; text-align: center; border-radius: 3px; padding: 2px 0; }
+.bits .nb1 { background: color-mix(in srgb, var(--accent) 30%, transparent); } .bits .hb1 { background: color-mix(in srgb, var(--ok) 25%, transparent); }
+dl.kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0; }
+dl.kv dt { color: var(--muted); font-size: .78rem; } dl.kv dd { margin: 0; font-family: var(--mono); font-size: .82rem; }
+dl.kv.big dd { font-size: .95rem; font-weight: 600; }
+.tg { display: grid; gap: 6px; }
+.wid .tg label { flex-direction: row; align-items: center; gap: 8px; color: var(--text); font-size: .82rem; }
+.tg input { accent-color: var(--accent); width: 16px; height: 16px; }
+.dec { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 10px; background: var(--card2); }
+.dec b { font-size: 1.15rem; min-width: 74px; } .dec span { color: var(--muted); font-size: .82rem; }
+.pods { display: flex; flex-wrap: wrap; gap: 8px; min-height: 40px; }
+.pod { font: .74rem var(--mono); padding: 8px 10px; border-radius: 9px; border: 1px solid var(--ok); background: color-mix(in srgb, var(--ok) 15%, transparent); transition: all .4s; }
+.pod.new { border-color: var(--accent2); background: color-mix(in srgb, var(--accent2) 15%, transparent); opacity: .6; }
+.pod.dead { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 18%, transparent); text-decoration: line-through; opacity: .5; }
+.rlog { min-height: 0; }

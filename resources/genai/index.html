@@ -2,7 +2,7 @@
 layout: null
 title: "Generative AI Cheatsheet"
 permalink: /resources/genai/
-description: "A free visual Generative AI cheatsheet: tokens, embeddings, attention, transformers, sampling, training, diffusion, prompting, RAG, fine-tuning, LoRA, quantization, agents, MCP, evals and LLM security, each with animated diagrams."
+description: "A visual Generative AI cheatsheet: tokens, embeddings, attention, transformers, sampling, training, diffusion, prompting, RAG, fine-tuning, LoRA, quantization, agents, MCP, evals and LLM security, each with animated diagrams."
 ---
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
@@ -25,8 +25,8 @@ description: "A free visual Generative AI cheatsheet: tokens, embeddings, attent
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/resources/res.css?v=1">
-  <link rel="stylesheet" href="/resources/genai/genai.css?v=1">
+  <link rel="stylesheet" href="/resources/res.css?v=2">
+  <link rel="stylesheet" href="/resources/cheat.css?v=2">
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@graph": [
    {"@type": "TechArticle", "@id": "{{ '/resources/genai/' | absolute_url }}#article", "headline": "Generative AI Cheatsheet: LLMs, Transformers, RAG, Agents and Diffusion Explained Visually", "description": {{ page.description | jsonify }}, "url": "{{ '/resources/genai/' | absolute_url }}", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Cheatsheet", "educationalLevel": "Beginner to intermediate", "dateModified": "{{ site.time | date_to_xmlschema }}",
@@ -55,7 +55,7 @@ description: "A free visual Generative AI cheatsheet: tokens, embeddings, attent
   <p class="crumbs"><a href="/">Home</a> › <a href="/resources/">Resources</a> › Generative AI</p>
   <h1><span class="grad">Generative AI</span> cheatsheet</h1>
   <p class="lede">Every core idea behind ChatGPT-style assistants, image generators and AI agents on one page: what it is, how it works, the main types and the rules of thumb, with an animated diagram for the hard parts.</p>
-  <div class="hero-stats"><span><b>8</b> chapters</span><span><b>40</b> concepts</span><span><b>23</b> animated diagrams</span><span><b>A–Z</b> glossary</span><span>Free, no sign-up</span></div>
+  <div class="hero-stats"><span><b>8</b> chapters</span><span><b>40</b> concepts</span><span><b>23</b> animated diagrams</span><span><b>A–Z</b> glossary</span></div>
   <div class="find"><input id="find" type="search" placeholder="Filter concepts: try “RAG”, “LoRA” or “attention”" aria-label="Filter concepts"><small id="findn"></small></div>
 
   <div class="layout">
@@ -614,7 +614,7 @@ description: "A free visual Generative AI cheatsheet: tokens, embeddings, attent
               <tr><td>LLM09</td><td>Misinformation</td><td>Hallucinated or misleading output is trusted.</td></tr>
               <tr><td>LLM10</td><td>Unbounded Consumption</td><td>Runaway usage drives up cost or causes denial of service.</td></tr>
             </table></div>
-            <p class="tip"><b>Go deeper:</b> practise these hands-on in the free <a href="/ai-security-lab/" style="color:var(--accent2)">AI Security Lab</a>.</p>
+            <p class="tip"><b>Go deeper:</b> practise these hands-on in the <a href="/ai-security-lab/" style="color:var(--accent2)">AI Security Lab</a>.</p>
           </div>
         </article>
 
@@ -718,7 +718,7 @@ description: "A free visual Generative AI cheatsheet: tokens, embeddings, attent
   b.onclick = function () { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('theme', root.dataset.theme); p(); };
 })();
 </script>
-<script src="/resources/genai/page.js?v=1" defer></script>
-<script src="/resources/genai/viz.js?v=1" defer></script>
+<script src="/resources/page.js?v=2" defer></script>
+<script src="/resources/genai/viz.js?v=2" defer></script>
 </body>
 </html>
