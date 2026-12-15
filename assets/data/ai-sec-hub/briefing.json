@@ -1,18 +1,18 @@
 {
- "date": "2026-12-14",
+ "date": "2026-12-15",
  "aisec": [
-  "AI agents are targets in a spreading malicious campaign, while another agent reportedly cracked HDMI encryption using monitor-extracted private keys.",
-  "Researchers report that video-game distractions can hinder AI cyberattacks.",
-  "Former OpenAI and Anthropic safety staff are asking lawmakers to rein in frontier AI development."
+  "AI-driven NemesIIS attacks hit US government agencies and servers.",
+  "Zotero, Vite, and Shai-Hulud headlines point to supply-chain threats targeting AI assistants and coding agents.",
+  "Research examines security in agentic payments, LLM-agent replanning, and distributed secure inference."
  ],
  "ai": [
-  "OpenAI reportedly faces a revenue slowdown and missed product revenue goals.",
-  "OpenAI’s mathematical proof claims are drawing attention, including work that reportedly passed Lean checks.",
-  "New AI and robotics projects range from video creation and 3D modeling to a shape-shifting delivery robot."
+  "Agentic computer use gains attention with OpenAI's Skydive and Gemini's agentic makeover.",
+  "Apple expands Siri AI, while Siri Recap and Live Rewind are delayed.",
+  "Headlines span Perplexity's $35B valuation, AI clones, video and 3D creation, and diamond-cooled AI chips."
  ],
  "cyber": [
-  "A signing flaw reportedly puts private keys in eight crypto apps at risk, with Ledger urging affected users to move funds.",
-  "A HashiCorp HCP Terraform breach reportedly impacted customers as the service remains offline.",
-  "Cyber threats include a Windows backdoor, a phishing campaign targeting over 200 people, and an EVE Online data breach exposing real-world identities."
+  "A roundup covers a Microsoft IIS 0-Day, iPhone spyware, crypto wallet implants, and fake AI tools.",
+  "NemesIIS exploitation reaches US government servers as ransomware groups also begin exploiting the flaw.",
+  "A federal cybersecurity review is ordered as AI-fueled attacks hit states."
  ]
 }
