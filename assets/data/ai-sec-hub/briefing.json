@@ -1,18 +1,18 @@
 {
  "date": "2026-12-16",
  "aisec": [
-  "AI integrations and coding tools faced supply-chain attacks, malware delivery, and credential-stealing backdoors.",
-  "Shai-Hulud returned targeting AI agents; research also examined agent memory, guardrails, and security risks.",
-  "Studies explored poisoned vision-language model caches and AI-assisted cryptanalysis."
+  "- A hijacked Zotero MCP package and Shai-Hulud variant targeted AI integrations and coding-agent configurations, exposing developer supply-chain risks.",
+  "- Attackers exploited a Vite flaw to plant a backdoor stealing credentials and tokens from Claude Code and Codex.",
+  "- Research highlights agent risks including reconstructing deleted facts, poisoned vision-language caches, and automation on HPC systems."
  ],
  "ai": [
-  "OpenAI and Google announced agentic tools for computer use and other tasks.",
-  "Apple expanded Siri AI while delaying Siri Recap and Live Rewind.",
-  "AI investment, human clones, chip cooling, and data use drew attention."
+  "- OpenAI’s Skydive offers high-speed, voice-controlled computer use.",
+  "- Google Gemini is getting agentic capabilities as Apple expands Siri AI but delays Siri Recap and Live Rewind.",
+  "- Perplexity raised at a $35B valuation with Nvidia participating; Kara raised $8.2M to cool AI chips with lab-grown diamonds."
  ],
  "cyber": [
-  "Software supply-chain compromises affected official installers, plugin feeds, and AI integrations.",
-  "Attackers exploited Microsoft, Vite, ASP.NET, IIS, and MiCollab flaws; some campaigns targeted government servers.",
-  "Authorities disrupted Akira ransomware infrastructure, while phishing and brand-spoofing campaigns continued."
+  "- A Microsoft 365 flaw enabled phishing emails to spoof more than 100 brands and bypass email authentication.",
+  "- An international operation seized over 300 Akira ransomware servers and domains, and more than €3 million.",
+  "- Attackers used compromised Mailbird installers and the Popup Maker plugin feed to deliver malware."
  ]
 }
