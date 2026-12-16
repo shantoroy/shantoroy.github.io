@@ -17,6 +17,9 @@ tags:
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "heart"
+permalink: /system-administration/ssh-login-without-password-linux-mac/
+redirect_from:
+  - "/system administration/ssh-login-without-password-linux-mac/"
 ---
 
 

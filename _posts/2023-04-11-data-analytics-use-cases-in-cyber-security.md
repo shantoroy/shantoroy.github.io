@@ -53,7 +53,7 @@ Data analytics can also be used to identify new market opportunities, optimize m
 4.  **Security Information and Event Management (SIEM):** Data analytics can be used in a [SIEM](https://shantoroy.com/security/siem-logs-for-threat-detection-and-analysis/) system to collect and analyze security-related data from multiple sources. By correlating data from different sources, data analytics can help identify security incidents that might otherwise go unnoticed.
     
 5.  **Fraud Detection:** Data analytics can be used to detect fraudulent activity, such as credit card fraud, by analyzing transaction data and identifying patterns that could indicate fraudulent behavior.
-6.  **Threat Intelligence:** Data analytics can be used to collect and analyze data from external sources, such as threat feeds and social media, to identify emerging threats and security trends. Usually, most organizations analyze [MITRE ATT&CK for threat intelligence](https://shantoroy.com/att&ck/mitre-attack-threat-intelligence-detection-hunting-resources/).
+6.  **Threat Intelligence:** Data analytics can be used to collect and analyze data from external sources, such as threat feeds and social media, to identify emerging threats and security trends. Usually, most organizations analyze [MITRE ATT&CK for threat intelligence](https://shantoroy.com/attack/mitre-attack-threat-intelligence-detection-hunting-resources/).
     
 7.  **Incident Response:** Data analytics can be used to investigate and respond to security incidents by analyzing forensic data and identifying the root cause of the incident.
     
@@ -82,7 +82,7 @@ You can also read related posts on my blog or Medium:
 
 * [The Importance of SIEM Logs for Threat Intelligence, Detection, and Modeling](https://shantoroy.com/security/siem-logs-for-threat-detection-and-analysis/)
 * [A Brief Overview of Security Solutions for Enterprise: SIEM, EDR, SOAR](https://shantoroy.com/security/security-solutions-software-for-enterprise/)
-* [MITRE ATT&CK Resources for Threat Intelligence and Hunting](https://shantoroy.com/att&ck/mitre-attack-threat-intelligence-detection-hunting-resources/)
+* [MITRE ATT&CK Resources for Threat Intelligence and Hunting](https://shantoroy.com/attack/mitre-attack-threat-intelligence-detection-hunting-resources/)
 * [A Comprehensive Overview of Game Theory in Cyber Security](https://shantoroy.com/security/game-theory-in-security/)
 * [Certified Ethical Hacker (CEH) Certifications Notes, Cheatsheet, and Exam Questions Collection on Github](https://shantoroy.com/security/security-certifications-study-material-on-github/)
 * [Cyber Security (in Python) Books, Codes, and other Resource Collection available on GitHub](https://shantoroy.com/security/python-for-cybersecurity-books-and-codes/)

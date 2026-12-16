@@ -17,6 +17,9 @@ tags:
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "heart"
+permalink: /higher-study/things-to-do-after-arriving-usa-as-graduate-student/
+redirect_from:
+  - "/higher study/things-to-do-after-arriving-usa-as-graduate-student/"
 ---
     
 Considering that someone known has already picked you from the airport and drove you to your lease address (If you have already managed a lease contract), here is a list of things to do in your upcoming days.

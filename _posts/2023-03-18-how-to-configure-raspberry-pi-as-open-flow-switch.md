@@ -200,7 +200,7 @@ $ sudo make install
 Note that, I had to install linux header version `<5.8` to support openvswitch `2.17.1` version. The installation of earlier version is manual and I will add a seperate post for that. In practice, it supports any version of **4.9 or less**.
 
 I have written another blog post on how to manually install an earlier version. Here's the link:
-[How to Install Specific Version of Linux Header in a Raspberry Pi](https://shantoroy.com/raspberry%20pi/install-specific-version-of-linux-header/)
+[How to Install Specific Version of Linux Header in a Raspberry Pi](https://shantoroy.com/raspberry-pi/install-specific-version-of-linux-header/)
 
 
 Now, to make `modprobe` work, we need to **restart** the raspberry pi. When rebooted, let's do the following:
@@ -262,15 +262,15 @@ Until then, have a great time!
 
 You can also read my other posts related to `Raspberry Pi`:
 * [Set Static IP Address in Linux/Raspbian OS](https://shantoroy.com/linux/set-static-hostname-linux-mac-windows-raspbian/)
-* [How to Configure a Raspberry Pi as Gateways between two Private Local Area Network using Ethernet Interfaces](https://shantoroy.com/raspberry%20pi/how-to-configure-raspberry-pi-as-gateway/)
+* [How to Configure a Raspberry Pi as Gateways between two Private Local Area Network using Ethernet Interfaces](https://shantoroy.com/raspberry-pi/how-to-configure-raspberry-pi-as-gateway/)
 * [How to fix the Ubuntu Black Screen Issue in a Raspberry Pi after Installation](https://shantoroy.com/ubuntu/ubuntu-HDMI-black-screen-issue-in-raspberry-pi/)
-* [Live Video Monitoring using a Raspberry Pi and any Webcam](https://shantoroy.com/raspberry%20pi/live-monitoring-using-raspberry-pi-and-any-webcam/)
+* [Live Video Monitoring using a Raspberry Pi and any Webcam](https://shantoroy.com/raspberry-pi/live-monitoring-using-raspberry-pi-and-any-webcam/)
 * [Set Up Headless Kali Linux in a Raspberry Pi 4 without Monitor, Keyboard, and Mouse](https://shantoroy.com/security/install-kali-linux-in-raspberry-pi-4/)
 * [ARM Exploitation with Raspberry Pi: Lab Setup](https://shantoroy.com/security/ARM-exploitation-Raspberry-Pi-lab-setup/)
 * [ARM Exploitation with Raspberry Pi: Basic Stack Overflow](https://shantoroy.com/security/ARM-exploitation-raspberry-pi-stack-overflow/)
 * [ARM Exploitation with Raspberry Pi: Return Back to Program without Crashing](https://shantoroy.com/security/avoid-segmentation-fault-return-from-shellcode/)
 * [ARM Exploitation with Raspberry Pi: ARM Ret-to-Libc](https://shantoroy.com/security/ret-to-libc-arm-exploitation-raspberry-pi/)
-* [Build a Balena Cloud using Raspberry Pi](https://shantoroy.com/raspberry%20pi/balenaOS-install-raspberry-pi-balenacloud/)
+* [Build a Balena Cloud using Raspberry Pi](https://shantoroy.com/raspberry-pi/balenaOS-install-raspberry-pi-balenacloud/)
 
 ## References
 1. [Configuring Raspberry PI as an OpenFlow switch](https://praveennotes.com/2019/02/01/Configuring-Raspberry-PI-as-an-OpenFlow-switch.html)

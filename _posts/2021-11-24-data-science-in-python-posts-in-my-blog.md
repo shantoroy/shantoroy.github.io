@@ -23,7 +23,7 @@ excerpt: "This post provides all the links of posts related to data science in p
 I have been writing on `data science in python` and have already included several posts at different times. In this post, I am providing links for all related posts:
 
 ## Environment Configuration
-1. [Data Science Work Environment setup on Linux/Mac](https://shantoroy.com/data%20science/data-science-environment-python-r-julia/)
+1. [Data Science Work Environment setup on Linux/Mac](https://shantoroy.com/data-science/data-science-environment-python-r-julia/)
 
 ## Modules
 1. [Introduction to Data Science in Python: Numpy Module](https://shantoroy.com/python/intro-to-data-science-numpy-module/)

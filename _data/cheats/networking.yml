@@ -4,7 +4,7 @@ desc: "A visual computer networking cheatsheet: OSI and TCP/IP models, encapsula
 lede: "How data gets from one machine to another: layers, addresses, transport, the core internet services, routing and how to debug it when it breaks. Each concept has a definition, how it works and an animated or interactive diagram."
 hint: "“DNS”, “subnet” or “TCP”"
 about: ["Computer networking", "TCP/IP", "OSI model", "DNS", "Subnetting", "Network security"]
-next: "<b>Put it into practice.</b> Design load balancers, caches and CDNs in the <a href='/system-design/'>System Design Lab</a>. Then see how modern networks drop implicit trust in the <a href='/resources/zero-trust/'>Zero Trust cheatsheet</a>, and how TLS works in <a href='/resources/cryptography/#tls-handshake'>Cryptography</a>."
+next: "<b>Put it into practice.</b> Design load balancers, caches and CDNs in the <a href='/labs/system-design/'>System Design Lab</a>. Then see how modern networks drop implicit trust in the <a href='/resources/cheatsheets/zero-trust/'>Zero Trust cheatsheet</a>, and how TLS works in <a href='/resources/cheatsheets/cryptography/#tls-handshake'>Cryptography</a>."
 glance:
   - "<b>Think in layers:</b> link (MAC), network (IP), transport (TCP/UDP), application (HTTP, DNS)."
   - "<b>When something is broken, check DNS first.</b> Then troubleshoot bottom-up: link → IP → DNS → port → app."

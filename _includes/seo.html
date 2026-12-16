@@ -113,6 +113,7 @@
 {% endif %}
 
 <link rel="canonical" href="{{ canonical_url }}">
+{% if page.robots %}<meta name="robots" content="{{ page.robots }}">{% endif %}
 
 {% if paginator.previous_page %}
   <link rel="prev" href="{{ paginator.previous_page_path | absolute_url }}">

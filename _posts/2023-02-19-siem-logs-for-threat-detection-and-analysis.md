@@ -94,7 +94,7 @@ Through collecting the logs, a SIEM can potentially identify and model existing 
 
 By the way, currently, I am researching the MITRE ATT&CK framework, which is widely used as a recognized knowledge base of TTPs. I will update on my research soon. You can also read my other post on MITRE ATT&CK.
 
-[MITRE ATT&CK Resources for Threat Intelligence and Hunting](https://shantoroy.com/att&ck/mitre-attack-threat-intelligence-detection-hunting-resources/)
+[MITRE ATT&CK Resources for Threat Intelligence and Hunting](https://shantoroy.com/attack/mitre-attack-threat-intelligence-detection-hunting-resources/)
 
 That's all for today! Cheers!!! 😎
 <!--stackedit_data:

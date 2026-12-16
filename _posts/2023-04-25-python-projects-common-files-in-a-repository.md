@@ -285,7 +285,7 @@ Cheers!
 6. [Introduction to Deep Learning in Python (Keras and Tensorflow) using the MNIST Dataset](https://shantoroy.com/machine-learning/intro-to-deep-learning-with-mnist-data-prediction/)
 7. [How to Draw Multiple Axis in Matplotlib with different Scales (Value Range)](https://shantoroy.com/python/draw-multiple-axis-in-matplotlib-with-different-scales/)
 8. [Introduction to Reinforcement Learning (Part 03: Q-Learning in Python)](https://shantoroy.com/reinforcement-learning/intro-to-reinforcement-learning-part3-RL-types/)
-9. [Data Science Work Environment setup on Linux/Mac](https://shantoroy.com/data%20science/data-science-environment-python-r-julia/)
+9. [Data Science Work Environment setup on Linux/Mac](https://shantoroy.com/data-science/data-science-environment-python-r-julia/)
 
 
 ### Security

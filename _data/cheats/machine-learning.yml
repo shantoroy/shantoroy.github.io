@@ -4,7 +4,7 @@ desc: "A visual machine learning cheatsheet: what ML is, learning types, the ML 
 lede: "The core ideas of machine learning without the maths overload: how models learn, how to choose an algorithm, how to measure them honestly and how to keep them working in production. Each concept has a definition, how it works and an animated or interactive diagram."
 hint: "“overfitting”, “precision” or “k-means”"
 about: ["Machine learning", "Supervised learning", "Model evaluation", "Gradient descent", "MLOps", "Data science"]
-next: "<b>Keep going.</b> See how these ideas power LLMs in the <a href='/resources/genai/'>Generative AI cheatsheet</a>, and how ML models get attacked in <a href='/resources/ai-security/'>AI Security</a>. Building ML systems? Try the <a href='/system-design/agentic/'>Agentic System Design Lab</a>."
+next: "<b>Keep going.</b> See how these ideas power LLMs in the <a href='/resources/cheatsheets/genai/'>Generative AI cheatsheet</a>, and how ML models get attacked in <a href='/resources/cheatsheets/ai-security/'>AI Security</a>. Building ML systems? Try the <a href='/labs/agentic-system-design/'>Agentic System Design Lab</a>."
 glance:
   - "<b>Start with a simple baseline</b> (a rule, or logistic regression). A complex model must beat it to earn its place."
   - "<b>For tabular data, gradient-boosted trees</b> (XGBoost, LightGBM, CatBoost) are usually the strongest first choice."
@@ -328,7 +328,7 @@ chapters:
             - ["Graph neural network", "Networks, molecules, fraud rings", "Messages passed between connected nodes"]
             - ["Autoencoder", "Compression, anomaly detection", "Squeeze to a small code, then reconstruct"]
         f:
-          - ["Deep dive", "Neurons, backpropagation, attention and transformers are covered visually in the <a href='/resources/genai/#neural-networks'>Generative AI cheatsheet</a>."]
+          - ["Deep dive", "Neurons, backpropagation, attention and transformers are covered visually in the <a href='/resources/cheatsheets/genai/#neural-networks'>Generative AI cheatsheet</a>."]
   - id: ch-mlops
     t: "MLOps & production"
     d: "Getting models into production, and keeping them honest there."

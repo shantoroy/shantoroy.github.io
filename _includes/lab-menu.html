@@ -1,10 +1,11 @@
 {%- comment -%} "Resources ▾" and "Labs ▾" dropdowns. Pass cta=true to style it like the highlighted nav buttons. {%- endcomment -%}
 <details class="labm{% if include.cta %} labm-cta{% endif %}">
-  <summary{% if page.url contains '/resources/' or page.url contains '/certprep/' %} aria-current="page"{% endif %}>Resources <span aria-hidden="true">▾</span></summary>
+  <summary{% if page.url contains '/resources/' %} aria-current="page"{% endif %}>Resources <span aria-hidden="true">▾</span></summary>
   <div class="labm-menu" role="menu">
-    <a role="menuitem" href="/resources/"{% if page.url contains '/resources/' %}{% unless page.url contains '/resources/interview/' %} aria-current="page"{% endunless %}{% endif %}><span class="labm-i">📚</span><span><b>Cheat sheets</b><small>Visual concept guides: GenAI, AI security, cloud, crypto, networking and more.</small></span></a>
+    <a role="menuitem" href="/resources/cheatsheets/"{% if page.url contains '/resources/cheatsheets/' %} aria-current="page"{% endif %}><span class="labm-i">📚</span><span><b>Cheat sheets</b><small>Visual concept guides: GenAI, AI security, cloud, crypto, networking and more.</small></span></a>
     <a role="menuitem" href="/resources/interview/"{% if page.url contains '/resources/interview/' %} aria-current="page"{% endif %}><span class="labm-i">🎯</span><span><b>Interview Questions</b><small>Q&amp;A for AI security and cybersecurity roles, with a practice mode.</small></span></a>
-    <a role="menuitem" href="/certprep/"{% if page.url contains '/certprep/' %} aria-current="page"{% endif %}><span class="labm-i">🎓</span><span><b>CertPrep</b><small>Certification practice questions: AWS, Google Cloud, GitHub, Security+, CEH, Scrum and Python.</small></span></a>
+    <a role="menuitem" href="/resources/certprep/"{% if page.url contains '/resources/certprep/' %} aria-current="page"{% endif %}><span class="labm-i">🎓</span><span><b>CertPrep</b><small>Certification practice questions: AWS, Google Cloud, GitHub, Security+, CEH, Scrum and Python.</small></span></a>
+    <a role="menuitem" class="labm-all" href="/resources/">All resources →</a>
   </div>
 </details>
 <details class="labm{% if include.cta %} labm-cta{% endif %}">
@@ -13,7 +14,7 @@
     {%- for l in site.data.labs.labs %}
     <a role="menuitem" href="{{ l.url }}"{% if l.url == page.url %} aria-current="page"{% endif %}><span class="labm-i">{{ l.icon }}</span><span><b>{{ l.name }}</b><small>{{ l.desc }}</small></span></a>
     {%- endfor %}
-    <a role="menuitem" class="labm-all" href="/lab/">All labs →</a>
+    <a role="menuitem" class="labm-all" href="/labs/">All labs →</a>
       </div>
 </details>
 <style>

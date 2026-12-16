@@ -4,7 +4,7 @@ desc: "A visual zero trust cheatsheet: perimeter vs zero trust, NIST SP 800-207 
 lede: "Zero trust replaces “inside the network = trusted” with checking every request, every time: who, on what device, from where, to what. Each concept has a definition, how it works and an animated or interactive diagram."
 hint: "“ZTNA”, “MFA” or “segmentation”"
 about: ["Zero trust", "Zero trust architecture", "NIST SP 800-207", "ZTNA", "Identity and access management", "Microsegmentation"]
-next: "<b>Put it into practice.</b> Apply least privilege and segmentation in the cloud with the <a href='/resources/cloud-security/'>Cloud Security cheatsheet</a>, and extend zero trust to AI agents in the <a href='/ai-security-lab/'>AI Security Lab</a>. Background on mTLS and certificates: <a href='/resources/cryptography/#mtls'>Cryptography</a>."
+next: "<b>Put it into practice.</b> Apply least privilege and segmentation in the cloud with the <a href='/resources/cheatsheets/cloud-security/'>Cloud Security cheatsheet</a>, and extend zero trust to AI agents in the <a href='/labs/ai-security/'>AI Security Lab</a>. Background on mTLS and certificates: <a href='/resources/cheatsheets/cryptography/#mtls'>Cryptography</a>."
 glance:
   - "<b>Never trust, always verify.</b> Being on the corporate network or VPN earns no trust by itself."
   - "<b>Every request is authenticated, authorised and encrypted</b>, per session, based on identity, device and context."

@@ -18,6 +18,9 @@ tags:
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "heart"
+permalink: /data-science/data-science-environment-python-r-julia/
+redirect_from:
+  - "/data science/data-science-environment-python-r-julia/"
 ---
 
 

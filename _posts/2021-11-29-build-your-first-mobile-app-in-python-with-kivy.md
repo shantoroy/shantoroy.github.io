@@ -29,7 +29,7 @@ If you know python and are interested in building mobile applications, but do no
 ### Creating Virtual Environment
 Let's first create a virtual environment for `kivy` using `conda`. If you do not know, how to setup conda for your machine, check out my other tutorial.
 
-[# Data Science Work Environment setup on Linux/Mac](https://shantoroy.com/data%20science/data-science-environment-python-r-julia/)
+[# Data Science Work Environment setup on Linux/Mac](https://shantoroy.com/data-science/data-science-environment-python-r-julia/)
 
 Now, let's create an enviornment named `kivy` (or whatever name you prefer) based on python `3.7` (or whatever version you prefer).
 ```bash

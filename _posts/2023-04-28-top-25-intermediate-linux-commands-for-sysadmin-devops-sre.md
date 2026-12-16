@@ -96,13 +96,13 @@ Linux terminal is a powerful tool that enables system administrators, DevOps eng
     
 
 ## Related Posts
-* [How to Install Specific Version of Linux Header in a Raspberry Pi](https://shantoroy.com/raspberry%20pi/install-specific-version-of-linux-header/)
+* [How to Install Specific Version of Linux Header in a Raspberry Pi](https://shantoroy.com/raspberry-pi/install-specific-version-of-linux-header/)
 * [Things to do after installing Ubuntu for a Computer Science Students](https://shantoroy.com/linux/things-to-do-after-installing-ubuntu/)
 * [How to install Open Stack cloud in Cent OS or Red Hat Linux](https://shantoroy.com/cloud/install-openstack-in-centos-redhat/)
 * [Set Up Headless Kali Linux in a Raspberry Pi 4 without Monitor, Keyboard, and Mouse](https://shantoroy.com/security/install-kali-linux-in-raspberry-pi-4/)
 * [How to Set Static IP Address in Linux/Raspbian OS](https://shantoroy.com/linux/set-static-hostname-linux-mac-windows-raspbian/)
-* [Data Science Work Environment setup on Linux/Mac](https://shantoroy.com/data%20science/data-science-environment-python-r-julia/)
-* [How to SSH Remote Login without Password in Linux/Mac](https://shantoroy.com/system%20administration/ssh-login-without-password-linux-mac/)
+* [Data Science Work Environment setup on Linux/Mac](https://shantoroy.com/data-science/data-science-environment-python-r-julia/)
+* [How to SSH Remote Login without Password in Linux/Mac](https://shantoroy.com/system-administration/ssh-login-without-password-linux-mac/)
 
 ___
 

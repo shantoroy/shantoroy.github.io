@@ -37,7 +37,7 @@ Now, let's create a virtual environment using Miniconda/Anaconda. You can also u
 
 If you do not know, how to install Miniconda/Anaconda, visit this post first:
 
-[Data Science Work Environment setup on Linux/Mac](https://shantoroy.com/data%20science/data-science-environment-python-r-julia/)
+[Data Science Work Environment setup on Linux/Mac](https://shantoroy.com/data-science/data-science-environment-python-r-julia/)
 
 
 ```bash

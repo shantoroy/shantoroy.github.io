@@ -4,7 +4,7 @@ desc: "A visual AI security cheatsheet: the AI attack surface, OWASP and MITRE A
 lede: "How LLM apps and AI agents get attacked, and how to defend them: prompt injection, poisoning, supply chain, agent risks, guardrails and governance. Each concept has a definition, how the attack works, defences and an animated diagram."
 hint: "“injection”, “poisoning” or “MCP”"
 about: ["AI security", "LLM security", "Prompt injection", "Adversarial machine learning", "AI red teaming", "AI governance"]
-next: "<b>Put it into practice.</b> Inventory, triage and defend a company's AI stack in the <a href='/ai-security-lab/'>AI Security Lab</a>, then plan your path with the <a href='/ai-sec-hub/career/'>AI Security Career Lab</a>. Need the basics first? Read the <a href='/resources/genai/'>Generative AI</a> and <a href='/resources/agentic-ai/'>Agentic AI</a> cheatsheets."
+next: "<b>Put it into practice.</b> Inventory, triage and defend a company's AI stack in the <a href='/labs/ai-security/'>AI Security Lab</a>, then plan your path with the <a href='/labs/ai-security-career/'>AI Security Career Lab</a>. Need the basics first? Read the <a href='/resources/cheatsheets/genai/'>Generative AI</a> and <a href='/resources/cheatsheets/agentic-ai/'>Agentic AI</a> cheatsheets."
 glance:
   - "<b>Treat every model input and output as untrusted</b>, including documents, web pages, emails and tool results."
   - "<b>Prompt injection has no complete fix today.</b> Design so a hijacked model cannot do much damage."

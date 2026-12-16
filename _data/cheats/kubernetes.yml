@@ -4,7 +4,7 @@ desc: "A visual Kubernetes cheatsheet: cluster architecture, what happens on kub
 lede: "How Kubernetes runs containers at scale: the control plane, workloads, networking, storage, scheduling, scaling and how to secure a cluster. Each concept has a definition, how it works, the YAML you will meet and an animated or interactive diagram."
 hint: "“Service”, “RBAC” or “probe”"
 about: ["Kubernetes", "Container orchestration", "Cloud native", "Kubernetes security", "DevOps", "Platform engineering"]
-next: "<b>Put it into practice.</b> Design scalable services in the <a href='/system-design/'>System Design Lab</a>, and keep them reliable with the <a href='/resources/sre/'>SRE cheatsheet</a>. Securing clusters in the cloud? See <a href='/resources/cloud-security/'>Cloud Security</a>."
+next: "<b>Put it into practice.</b> Design scalable services in the <a href='/labs/system-design/'>System Design Lab</a>, and keep them reliable with the <a href='/resources/cheatsheets/sre/'>SRE cheatsheet</a>. Securing clusters in the cloud? See <a href='/resources/cheatsheets/cloud-security/'>Cloud Security</a>."
 glance:
   - "<b>You declare desired state; controllers make it so.</b> Kubernetes is a set of reconciliation loops."
   - "<b>Pods are disposable.</b> Never rely on one pod or its IP; run them through Deployments and Services."

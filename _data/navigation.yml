@@ -11,7 +11,7 @@ main:
   - title: "AI/CyberSec Hub"
     url: /ai-sec-hub/
   - title: "Labs"
-    url: /lab/
+    url: /labs/
   - title: "Resources"
     url: /resources/
   # - title: "Portfolio"
@@ -20,8 +20,6 @@ main:
     url: /about/
   - title: "Resume"
     url: /resume/
-  - title: "CertPrep"
-    url: /certprep/
   # - title: "Sample Collections"
   #   url: /collection-archive/
   # - title: "Sitemap"

@@ -19,6 +19,9 @@ tags:
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "heart"
+permalink: /raspberry-pi/balenaOS-install-raspberry-pi-balenacloud/
+redirect_from:
+  - "/raspberry pi/balenaOS-install-raspberry-pi-balenacloud/"
 ---
 We can simply work on microservice and different other projects in Balena Cloud which is nothing but a collection of Raspberry Pi devices.
 
@@ -77,11 +80,11 @@ You can also read my other posts related to `Raspberry Pi`:
 
 * [Set Static IP Address in Linux/Raspbian OS](https://shantoroy.com/linux/set-static-hostname-linux-mac-windows-raspbian/)
 
-* [How to Configure a Raspberry Pi as Gateways between two Private Local Area Network using Ethernet Interfaces](https://shantoroy.com/raspberry%20pi/how-to-configure-raspberry-pi-as-gateway/)
+* [How to Configure a Raspberry Pi as Gateways between two Private Local Area Network using Ethernet Interfaces](https://shantoroy.com/raspberry-pi/how-to-configure-raspberry-pi-as-gateway/)
 
 * [How to fix the Ubuntu Black Screen Issue in a Raspberry Pi after Installation](https://shantoroy.com/ubuntu/ubuntu-HDMI-black-screen-issue-in-raspberry-pi/)
 
-* [Live Video Monitoring using a Raspberry Pi and any Webcam](https://shantoroy.com/raspberry%20pi/live-monitoring-using-raspberry-pi-and-any-webcam/)
+* [Live Video Monitoring using a Raspberry Pi and any Webcam](https://shantoroy.com/raspberry-pi/live-monitoring-using-raspberry-pi-and-any-webcam/)
 
 * [Set Up Headless Kali Linux in a Raspberry Pi 4 without Monitor, Keyboard, and Mouse](https://shantoroy.com/security/install-kali-linux-in-raspberry-pi-4/)
 

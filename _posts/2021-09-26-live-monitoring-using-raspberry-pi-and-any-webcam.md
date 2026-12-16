@@ -18,6 +18,9 @@ tags:
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "heart"
+permalink: /raspberry-pi/live-monitoring-using-raspberry-pi-and-any-webcam/
+redirect_from:
+  - "/raspberry pi/live-monitoring-using-raspberry-pi-and-any-webcam/"
 ---
 
 
@@ -28,7 +31,7 @@ In this post, I am going to demonstrate a simple Raspberry Pi project that uses 
 ### Installation
 First, you will have to install an OS in the Raspberry Pi. You can choose any and flush that in a MicroSD card. Check my other post where I have provided the details of doing so.
 
-[Install Raspbian OS in Raspberry Pi without Keyboard and Monitor](https://shantoroy.com/raspberry%20pi/install-raspbian-os-raspberry-pi-without-monitor-keyboard/)
+[Install Raspbian OS in Raspberry Pi without Keyboard and Monitor](https://shantoroy.com/raspberry-pi/install-raspbian-os-raspberry-pi-without-monitor-keyboard/)
 
 
 ### Find IP address
@@ -111,7 +114,7 @@ You can also read my other posts related to `Raspberry Pi`:
 
 * [Set Static IP Address in Linux/Raspbian OS](https://shantoroy.com/linux/set-static-hostname-linux-mac-windows-raspbian/)
 
-* [How to Configure a Raspberry Pi as Gateways between two Private Local Area Network using Ethernet Interfaces](https://shantoroy.com/raspberry%20pi/how-to-configure-raspberry-pi-as-gateway/)
+* [How to Configure a Raspberry Pi as Gateways between two Private Local Area Network using Ethernet Interfaces](https://shantoroy.com/raspberry-pi/how-to-configure-raspberry-pi-as-gateway/)
 
 * [How to fix the Ubuntu Black Screen Issue in a Raspberry Pi after Installation](https://shantoroy.com/ubuntu/ubuntu-HDMI-black-screen-issue-in-raspberry-pi/)
 
@@ -126,7 +129,7 @@ You can also read my other posts related to `Raspberry Pi`:
 
 * [ARM Exploitation with Raspberry Pi: ARM Ret-to-Libc](https://shantoroy.com/security/ret-to-libc-arm-exploitation-raspberry-pi/)
 
-* [Build a Balena Cloud using Raspberry Pi](https://shantoroy.com/raspberry%20pi/balenaOS-install-raspberry-pi-balenacloud/)
+* [Build a Balena Cloud using Raspberry Pi](https://shantoroy.com/raspberry-pi/balenaOS-install-raspberry-pi-balenacloud/)
 
 -   [How to Configure a Raspberry Pi as an OpenFlow Switch: Steps, Issues, and Solutions](https://shantoroy.com/openflow/how-to-configure-raspberry-pi-as-open-flow-switch/)
 

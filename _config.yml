@@ -325,6 +325,12 @@ defaults:
       related: true
       mathjax: true
 
+  # Threat intel digest posts duplicate /threat-intel/reports/daily/ and point their canonical there
+  - scope:
+      path: "_posts/*-threat-intel-digest.md"
+    values:
+      sitemap: false
+
   # _profile
   - scope:
       path: ""

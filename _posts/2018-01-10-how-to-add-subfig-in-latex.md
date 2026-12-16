@@ -94,8 +94,7 @@ So, applying the code the output should look like this-
 
 <figure>
 <a href="https://www.rakuten.com/r/STONEH425?eeid=44971" target="_blank">
-  <img src="/assets/images
-/Rakuten-Promotion-Banner.png" alt="Rakuten Promotion get 30 dollar" width="100%">
+  <img src="/assets/images/Rakuten-Promotion-Banner.png" alt="Rakuten Promotion get 30 dollar" width="100%">
 </a>
 </figure>
 

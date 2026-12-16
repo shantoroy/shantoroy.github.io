@@ -18,6 +18,9 @@ tags:
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "heart"
+permalink: /sre/site-reliability-engineering-history-and-evolution/
+redirect_from:
+  - "/sre/site-reliability-engineering-history-&-evolution/"
 ---
 
 Hi there!!! 👋

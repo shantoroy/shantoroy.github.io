@@ -4,7 +4,7 @@ desc: "A visual cloud security cheatsheet: shared responsibility, anatomy of a c
 lede: "How to secure workloads in AWS, Azure and Google Cloud: who is responsible for what, identity, networks, encryption, posture management, detection and the attacks that actually happen. Each concept has a definition, how it works and an animated diagram."
 hint: "“IAM”, “KMS” or “SSRF”"
 about: ["Cloud security", "AWS security", "Azure security", "Google Cloud security", "Identity and access management", "Cloud security posture management"]
-next: "<b>Put it into practice.</b> Design secure, scalable systems in the <a href='/system-design/'>System Design Lab</a>, and prep for cloud security certifications in <a href='/certprep/'>CertPrep</a>. Related: <a href='/resources/zero-trust/'>Zero Trust</a> and <a href='/resources/kubernetes/'>Kubernetes</a> cheatsheets."
+next: "<b>Put it into practice.</b> Design secure, scalable systems in the <a href='/labs/system-design/'>System Design Lab</a>, and prep for cloud security certifications in <a href='/resources/certprep/'>CertPrep</a>. Related: <a href='/resources/cheatsheets/zero-trust/'>Zero Trust</a> and <a href='/resources/cheatsheets/kubernetes/'>Kubernetes</a> cheatsheets."
 glance:
   - "<b>The provider secures the cloud; you secure what you put in it.</b> Your data and identities are always your job."
   - "<b>Most cloud breaches start with misconfigurations or leaked credentials</b>, not exotic exploits."

@@ -2,16 +2,16 @@
 # data: the file in _data/cheats/ holding its content (rendered by _layouts/cheatsheet.html).
 # Topics without a url show as "Coming soon" on /resources/.
 topics:
-  - {name: "Agentic AI", letter: "A", icon: "🤖", url: "/resources/agentic-ai/", data: "agentic-ai", desc: "Agents, tool use, planning, memory, MCP and multi-agent patterns."}
-  - {name: "AI Security", letter: "A", icon: "🛡️", url: "/resources/ai-security/", data: "ai-security", desc: "Threats to LLM apps and agents, OWASP LLM Top 10, MITRE ATLAS and defenses."}
-  - {name: "Authentication & Authorization", letter: "A", icon: "🔑", url: "/resources/authentication-authorization/", data: "authentication-authorization", desc: "SSO, SAML, OAuth 2.0, OIDC, JWTs, passkeys, Entra ID, Kerberos and RBAC/ABAC."}
-  - {name: "Cloud Platforms", letter: "C", icon: "🌩️", url: "/resources/cloud-platforms/", data: "cloud-platforms", desc: "AWS, Azure and Google Cloud services side by side with official icons: compute, storage, databases, networking, data, AI, security, DevOps and reference architectures."}
-  - {name: "Cloud Security", letter: "C", icon: "☁️", url: "/resources/cloud-security/", data: "cloud-security", desc: "Shared responsibility, IAM, network controls, posture management and logging."}
-  - {name: "Cryptography", letter: "C", icon: "🔐", url: "/resources/cryptography/", data: "cryptography", desc: "Hashing, symmetric and public-key crypto, TLS, PKI and post-quantum basics."}
-  - {name: "Generative AI", letter: "G", icon: "✨", url: "/resources/genai/", concepts: 40, desc: "LLMs, tokens, embeddings, attention, transformers, diffusion, RAG, fine-tuning, agents, evals and risks, with animated diagrams."}
-  - {name: "Kubernetes", letter: "K", icon: "⎈", url: "/resources/kubernetes/", data: "kubernetes", desc: "Pods, deployments, services, scheduling, networking and cluster security."}
-  - {name: "Machine Learning", letter: "M", icon: "📈", url: "/resources/machine-learning/", data: "machine-learning", desc: "Supervised and unsupervised learning, training, overfitting and evaluation metrics."}
-  - {name: "Networking", letter: "N", icon: "🌐", url: "/resources/networking/", data: "networking", desc: "OSI and TCP/IP, DNS, HTTP, routing, load balancing and common attacks."}
-  - {name: "Site Reliability Engineering", letter: "S", icon: "📟", url: "/resources/sre/", data: "sre", desc: "SLIs, SLOs, error budgets, observability, change management, incident response and toil."}
-  - {name: "Threat Modeling", letter: "T", icon: "🧩", url: "/resources/threat-modeling/", data: "threat-modeling", desc: "STRIDE, attack trees, data flow diagrams and risk rating."}
-  - {name: "Zero Trust", letter: "Z", icon: "🚪", url: "/resources/zero-trust/", data: "zero-trust", desc: "Identity-first access, micro-segmentation, device trust and continuous verification."}
+  - {name: "Agentic AI", letter: "A", icon: "🤖", url: "/resources/cheatsheets/agentic-ai/", data: "agentic-ai", desc: "Agents, tool use, planning, memory, MCP and multi-agent patterns."}
+  - {name: "AI Security", letter: "A", icon: "🛡️", url: "/resources/cheatsheets/ai-security/", data: "ai-security", desc: "Threats to LLM apps and agents, OWASP LLM Top 10, MITRE ATLAS and defenses."}
+  - {name: "Authentication & Authorization", letter: "A", icon: "🔑", url: "/resources/cheatsheets/authentication-authorization/", data: "authentication-authorization", desc: "SSO, SAML, OAuth 2.0, OIDC, JWTs, passkeys, Entra ID, Kerberos and RBAC/ABAC."}
+  - {name: "Cloud Platforms", letter: "C", icon: "🌩️", url: "/resources/cheatsheets/cloud-platforms/", data: "cloud-platforms", desc: "AWS, Azure and Google Cloud services side by side with official icons: compute, storage, databases, networking, data, AI, security, DevOps and reference architectures."}
+  - {name: "Cloud Security", letter: "C", icon: "☁️", url: "/resources/cheatsheets/cloud-security/", data: "cloud-security", desc: "Shared responsibility, IAM, network controls, posture management and logging."}
+  - {name: "Cryptography", letter: "C", icon: "🔐", url: "/resources/cheatsheets/cryptography/", data: "cryptography", desc: "Hashing, symmetric and public-key crypto, TLS, PKI and post-quantum basics."}
+  - {name: "Generative AI", letter: "G", icon: "✨", url: "/resources/cheatsheets/genai/", concepts: 40, desc: "LLMs, tokens, embeddings, attention, transformers, diffusion, RAG, fine-tuning, agents, evals and risks, with animated diagrams."}
+  - {name: "Kubernetes", letter: "K", icon: "⎈", url: "/resources/cheatsheets/kubernetes/", data: "kubernetes", desc: "Pods, deployments, services, scheduling, networking and cluster security."}
+  - {name: "Machine Learning", letter: "M", icon: "📈", url: "/resources/cheatsheets/machine-learning/", data: "machine-learning", desc: "Supervised and unsupervised learning, training, overfitting and evaluation metrics."}
+  - {name: "Networking", letter: "N", icon: "🌐", url: "/resources/cheatsheets/networking/", data: "networking", desc: "OSI and TCP/IP, DNS, HTTP, routing, load balancing and common attacks."}
+  - {name: "Site Reliability Engineering", letter: "S", icon: "📟", url: "/resources/cheatsheets/sre/", data: "sre", desc: "SLIs, SLOs, error budgets, observability, change management, incident response and toil."}
+  - {name: "Threat Modeling", letter: "T", icon: "🧩", url: "/resources/cheatsheets/threat-modeling/", data: "threat-modeling", desc: "STRIDE, attack trees, data flow diagrams and risk rating."}
+  - {name: "Zero Trust", letter: "Z", icon: "🚪", url: "/resources/cheatsheets/zero-trust/", data: "zero-trust", desc: "Identity-first access, micro-segmentation, device trust and continuous verification."}

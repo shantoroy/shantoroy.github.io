@@ -17,6 +17,9 @@ tags:
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "heart"
+permalink: /raspberry-pi/how-to-configure-raspberry-pi-as-gateway/
+redirect_from:
+  - "/raspberry pi/how-to-configure-raspberry-pi-as-gateway/"
 ---
 
 
@@ -33,9 +36,9 @@ We will need the following hardware:
 - Three Ethernet Cables
 - One USB-to-LAN Converter
 
-If you need to check how to install a Raspbian OS to a Raspberry Pi, check out my [other blog post](https://shantoroy.com/raspberry%20pi/install-raspbian-os-raspberry-pi-without-monitor-keyboard/).
+If you need to check how to install a Raspbian OS to a Raspberry Pi, check out my [other blog post](https://shantoroy.com/raspberry-pi/install-raspbian-os-raspberry-pi-without-monitor-keyboard/).
 
-[Install Raspbian OS in Raspberry Pi without Keyboard and Monitor](https://shantoroy.com/raspberry%20pi/install-raspbian-os-raspberry-pi-without-monitor-keyboard/)
+[Install Raspbian OS in Raspberry Pi without Keyboard and Monitor](https://shantoroy.com/raspberry-pi/install-raspbian-os-raspberry-pi-without-monitor-keyboard/)
 
 ## Setting Static IP
 First, we need to set static IP addresses to the ethernet interfaces. We can do that by adding the following configuration:
@@ -211,7 +214,7 @@ You can also read my other posts related to `Raspberry Pi`:
 
 * [How to fix the Ubuntu Black Screen Issue in a Raspberry Pi after Installation](https://shantoroy.com/ubuntu/ubuntu-HDMI-black-screen-issue-in-raspberry-pi/)
 
-* [Live Video Monitoring using a Raspberry Pi and any Webcam](https://shantoroy.com/raspberry%20pi/live-monitoring-using-raspberry-pi-and-any-webcam/)
+* [Live Video Monitoring using a Raspberry Pi and any Webcam](https://shantoroy.com/raspberry-pi/live-monitoring-using-raspberry-pi-and-any-webcam/)
 
 * [Set Up Headless Kali Linux in a Raspberry Pi 4 without Monitor, Keyboard, and Mouse](https://shantoroy.com/security/install-kali-linux-in-raspberry-pi-4/)
 
@@ -223,7 +226,7 @@ You can also read my other posts related to `Raspberry Pi`:
 
 * [ARM Exploitation with Raspberry Pi: ARM Ret-to-Libc](https://shantoroy.com/security/ret-to-libc-arm-exploitation-raspberry-pi/)
 
-* [Build a Balena Cloud using Raspberry Pi](https://shantoroy.com/raspberry%20pi/balenaOS-install-raspberry-pi-balenacloud/)
+* [Build a Balena Cloud using Raspberry Pi](https://shantoroy.com/raspberry-pi/balenaOS-install-raspberry-pi-balenacloud/)
 
 -   [How to Configure a Raspberry Pi as an OpenFlow Switch: Steps, Issues, and Solutions](https://shantoroy.com/openflow/how-to-configure-raspberry-pi-as-open-flow-switch/)
 <!--stackedit_data:

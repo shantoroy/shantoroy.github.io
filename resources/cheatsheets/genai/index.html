@@ -1,0 +1,726 @@
+---
+layout: null
+title: "Generative AI Cheatsheet"
+description: "A visual Generative AI cheatsheet: tokens, embeddings, attention, transformers, sampling, training, diffusion, prompting, RAG, fine-tuning, LoRA, quantization, agents, MCP, evals and LLM security, each with animated diagrams."
+permalink: /resources/cheatsheets/genai/
+redirect_from:
+  - /resources/genai/
+---
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generative AI Cheatsheet: LLMs, Transformers, RAG, Agents &amp; Diffusion Explained Visually</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ '/resources/cheatsheets/genai/' | absolute_url }}">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+  <meta name="author" content="Shanto Roy">
+  <meta property="og:title" content="Generative AI Cheatsheet: 40 concepts explained visually">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ '/resources/cheatsheets/genai/' | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Generative AI Cheatsheet: 40 concepts explained visually">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="icon" href="/assets/images/sroy.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/resources/res.css?v=2">
+  <link rel="stylesheet" href="/resources/cheat.css?v=5">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@graph": [
+   {"@type": "TechArticle", "@id": "{{ '/resources/cheatsheets/genai/' | absolute_url }}#article", "headline": "Generative AI Cheatsheet: LLMs, Transformers, RAG, Agents and Diffusion Explained Visually", "description": {{ page.description | jsonify }}, "url": "{{ '/resources/cheatsheets/genai/' | absolute_url }}", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Cheatsheet", "educationalLevel": "Beginner to intermediate", "dateModified": "{{ site.time | date_to_xmlschema }}",
+    "author": {"@type": "Person", "@id": "https://shantoroy.com/#person", "name": "Shanto Roy", "url": "https://shantoroy.com/"},
+    "about": ["Generative AI", "Large language models", "Transformers", "Retrieval-augmented generation", "AI agents", "Diffusion models", "LLM security"]},
+   {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://shantoroy.com/"}, {"@type": "ListItem", "position": 2, "name": "Resources", "item": "{{ '/resources/' | absolute_url }}"}, {"@type": "ListItem", "position": 3, "name": "Cheat sheets", "item": "{{ '/resources/cheatsheets/' | absolute_url }}"}, {"@type": "ListItem", "position": 4, "name": "Generative AI", "item": "{{ '/resources/cheatsheets/genai/' | absolute_url }}"}]}
+  ]}
+  </script>
+  {% include analytics.html %}
+</head>
+<body>
+<div class="glow"></div>
+<header class="nav"><div class="wrap">
+  <a href="/" class="logo">shanto<span>.</span>roy</a>
+  <nav class="links">
+    <a href="/" class="keep">Portfolio</a>
+    <a href="/threat-intel/">Threat Intel</a>
+    <a href="/ai-sec-hub/">AI/CyberSec Hub</a>
+    {% include lab-menu.html %}
+    <a href="/blog/" class="keep">Blog</a>
+    <button class="icon-btn" id="theme" aria-label="Toggle light/dark theme">☀ Light</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="/">Home</a> › <a href="/resources/">Resources</a> › <a href="/resources/cheatsheets/">Cheat sheets</a> › Generative AI</p>
+  <h1><span class="grad">Generative AI</span> cheatsheet</h1>
+  <p class="lede">Every core idea behind ChatGPT-style assistants, image generators and AI agents on one page: what it is, how it works, the main types and the rules of thumb, with an animated diagram for the hard parts.</p>
+  <div class="hero-stats"><span><b>8</b> chapters</span><span><b>40</b> concepts</span><span><b>23</b> animated diagrams</span><span><b>A–Z</b> glossary</span></div>
+  <div class="find"><input id="find" type="search" placeholder="Filter concepts: try “RAG”, “LoRA” or “attention”" aria-label="Filter concepts"><small id="findn"></small></div>
+
+  <div class="layout">
+    <nav class="toc" id="toc" aria-label="Contents"><div class="prog"><i id="prog"></i></div><ol id="tocl"></ol></nav>
+    <div id="content">
+
+      <section class="glance" id="at-a-glance">
+        <h2>⚡ At a glance: rules of thumb</h2>
+        <ul>
+          <li><b>1 token ≈ 4 characters ≈ ¾ of an English word.</b> 1,000 tokens ≈ 750 words.</li>
+          <li><b>Model memory ≈ parameters × bytes per parameter.</b> A 7B model needs ~14 GB in FP16, ~3.5 GB in 4-bit.</li>
+          <li><b>An LLM predicts one token at a time.</b> Everything else (chat, tools, reasoning) is built on that loop.</li>
+          <li><b>Temperature 0</b> gives the most likely answer; higher values give more variety and more mistakes.</li>
+          <li><b>Try prompting → RAG → fine-tuning</b>, in that order. Fine-tune for behaviour and format, RAG for knowledge.</li>
+          <li><b>Attention cost grows with the square of the context length.</b> Longer prompts cost more and are slower.</li>
+          <li><b>Models can be confidently wrong.</b> Ground answers in sources and check them with evals.</li>
+          <li><b>Treat model output as untrusted input.</b> Validate before it reaches code, SQL, HTML or tools.</li>
+        </ul>
+      </section>
+
+      <!-- ============ 1 ============ -->
+      <section class="chapter" id="ch-foundations">
+        <h2><span class="n">01</span>Foundations</h2>
+        <p class="cdesc">What generative AI is, where it sits inside AI, and the kinds of models people mean when they say “GenAI”.</p>
+
+        <article class="concept" id="what-is-genai" data-k="generative ai definition ai ml deep learning">
+          <header><h3>What is generative AI?<a class="anc" href="#what-is-genai" aria-label="Link to this concept">#</a></h3><p class="tl">AI that creates new content instead of only labelling existing content.</p></header>
+          <div class="cgrid">
+            <dl class="facts">
+              <dt>Definition</dt><dd>Generative AI is a family of machine-learning models that learn the patterns of their training data well enough to produce <b>new</b> text, images, audio, video, code or 3D content that looks like it.</dd>
+              <dt>Where it fits</dt><dd>AI ⊃ Machine learning ⊃ Deep learning ⊃ Generative AI. Modern GenAI is almost entirely deep learning: very large neural networks trained on huge datasets.</dd>
+              <dt>How it works, in one line</dt><dd>Learn a probability distribution over data, then <b>sample</b> from it. An LLM samples the next word; an image model samples pixels that fit a prompt.</dd>
+              <dt>Common uses</dt><dd><ul class="chips"><li>Chat assistants</li><li>Writing &amp; summarising</li><li>Code generation</li><li>Image &amp; video creation</li><li>Search &amp; Q&amp;A</li><li>Agents that use tools</li></ul></dd>
+            </dl>
+            <figure class="viz" data-viz="nest"><div class="vb"></div><figcaption><span>Each field is a subset of the one around it.</span><button class="vbtn replay">↻ Replay</button></figcaption></figure>
+          </div>
+        </article>
+
+        <article class="concept" id="generative-vs-discriminative" data-k="generative discriminative classifier distribution">
+          <header><h3>Generative vs discriminative models<a class="anc" href="#generative-vs-discriminative" aria-label="Link to this concept">#</a></h3><p class="tl">One draws the line between classes; the other learns what each class looks like.</p></header>
+          <div class="cgrid">
+            <dl class="facts">
+              <dt>Discriminative</dt><dd>Learns <code>P(label | data)</code>: the boundary between classes. Answers “is this email spam?” Examples: logistic regression, most image classifiers.</dd>
+              <dt>Generative</dt><dd>Learns <code>P(data)</code> (or <code>P(data | prompt)</code>): how the data itself is distributed. Because it knows what realistic data looks like, it can <b>sample new examples</b>.</dd>
+              <dt>Why it matters</dt><dd>Generative models are harder to train and evaluate, since there is no single right answer, but they can create, complete and transform content.</dd>
+            </dl>
+            <figure class="viz" data-viz="gendisc"><div class="vb"></div><figcaption><span>Left: a boundary. Right: new samples drawn from each cluster.</span><button class="vbtn replay">↻ Replay</button></figcaption></figure>
+          </div>
+        </article>
+
+        <article class="concept" id="foundation-models" data-k="foundation model llm base instruct chat reasoning open weights closed">
+          <header><h3>Foundation models &amp; LLMs<a class="anc" href="#foundation-models" aria-label="Link to this concept">#</a></h3><p class="tl">One huge pretrained model, adapted to many tasks.</p></header>
+          <div class="cgrid solo">
+            <dl class="facts">
+              <dt>Definition</dt><dd>A <b>foundation model</b> is a large model pretrained on broad data that can be adapted to many tasks. A <b>large language model (LLM)</b> is a foundation model for text, usually a transformer with billions of parameters.</dd>
+              <dt>Types</dt><dd>
+                <div class="tscroll"><table class="t">
+                  <tr><th>Type</th><th>What it is</th><th>Use it for</th></tr>
+                  <tr><td>Base model</td><td>Raw pretrained next-token predictor. Continues text; does not follow instructions well.</td><td>Further training, research</td></tr>
+                  <tr><td>Instruct / chat model</td><td>Base model tuned to follow instructions and hold a conversation (SFT + preference tuning).</td><td>Assistants, most apps</td></tr>
+                  <tr><td>Reasoning model</td><td>Trained to “think” in a long hidden or visible chain of steps before answering.</td><td>Maths, code, planning</td></tr>
+                  <tr><td>Multimodal model</td><td>Accepts or produces more than text: images, audio, video.</td><td>Vision Q&amp;A, voice, documents</td></tr>
+                  <tr><td>Small language model</td><td>Roughly 1–15B parameters; runs on a laptop or phone.</td><td>Edge, privacy, low cost</td></tr>
+                  <tr><td>Embedding model</td><td>Turns text into vectors instead of generating text.</td><td>Search, RAG, clustering</td></tr>
+                </table></div></dd>
+              <dt>Open vs closed</dt><dd><b>Closed (API) models</b> such as GPT, Claude and Gemini are used through a provider. <b>Open-weight models</b> such as Llama, Mistral, Qwen and Gemma can be downloaded and run yourself. Open weights give control and privacy; you take on hosting and safety work.</dd>
+            </dl>
+          </div>
+        </article>
+
+        <article class="concept" id="modalities" data-k="modalities text image audio video code 3d multimodal">
+          <header><h3>Modalities: what GenAI can create<a class="anc" href="#modalities" aria-label="Link to this concept">#</a></h3><p class="tl">Text was first to go mainstream; images, audio and video followed fast.</p></header>
+          <div class="cgrid solo">
+            <div class="tscroll"><table class="t">
+              <tr><th>Modality</th><th>Typical architecture</th><th>Example tasks</th></tr>
+              <tr><td>Text</td><td>Decoder-only transformer</td><td>Chat, writing, summarising, translation, extraction</td></tr>
+              <tr><td>Code</td><td>Transformer trained on code</td><td>Completion, refactoring, tests, coding agents</td></tr>
+              <tr><td>Images</td><td>Latent diffusion, diffusion transformers</td><td>Text-to-image, editing, inpainting, upscaling</td></tr>
+              <tr><td>Audio &amp; speech</td><td>Transformers over audio tokens, diffusion</td><td>Text-to-speech, transcription, music, voice cloning</td></tr>
+              <tr><td>Video</td><td>Diffusion transformers over space-time patches</td><td>Text-to-video, image-to-video, editing</td></tr>
+              <tr><td>3D &amp; science</td><td>Diffusion, graph and specialised models</td><td>3D assets, protein structures, molecules</td></tr>
+            </table></div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ============ 2 ============ -->
+      <section class="chapter" id="ch-building-blocks">
+        <h2><span class="n">02</span>Building blocks</h2>
+        <p class="cdesc">The parts every modern language model is made of: neurons, tokens, embeddings, attention and the transformer.</p>
+
+        <article class="concept" id="neural-networks" data-k="neural network neuron weights layers backpropagation gradient descent parameters">
+          <header><h3>Neural networks<a class="anc" href="#neural-networks" aria-label="Link to this concept">#</a></h3><p class="tl">Layers of simple maths units whose weights are learned from data.</p></header>
+          <div class="cgrid">
+            <dl class="facts">
+              <dt>Definition</dt><dd>A neural network passes numbers through layers of “neurons”. Each neuron computes a weighted sum of its inputs, adds a bias and applies a non-linear function. The weights and biases are the model's <b>parameters</b>.</dd>
+              <dt>How it learns</dt><dd><ol><li><b>Forward pass</b>: make a prediction.</li><li><b>Loss</b>: measure how wrong it was.</li><li><b>Backpropagation</b>: work out how each weight contributed to the error.</li><li><b>Gradient descent</b>: nudge every weight to reduce the error. Repeat billions of times.</li></ol></dd>
+              <dt>Scale</dt><dd>“7B” means 7 billion parameters. More parameters can store more patterns but need more data, memory and compute.</dd>
+            </dl>
+            <figure class="viz" data-viz="nn"><div class="vb"></div><figcaption><span>Signals flow forward; errors flow backward to update weights.</span><button class="vbtn replay">↻ Replay</button></figcaption></figure>
+          </div>
+        </article>
+
+        <article class="concept" id="tokens" data-k="tokens tokenization tokenizer bpe subword vocabulary">
+          <header><h3>Tokens &amp; tokenization<a class="anc" href="#tokens" aria-label="Link to this concept">#</a></h3><p class="tl">Models read and write chunks of text, not letters or whole words.</p></header>
+          <div class="cgrid">
+            <dl class="facts">
+              <dt>Definition</dt><dd>A <b>token</b> is a piece of text, often a whole common word or part of a rarer one. The <b>tokenizer</b> splits text into tokens and maps each to an integer ID from a fixed vocabulary (typically 32k–200k entries).</dd>
+              <dt>How it works</dt><dd>Most LLMs use <b>Byte-Pair Encoding (BPE)</b> or similar: start from bytes or characters and repeatedly merge the most frequent pairs. Common words become one token; rare words, names and code split into several.</dd>
+              <dt>Why it matters</dt><dd><ul><li>Pricing, context limits and speed are all counted in tokens.</li><li>Non-English text and code often use more tokens per word.</li><li>Odd failures (counting letters, reversing words) come from the model seeing tokens, not characters.</li></ul></dd>
+            </dl>
+            <figure class="viz" data-viz="tokens"><div class="vb"></div><figcaption><span>Approximate split for illustration; each model has its own tokenizer.</span><button class="vbtn replay">↻ Replay</button></figcaption></figure>
+          </div>
+        </article>
+
+        <article class="concept" id="embeddings" data-k="embeddings vectors semantic similarity cosine latent space">
+          <header><h3>Embeddings<a class="anc" href="#embeddings" aria-label="Link to this concept">#</a></h3><p class="tl">Meaning turned into coordinates, so similar things sit close together.</p></header>
+          <div class="cgrid">
+            <dl class="facts">
+              <dt>Definition</dt><dd>An <b>embedding</b> is a list of numbers (a vector, often 256–4,096 dimensions) that represents a token, sentence, image or document. Training places items with similar meaning near each other.</dd>
+              <dt>How it's used</dt><dd><ul><li>Inside an LLM, every token ID is first looked up as an embedding vector.</li><li>Embedding models turn whole texts into vectors for <a href="#rag">RAG</a>, semantic search, clustering and recommendations.</li></ul></dd>
+              <dt>Similarity</dt><dd><b>Cosine similarity</b> measures the angle between two vectors: 1 means same direction (very similar), 0 means unrelated. Directions can encode relationships, famously <code>king − man + woman ≈ queen</code>.</dd>
+            </dl>
+            <figure class="viz" data-viz="embed"><div class="vb"></div><figcaption><span>A 2-D sketch of a high-dimensional space.</span><button class="vbtn replay">↻ Replay</button></figcaption></figure>
+          </div>
+        </article>
+
+        <article class="concept" id="attention" data-k="attention self-attention query key value multi-head">
+          <header><h3>Attention<a class="anc" href="#attention" aria-label="Link to this concept">#</a></h3><p class="tl">Each token decides which other tokens matter for its meaning.</p></header>
+          <div class="cgrid">
+            <dl class="facts">
+              <dt>Definition</dt><dd><b>Self-attention</b> lets every token look at every other token in the context and blend in information from the relevant ones. It is how “it” learns to refer to “the animal”.</dd>
+              <dt>How it works</dt><dd>Each token makes three vectors: a <b>Query</b> (what am I looking for?), a <b>Key</b> (what do I contain?) and a <b>Value</b> (what do I pass on?). Scores = Query · Key for every pair, scaled and turned into weights with softmax. The output is the weighted sum of Values.<pre class="code">Attention(Q,K,V) = softmax(QKᵀ / √d) · V</pre></dd>
+              <dt>Multi-head</dt><dd>Many attention “heads” run in parallel, each free to track a different relationship (grammar, coreference, position).</dd>
+              <dt>Cost</dt><dd>Every token attends to every other, so compute grows with <b>n²</b> in the context length.</dd>
+            </dl>
+            <figure class="viz" data-viz="attention"><div class="vb"></div><figcaption><span>Tap a word to see where it attends (illustrative weights).</span><button class="vbtn replay">↻ Replay</button></figcaption></figure>
+          </div>
+        </article>
+
+        <article class="concept" id="transformer" data-k="transformer architecture decoder encoder feed-forward layer norm residual">
+          <header><h3>The transformer<a class="anc" href="#transformer" aria-label="Link to this concept">#</a></h3><p class="tl">The 2017 architecture behind nearly every modern LLM.</p></header>
+          <div class="cgrid">
+            <dl class="facts">
+              <dt>Definition</dt><dd>A <b>transformer</b> is a stack of identical blocks. Each block has a self-attention layer (tokens share information) and a feed-forward layer (each token is processed on its own), with residual connections and normalisation around both.</dd>
+              <dt>Data flow</dt><dd><ol><li>Tokens → embeddings + position information.</li><li>Through N blocks (e.g. 32–120).</li><li>Final layer → a score (logit) for every vocabulary token.</li><li>Softmax → probabilities for the next token.</li></ol></dd>
+              <dt>Variants</dt><dd><ul class="chips"><li>Decoder-only: GPT, Claude, Llama</li><li>Encoder-only: BERT (understanding)</li><li>Encoder-decoder: T5, translation</li></ul></dd>
+              <dt>Why it won</dt><dd>Unlike older recurrent networks, a transformer processes all tokens of the input in parallel, so it trains efficiently on GPUs at huge scale.</dd>
+            </dl>
+            <figure class="viz" data-viz="transformer"><div class="vb"></div><figcaption><span>One forward pass, bottom to top.</span><button class="vbtn replay">↻ Replay</button></figcaption></figure>
+          </div>
+        </article>
+
+        <article class="concept" id="positional-encoding" data-k="positional encoding rope position order">
+          <header><h3>Positional encoding<a class="anc" href="#positional-encoding" aria-label="Link to this concept">#</a></h3><p class="tl">Attention has no sense of order unless you add one.</p></header>
+          <div class="cgrid solo">
+            <dl class="facts">
+              <dt>Definition</dt><dd>Attention treats its input as a set, so “dog bites man” and “man bites dog” would look the same. <b>Positional encodings</b> inject each token's position.</dd>
+              <dt>Types</dt><dd><ul><li><b>Sinusoidal</b>: fixed sine/cosine patterns added to embeddings (original transformer).</li><li><b>Learned</b>: a trained vector per position.</li><li><b>RoPE</b> (rotary): rotates queries and keys by an angle based on position. Used by most current LLMs and helps extend context length.</li><li><b>ALiBi</b>: adds a distance penalty to attention scores.</li></ul></dd>
+            </dl>
+          </div>
+        </article>
+      </section>
+
+      <!-- ============ 3 ============ -->
+      <section class="chapter" id="ch-how-llms-work">
+        <h2><span class="n">03</span>How LLMs generate &amp; learn</h2>
+        <p class="cdesc">From one next-token guess to a chat assistant: sampling, context, training stages, scale and reasoning.</p>
+
+        <article class="concept" id="next-token-prediction" data-k="next token prediction sampling temperature top-p top-k greedy decoding logits softmax">
+          <header><h3>Next-token prediction &amp; sampling<a class="anc" href="#next-token-prediction" aria-label="Link to this concept">#</a></h3><p class="tl">Predict a probability for every possible next token, pick one, repeat.</p></header>
+          <div class="cgrid">
+            <dl class="facts">
+              <dt>The loop</dt><dd>Read the context → score every token in the vocabulary → turn scores into probabilities (softmax) → <b>pick one</b> → append it → repeat until a stop token or length limit. This is called <b>autoregressive</b> generation.</dd>
+              <dt>Decoding settings</dt><dd><ul><li><b>Greedy</b>: always take the top token. Repetitive but stable.</li><li><b>Temperature</b>: divides the scores before softmax. &lt;1 sharpens (safer), &gt;1 flattens (more creative, more errors).</li><li><b>Top-k</b>: sample only from the k most likely tokens.</li><li><b>Top-p (nucleus)</b>: sample from the smallest set whose probabilities add up to p (e.g. 0.9).</li></ul></dd>
+            </dl>
+            <figure class="viz" data-viz="sampling"><div class="vb"></div><figcaption><span>Move the sliders, then sample.</span><button class="vbtn replay">↻ Reset</button></figcaption></figure>
+          </div>
+        </article>
+
+        <article class="concept" id="context-window" data-k="context window kv cache memory tokens limit long context">
+          <header><h3>Context window &amp; KV cache<a class="anc" href="#context-window" aria-label="Link to this concept">#</a></h3><p class="tl">The model's working memory, measured in tokens.</p></header>
+          <div class="cgrid">
+            <dl class="facts">
+              <dt>Definition</dt><dd>The <b>context window</b> is the maximum number of tokens (prompt + conversation + output) the model can consider at once, from a few thousand to over a million tokens. Anything outside it is simply not seen.</dd>
+              <dt>The model has no memory</dt><dd>Chat apps resend the whole conversation every turn. When it no longer fits, older messages are dropped or summarised.</dd>
+              <dt>KV cache</dt><dd>While generating, the model stores each token's attention Keys and Values so it does not recompute them for every new token. Faster, but it uses a lot of GPU memory on long contexts.</dd>
+              <dt>Watch out</dt><dd>Models can miss facts buried in the middle of very long prompts (“lost in the middle”). Put key instructions at the start or end.</dd>
+            </dl>
+            <figure class="viz" data-viz="context"><div class="vb"></div><figcaption><span>As the chat grows, the oldest tokens slide out of view.</span><button class="vbtn replay">↻ Replay</button></figcaption></figure>
+          </div>
+        </article>
+
+        <article class="concept" id="training-lifecycle" data-k="training pretraining sft fine-tuning rlhf dpo alignment preference">
+          <header><h3>Training lifecycle<a class="anc" href="#training-lifecycle" aria-label="Link to this concept">#</a></h3><p class="tl">Pretrain for knowledge, fine-tune for behaviour, align for preferences.</p></header>
+          <div class="cgrid">
+            <dl class="facts">
+              <dt>1 · Pretraining</dt><dd>Next-token prediction on trillions of tokens of web, books and code. Produces a <b>base model</b> with broad knowledge. By far the most expensive stage.</dd>
+              <dt>2 · Supervised fine-tuning (SFT)</dt><dd>Train on curated prompt → ideal answer examples so the model follows instructions and adopts a format.</dd>
+              <dt>3 · Preference tuning</dt><dd>Teach the model which answers people prefer. <b>RLHF</b> trains a reward model from human rankings and optimises against it; <b>DPO</b> learns directly from preferred/rejected pairs; <b>RLAIF</b> and constitutional methods use AI feedback.</dd>
+              <dt>4 · Evaluate &amp; red-team</dt><dd>Benchmarks, safety tests and adversarial probing before release.</dd>
+              <dt>5 · Deploy &amp; monitor</dt><dd>Serve with guardrails, watch real usage and feed lessons back in.</dd>
+            </dl>
+            <figure class="viz" data-viz="pipeline"><div class="vb"></div><figcaption><span>Data shrinks and gets more curated at each stage.</span><button class="vbtn replay">↻ Replay</button></figcaption></figure>
+          </div>
+        </article>
+
+        <article class="concept" id="scaling-laws" data-k="scaling laws compute data parameters emergent abilities chinchilla">
+          <header><h3>Scaling laws &amp; emergent abilities<a class="anc" href="#scaling-laws" aria-label="Link to this concept">#</a></h3><p class="tl">More compute, data and parameters give predictably better models, up to a point.</p></header>
+          <div class="cgrid solo">
+            <dl class="facts">
+              <dt>Scaling laws</dt><dd>Training loss falls smoothly, roughly as a power law, as you increase model size, data and compute together. The “Chinchilla” finding: for a fixed compute budget, train a smaller model on more data (about <b>20 tokens per parameter</b>) rather than a huge model on too little.</dd>
+              <dt>Emergent abilities</dt><dd>Some skills (multi-step arithmetic, following complex instructions) seem to appear suddenly at larger scale. Researchers debate whether this is truly sudden or an artefact of how it is measured.</dd>
+              <dt>Today's trend</dt><dd>Beyond bigger pretraining, gains now come from better data, post-training, and spending more compute at answer time (<a href="#reasoning-models">reasoning</a>).</dd>
+            </dl>
+          </div>
+        </article>
+
+        <article class="concept" id="mixture-of-experts" data-k="mixture of experts moe router sparse experts">
+          <header><h3>Mixture of Experts (MoE)<a class="anc" href="#mixture-of-experts" aria-label="Link to this concept">#</a></h3><p class="tl">A huge model where each token only uses a few specialists.</p></header>
+          <div class="cgrid">
+            <dl class="facts">
+              <dt>Definition</dt><dd>An MoE layer replaces one feed-forward network with many “experts” plus a small <b>router</b>. For each token, the router picks the top 1–2 experts, so only a fraction of the parameters run.</dd>
+              <dt>Why use it</dt><dd>Total parameters (knowledge capacity) can be very large while compute per token stays close to a much smaller dense model. Mixtral, DeepSeek-V3 and other models use it.</dd>
+              <dt>Trade-offs</dt><dd>All experts must still fit in memory, routing must be balanced so experts are not idle, and training is more complex.</dd>
+            </dl>
+            <figure class="viz" data-viz="moe"><div class="vb"></div><figcaption><span>Each token is routed to 2 of 8 experts.</span><button class="vbtn replay">↻ Replay</button></figcaption></figure>
+          </div>
+        </article>
+
+        <article class="concept" id="reasoning-models" data-k="reasoning models chain of thought test-time compute thinking o1">
+          <header><h3>Reasoning models &amp; test-time compute<a class="anc" href="#reasoning-models" aria-label="Link to this concept">#</a></h3><p class="tl">Let the model think longer before it answers.</p></header>
+          <div class="cgrid solo">
+            <dl class="facts">
+              <dt>Definition</dt><dd>Reasoning models are trained, often with reinforcement learning on problems with checkable answers, to produce a long internal <b>chain of thought</b>: they break the problem down, try approaches and check their work before giving a final answer.</dd>
+              <dt>Test-time compute</dt><dd>Spending more tokens “thinking” at answer time improves results on maths, code and planning. Related techniques: self-consistency (sample several answers, take the majority) and search over candidate solutions.</dd>
+              <dt>Trade-offs</dt><dd>Slower and more expensive per answer; overkill for simple lookups or chat. Many APIs let you set a thinking budget.</dd>
+            </dl>
+          </div>
+        </article>
+      </section>
+
+      <!-- ============ 4 ============ -->
+      <section class="chapter" id="ch-model-families">
+        <h2><span class="n">04</span>Generative model families</h2>
+        <p class="cdesc">Beyond LLMs: how image, audio and video generators work.</p>
+
+        <article class="concept" id="diffusion-models" data-k="diffusion models denoising noise stable diffusion latent image generation">
+          <header><h3>Diffusion models<a class="anc" href="#diffusion-models" aria-label="Link to this concept">#</a></h3><p class="tl">Learn to remove noise, then create images by denoising pure static.</p></header>
+          <div class="cgrid">
+            <dl class="facts">
+              <dt>Definition</dt><dd>A diffusion model is trained by taking real images, adding Gaussian noise step by step until they are pure static (<b>forward process</b>), and teaching a network to predict and remove that noise (<b>reverse process</b>).</dd>
+              <dt>Generation</dt><dd>Start from random noise and denoise over 20–50 steps. A text prompt, encoded by a text model, <b>guides</b> each step toward an image that matches it (classifier-free guidance).</dd>
+              <dt>Latent diffusion</dt><dd>Stable Diffusion and similar models denoise a small compressed “latent” image instead of full-size pixels, then decode it. Much cheaper.</dd>
+              <dt>Examples</dt><dd><ul class="chips"><li>Stable Diffusion</li><li>DALL·E</li><li>Midjourney</li><li>Imagen</li><li>Video: Sora, Veo</li></ul></dd>
+            </dl>
+            <figure class="viz" data-viz="diffusion"><div class="vb"></div><figcaption><span>Drag to move between noise and image.</span><button class="vbtn replay">↻ Replay</button></figcaption></figure>
+          </div>
+        </article>
+
+        <article class="concept" id="gans" data-k="gan generative adversarial network generator discriminator">
+          <header><h3>GANs (Generative Adversarial Networks)<a class="anc" href="#gans" aria-label="Link to this concept">#</a></h3><p class="tl">A forger and a detective that train each other.</p></header>
+          <div class="cgrid">
+            <dl class="facts">
+              <dt>Definition</dt><dd>Two networks compete. The <b>generator</b> turns random noise into fake samples; the <b>discriminator</b> tries to tell fakes from real data. Each improves by beating the other.</dd>
+              <dt>Strengths</dt><dd>Very fast generation (one pass) and sharp images. StyleGAN produced the famous photorealistic faces.</dd>
+              <dt>Weaknesses</dt><dd>Unstable training and <b>mode collapse</b> (generating only a few kinds of output). Diffusion has largely replaced GANs for text-to-image, though GAN ideas remain in upscalers and fast generators.</dd>
+            </dl>
+            <figure class="viz" data-viz="gan"><div class="vb"></div><figcaption><span>Fakes get more convincing each round.</span><button class="vbtn replay">↻ Replay</button></figcaption></figure>
+          </div>
+        </article>
+
+        <article class="concept" id="vaes" data-k="vae variational autoencoder latent space encoder decoder">
+          <header><h3>VAEs &amp; latent space<a class="anc" href="#vaes" aria-label="Link to this concept">#</a></h3><p class="tl">Compress data into a smooth map of possibilities, then decode from it.</p></header>
+          <div class="cgrid">
+            <dl class="facts">
+              <dt>Definition</dt><dd>A <b>variational autoencoder</b> has an encoder that compresses an input into a small <b>latent</b> vector (as a probability distribution) and a decoder that reconstructs the input from it.</dd>
+              <dt>Latent space</dt><dd>Because the latent space is smooth, you can sample new points or move between two points to blend outputs. Many systems use a VAE as the compressor: latent diffusion runs the diffusion in a VAE's latent space.</dd>
+              <dt>Trade-off</dt><dd>Stable to train, but on their own VAEs tend to produce blurrier images than diffusion or GANs.</dd>
+            </dl>
+            <figure class="viz" data-viz="vae"><div class="vb"></div><figcaption><span>Encode → small latent → decode.</span><button class="vbtn replay">↻ Replay</button></figcaption></figure>
+          </div>
+        </article>
+
+        <article class="concept" id="model-families-compared" data-k="autoregressive diffusion flow matching gan vae comparison">
+          <header><h3>Model families compared<a class="anc" href="#model-families-compared" aria-label="Link to this concept">#</a></h3><p class="tl">Which generator for which job.</p></header>
+          <div class="cgrid solo">
+            <div class="tscroll"><table class="t">
+              <tr><th>Family</th><th>Generates by</th><th>Strengths</th><th>Weaknesses</th><th>Used for</th></tr>
+              <tr><td>Autoregressive transformer</td><td>One token at a time</td><td>Flexible, great at text and code</td><td>Slow for long outputs</td><td>LLMs, code, speech tokens</td></tr>
+              <tr><td>Diffusion</td><td>Iterative denoising</td><td>High quality, diverse, controllable</td><td>Many steps per sample</td><td>Images, video, audio</td></tr>
+              <tr><td>Flow matching</td><td>Learning a smooth path from noise to data</td><td>Fewer steps than diffusion</td><td>Newer, still evolving</td><td>Modern image and video models</td></tr>
+              <tr><td>GAN</td><td>Generator vs discriminator</td><td>One-step, sharp</td><td>Unstable, mode collapse</td><td>Faces, upscaling, real-time</td></tr>
+              <tr><td>VAE</td><td>Decoding a latent sample</td><td>Stable, smooth latent space</td><td>Blurrier alone</td><td>Compression inside other models</td></tr>
+            </table></div>
+          </div>
+        </article>
+
+        <article class="concept" id="multimodal-models" data-k="multimodal vision language model vlm image patches speech">
+          <header><h3>Multimodal models<a class="anc" href="#multimodal-models" aria-label="Link to this concept">#</a></h3><p class="tl">One model that sees, hears and talks.</p></header>
+          <div class="cgrid solo">
+            <dl class="facts">
+              <dt>Definition</dt><dd>A <b>multimodal</b> model accepts and/or generates more than one kind of data. A vision-language model (VLM) can read a screenshot or chart and answer questions about it.</dd>
+              <dt>How it works</dt><dd>Each modality is turned into tokens the transformer can attend over: images are cut into patches and embedded by a vision encoder; audio is turned into spectrogram or codec tokens. A projection layer maps them into the LLM's embedding space.</dd>
+              <dt>Uses</dt><dd><ul class="chips"><li>Document &amp; chart Q&amp;A</li><li>Screenshot-driven agents</li><li>Real-time voice assistants</li><li>Image captioning</li><li>Video understanding</li></ul></dd>
+            </dl>
+          </div>
+        </article>
+      </section>
+
+      <!-- ============ 5 ============ -->
+      <section class="chapter" id="ch-building-with-models">
+        <h2><span class="n">05</span>Building with models</h2>
+        <p class="cdesc">How to get useful, reliable results: prompting, structured output, retrieval, fine-tuning and making models smaller.</p>
+
+        <article class="concept" id="prompt-engineering" data-k="prompt engineering zero-shot few-shot chain of thought system prompt role">
+          <header><h3>Prompt engineering<a class="anc" href="#prompt-engineering" aria-label="Link to this concept">#</a></h3><p class="tl">The cheapest, fastest way to change model behaviour.</p></header>
+          <div class="cgrid">
+            <dl class="facts">
+              <dt>Definition</dt><dd>Designing the input (instructions, context, examples and format) so the model reliably produces what you want.</dd>
+              <dt>Techniques</dt><dd><ul><li><b>System prompt</b>: sets role, rules and tone for the whole conversation.</li><li><b>Zero-shot</b>: just ask clearly.</li><li><b>Few-shot</b>: show 2–5 input → output examples.</li><li><b>Chain of thought</b>: ask the model to reason step by step before answering.</li><li><b>Delimiters &amp; structure</b>: separate instructions from data with tags or headings.</li><li><b>Prompt chaining</b>: split a big task into several smaller prompts.</li></ul></dd>
+              <dt>Good prompts</dt><dd>Say who the audience is, what “done” looks like, the format, and what to do when unsure. Be specific; positive instructions beat long lists of don'ts.</dd>
+            </dl>
+            <figure class="viz" data-viz="prompting"><div class="vb"></div><figcaption><span>Same task, three prompting styles.</span><span></span></figcaption></figure>
+          </div>
+        </article>
+
+        <article class="concept" id="structured-output" data-k="structured output json schema function calling tool calling">
+          <header><h3>Structured output &amp; function calling<a class="anc" href="#structured-output" aria-label="Link to this concept">#</a></h3><p class="tl">Make the model answer in a format your code can trust.</p></header>
+          <div class="cgrid solo">
+            <dl class="facts">
+              <dt>Structured output</dt><dd>Ask for JSON that matches a schema. Many APIs can <b>constrain decoding</b> so only tokens that keep the output valid against the schema can be chosen.</dd>
+              <dt>Function (tool) calling</dt><dd>You describe tools (name, purpose, parameters as JSON Schema). The model replies with a structured request to call one; <b>your code runs it</b> and sends back the result. The model never executes anything itself.</dd>
+              <dt>Example tool definition</dt><dd><pre class="code">{
+  "name": "get_weather",
+  "description": "Current weather for a city",
+  "input_schema": {
+    "type": "object",
+    "properties": { "city": { "type": "string" } },
+    "required": ["city"]
+  }
+}</pre></dd>
+              <dt>Rule of thumb</dt><dd>Still validate the output. Schemas guarantee shape, not truth.</dd>
+            </dl>
+          </div>
+        </article>
+
+        <article class="concept" id="rag" data-k="rag retrieval augmented generation vector search grounding citations knowledge">
+          <header><h3>RAG (retrieval-augmented generation)<a class="anc" href="#rag" aria-label="Link to this concept">#</a></h3><p class="tl">Look up relevant facts first, then answer using them.</p></header>
+          <div class="cgrid">
+            <dl class="facts">
+              <dt>Definition</dt><dd>RAG retrieves relevant passages from your own data at question time and puts them in the prompt, so the model answers from up-to-date, private sources and can cite them.</dd>
+              <dt>Pipeline</dt><dd><b>Index (once):</b> split documents into chunks → embed each chunk → store in a vector database.<br><b>Query (each time):</b> embed the question → find the top-k most similar chunks → add them to the prompt → generate an answer with citations.</dd>
+              <dt>Improvements</dt><dd><ul><li><b>Hybrid search</b>: combine keyword (BM25) and vector search.</li><li><b>Re-ranking</b>: a second model re-orders the retrieved chunks.</li><li><b>Query rewriting</b>: clarify or split the question first.</li><li><b>Graph RAG</b> and <b>agentic RAG</b>: follow links or let an agent decide what to search.</li></ul></dd>
+              <dt>Fails when</dt><dd>Retrieval misses the right chunk. Most RAG problems are search problems, so measure retrieval quality separately from answer quality.</dd>
+            </dl>
+            <figure class="viz" data-viz="rag"><div class="vb"></div><figcaption><span>One question through the RAG pipeline.</span><button class="vbtn replay">↻ Replay</button></figcaption></figure>
+          </div>
+        </article>
+
+        <article class="concept" id="chunking-vector-databases" data-k="chunking vector database index ann hnsw overlap">
+          <header><h3>Chunking &amp; vector databases<a class="anc" href="#chunking-vector-databases" aria-label="Link to this concept">#</a></h3><p class="tl">How documents are cut up and searched by meaning.</p></header>
+          <div class="cgrid">
+            <dl class="facts">
+              <dt>Chunking</dt><dd>Split documents into pieces small enough to retrieve precisely but big enough to make sense alone, often 200–1,000 tokens with 10–20% <b>overlap</b> so ideas are not cut in half.</dd>
+              <dt>Strategies</dt><dd><ul class="chips"><li>Fixed size</li><li>By sentence / paragraph</li><li>By heading (structure-aware)</li><li>Semantic (split where topic changes)</li></ul></dd>
+              <dt>Vector database</dt><dd>Stores embeddings and finds nearest neighbours fast using approximate indexes such as <b>HNSW</b>. Also stores metadata for filtering (date, owner, access rights). Examples: pgvector, Pinecone, Weaviate, Qdrant, Chroma.</dd>
+              <dt>Security tip</dt><dd>Enforce document permissions at retrieval time, or RAG can leak data a user should not see.</dd>
+            </dl>
+            <figure class="viz" data-viz="chunk"><div class="vb"></div><figcaption><span>Overlapping chunks become vectors.</span><button class="vbtn replay">↻ Replay</button></figcaption></figure>
+          </div>
+        </article>
+
+        <article class="concept" id="fine-tuning-lora" data-k="fine-tuning lora qlora peft adapters parameter efficient">
+          <header><h3>Fine-tuning &amp; LoRA<a class="anc" href="#fine-tuning-lora" aria-label="Link to this concept">#</a></h3><p class="tl">Teach an existing model new behaviour by training a little more.</p></header>
+          <div class="cgrid">
+            <dl class="facts">
+              <dt>Fine-tuning</dt><dd>Continue training a pretrained model on your examples (hundreds to thousands of good input → output pairs) to lock in a style, format, domain vocabulary or task.</dd>
+              <dt>Full vs efficient</dt><dd><b>Full fine-tuning</b> updates every weight: costly and needs a copy of the whole model. <b>PEFT</b> (parameter-efficient fine-tuning) trains a small add-on instead.</dd>
+              <dt>LoRA</dt><dd>Freeze the original weight matrix <code>W</code> and learn a low-rank update <code>ΔW = B·A</code>, where A and B are thin matrices (rank r = 4–64). Often under 1% of the parameters, and adapters can be swapped per task. <b>QLoRA</b> does this on a 4-bit quantized base model to save memory.</dd>
+              <dt>Use it for</dt><dd>Behaviour, tone, format and narrow tasks. Not the best way to add fresh facts; use RAG for that.</dd>
+            </dl>
+            <figure class="viz" data-viz="lora"><div class="vb"></div><figcaption><span>Train the small B·A, keep W frozen.</span><button class="vbtn replay">↻ Replay</button></figcaption></figure>
+          </div>
+        </article>
+
+        <article class="concept" id="prompt-rag-or-fine-tune" data-k="prompt rag fine-tune decision when to use">
+          <header><h3>Prompting vs RAG vs fine-tuning<a class="anc" href="#prompt-rag-or-fine-tune" aria-label="Link to this concept">#</a></h3><p class="tl">Pick the lightest tool that solves the problem.</p></header>
+          <div class="cgrid solo">
+            <div class="tscroll"><table class="t">
+              <tr><th>Need</th><th>Prompting</th><th>RAG</th><th>Fine-tuning</th></tr>
+              <tr><td>Use private or fresh knowledge</td><td>Only if it fits in the prompt</td><td>✅ Best fit</td><td>❌ Goes stale, hard to update</td></tr>
+              <tr><td>Consistent format, tone or style</td><td>✅ Often enough</td><td>—</td><td>✅ Best for strict, repeated formats</td></tr>
+              <tr><td>Cite sources</td><td>—</td><td>✅ Yes</td><td>❌ No</td></tr>
+              <tr><td>Cut cost and latency at scale</td><td>Shorter prompts help</td><td>Adds retrieval cost</td><td>✅ A small tuned model can replace a big one</td></tr>
+              <tr><td>Time and effort to start</td><td>Minutes</td><td>Days</td><td>Weeks, plus training data</td></tr>
+            </table></div>
+            <p class="tip"><b>Rule of thumb:</b> start with prompting, add RAG when the model lacks knowledge, and fine-tune when it lacks behaviour. They combine well.</p>
+          </div>
+        </article>
+
+        <article class="concept" id="quantization" data-k="quantization fp16 int8 int4 gguf memory model size">
+          <header><h3>Quantization &amp; model size<a class="anc" href="#quantization" aria-label="Link to this concept">#</a></h3><p class="tl">Store weights with fewer bits to fit bigger models on smaller hardware.</p></header>
+          <div class="cgrid">
+            <dl class="facts">
+              <dt>Definition</dt><dd><b>Quantization</b> stores each weight in fewer bits: 32-bit float → 16-bit → 8-bit → 4-bit integers. Memory and bandwidth drop proportionally, usually with only a small quality loss down to about 4 bits.</dd>
+              <dt>Memory formula</dt><dd><code>weights GB ≈ parameters (billions) × bits ÷ 8</code>. Add roughly 10–30% for the KV cache and runtime.</dd>
+              <dt>Formats</dt><dd><ul class="chips"><li>FP16 / BF16</li><li>INT8</li><li>INT4 / NF4</li><li>GGUF (llama.cpp)</li><li>GPTQ, AWQ</li></ul></dd>
+            </dl>
+            <figure class="viz" data-viz="quant"><div class="vb"></div><figcaption><span>Weights only; real use needs a bit more.</span><span></span></figcaption></figure>
+          </div>
+        </article>
+
+        <article class="concept" id="distillation" data-k="distillation small models teacher student edge">
+          <header><h3>Distillation &amp; small models<a class="anc" href="#distillation" aria-label="Link to this concept">#</a></h3><p class="tl">A big teacher model trains a small, cheap student.</p></header>
+          <div class="cgrid solo">
+            <dl class="facts">
+              <dt>Definition</dt><dd><b>Knowledge distillation</b> trains a smaller “student” model to imitate a larger “teacher”, using the teacher's outputs (or full probability distributions) as training data.</dd>
+              <dt>Why</dt><dd>Small models are faster, cheaper and can run on-device for privacy. A distilled model tuned for one task can match a large general model on that task.</dd>
+              <dt>Related</dt><dd><b>Pruning</b> removes weights that matter little; <b>speculative decoding</b> lets a small draft model propose tokens that the big model verifies in one pass, speeding up generation.</dd>
+            </dl>
+          </div>
+        </article>
+      </section>
+
+      <!-- ============ 6 ============ -->
+      <section class="chapter" id="ch-agents">
+        <h2><span class="n">06</span>AI agents</h2>
+        <p class="cdesc">From answering questions to taking actions: agent loops, tools, MCP, memory and multi-agent systems.</p>
+
+        <article class="concept" id="ai-agents" data-k="agents agentic react loop tool use planning autonomous">
+          <header><h3>AI agents &amp; the agent loop<a class="anc" href="#ai-agents" aria-label="Link to this concept">#</a></h3><p class="tl">An LLM in a loop that can use tools until the goal is met.</p></header>
+          <div class="cgrid">
+            <dl class="facts">
+              <dt>Definition</dt><dd>An <b>agent</b> is a system where an LLM decides which actions to take, calls tools (search, code, APIs, a browser), observes the results and repeats until the task is done.</dd>
+              <dt>The loop (ReAct)</dt><dd><b>Reason</b> about the next step → <b>Act</b> by calling a tool → <b>Observe</b> the result → repeat → final answer.</dd>
+              <dt>Workflow vs agent</dt><dd>A <b>workflow</b> follows steps you coded (predictable). An <b>agent</b> chooses its own steps (flexible, harder to control). Use the simplest one that works.</dd>
+              <dt>Design must-haves</dt><dd><ul class="chips"><li>Clear tool descriptions</li><li>Step and cost limits</li><li>Least-privilege permissions</li><li>Human approval for risky actions</li><li>Logs of every step</li></ul></dd>
+            </dl>
+            <figure class="viz" data-viz="agent"><div class="vb"></div><figcaption><span>A ReAct trace, step by step.</span><button class="vbtn replay">↻ Replay</button></figcaption></figure>
+          </div>
+        </article>
+
+        <article class="concept" id="mcp" data-k="mcp model context protocol server client host tools resources prompts">
+          <header><h3>Model Context Protocol (MCP)<a class="anc" href="#mcp" aria-label="Link to this concept">#</a></h3><p class="tl">A standard plug that connects AI apps to tools and data.</p></header>
+          <div class="cgrid">
+            <dl class="facts">
+              <dt>Definition</dt><dd><b>MCP</b> is an open protocol, introduced by Anthropic in 2024, that standardises how AI applications connect to external tools and data. Build an integration once as an MCP server and any MCP-capable app can use it.</dd>
+              <dt>Parts</dt><dd><ul><li><b>Host</b>: the AI app (chat app, IDE, agent).</li><li><b>Client</b>: the connector inside the host, one per server.</li><li><b>Server</b>: exposes capabilities over JSON-RPC, locally (stdio) or remotely (HTTP).</li></ul></dd>
+              <dt>Server capabilities</dt><dd><ul class="chips"><li>Tools: actions to call</li><li>Resources: data to read</li><li>Prompts: reusable templates</li></ul></dd>
+              <dt>Security</dt><dd>Servers run with real permissions. Vet them like any dependency, scope their credentials, and watch for tool poisoning (malicious instructions hidden in tool descriptions).</dd>
+            </dl>
+            <figure class="viz" data-viz="mcp"><div class="vb"></div><figcaption><span>One host, many servers, one protocol.</span><button class="vbtn replay">↻ Replay</button></figcaption></figure>
+          </div>
+        </article>
+
+        <article class="concept" id="memory-multi-agent" data-k="memory multi-agent orchestrator subagents planning reflection">
+          <header><h3>Memory &amp; multi-agent systems<a class="anc" href="#memory-multi-agent" aria-label="Link to this concept">#</a></h3><p class="tl">Remembering across sessions, and splitting work between agents.</p></header>
+          <div class="cgrid solo">
+            <dl class="facts">
+              <dt>Memory types</dt><dd><ul><li><b>Short-term</b>: the current context window.</li><li><b>Long-term</b>: facts or summaries saved to a store (often a vector DB or files) and retrieved later.</li><li><b>Procedural</b>: learned instructions or skills the agent reuses.</li></ul></dd>
+              <dt>Multi-agent patterns</dt><dd><ul><li><b>Orchestrator–workers</b>: a lead agent splits the task and hands parts to subagents.</li><li><b>Pipeline</b>: agents pass work along fixed stages.</li><li><b>Debate / critic</b>: one agent drafts, another reviews.</li></ul></dd>
+              <dt>Trade-off</dt><dd>More agents means more parallelism and specialisation, but also more tokens, latency and ways to fail. Add agents only when one is not enough.</dd>
+            </dl>
+          </div>
+        </article>
+      </section>
+
+      <!-- ============ 7 ============ -->
+      <section class="chapter" id="ch-evaluation-ops">
+        <h2><span class="n">07</span>Evaluation &amp; operations</h2>
+        <p class="cdesc">Knowing whether it works, and running it in production.</p>
+
+        <article class="concept" id="evals" data-k="evaluation evals benchmarks llm as a judge golden dataset metrics">
+          <header><h3>Evaluating LLMs (evals)<a class="anc" href="#evals" aria-label="Link to this concept">#</a></h3><p class="tl">If you can't measure it, every prompt change is a guess.</p></header>
+          <div class="cgrid solo">
+            <dl class="facts">
+              <dt>Definition</dt><dd><b>Evals</b> are repeatable tests that score model or app outputs. They let you compare models, catch regressions and prove a change helped.</dd>
+              <dt>Types</dt><dd><div class="tscroll"><table class="t">
+                <tr><th>Type</th><th>How it scores</th><th>Good for</th></tr>
+                <tr><td>Public benchmarks</td><td>Standard question sets (MMLU, GPQA, SWE-bench, HumanEval)</td><td>Rough model comparison</td></tr>
+                <tr><td>Exact / programmatic</td><td>Match, regex, JSON valid, tests pass</td><td>Extraction, code, classification</td></tr>
+                <tr><td>LLM-as-a-judge</td><td>A model grades output against a rubric</td><td>Open-ended answers at scale</td></tr>
+                <tr><td>Human review</td><td>People rate or compare outputs</td><td>Ground truth, calibrating judges</td></tr>
+                <tr><td>RAG metrics</td><td>Retrieval recall, faithfulness to sources, answer relevance</td><td>Search and grounding quality</td></tr>
+              </table></div></dd>
+              <dt>Rule of thumb</dt><dd>Build a small <b>golden dataset</b> from real user questions (50–200 is a fine start) before tuning anything. Public benchmark scores rarely predict how a model does on your task.</dd>
+            </dl>
+          </div>
+        </article>
+
+        <article class="concept" id="hallucination" data-k="hallucination grounding factuality confabulation">
+          <header><h3>Hallucination &amp; grounding<a class="anc" href="#hallucination" aria-label="Link to this concept">#</a></h3><p class="tl">Fluent, confident and wrong.</p></header>
+          <div class="cgrid solo">
+            <dl class="facts">
+              <dt>Definition</dt><dd>A <b>hallucination</b> is output that sounds plausible but is false or unsupported: invented citations, APIs, numbers or events.</dd>
+              <dt>Why it happens</dt><dd>The model is trained to produce likely text, not verified truth. Gaps in knowledge get filled with plausible patterns, and training can reward guessing over saying “I don't know”.</dd>
+              <dt>Reduce it</dt><dd><ul><li>Ground answers with <a href="#rag">RAG</a> and require citations.</li><li>Allow and encourage “I don't know”.</li><li>Use tools for facts and maths (search, calculators, code).</li><li>Lower temperature for factual tasks.</li><li>Check with evals and, for high stakes, a human.</li></ul></dd>
+            </dl>
+          </div>
+        </article>
+
+        <article class="concept" id="cost-latency" data-k="cost latency tokens pricing caching ttft throughput">
+          <header><h3>Cost, latency &amp; caching<a class="anc" href="#cost-latency" aria-label="Link to this concept">#</a></h3><p class="tl">Tokens are the unit of money and time.</p></header>
+          <div class="cgrid solo">
+            <dl class="facts">
+              <dt>Cost</dt><dd><code>cost = input tokens × input price + output tokens × output price</code>. Output tokens usually cost several times more than input tokens.</dd>
+              <dt>Latency</dt><dd><b>Time to first token (TTFT)</b> depends mostly on prompt length; <b>tokens per second</b> sets how long the rest takes. Streaming makes answers feel faster.</dd>
+              <dt>Save money and time</dt><dd><ul><li><b>Prompt caching</b>: reuse a long, unchanging prefix (system prompt, documents) at a discount.</li><li><b>Model routing</b>: send easy requests to a small model.</li><li><b>Batching</b>: run non-urgent jobs through cheaper batch APIs.</li><li>Trim prompts and cap output length.</li></ul></dd>
+            </dl>
+          </div>
+        </article>
+
+        <article class="concept" id="llmops" data-k="llmops observability monitoring tracing versioning deployment">
+          <header><h3>LLMOps &amp; observability<a class="anc" href="#llmops" aria-label="Link to this concept">#</a></h3><p class="tl">DevOps for apps whose core component is non-deterministic.</p></header>
+          <div class="cgrid solo">
+            <dl class="facts">
+              <dt>What to track</dt><dd><ul class="chips"><li>Prompts &amp; responses (with privacy controls)</li><li>Tokens &amp; cost per request</li><li>Latency (TTFT, total)</li><li>Tool calls &amp; agent steps</li><li>Errors &amp; refusals</li><li>User feedback</li><li>Guardrail hits</li></ul></dd>
+              <dt>Practices</dt><dd><ul><li><b>Version</b> prompts, models and retrieval settings together.</li><li><b>Trace</b> each request end to end, especially multi-step agents (OpenTelemetry has GenAI conventions).</li><li>Run evals in CI and on sampled production traffic.</li><li>Plan for model deprecations and provider outages with fallbacks.</li></ul></dd>
+            </dl>
+          </div>
+        </article>
+      </section>
+
+      <!-- ============ 8 ============ -->
+      <section class="chapter" id="ch-risks-security">
+        <h2><span class="n">08</span>Risks, security &amp; responsible AI</h2>
+        <p class="cdesc">What goes wrong with GenAI systems and how to defend them.</p>
+
+        <article class="concept" id="prompt-injection" data-k="prompt injection indirect jailbreak security attack">
+          <header><h3>Prompt injection &amp; jailbreaks<a class="anc" href="#prompt-injection" aria-label="Link to this concept">#</a></h3><p class="tl">When data starts giving the model orders.</p></header>
+          <div class="cgrid">
+            <dl class="facts">
+              <dt>Prompt injection</dt><dd>LLMs cannot reliably tell instructions from data. <b>Direct</b> injection comes from the user (“ignore previous instructions…”). <b>Indirect</b> injection hides instructions in content the model reads: a web page, email, document or tool result.</dd>
+              <dt>Jailbreak</dt><dd>A prompt crafted to get around the model's safety training (role-play, encoding tricks, many-shot examples).</dd>
+              <dt>Why it's serious</dt><dd>In an agent with tools, an injected instruction can trigger real actions: sending data out, deleting files, making purchases.</dd>
+              <dt>Defenses</dt><dd><ul><li>Treat all retrieved and tool content as untrusted.</li><li>Least privilege for tools and credentials.</li><li>Human approval for sensitive actions.</li><li>Input and output filtering, and separating trusted from untrusted context.</li><li>Assume some attacks will succeed; limit the blast radius.</li></ul></dd>
+            </dl>
+            <figure class="viz" data-viz="inject"><div class="vb"></div><figcaption><span>Toggle the guardrail and replay.</span><button class="vbtn replay">↻ Replay</button></figcaption></figure>
+          </div>
+        </article>
+
+        <article class="concept" id="owasp-llm-top-10" data-k="owasp llm top 10 2025 risks vulnerabilities">
+          <header><h3>OWASP Top 10 for LLM applications (2025)<a class="anc" href="#owasp-llm-top-10" aria-label="Link to this concept">#</a></h3><p class="tl">The industry checklist of LLM app risks.</p></header>
+          <div class="cgrid solo">
+            <div class="tscroll"><table class="t">
+              <tr><th>ID</th><th>Risk</th><th>In one line</th></tr>
+              <tr><td>LLM01</td><td>Prompt Injection</td><td>Inputs or content manipulate the model's behaviour.</td></tr>
+              <tr><td>LLM02</td><td>Sensitive Information Disclosure</td><td>The model reveals personal data, secrets or confidential info.</td></tr>
+              <tr><td>LLM03</td><td>Supply Chain</td><td>Compromised models, datasets, plugins or dependencies.</td></tr>
+              <tr><td>LLM04</td><td>Data and Model Poisoning</td><td>Tampered training or fine-tuning data plants bias or backdoors.</td></tr>
+              <tr><td>LLM05</td><td>Improper Output Handling</td><td>Unvalidated output reaches code, SQL, HTML or shells (XSS, RCE).</td></tr>
+              <tr><td>LLM06</td><td>Excessive Agency</td><td>Agents have more tools, permissions or autonomy than needed.</td></tr>
+              <tr><td>LLM07</td><td>System Prompt Leakage</td><td>Secrets or logic in system prompts are exposed.</td></tr>
+              <tr><td>LLM08</td><td>Vector and Embedding Weaknesses</td><td>RAG stores leak data across users or get poisoned.</td></tr>
+              <tr><td>LLM09</td><td>Misinformation</td><td>Hallucinated or misleading output is trusted.</td></tr>
+              <tr><td>LLM10</td><td>Unbounded Consumption</td><td>Runaway usage drives up cost or causes denial of service.</td></tr>
+            </table></div>
+            <p class="tip"><b>Go deeper:</b> practise these hands-on in the <a href="/labs/ai-security/" style="color:var(--accent2)">AI Security Lab</a>.</p>
+          </div>
+        </article>
+
+        <article class="concept" id="guardrails" data-k="guardrails filters moderation pii defense in depth">
+          <header><h3>Guardrails<a class="anc" href="#guardrails" aria-label="Link to this concept">#</a></h3><p class="tl">Checks around the model, not just inside it.</p></header>
+          <div class="cgrid">
+            <dl class="facts">
+              <dt>Definition</dt><dd><b>Guardrails</b> are controls that inspect and constrain what goes into and comes out of a model or agent, enforcing safety, security and business policies.</dd>
+              <dt>Layers</dt><dd><ul><li><b>Input</b>: prompt-injection and jailbreak detection, PII redaction, topic limits.</li><li><b>Model</b>: safety-tuned model, strong system prompt.</li><li><b>Tools</b>: allow-lists, scoped permissions, approvals.</li><li><b>Output</b>: toxicity and PII filters, schema validation, grounding checks.</li><li><b>Monitoring</b>: logs, alerts and rate limits.</li></ul></dd>
+              <dt>Rule of thumb</dt><dd>No single filter is enough. Use defence in depth and test guardrails with red-teaming.</dd>
+            </dl>
+            <figure class="viz" data-viz="guard"><div class="vb"></div><figcaption><span>Requests pass checks on the way in and out.</span><button class="vbtn replay">↻ Replay</button></figcaption></figure>
+          </div>
+        </article>
+
+        <article class="concept" id="responsible-ai" data-k="responsible ai bias fairness privacy copyright deepfakes watermarking regulation eu ai act">
+          <header><h3>Responsible AI<a class="anc" href="#responsible-ai" aria-label="Link to this concept">#</a></h3><p class="tl">Bias, privacy, ownership and authenticity.</p></header>
+          <div class="cgrid solo">
+            <dl class="facts">
+              <dt>Bias &amp; fairness</dt><dd>Models reflect patterns, including stereotypes, in their training data. Test outputs across groups and keep humans in high-impact decisions.</dd>
+              <dt>Privacy</dt><dd>Avoid sending sensitive data to services you have not approved; check data retention and training-use terms; redact personal data where possible.</dd>
+              <dt>Copyright &amp; licensing</dt><dd>Training-data and output ownership are being argued in courts and laws. Check model licences, especially for open weights used commercially.</dd>
+              <dt>Deepfakes &amp; provenance</dt><dd>Synthetic media enables fraud and misinformation. <b>Watermarking</b> (e.g. SynthID) and <b>content credentials</b> (C2PA) help label AI-generated content.</dd>
+              <dt>Regulation &amp; frameworks</dt><dd><ul class="chips"><li>EU AI Act</li><li>NIST AI RMF</li><li>ISO/IEC 42001</li><li>MITRE ATLAS</li></ul></dd>
+            </dl>
+          </div>
+        </article>
+      </section>
+
+      <!-- ============ glossary ============ -->
+      <section class="chapter" id="glossary">
+        <h2><span class="n">A–Z</span>Glossary</h2>
+        <p class="cdesc">Quick definitions. Links jump to the full concept.</p>
+        <nav class="gl-az" id="glaz" aria-label="Glossary letters"></nav>
+        <dl class="gloss" id="gloss">
+          <div><dt>Agent <a href="#ai-agents">→</a></dt><dd>An LLM in a loop that plans, calls tools and observes results until a goal is met.</dd></div>
+          <div><dt>Alignment</dt><dd>Making a model's behaviour match human intentions and values, mostly through post-training.</dd></div>
+          <div><dt>Attention <a href="#attention">→</a></dt><dd>Mechanism that lets each token weigh information from other tokens.</dd></div>
+          <div><dt>Autoregressive</dt><dd>Generating one piece at a time, each conditioned on everything produced so far.</dd></div>
+          <div><dt>Base model</dt><dd>A pretrained model before instruction or preference tuning.</dd></div>
+          <div><dt>BPE</dt><dd>Byte-Pair Encoding, a common subword tokenization method.</dd></div>
+          <div><dt>Chain of thought</dt><dd>Step-by-step reasoning written out before the final answer.</dd></div>
+          <div><dt>Chunking <a href="#chunking-vector-databases">→</a></dt><dd>Splitting documents into pieces for retrieval.</dd></div>
+          <div><dt>Context window <a href="#context-window">→</a></dt><dd>The maximum tokens a model can consider at once.</dd></div>
+          <div><dt>Cosine similarity</dt><dd>A score of how closely two vectors point in the same direction.</dd></div>
+          <div><dt>Diffusion model <a href="#diffusion-models">→</a></dt><dd>A generator that creates data by removing noise step by step.</dd></div>
+          <div><dt>Distillation <a href="#distillation">→</a></dt><dd>Training a small model to imitate a large one.</dd></div>
+          <div><dt>DPO</dt><dd>Direct Preference Optimization: tuning on preferred vs rejected answers without a separate reward model.</dd></div>
+          <div><dt>Embedding <a href="#embeddings">→</a></dt><dd>A vector that represents meaning; similar items are close together.</dd></div>
+          <div><dt>Evals <a href="#evals">→</a></dt><dd>Repeatable tests that score model or application outputs.</dd></div>
+          <div><dt>Few-shot</dt><dd>Including a few worked examples in the prompt.</dd></div>
+          <div><dt>Fine-tuning <a href="#fine-tuning-lora">→</a></dt><dd>Further training a pretrained model on task-specific examples.</dd></div>
+          <div><dt>Foundation model <a href="#foundation-models">→</a></dt><dd>A large pretrained model adaptable to many tasks.</dd></div>
+          <div><dt>Function calling <a href="#structured-output">→</a></dt><dd>The model returns a structured request for your code to run a tool.</dd></div>
+          <div><dt>GAN <a href="#gans">→</a></dt><dd>Generative adversarial network: a generator and discriminator trained against each other.</dd></div>
+          <div><dt>Grounding</dt><dd>Tying answers to provided sources or tool results.</dd></div>
+          <div><dt>Guardrails <a href="#guardrails">→</a></dt><dd>Controls that check model inputs, outputs and actions.</dd></div>
+          <div><dt>Hallucination <a href="#hallucination">→</a></dt><dd>Plausible-sounding output that is false or unsupported.</dd></div>
+          <div><dt>Inference</dt><dd>Running a trained model to get outputs, as opposed to training it.</dd></div>
+          <div><dt>Jailbreak <a href="#prompt-injection">→</a></dt><dd>A prompt designed to bypass a model's safety behaviour.</dd></div>
+          <div><dt>KV cache <a href="#context-window">→</a></dt><dd>Stored attention keys and values that speed up generation.</dd></div>
+          <div><dt>Latent space <a href="#vaes">→</a></dt><dd>A compressed representation space where generation or editing happens.</dd></div>
+          <div><dt>LLM <a href="#foundation-models">→</a></dt><dd>Large language model: a transformer trained on vast text to predict tokens.</dd></div>
+          <div><dt>LoRA <a href="#fine-tuning-lora">→</a></dt><dd>Low-Rank Adaptation: efficient fine-tuning with small trainable matrices.</dd></div>
+          <div><dt>MCP <a href="#mcp">→</a></dt><dd>Model Context Protocol: an open standard for connecting AI apps to tools and data.</dd></div>
+          <div><dt>Mixture of Experts <a href="#mixture-of-experts">→</a></dt><dd>Architecture that routes each token to a few specialist sub-networks.</dd></div>
+          <div><dt>Multimodal <a href="#multimodal-models">→</a></dt><dd>Handling more than one data type, such as text and images.</dd></div>
+          <div><dt>Parameters</dt><dd>The learned weights of a model; “70B” means 70 billion.</dd></div>
+          <div><dt>Pretraining <a href="#training-lifecycle">→</a></dt><dd>The large first training stage on broad data.</dd></div>
+          <div><dt>Prompt injection <a href="#prompt-injection">→</a></dt><dd>Malicious instructions in input or content that hijack the model.</dd></div>
+          <div><dt>Quantization <a href="#quantization">→</a></dt><dd>Storing weights with fewer bits to save memory.</dd></div>
+          <div><dt>RAG <a href="#rag">→</a></dt><dd>Retrieval-augmented generation: retrieve relevant data, then answer with it.</dd></div>
+          <div><dt>Reasoning model <a href="#reasoning-models">→</a></dt><dd>A model trained to think through steps before answering.</dd></div>
+          <div><dt>RLHF <a href="#training-lifecycle">→</a></dt><dd>Reinforcement learning from human feedback.</dd></div>
+          <div><dt>Softmax</dt><dd>Turns a list of scores into probabilities that sum to 1.</dd></div>
+          <div><dt>System prompt</dt><dd>Instructions that set the model's role and rules for a conversation.</dd></div>
+          <div><dt>Temperature <a href="#next-token-prediction">→</a></dt><dd>Sampling setting controlling randomness.</dd></div>
+          <div><dt>Token <a href="#tokens">→</a></dt><dd>The unit of text a model reads and writes.</dd></div>
+          <div><dt>Top-p <a href="#next-token-prediction">→</a></dt><dd>Nucleus sampling: pick from the smallest set of tokens covering probability p.</dd></div>
+          <div><dt>Transformer <a href="#transformer">→</a></dt><dd>The attention-based architecture behind modern LLMs.</dd></div>
+          <div><dt>Vector database <a href="#chunking-vector-databases">→</a></dt><dd>A store optimised for nearest-neighbour search over embeddings.</dd></div>
+          <div><dt>Weights</dt><dd>See parameters.</dd></div>
+          <div><dt>Zero-shot</dt><dd>Asking a model to do a task with no examples.</dd></div>
+        </dl>
+      </section>
+
+      <section class="next">
+        <p><b>Put it into practice.</b> Design an agent with RAG, guardrails and evals in the <a href="/labs/agentic-system-design/" style="color:var(--accent2)">Agentic System Design Lab</a>, or secure one in the <a href="/labs/ai-security/" style="color:var(--accent2)">AI Security Lab</a>.</p>
+        <a href="/resources/cheatsheets/">More cheatsheets →</a>
+      </section>
+    </div>
+  </div>
+</main>
+<button class="toc-btn" id="tocbtn" aria-controls="toc" aria-expanded="false">☰ Contents</button>
+<div class="wrap" style="padding:0 20px 32px">{% include support.html %}</div>
+<footer><div class="wrap">Built by <a href="/">Shanto Roy</a> · <a href="/resources/">Resources</a> · <a href="/labs/">Interactive labs</a> · <a href="/ai-sec-hub/">AI/CyberSec Hub</a> · <a href="/blog/">Blog</a></div></footer>
+<script>
+(function () {
+  var root = document.documentElement, b = document.getElementById('theme'), s = localStorage.getItem('theme'); if (s) root.dataset.theme = s;
+  function p() { b.textContent = root.dataset.theme === 'dark' ? '☀ Light' : '☾ Dark'; } p();
+  b.onclick = function () { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('theme', root.dataset.theme); p(); };
+})();
+</script>
+<script src="/resources/page.js?v=2" defer></script>
+<script src="/resources/cheatsheets/genai/viz.js?v=2" defer></script>
+</body>
+</html>

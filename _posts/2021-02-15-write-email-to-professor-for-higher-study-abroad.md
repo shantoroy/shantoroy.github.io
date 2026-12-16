@@ -17,6 +17,9 @@ tags:
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "heart"
+permalink: /higher-study/write-email-to-professor-for-higher-study-abroad/
+redirect_from:
+  - "/higher study/write-email-to-professor-for-higher-study-abroad/"
 ---
 
 

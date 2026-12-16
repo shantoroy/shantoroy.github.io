@@ -23,7 +23,7 @@ toc_icon: "package"
 
 ## About the Cert Preparation Question Bank
 
-The [**Certification Preparation Question Bank**](https://shantoroy.com/certprep/) is an open-source question bank project designed to help learners practice for various certification exams. Currently, it is in **beta mode**, and I'll try to actively expand the question sets.
+The [**Certification Preparation Question Bank**](https://shantoroy.com/resources/certprep/) is an open-source question bank project designed to help learners practice for various certification exams. Currently, it is in **beta mode**, and I'll try to actively expand the question sets.
 
 Unlike traditional exam simulations, this platform focuses on **practice mode**, allowing users to go through questions at their own pace, review answers, and learn effectively.
 

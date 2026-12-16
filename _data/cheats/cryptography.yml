@@ -4,7 +4,7 @@ desc: "A visual cryptography cheatsheet: security goals, encoding vs encryption 
 lede: "The cryptography every engineer uses daily: hashes, symmetric and public-key encryption, signatures, TLS, certificates and what quantum computers change. Each concept has a definition, how it works, what to use and an animated or interactive diagram."
 hint: "“TLS”, “hash” or “AES”"
 about: ["Cryptography", "Encryption", "Hash functions", "Public-key cryptography", "TLS", "Post-quantum cryptography"]
-next: "<b>Put it into practice.</b> See how encryption fits into real architectures in the <a href='/system-design/'>System Design Lab</a>, and how keys are managed in the cloud in the <a href='/resources/cloud-security/'>Cloud Security cheatsheet</a>. Prepping for Security+ or CISSP? Try <a href='/certprep/'>CertPrep</a>."
+next: "<b>Put it into practice.</b> See how encryption fits into real architectures in the <a href='/labs/system-design/'>System Design Lab</a>, and how keys are managed in the cloud in the <a href='/resources/cheatsheets/cloud-security/'>Cloud Security cheatsheet</a>. Prepping for Security+ or CISSP? Try <a href='/resources/certprep/'>CertPrep</a>."
 glance:
   - "<b>Never invent your own crypto.</b> Use vetted libraries (libsodium, Tink, your platform's crypto) with safe defaults."
   - "<b>Encoding is not encryption, and hashing is not encryption.</b> Base64 hides nothing."

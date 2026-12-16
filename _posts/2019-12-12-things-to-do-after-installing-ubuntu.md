@@ -151,7 +151,7 @@ You can install `Skype` directly from the `Ubuntu Software Center`. Otherwise, d
 ### Install Miniconda and Jupyter Notebook
 Miniconda is the minimal version of `Anaconda`
 Read my other post:
-[# Data Science Work Environment setup on Linux/Mac](http://shantoroy.com/data%20science/data-science-environment-python-r-julia/)
+[# Data Science Work Environment setup on Linux/Mac](https://shantoroy.com/data-science/data-science-environment-python-r-julia/)
 
 ### Install PyCharm
 * Install Java

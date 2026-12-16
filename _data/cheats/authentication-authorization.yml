@@ -4,7 +4,7 @@ desc: "A visual identity and access cheatsheet: authentication vs authorization,
 lede: "How systems prove who you are and decide what you may do: passwords to passkeys, sessions to tokens, SAML and OIDC single sign-on, OAuth delegation, enterprise directories like Entra ID and Active Directory, and authorization models. Each concept has a definition, how it works and an animated or interactive diagram."
 hint: "“OIDC”, “SAML” or “PKCE”"
 about: ["Authentication", "Authorization", "Single sign-on", "OAuth 2.0", "OpenID Connect", "SAML", "JSON Web Token", "Microsoft Entra ID", "Identity and access management"]
-next: "<b>Put it into practice.</b> See identity as the new perimeter in the <a href='/resources/zero-trust/'>Zero Trust cheatsheet</a>, and cloud IAM policies in <a href='/resources/cloud-security/'>Cloud Security</a>. Securing agents that act for users? Try the <a href='/ai-security-lab/'>AI Security Lab</a>."
+next: "<b>Put it into practice.</b> See identity as the new perimeter in the <a href='/resources/cheatsheets/zero-trust/'>Zero Trust cheatsheet</a>, and cloud IAM policies in <a href='/resources/cheatsheets/cloud-security/'>Cloud Security</a>. Securing agents that act for users? Try the <a href='/labs/ai-security/'>AI Security Lab</a>."
 glance:
   - "<b>Authentication (AuthN)</b> proves who you are. <b>Authorization (AuthZ)</b> decides what you may do. Check both on every request, server-side."
   - "<b>OAuth 2.0 is for authorization</b> (delegated access to APIs). <b>OpenID Connect</b> adds authentication on top. <b>SAML</b> is the older XML-based SSO standard."

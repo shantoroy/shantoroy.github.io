@@ -4,7 +4,7 @@ desc: "A visual Agentic AI cheatsheet: what agents are, workflows vs agents, too
 lede: "How AI agents actually work: the loop, the tools, memory, planning, multi-agent patterns and the guardrails that keep them safe. Each concept has a definition, how it works, the main types and an animated diagram."
 hint: "“MCP”, “memory” or “ReAct”"
 about: ["AI agents", "Agentic AI", "Tool calling", "Model Context Protocol", "Multi-agent systems", "Agent evaluation"]
-next: "<b>Put it into practice.</b> Design an agent with tools, memory and guardrails in the <a href='/system-design/agentic/'>Agentic System Design Lab</a>, then attack and defend one in the <a href='/ai-security-lab/'>AI Security Lab</a>. New to LLMs? Start with the <a href='/resources/genai/'>Generative AI cheatsheet</a>."
+next: "<b>Put it into practice.</b> Design an agent with tools, memory and guardrails in the <a href='/labs/agentic-system-design/'>Agentic System Design Lab</a>, then attack and defend one in the <a href='/labs/ai-security/'>AI Security Lab</a>. New to LLMs? Start with the <a href='/resources/cheatsheets/genai/'>Generative AI cheatsheet</a>."
 glance:
   - "<b>Agent = model + tools + a loop + a goal.</b> The model chooses its own next step until the task is done."
   - "<b>If you can draw the steps in advance, build a workflow.</b> Use an agent only when the path depends on what it finds."

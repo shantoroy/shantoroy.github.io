@@ -4,7 +4,7 @@ desc: "A visual AWS, Microsoft Azure and Google Cloud cheatsheet: regions and zo
 lede: "The three big clouds sell the same building blocks under different names. This page maps each AWS, Azure and Google Cloud service to its counterparts, explains what it is for, and draws the common architectures with each vendor's official icons."
 hint: "“Lambda”, “Cosmos DB” or “BigQuery”"
 about: ["Amazon Web Services", "Microsoft Azure", "Google Cloud", "Cloud computing", "Cloud architecture", "Cloud services comparison"]
-next: "<b>Put it into practice.</b> Secure what you build with the <a href='/resources/cloud-security/'>Cloud Security cheatsheet</a>, run containers well with <a href='/resources/kubernetes/'>Kubernetes</a>, and keep it reliable with <a href='/resources/sre/'>SRE</a>. For identity across all three clouds, see <a href='/resources/authentication-authorization/'>Authentication &amp; Authorization</a>."
+next: "<b>Put it into practice.</b> Secure what you build with the <a href='/resources/cheatsheets/cloud-security/'>Cloud Security cheatsheet</a>, run containers well with <a href='/resources/cheatsheets/kubernetes/'>Kubernetes</a>, and keep it reliable with <a href='/resources/cheatsheets/sre/'>SRE</a>. For identity across all three clouds, see <a href='/resources/cheatsheets/authentication-authorization/'>Authentication &amp; Authorization</a>."
 credit: "Service icons: AWS Architecture Icons, Microsoft Azure architecture icons and Google Cloud product icons, used unmodified to label architecture diagrams under each vendor's icon terms. AWS, Azure and Google Cloud are trademarks of their owners; this page is not affiliated with or endorsed by them. Service names and features change often, so check the vendor's documentation before you decide."
 glance:
   - "<b>Same building blocks, different names.</b> Learn the categories (compute, storage, database, network, identity) and the mapping becomes easy."
@@ -178,7 +178,7 @@ chapters:
           - ["Provider", "Physical data centres, hardware, the hypervisor, the global network and the managed service software."]
           - ["You, always", "Your data, identities and access, and how you configure each service: public buckets, open firewall rules and leaked keys are customer problems."]
           - ["Depends on the service", "With VMs you patch the OS; with managed databases and serverless, the provider patches it."]
-        tip: "Most cloud breaches are misconfigurations, not provider failures. See the <a href='/resources/cloud-security/'>Cloud Security cheatsheet</a> for the controls."
+        tip: "Most cloud breaches are misconfigurations, not provider failures. See the <a href='/resources/cheatsheets/cloud-security/'>Cloud Security cheatsheet</a> for the controls."
 
   - id: ch-compute
     t: "Compute"
@@ -1295,7 +1295,7 @@ chapters:
         k: "rag chatbot architecture retrieval augmented generation bedrock knowledge bases azure ai search foundry vertex ai embeddings"
         f:
           - ["Flow", "Documents are split into chunks, embedded and indexed. At question time the app retrieves the best chunks and passes them to the model with the question."]
-          - ["Security", "Filter retrieval by the user's permissions, log prompts and answers, and treat retrieved text as untrusted (prompt injection). See the <a href='/resources/ai-security/'>AI Security cheatsheet</a>."]
+          - ["Security", "Filter retrieval by the user's permissions, log prompts and answers, and treat retrieved text as untrusted (prompt injection). See the <a href='/resources/cheatsheets/ai-security/'>AI Security cheatsheet</a>."]
         viz:
           type: tabs
           cap: "A RAG app on each cloud."

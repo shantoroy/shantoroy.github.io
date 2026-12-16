@@ -17,6 +17,9 @@ toc: true
 toc_label: "Table of Contents"
 toc_icon: "heart"
 excerpt: "MITRE ATT&CK is an essential tool for any organization who are concerned about cybersecurity, especially threat intelligence and threat modeling. In this post, I cover the key resources, techniques, and tools you need to know for effective threat intelligence and hunting, including real-world use cases."
+permalink: /attack/mitre-attack-threat-intelligence-detection-hunting-resources/
+redirect_from:
+  - "/att&ck/mitre-attack-threat-intelligence-detection-hunting-resources/"
 ---
 
 

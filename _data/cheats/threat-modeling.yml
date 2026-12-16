@@ -4,7 +4,7 @@ desc: "A visual threat modeling cheatsheet: the four key questions, when to thre
 lede: "A practical guide to finding security problems while they are still cheap to fix: model the system, find threats with STRIDE and attack trees, rate the risk and decide what to do. Each concept has a definition, how to apply it and an animated or interactive diagram."
 hint: "“STRIDE”, “DFD” or “attack tree”"
 about: ["Threat modeling", "STRIDE", "Security architecture", "Risk assessment", "Secure design", "Application security"]
-next: "<b>Put it into practice.</b> Threat-model a real AI stack in the <a href='/ai-security-lab/'>AI Security Lab</a>, and design the controls in the <a href='/system-design/'>System Design Lab</a>. Modeling LLM apps? Read <a href='/resources/ai-security/'>AI Security</a> next."
+next: "<b>Put it into practice.</b> Threat-model a real AI stack in the <a href='/labs/ai-security/'>AI Security Lab</a>, and design the controls in the <a href='/labs/system-design/'>System Design Lab</a>. Modeling LLM apps? Read <a href='/resources/cheatsheets/ai-security/'>AI Security</a> next."
 glance:
   - "<b>Four questions:</b> What are we working on? What can go wrong? What are we going to do about it? Did we do a good job?"
   - "<b>Start with a simple data flow diagram</b> and draw the trust boundaries. Most threats live where data crosses one."

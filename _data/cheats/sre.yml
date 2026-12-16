@@ -4,7 +4,7 @@ desc: "A visual Site Reliability Engineering cheatsheet: what SRE is, SLIs, SLOs
 lede: "How to run reliable services at scale, the Google SRE way: define reliability with SLOs, observe it, design for failure, change production safely and handle incidents well. Each concept has a definition, how it works and an animated or interactive diagram."
 hint: "“SLO”, “change” or “postmortem”"
 about: ["Site reliability engineering", "SRE", "Service level objectives", "Error budgets", "Observability", "Change management", "Incident management"]
-next: "<b>Put it into practice.</b> Design for scale and failure in the <a href='/system-design/'>System Design Lab</a>, and see how reliability applies to AI agents in the <a href='/system-design/agentic/'>Agentic System Design Lab</a>. Running on Kubernetes? See the <a href='/resources/kubernetes/'>Kubernetes cheatsheet</a>."
+next: "<b>Put it into practice.</b> Design for scale and failure in the <a href='/labs/system-design/'>System Design Lab</a>, and see how reliability applies to AI agents in the <a href='/labs/agentic-system-design/'>Agentic System Design Lab</a>. Running on Kubernetes? See the <a href='/resources/cheatsheets/kubernetes/'>Kubernetes cheatsheet</a>."
 glance:
   - "<b>100% is the wrong reliability target.</b> Pick an SLO users would notice missing, and no higher."
   - "<b>Error budget = 1 − SLO.</b> While there is budget left, ship; when it is gone, fix reliability first."
