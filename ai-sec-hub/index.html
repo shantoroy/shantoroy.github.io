@@ -391,6 +391,16 @@ description: "AI security and cybersecurity news updated through the day: LLM se
     ['repos', 'GitHub Projects', ['repo']]
   ];
   var state = { tab: 'aisec', q: '', open: {} }, items = [], brief = {}, meta = {}, today = new Date();
+  // Data timestamps are "YYYY-MM-DD HH:MM UTC"; show them in the visitor's own time zone.
+  function localTime(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(s || '');
+    if (!m) return { text: s || '', title: '' };
+    var d = new Date(Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5]));
+    var text = d.toLocaleString(undefined, { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+    var h = (Date.now() - d) / 36e5, ago = h < 1 ? Math.max(1, Math.round(h * 60)) + ' min ago' : h < 48 ? Math.round(h) + ' h ago' : Math.round(h / 24) + ' days ago';
+    return { text: text + ' (' + ago + ')', title: s };
+  }
+
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   // Only http(s) and same-site links from feed data; blocks javascript:, data: and the like.
@@ -404,7 +414,7 @@ description: "AI security and cybersecurity news updated through the day: LLM se
   Promise.all([get('items.json'), get('briefing.json').catch(function () { return {}; }), get('meta.json').catch(function () { return {}; })]).then(function (r) {
     items = r[0]; brief = r[1]; meta = r[2];
     items.forEach(function (i) { i._h = [i.title, i.desc, i.sum, i.source, i.authors].join(' ').toLowerCase(); });
-    $('updated').textContent = meta.updated ? 'Last updated ' + meta.updated : 'Data loaded';
+    if (meta.updated) { var lt = localTime(meta.updated); $('updated').textContent = 'Last updated ' + lt.text; $('updated').title = lt.title; } else $('updated').textContent = 'Data loaded';
     var p = new URLSearchParams(location.search);
     if (p.get('tab') && TABS.some(function (t) { return t[0] === p.get('tab'); })) state.tab = p.get('tab');
     if (p.get('q')) { $('q').value = p.get('q'); state.q = p.get('q').toLowerCase(); }
