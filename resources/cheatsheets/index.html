@@ -17,8 +17,6 @@ permalink: /resources/cheatsheets/
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{ '/resources/cheatsheets/' | absolute_url }}">
   <meta name="twitter:card" content="summary">
-  <meta name="theme-color" content="#0b1020">
-  <link rel="icon" href="/assets/images/sroy.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -29,6 +27,7 @@ permalink: /resources/cheatsheets/
    "author": {"@type": "Person", "name": "Shanto Roy", "url": "https://shantoroy.com/"},
    "mainEntity": {"@type": "ItemList", "itemListElement": [{% assign live = site.data.resources.topics | where_exp: "t", "t.url" %}{% for t in live %}{"@type": "ListItem", "position": {{ forloop.index }}, "name": {{ t.name | append: " cheatsheet" | jsonify }}, "url": "{{ t.url | absolute_url }}"}{% unless forloop.last %},{% endunless %}{% endfor %}]}}
   </script>
+  {% include favicon.html %}
   {% include analytics.html %}
 </head>
 <body>

@@ -38,8 +38,6 @@ Questions come from _data/interview/q/<topic>.yml; see the header of meta.yml fo
   <meta property="og:type" content="article">
   <meta property="og:url" content="{{ url }}">
   <meta name="twitter:card" content="summary">
-  <meta name="theme-color" content="#0b1020">
-  <link rel="icon" href="/assets/images/sroy.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -56,6 +54,7 @@ Questions come from _data/interview/q/<topic>.yml; see the header of meta.yml fo
    {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://shantoroy.com/"}, {"@type": "ListItem", "position": 2, "name": "Resources", "item": "{{ '/resources/' | absolute_url }}"}, {"@type": "ListItem", "position": 3, "name": "Interview Questions", "item": "{{ '/resources/interview/' | absolute_url }}"}, {"@type": "ListItem", "position": 4, "name": {{ name | jsonify }}, "item": "{{ url }}"}]}
   ]}
   </script>
+  {% include favicon.html %}
   {% include analytics.html %}
 </head>
 <body>

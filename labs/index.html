@@ -20,8 +20,6 @@ redirect_from:
   <meta property="og:url" content="{{ '/labs/' | absolute_url }}">
   <meta property="og:image" content="https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#0b1020">
-  <link rel="icon" href="/assets/images/sroy.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -54,6 +52,7 @@ redirect_from:
     footer { padding: 30px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: .88rem; } footer a { color: var(--accent2); }
     @media (max-width: 640px) { .links a:not(.keep) { display: none; } }
   </style>
+  {% include favicon.html %}
   {% include analytics.html %}
 </head>
 <body>
