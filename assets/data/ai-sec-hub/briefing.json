@@ -1,18 +1,18 @@
 {
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "aisec": [
-  "Research warns that restricting LLM agents can increase exposure through replanning, while compromised agents may undermine cooperative teams.",
-  "Agentic payment security, GraphRAG verification, and rollout selection studies examine risks to authorization, answer integrity, and training integrity.",
-  "New work explores multilingual document redaction, on-device model watermarking, and attestation for mixture-of-experts models."
+  "AI integrations and coding tools faced supply-chain attacks, malware delivery, and credential-stealing backdoors.",
+  "Shai-Hulud returned targeting AI agents; research also examined agent memory, guardrails, and security risks.",
+  "Studies explored poisoned vision-language model caches and AI-assisted cryptanalysis."
  ],
  "ai": [
-  "OpenAI’s Skydive brings high-speed voice-controlled computer use, while Gemini is getting an agentic makeover.",
-  "AI-generated Viking videos echo imagery associated with far-right movements; reports also spotlight AI clones of doctors.",
-  "Perplexity raised funding at a $35B valuation with Nvidia participating, while Apple’s Siri Recap and Live Rewind were delayed."
+  "OpenAI and Google announced agentic tools for computer use and other tasks.",
+  "Apple expanded Siri AI while delaying Siri Recap and Live Rewind.",
+  "AI investment, human clones, chip cooling, and data use drew attention."
  ],
  "cyber": [
-  "China-linked hackers used Nepal-Tibet flood lures in a Sliver phishing campaign targeting more than 200.",
-  "Cloudflare plans to stop its 1.1.1.1 DNS service in Belgium on January 2 after a court order.",
-  "A security roundup highlights malicious code through a plugin notice board, an AI assistant asked to expose private data, and tampered hardware wallets."
+  "Software supply-chain compromises affected official installers, plugin feeds, and AI integrations.",
+  "Attackers exploited Microsoft, Vite, ASP.NET, IIS, and MiCollab flaws; some campaigns targeted government servers.",
+  "Authorities disrupted Akira ransomware infrastructure, while phishing and brand-spoofing campaigns continued."
  ]
 }
