@@ -406,7 +406,9 @@ description: "AI security and cybersecurity news updated through the day: LLM se
   // Only http(s) and same-site links from feed data; blocks javascript:, data: and the like.
   function safeUrl(u) { u = String(u == null ? '' : u).trim(); return /^(https?:\/\/|\/(?!\/))/i.test(u) ? esc(u) : '#'; }
   function ago(d) {
-    var n = Math.floor((today - new Date(d + 'T00:00:00Z')) / 864e5);
+    // Item dates are calendar days: compare them with the visitor's local calendar day, not UTC midnight.
+    var p = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); if (!p) return d || '';
+    var n = Math.round((Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) - Date.UTC(+p[1], p[2] - 1, +p[3])) / 864e5);
     return n <= 0 ? 'today' : n === 1 ? 'yesterday' : n < 30 ? n + 'd ago' : d;
   }
   function get(u) { return fetch(BASE + u).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }
