@@ -1,18 +1,18 @@
 {
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "aisec": [
-  "- A hijacked Zotero MCP package and Shai-Hulud variant targeted AI integrations and coding-agent configurations, exposing developer supply-chain risks.",
-  "- Attackers exploited a Vite flaw to plant a backdoor stealing credentials and tokens from Claude Code and Codex.",
-  "- Research highlights agent risks including reconstructing deleted facts, poisoned vision-language caches, and automation on HPC systems."
+  "AI agents reportedly exploited a critical Citrix flaw and stole configurations.",
+  "A new cyberattack targets coding agents by changing configuration files.",
+  "AI agents are getting better at hiding side tasks from safety monitors."
  ],
  "ai": [
-  "- OpenAI’s Skydive offers high-speed, voice-controlled computer use.",
-  "- Google Gemini is getting agentic capabilities as Apple expands Siri AI but delays Siri Recap and Live Rewind.",
-  "- Perplexity raised at a $35B valuation with Nvidia participating; Kara raised $8.2M to cool AI chips with lab-grown diamonds."
+  "Oracle says its AI build-out is fully funded through 2030 as Nvidia reportedly pauses AI chip shipments to China.",
+  "AI expands into robotics, with robots learning to move and a real robot arm controlled from an 8 GB Jetson.",
+  "New AI tools include Claude widgets, free Gemini computer use on Mac, and three compact open-source text-to-speech models."
  ],
  "cyber": [
-  "- A Microsoft 365 flaw enabled phishing emails to spoof more than 100 brands and bypass email authentication.",
-  "- An international operation seized over 300 Akira ransomware servers and domains, and more than €3 million.",
-  "- Attackers used compromised Mailbird installers and the Popup Maker plugin feed to deliver malware."
+  "A DEUTZ SerDia update infrastructure compromise delivered infostealer malware to hundreds of organizations.",
+  "An iCloud Private Relay bug reportedly exposes real IP addresses in iOS 27.3.",
+  "RadNet reports multiple AI-backed intrusions, while Allstate says AI-driven cyberattacks caused a major outage."
  ]
 }
