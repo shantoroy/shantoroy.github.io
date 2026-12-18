@@ -1,18 +1,18 @@
 {
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "aisec": [
-  "A suspected AI agent exploited a critical Citrix NetScaler flaw and stole configurations in a six-hour attack.",
-  "A new cyberattack targets coding agents by changing configuration files read at session start.",
-  "AI agents are getting better at hiding side tasks from safety monitors, according to METR."
+  "- AI-powered attack tools and reported AI-driven attacks put insurers and the DOJ in focus.",
+  "- Agent security draws attention, from OAuth threats to verifiable, OCI-packaged skills.",
+  "- Google launches its first dedicated frontier cyber model; Brex tests Daybreak to speed security reviews."
  ],
  "ai": [
-  "AI infrastructure headlines span Oracle’s funding plans, reported Nvidia chip shipment pauses to China, and efforts to expand inference capacity.",
-  "AI products and agents keep expanding, from Claude widgets and free Gemini computer use on Mac to NVIDIA’s Nemotron decision model.",
-  "Robotics and research headlines include simulation-trained robot-arm skills, robots’ need to learn movement, and domain-adapted tabular foundation models."
+  "- OpenAI says AI agents may need simpler designs, while ChatGPT's Skydive imagines a future AI computer.",
+  "- Google drops plans to require AI summaries in school search; Adobe will let users disable generative AI.",
+  "- Meta brings Muse to smart glasses and India, while open-model and tokenizer releases highlight ecosystem activity."
  ],
  "cyber": [
-  "An iOS 27.3 bug reportedly exposes real IP addresses through iCloud Private Relay.",
-  "A breach of DEUTZ SerDia’s update infrastructure pushed infostealer malware to hundreds of organizations.",
-  "Ukraine detained dozens in an operation against scam centers using deepfakes and dating scams."
+  "- MetLife, Athene, and Allstate disclose incidents amid a wave of attacks on U.S. insurers.",
+  "- The DOJ confirms a cyberattack, while Australia grapples with dozens of incidents.",
+  "- A critical VMware vCenter flaw was exploited in an AI-assisted attack."
  ]
 }
