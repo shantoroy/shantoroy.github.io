@@ -1,18 +1,18 @@
 {
  "date": "2026-12-18",
  "aisec": [
-  "- AI-powered attack tools and reported AI-driven attacks put insurers and the DOJ in focus.",
-  "- Agent security draws attention, from OAuth threats to verifiable, OCI-packaged skills.",
-  "- Google launches its first dedicated frontier cyber model; Brex tests Daybreak to speed security reviews."
+  "- AI attack tools and AI-driven cyberattacks feature in headlines on insurer disruptions and cyber incidents",
+  "- New headlines spotlight OAuth threats to AI agents and more secure, verifiable agent skills",
+  "- Google launches its first dedicated frontier cyber model; states sue AI giants to halt model development"
  ],
  "ai": [
-  "- OpenAI says AI agents may need simpler designs, while ChatGPT's Skydive imagines a future AI computer.",
-  "- Google drops plans to require AI summaries in school search; Adobe will let users disable generative AI.",
-  "- Meta brings Muse to smart glasses and India, while open-model and tokenizer releases highlight ecosystem activity."
+  "- OpenAI thinks AI agents need to get simpler",
+  "- Google will let schools switch off AI in Search",
+  "- Photoshop and Lightroom users will be able to disable generative AI"
  ],
  "cyber": [
-  "- MetLife, Athene, and Allstate disclose incidents amid a wave of attacks on U.S. insurers.",
-  "- The DOJ confirms a cyberattack, while Australia grapples with dozens of incidents.",
-  "- A critical VMware vCenter flaw was exploited in an AI-assisted attack."
+  "- US insurers disclose incidents amid a wave of cyberattacks",
+  "- Critical VMware vCenter flaw exploited in an AI-assisted attack",
+  "- NIST updates its privacy framework"
  ]
 }
