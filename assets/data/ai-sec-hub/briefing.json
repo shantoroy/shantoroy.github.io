@@ -1,18 +1,18 @@
 {
  "date": "2026-12-18",
  "aisec": [
-  "- AI attack tools and AI-driven cyberattacks feature in headlines on insurer disruptions and cyber incidents",
-  "- New headlines spotlight OAuth threats to AI agents and more secure, verifiable agent skills",
-  "- Google launches its first dedicated frontier cyber model; states sue AI giants to halt model development"
+  "- AI Attack Tools are Making Margin Calls on Tech Debt",
+  "- Critical VMware vCenter Flaw Exploited in AI-Assisted Attack",
+  "- The Future of OAuth Threats"
  ],
  "ai": [
   "- OpenAI thinks AI agents need to get simpler",
-  "- Google will let schools switch off AI in Search",
-  "- Photoshop and Lightroom users will be able to disable generative AI"
+  "- Google scraps plan to force schools to allow AI summaries to use search",
+  "- Photoshop and Lightroom will let you disable generative AI"
  ],
  "cyber": [
-  "- US insurers disclose incidents amid a wave of cyberattacks",
-  "- Critical VMware vCenter flaw exploited in an AI-assisted attack",
-  "- NIST updates its privacy framework"
+  "- Cyberattack Wave Hits US Insurers as MetLife, Athene, Allstate Disclose Incidents",
+  "- US Justice Department confirms cyberattack amid AI hacking wave",
+  "- Privacy Is Hard. NIST Updates Framework to Make It Easier"
  ]
 }
