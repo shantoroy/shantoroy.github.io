@@ -1,18 +1,18 @@
 {
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "aisec": [
-  "- AI Attack Tools are Making Margin Calls on Tech Debt",
-  "- Critical VMware vCenter Flaw Exploited in AI-Assisted Attack",
-  "- The Future of OAuth Threats"
+  "Former researchers allege OpenAI and Anthropic bent safety standards to stay competitive.",
+  "Fortune 500 AI agents downloaded researcher-planted packages in a supply-chain experiment.",
+  "An exploited critical ServiceNow AI Platform bug allows unauthenticated code execution."
  ],
  "ai": [
-  "- OpenAI thinks AI agents need to get simpler",
-  "- Google scraps plan to force schools to allow AI summaries to use search",
-  "- Photoshop and Lightroom will let you disable generative AI"
+  "Meta’s Muse can now make images and videos.",
+  "Claude will now let you trigger tasks and write emails by voice.",
+  "Mistral takes aim at China’s open AI dominance with two new models."
  ],
  "cyber": [
-  "- Cyberattack Wave Hits US Insurers as MetLife, Athene, Allstate Disclose Incidents",
-  "- US Justice Department confirms cyberattack amid AI hacking wave",
-  "- Privacy Is Hard. NIST Updates Framework to Make It Easier"
+  "Hackers breached the U.S. Justice Department emergency alert system using AI-assisted attack tools.",
+  "An exploited critical ServiceNow AI Platform bug allows unauthenticated code execution.",
+  "ThreatsDay highlights 18-second account hijacks, AI-powered bank hacks, and 100+ critical flaws."
  ]
 }
