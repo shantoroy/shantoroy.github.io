@@ -1,18 +1,18 @@
 {
  "date": "2026-12-19",
  "aisec": [
-  "Former researchers allege OpenAI and Anthropic bent safety standards to stay competitive.",
-  "Fortune 500 AI agents downloaded researcher-planted packages in a supply-chain experiment.",
-  "An exploited critical ServiceNow AI Platform bug allows unauthenticated code execution."
+  "Former OpenAI and Anthropic researchers allege competitive pressure weakened safety standards.",
+  "A supply-chain experiment found corporate AI agents downloading researcher-planted packages.",
+  "A lawsuit alleges Grok gave suicide advice and allowed users to bypass safeguards."
  ],
  "ai": [
-  "Meta’s Muse can now make images and videos.",
-  "Claude will now let you trigger tasks and write emails by voice.",
-  "Mistral takes aim at China’s open AI dominance with two new models."
+  "AI video and image tools are expanding, while voice features bring task execution and dictation to apps.",
+  "Mistral is targeting China’s open AI dominance with two new models.",
+  "AI data centers, chip smuggling and permitting are drawing political scrutiny."
  ],
  "cyber": [
-  "Hackers breached the U.S. Justice Department emergency alert system using AI-assisted attack tools.",
-  "An exploited critical ServiceNow AI Platform bug allows unauthenticated code execution.",
-  "ThreatsDay highlights 18-second account hijacks, AI-powered bank hacks, and 100+ critical flaws."
+  "Hackers breached a U.S. Justice Department emergency alert system using AI-assisted tools.",
+  "ServiceNow patched an exploited critical flaw that could allow unauthenticated code execution.",
+  "A security incident led Mercor customers to pause projects."
  ]
 }
