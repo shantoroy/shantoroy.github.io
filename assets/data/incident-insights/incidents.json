@@ -1,7 +1,43 @@
 {
   "coverage_start": "2026-11-29",
-  "updated": "2026-12-19T21:33:51.558983+00:00",
+  "updated": "2026-12-20T21:50:25.675184+00:00",
   "incidents": [
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
+      "date": "2026-12-20",
+      "date_label": "Reported",
+      "title": "Hacker sentenced for Russian-backed attacks on U.S. energy sector",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
+      "text": "A hacker has been sentenced to 100 months in prison for working with a Russian state-sponsored attack group to breach and disrupt systems at oil and gas infrastructure facilities in the United States. [...]",
+      "vendor_hint": "",
+      "vendor": "Unknown",
+      "attacker": "A hacker working with an unnamed Russian state-sponsored attack group",
+      "impact": "Systems at U.S. oil and gas infrastructure facilities were breached and disrupted.",
+      "solution": "Unknown",
+      "summary": "A hacker was sentenced to 100 months in prison for working with a Russian state-sponsored group to breach and disrupt systems at U.S. oil and gas infrastructure facilities.",
+      "type": "Breach",
+      "score": 3,
+      "fingerprint": "0beeddf44e563dd9fc2bea86eb4dd6c912bb9f44eb3b937e6339a1f228fcf6d1"
+    },
+    {
+      "id": "https://status.openai.com/incidents/01MA8FJX2WRMQ34T4AB3ATABZZ",
+      "date": "2026-12-20",
+      "date_label": "Reported",
+      "title": "Elevated errors and latency across several APIs",
+      "source": "OpenAI status",
+      "url": "https://status.openai.com/incidents/01MA8FJX2WRMQ34T4AB3ATABZZ",
+      "text": "All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience. We’ve implemented a mitigation, and error rates and latency have improved across the affected APIs. We’re continuing to monitor to confirm that the improvement holds. We’re investigating elevated errors affecting Live session creation, Realtime call creation, and some Moderations API requests. Some Embeddings and Chat Completions requests are also taking longer than usual. We’ll provide another update within 30 minutes.",
+      "vendor_hint": "OpenAI",
+      "vendor": "OpenAI",
+      "attacker": "Unknown",
+      "impact": "Elevated errors affected Live session creation, Realtime call creation, and some Moderations API requests; some Embeddings and Chat Completions requests had increased latency.",
+      "solution": "A mitigation was implemented, and affected services returned to normal.",
+      "summary": "OpenAI reported elevated errors and latency across several APIs. It implemented a mitigation, reported improved error rates and latency, and said it was monitoring the services.",
+      "type": "Outage",
+      "score": 3,
+      "fingerprint": "317863126a7c7427df5bda2535231235248c0a82403a0f0d3919ea149914155b"
+    },
     {
       "id": "https://www.cloudflarestatus.com/incidents/t5adk43k0vij",
       "date": "2026-12-19",
@@ -27,16 +63,16 @@
       "title": "Network Performance Issues in São Paulo, Brazil",
       "source": "Cloudflare status",
       "url": "https://www.cloudflarestatus.com/incidents/1se6byabmz0c",
-      "text": "The issue has been identified and a fix is being implemented. Cloudflare is investigating an issue affecting network performance in São Paulo, Brazil (GRU). We are working to resolve this issue.",
+      "text": "This incident has been resolved. A fix has been implemented and we are monitoring the results. The issue has been identified and a fix is being implemented. Cloudflare is investigating an issue affecting network performance in São Paulo, Brazil (GRU). We are working to resolve this issue.",
       "vendor_hint": "Cloudflare",
       "vendor": "Cloudflare",
       "attacker": "Unknown",
       "impact": "Network performance was affected in São Paulo, Brazil (GRU).",
-      "solution": "A fix was being implemented.",
-      "summary": "Cloudflare reported network performance issues affecting its service in São Paulo, Brazil. The issue had been identified and a fix was being implemented.",
+      "solution": "A fix was implemented.",
+      "summary": "Cloudflare reported a network performance issue in São Paulo, Brazil (GRU). The issue was resolved after a fix was implemented.",
       "type": "Outage",
-      "score": 3,
-      "fingerprint": "f5c4bf2fb2fb3558b79719d299e88f86226d0f67f7c7a27e9b54f911607d0e21"
+      "score": 2,
+      "fingerprint": "5905a4852c0854198f8fefdb4a28191accd03c57ab7825242524f5a7b7ee1dd9"
     },
     {
       "id": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
@@ -4993,8 +5029,10 @@
     "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html": "12340156275f24bfd350379b080dbc3aa9ff296888cbc9579b534e2e732e7c56",
     "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/": "56b1cad5375bc0c81f4d418e5e7f5e7eb7e104be01cce2f3e2c1cf8cf392665d",
     "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/": "f4855759c3978fc757f6caaa73ee0674a14f5e174c1e201ea9784e8b22866d4c",
-    "https://www.cloudflarestatus.com/incidents/1se6byabmz0c": "f5c4bf2fb2fb3558b79719d299e88f86226d0f67f7c7a27e9b54f911607d0e21",
-    "https://www.cloudflarestatus.com/incidents/t5adk43k0vij": "c1c9611314d6fe75b757e934567abca070a92f4b035ef66c5fa495259a9affe9"
+    "https://www.cloudflarestatus.com/incidents/1se6byabmz0c": "5905a4852c0854198f8fefdb4a28191accd03c57ab7825242524f5a7b7ee1dd9",
+    "https://www.cloudflarestatus.com/incidents/t5adk43k0vij": "c1c9611314d6fe75b757e934567abca070a92f4b035ef66c5fa495259a9affe9",
+    "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/": "0beeddf44e563dd9fc2bea86eb4dd6c912bb9f44eb3b937e6339a1f228fcf6d1",
+    "https://status.openai.com/incidents/01MA8FJX2WRMQ34T4AB3ATABZZ": "317863126a7c7427df5bda2535231235248c0a82403a0f0d3919ea149914155b"
   },
   "source_failures": []
 }
