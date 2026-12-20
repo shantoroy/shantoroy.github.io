@@ -1,18 +1,18 @@
 {
  "date": "2026-12-20",
  "aisec": [
-  "- Exploited flaws in ServiceNow AI and LiteLLM put code execution, administration, and provider credentials at risk.",
-  "- Headlines spotlight testing AI guardrails and protecting chatbot data, while attackers use fake coding fixes to push malware.",
-  "- AI agent discovery and identity protection are gaining attention as organizations manage agent-related risks."
+  "• Exploited ServiceNow AI Platform flaws enable unauthenticated code execution; LiteLLM proxy flaws threaten admin access and AI provider API keys.",
+  "• AI agent discovery and identity protection feature in Palo Alto Networks’ Clutch Security deal.",
+  "• AI guardrails face scrutiny, alongside automated prompt-injection red-teaming for LLM endpoints."
  ],
  "ai": [
-  "- New real-time and video features point to momentum in live, multimodal AI.",
-  "- Research headlines span Claude biology discoveries, Arabic speech recognition, and agent-mediated research oversight.",
-  "- AI development faces competing pressures, from calls to pace progress to market bets on acceleration."
+  "• Real-time AI models and live video are in focus, with Thinking Machines’ limited preview and new video features from OpenAI.",
+  "• Anthropic is seeking scientific tests of Claude’s biology discoveries, while research examines human oversight of agent-mediated AI.",
+  "• AI development pace, inference, voice controls and efficient agentic coding feature in industry updates."
  ],
  "cyber": [
-  "- Active exploitation remains prominent, with CISA flagging 21 flaws and headlines describing attacks on Drupal, Acronis, and Node.js.",
-  "- Account and customer data theft recur, from fake apps and job interviews to fast account hijacks.",
-  "- Attacks disrupted two Polish energy companies, while incident-management coverage emphasizes proactive leadership communication."
+  "• CISA flags 21 actively attacked flaws, while Drupal and Acronis vulnerabilities also appear in attack headlines.",
+  "• Account hijacks and theft feature in headlines about fake Meta Muse apps, a 1Password incident and record crypto theft.",
+  "• Attacks disrupt two Polish energy companies; other headlines cover backup flaws and malware lures in developer forums."
  ]
 }
