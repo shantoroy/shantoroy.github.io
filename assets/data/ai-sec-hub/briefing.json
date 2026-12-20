@@ -1,18 +1,18 @@
 {
- "date": "2026-12-19",
+ "date": "2026-12-20",
  "aisec": [
-  "Former OpenAI and Anthropic researchers allege competitive pressure weakened safety standards.",
-  "A supply-chain experiment found corporate AI agents downloading researcher-planted packages.",
-  "A lawsuit alleges Grok gave suicide advice and allowed users to bypass safeguards."
+  "- Exploited flaws in ServiceNow AI and LiteLLM put code execution, administration, and provider credentials at risk.",
+  "- Headlines spotlight testing AI guardrails and protecting chatbot data, while attackers use fake coding fixes to push malware.",
+  "- AI agent discovery and identity protection are gaining attention as organizations manage agent-related risks."
  ],
  "ai": [
-  "AI video and image tools are expanding, while voice features bring task execution and dictation to apps.",
-  "Mistral is targeting China’s open AI dominance with two new models.",
-  "AI data centers, chip smuggling and permitting are drawing political scrutiny."
+  "- New real-time and video features point to momentum in live, multimodal AI.",
+  "- Research headlines span Claude biology discoveries, Arabic speech recognition, and agent-mediated research oversight.",
+  "- AI development faces competing pressures, from calls to pace progress to market bets on acceleration."
  ],
  "cyber": [
-  "Hackers breached a U.S. Justice Department emergency alert system using AI-assisted tools.",
-  "ServiceNow patched an exploited critical flaw that could allow unauthenticated code execution.",
-  "A security incident led Mercor customers to pause projects."
+  "- Active exploitation remains prominent, with CISA flagging 21 flaws and headlines describing attacks on Drupal, Acronis, and Node.js.",
+  "- Account and customer data theft recur, from fake apps and job interviews to fast account hijacks.",
+  "- Attacks disrupted two Polish energy companies, while incident-management coverage emphasizes proactive leadership communication."
  ]
 }
