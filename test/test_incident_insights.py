@@ -10,100 +10,99 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import incident_insights as insights
 
 
-def candidate(url="https://example.com/incident", text="A service outage"):
-    return {"id": url, "url": url, "date": "2026-11-25", "date_label": "Reported",
-            "title": "Service outage", "source": "Example", "text": text, "vendor_hint": ""}
+def article(url="https://example.com/a", date="2026-12-08"):
+    return {"id": url, "date": date, "title": "Shop hit by cyberattack", "source": "Example", "text": "Snippet"}
 
 
-def response(item, **changes):
-    result = {"id": item["id"], "incident": True, "type": "Outage", "vendor": "Example",
-              "attacker": "Unknown", "impact": "Service disruption", "solution": "Unknown",
-              "summary": "Example reported a service disruption.", "score": 4}
-    result.update(changes)
-    return json.dumps([result])
+def incident(**changes):
+    return {"org": "Shop", "country": "AU", "sector": "Retail & supermarkets", "type": "Breach", "people": None, "people_note": "",
+            "days": None, "loss_usd": None, "loss_note": "", "ransom_usd": None, "attacker": "", "via": "",
+            "summary": "Shop was breached.", **changes}
+
+
+def reply(item, *incidents):
+    return json.dumps([{"id": item["id"], "incidents": list(incidents)}])
 
 
 class IncidentInsightsTests(unittest.TestCase):
-    def test_analysis_rejects_incomplete_or_invalid_model_output(self):
-        item = candidate()
-        for reply in ("[]", response(item, score=11), response(item, incident="true")):
-            with self.subTest(reply=reply), patch.object(insights, "ask_ai", return_value=reply):
-                with self.assertRaises(RuntimeError):
-                    insights.analyze([item])
+    def test_news_screen_accepts_any_sector_and_requires_https(self):
+        item = {"url": "https://example.com/a", "date": "2026-12-08", "source": "Example",
+                "title": "Bank hit by cyberattacks", "desc": ""}
+        self.assertIsNotNone(insights.news_candidate(item))
+        self.assertIsNone(insights.news_candidate({**item, "title": "Patch Tuesday preview"}))
+        self.assertIsNone(insights.news_candidate({**item, "url": "http://example.com/a"}))
 
-    def test_status_vendor_is_not_replaced_by_ai_and_changes_are_fingerprinted(self):
-        item = candidate()
-        item["vendor_hint"] = "GitHub"
-        with patch.object(insights, "ask_ai", return_value=response(item, vendor="Other")):
-            result = insights.analyze([item])[item["id"]]
-        self.assertEqual(result["vendor"], "GitHub")
-        self.assertNotEqual(insights.fingerprint(item), insights.fingerprint({**item, "text": "Resolved"}))
+    def test_analysis_rejects_incomplete_or_invalid_output(self):
+        item = article()
+        bad = ("[]", reply(item, incident(sector="Shops")), reply(item, incident(people="many")),
+               reply(item, incident(country="Australia")), reply(item, incident(people=-1)), reply(item, incident(days=True)), reply(item, incident(org=" ")))
+        with patch.object(insights, "article_text", return_value="text"):
+            for text in bad:
+                with self.subTest(text=text), patch.object(insights, "ask_ai", return_value=text):
+                    with self.assertRaises(RuntimeError):
+                        insights.analyze([item])
+            with patch.object(insights, "ask_ai", return_value=reply(item, incident(), incident(org="Bank"))):
+                self.assertEqual(len(insights.analyze([item])[item["id"]]), 2)
+
+    def test_article_text_falls_back_to_snippet(self):
+        with patch.object(insights, "http", side_effect=OSError("429")):
+            self.assertEqual(insights.article_text(article()), "Snippet")
+        page = b"<aside><p>" + b"x" * 60 + b"</p></aside><p>" + b"y" * 60 + b"</p>"
+        with patch.object(insights, "http", return_value=page):
+            self.assertEqual(insights.article_text(article()), "y" * 60)
+
+    def test_merge_groups_follow_ups_and_keeps_known_facts(self):
+        rows = []
+        insights.merge(rows, article(), incident(people=150000, days=3))
+        insights.merge(rows, article("https://example.com/b", "2026-12-10"),
+                       incident(org="shop", people=100000, days=2, loss_usd=5, loss_note="Loss", summary="Update."))
+        insights.merge(rows, article("https://example.com/c", "2026-12-11"), incident(summary="Nothing new."))
+        self.assertEqual(len(rows), 1)
+        row = rows[0]
+        self.assertEqual((row["people"], row["days"], row["loss_usd"], row["summary"]), (100000, 3, 5, "Update."))
+        self.assertEqual((row["date"], row["updated"], len(row["sources"])), ("2026-12-08", "2026-12-11", 3))
+        insights.merge(rows, article("https://example.com/d", "2027-03-01"), incident())
+        self.assertEqual(len(rows), 2)
 
     def test_weekly_post_uses_completed_week_and_does_not_overwrite(self):
-        with tempfile.TemporaryDirectory() as directory:
-            item = candidate()
-            with patch.object(insights, "ask_ai", return_value=response(item)):
-                incident = insights.analyze([item])[item["id"]]
-            with patch.object(insights, "POSTS", Path(directory)):
-                insights.weekly_post([incident, {**incident, "date": "2026-11-30"}],
-                                     dt.date(2026, 12, 1), ["Example feed"], "2026-11-25")
-                post = Path(directory) / "2026-11-30-incident-insights-weekly.md"
-                content = post.read_text()
-                self.assertIn("2026-11-23 to 2026-11-29", content)
-                self.assertIn("1 reports", content)
-                self.assertIn("Sources unavailable", content)
-                self.assertIn("partial coverage", content)
-                self.assertIn("https://example.com/incident", content)
-                insights.weekly_post([], dt.date(2026, 11, 30))
-                self.assertEqual(post.read_text(), content)
+        rows = []
+        insights.merge(rows, article(), incident(people=1200, loss_usd=5000, loss_note="Fine"))
+        insights.merge(rows, article("https://example.com/b", "2026-12-14"), incident(org="Later"))
+        with tempfile.TemporaryDirectory() as directory, patch.object(insights, "POSTS", Path(directory)):
+            insights.weekly_post(rows, dt.date(2026, 12, 15), ["Example feed"], "2026-12-09")
+            post = Path(directory) / "2026-12-14-incident-insights-weekly.md"
+            content = post.read_text()
+            for text in ("2026-12-07 to 2026-12-13", "1 incidents", "1,200", "5,000", "partial coverage",
+                         "Sources unavailable", "https://example.com/a"):
+                self.assertIn(text, content)
+            self.assertNotIn("Later", content)
+            insights.weekly_post([], dt.date(2026, 12, 15))
+            self.assertEqual(post.read_text(), content)
 
-    def test_failed_analysis_does_not_replace_dataset(self):
+    def test_main_skips_seen_articles_and_keeps_data_when_analysis_fails(self):
         with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / "incidents.json"
-            original = {"coverage_start": "2026-01-01", "incidents": [], "seen": {}}
-            path.write_text(json.dumps(original))
-            with patch.object(insights, "DATA", path), \
-                 patch.object(insights, "source_candidates", return_value=([candidate()], [])), \
-                 patch.object(insights, "ask_ai", return_value="invalid"):
+            path = Path(directory) / "news.json"
+            path.write_text(json.dumps({"coverage_start": "2026-11-18", "incidents": [], "seen": []}))
+            original = path.read_text()
+            with patch.object(insights, "DATA", path), patch.object(insights, "weekly_post"), \
+                 patch.object(insights, "article_text", return_value="text"), \
+                 patch.object(insights, "source_candidates", return_value=([article()], [])), \
+                 patch.object(insights, "ask_ai", return_value="invalid") as ai:
                 with self.assertRaises(RuntimeError):
                     insights.main()
-            self.assertEqual(json.loads(path.read_text()), original)
-
-    def test_existing_reports_are_retained_when_sources_do_not_return_them(self):
-        with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / "incidents.json"
-            item = candidate()
-            with patch.object(insights, "ask_ai", return_value=response(item)):
-                incident = insights.analyze([item])[item["id"]]
-            path.write_text(json.dumps({"coverage_start": "2026-01-01", "incidents": [incident], "seen": {}}))
-            with patch.object(insights, "DATA", path), \
-                 patch.object(insights, "source_candidates", return_value=([], ["Example"])), \
-                 patch.object(insights, "weekly_post"):
-                insights.main()
-            result = json.loads(path.read_text())
-            self.assertEqual(result["incidents"], [incident])
-            self.assertEqual(result["source_failures"], ["Example"])
-
-    def test_collection_reuses_unchanged_results_and_refreshes_updates(self):
-        with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / "incidents.json"
-            item = candidate()
-            updated = {**item, "text": "The service has been restored."}
-            with patch.object(insights, "DATA", path), patch.object(insights, "weekly_post"), \
-                 patch.object(insights, "source_candidates") as sources, \
-                 patch.object(insights, "ask_ai") as ai:
-                sources.return_value = ([item], [])
-                ai.return_value = response(item)
+                self.assertEqual(path.read_text(), original)
+                ai.reset_mock()
+                ai.return_value = reply(article(), incident())
                 insights.main()
                 insights.main()
                 self.assertEqual(ai.call_count, 1)
-                sources.return_value = ([updated], [])
-                ai.return_value = response(updated, solution="Service restored")
-                insights.main()
-                self.assertEqual(ai.call_count, 2)
-            result = json.loads(path.read_text())
-            self.assertEqual(len(result["incidents"]), 1)
-            self.assertEqual(result["incidents"][0]["solution"], "Service restored")
+            self.assertEqual(len(json.loads(path.read_text())["incidents"]), 1)
+
+    def test_published_dataset_matches_the_schema(self):
+        data = json.loads((Path(__file__).resolve().parents[1] / insights.DATA).read_text())
+        for row in data["incidents"]:
+            self.assertTrue(insights.valid_incident(row), row["org"])
+            self.assertTrue(row["sources"] and all(insights.safe_url(s["url"]) for s in row["sources"]))
 
 
 if __name__ == "__main__":

@@ -2,42 +2,55 @@
 layout: null
 title: "Incident Insights"
 permalink: /incident-insights/
-description: "Explore reported security incidents and vendor outages by year."
+description: "Breaches and outages in the news, by sector: who was hit, how many people, how long, and what it cost."
 ---
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Incident Insights | Shanto Roy</title>
-  <meta name="description" content="Explore reported security incidents and vendor outages by year.">
+  <title>{{ page.title }} | Shanto Roy</title>
+  <meta name="description" content="{{ page.description }}">
   <link rel="canonical" href="{{ '/incident-insights/' | absolute_url }}">
   <link rel="icon" href="/assets/images/sroy.png">
   <style>
-    :root { --bg:#0b1020; --panel:#151e37; --text:#e6e9f5; --muted:#aab3cd; --border:#303d5c; --accent:#76ddf1; --tile:#25365d; }
-    [data-theme="light"] { --bg:#f6f7fb; --panel:#fff; --text:#12182f; --muted:#576080; --border:#d7deec; --accent:#075e74; --tile:#e5eaf7; }
+    :root { color-scheme:dark; --bg:#0b0b0b; --panel:#191919; --text:#efefef; --muted:#9c9c9c; --border:#303030; --axis:#474747; --accent:#6aabf1; --hover:#242424;
+      --Breach:#338ced; --Outage:#e76624; --Ransomware:#00a888; --Other:#8a8a8a; }
+    [data-theme="light"] { color-scheme:light; --bg:#f9f9f9; --panel:#fff; --text:#191919; --muted:#666; --border:#e7e7e7; --axis:#c2c2c2; --accent:#1b64be; --hover:#f3f3f3;
+      --Breach:#257de0; --Outage:#f47230; --Ransomware:#00b894; --Other:#8a8a8a; }
     * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 Inter,system-ui,sans-serif; }
+    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
     a { color:var(--accent); } .wrap { max-width:1200px; margin:auto; padding:0 24px; }
     header { border-bottom:1px solid var(--border); }
-    header .wrap { display:flex; flex-wrap:wrap; align-items:center; gap:20px; padding-top:16px; padding-bottom:16px; }
-    header strong { margin-right:auto; } nav { display:flex; flex-wrap:wrap; gap:16px; }
-    nav a { text-decoration:none; } main { padding-bottom:60px !important; }
-    h1 { font-size:clamp(2rem,4vw,3rem); margin:40px 0 0; line-height:1.15; }
-    h2 { margin:0 0 12px; font-size:1.35rem; } h3 { margin:0 0 6px; }
-    p { margin:8px 0; } .muted, .meta { color:var(--muted); } .meta { font-size:.9rem; }
-    .toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin:24px 0; }
-    select, button { color:var(--text); background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:8px 12px; font:inherit; }
-    .heatmaps { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
-    .panel { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:20px; margin-bottom:22px; }
-    .heatmaps .panel { min-width:0; }
-    .tiles { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); grid-auto-rows:58px; grid-auto-flow:dense; gap:4px; margin-top:16px; }
-    .tile { display:flex; flex-direction:column; justify-content:center; min-width:0; padding:7px; background:var(--tile); border:1px solid var(--border); border-radius:5px; font-size:.8rem; line-height:1.25; overflow-wrap:anywhere; overflow:hidden; }
-    .tile strong { font-size:1rem; } .tile[data-level="2"] { background:#315476; color:#fff; } .tile[data-level="3"] { background:#246c76; color:#fff; } .tile[data-level="4"] { background:#187c68; color:#fff; }
-    ol { padding-left:25px; } li { margin:12px 0; } .incident { border-top:1px solid var(--border); padding:16px 0; }
-    .incident:first-of-type { border:0; } .month { margin-top:28px; } .details { font-size:.9rem; }
-    .warning { color:#f59e0b; } .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
-    @media(max-width:760px) { .heatmaps { grid-template-columns:1fr; } .wrap { padding-left:16px; padding-right:16px; } }
+    header .wrap { display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px; padding-top:14px; padding-bottom:14px; }
+    header strong { margin-right:auto; } nav { display:flex; flex-wrap:wrap; gap:6px 16px; } nav a, header strong a { text-decoration:none; }
+    main { padding-bottom:60px !important; }
+    h1 { font-size:clamp(1.9rem,4vw,2.6rem); margin:36px 0 4px; line-height:1.15; } h2 { margin:0; font-size:1.15rem; } p { margin:6px 0; }
+    .meta { color:var(--muted); font-size:.875rem; } .warning:empty { display:none; }
+    select, input, button { color:var(--text); background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:8px 12px; font:inherit; font-size:.9rem; max-width:100%; }
+    button { cursor:pointer; } :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+    .filters { display:flex; flex-wrap:wrap; gap:10px; margin:20px 0; } .filters input { flex:1 1 180px; }
+    .panel { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:20px; margin-bottom:20px; min-width:0; }
+    .kpis { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin-bottom:20px; }
+    .kpi { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+    .kpi b { display:block; font-size:1.7rem; line-height:1.25; font-weight:600; }
+    .two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+    .legend { display:flex; flex-wrap:wrap; gap:6px 16px; margin:10px 0; font-size:.85rem; color:var(--muted); align-items:center; }
+    .legend span { display:inline-flex; align-items:center; gap:6px; } .dot { width:11px; height:11px; border-radius:50%; display:inline-block; }
+    svg { display:block; width:100%; } svg text { fill:var(--muted); font-size:12px; } svg .name { fill:var(--text); }
+    .bubble { cursor:pointer; stroke:var(--panel); stroke-width:2; } .bubble.unknown { fill:var(--panel); stroke-width:2.5; }
+    .bubble:hover, .bubble:focus { stroke:var(--text); outline:none; }
+    #tip { position:fixed; z-index:5; max-width:300px; pointer-events:none; background:var(--panel); border:1px solid var(--axis); border-radius:8px; padding:10px 12px; font-size:.85rem; box-shadow:0 6px 20px #0005; }
+    .scroll { overflow-x:auto; } table { width:100%; border-collapse:collapse; font-size:.9rem; margin-top:10px; }
+    th { text-align:left; font-weight:500; color:var(--muted); font-size:.82rem; white-space:nowrap; } th, td { padding:8px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+    td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    th button { all:unset; cursor:pointer; } th button:focus-visible { outline:2px solid var(--accent); }
+    #sectors td { vertical-align:middle; padding:6px 10px; } #sectors td.bar { width:24%; min-width:130px; } #sectors tr[data-on] { background:var(--hover); }
+    .link { all:unset; cursor:pointer; color:var(--accent); } .link:focus-visible { outline:2px solid var(--accent); }
+    .track { display:flex; align-items:center; gap:8px; font-size:.82rem; font-variant-numeric:tabular-nums; } .track > i { display:flex; gap:2px; height:12px; min-width:2px; } .track > i > i { height:100%; } .track > i > i:last-child { border-radius:0 4px 4px 0; }
+    .rank { display:grid; grid-template-columns:minmax(110px,38%) 1fr; gap:7px 12px; margin-top:12px; font-size:.88rem; align-items:center; }
+    .detail td { background:var(--hover); } .detail ul { margin:6px 0; padding-left:20px; }
+    @media(max-width:860px) { .two { grid-template-columns:1fr; } .kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } .wrap { padding-left:14px; padding-right:14px; } .panel { padding:14px; } }
   </style>
 </head>
 <body>
@@ -48,101 +61,196 @@ description: "Explore reported security incidents and vendor outages by year."
 </div></header>
 <main class="wrap">
   <h1>Incident Insights</h1>
-  <p class="muted">A source-linked view of reported breaches, attacks, and vendor outages.</p>
-  <p class="meta">Selective coverage starts when collection begins; it is not a complete incident database. Multiple reports may describe the same incident. News dates are publication dates; status dates are the dates reports were created. AI-assisted details and significance scores can be wrong: check the sources.</p>
-  <div class="toolbar"><label for="year"><strong>Year</strong></label><select id="year"></select><span id="updated" class="meta" role="status">Loading incident data…</span></div>
-  <p id="warning" class="warning" role="status"></p>
-  <div class="heatmaps">
-    <section class="panel"><h2>Incident types</h2><p class="meta">Tile size and color reflect the number of reports.</p><div id="types" class="tiles" aria-label="Incident type counts"></div><p id="types-empty" class="meta"></p></section>
-    <section class="panel"><h2>Vendors</h2><p class="meta">Affected organizations, as reported; unknowns are included.</p><div id="vendors" class="tiles" aria-label="Vendor counts"></div><p id="vendors-empty" class="meta"></p></section>
+  <p>Breaches and outages in the news: who was hit, how many people, how long, and what it cost.</p>
+  <p id="updated" class="meta" role="status">Loading incidents…</p>
+  <p id="warning" class="meta warning" role="status"></p>
+  <div class="filters">
+    <select id="period" aria-label="Period"></select>
+    <select id="sector" aria-label="Sector"></select>
+    <select id="country" aria-label="Country"></select>
+    <select id="type" aria-label="Incident type"></select>
+    <input id="search" type="search" placeholder="Search organization or attacker" aria-label="Search organization or attacker">
+    <button id="reset" type="button">Reset</button>
   </div>
-  <section class="panel"><h2>Yearly top 10</h2><p class="meta">Ranked by AI-estimated reported impact and scale (1–10); ties are ordered by date. This is subjective, not a verified severity ranking.</p><ol id="top"></ol><p id="top-empty" class="meta"></p></section>
-  <section class="panel"><h2>Month-by-month incidents</h2><div id="months"></div></section>
-  <section class="panel"><h2>Weekly summaries</h2><p class="meta">Published on Mondays for the preceding UTC week when reports are available.</p>
+  <div id="kpis" class="kpis"></div>
+  <section class="panel"><h2>Who was hit, and when</h2>
+    <p class="meta">One circle per incident, placed by the date it was first reported. Select a circle for details.</p>
+    <div id="legend" class="legend"></div><div id="timeline"></div></section>
+  <section class="panel"><h2>Sector comparison</h2>
+    <p class="meta">Select a sector to filter the page. People counts leave out alleged figures and counts of accounts or cards.</p>
+    <div class="scroll"><table id="sectors"></table></div></section>
+  <div class="two">
+    <section class="panel"><h2>Most people affected</h2><p class="meta">Counts as reported in the news. Alleged figures and counts of accounts or cards are left out.</p><div id="people" class="rank"></div></section>
+    <section class="panel"><h2>Longest disruption</h2><p class="meta">Days reported so far. Some were still ongoing at the last report.</p><div id="days" class="rank"></div></section>
+  </div>
+  <section class="panel"><h2>Financial impact</h2>
+    <p class="meta">Few organizations disclose a cost this early, so this list is short. Ransom demands are what attackers asked for, not what was paid.</p>
+    <div class="scroll"><table id="money"></table></div></section>
+  <section class="panel"><h2>All incidents</h2><div class="scroll"><table id="all"></table></div><p><button id="more" type="button"></button></p></section>
+  <section class="panel"><h2>Weekly summaries</h2>
     {% assign incident_posts = site.posts | where_exp: "post", "post.categories contains 'Incident-Insights'" %}
-    {% if incident_posts.size > 0 %}
-    <ul>{% for post in incident_posts %}<li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>{% endfor %}</ul>
+    {% if incident_posts.size > 0 %}<ul>{% for post in incident_posts %}<li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>{% endfor %}</ul>
     {% else %}<p class="meta">No weekly summaries published yet.</p>{% endif %}
   </section>
+  <p class="meta">Built from six security news sites, so coverage is selective and leans toward the US, Europe and large organizations. Details are AI-extracted from the articles and can be wrong. Blank means not reported, not zero. Check the linked sources.</p>
 </main>
+<div id="tip" hidden></div>
 <script>
 (() => {
-  const root = document.documentElement;
+  const $ = id => document.getElementById(id), root = document.documentElement;
   root.dataset.theme = localStorage.getItem('theme') || 'dark';
-  document.getElementById('theme').addEventListener('click', () => {
-    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('theme', root.dataset.theme);
-  });
-  const el = (tag, text, cls) => {
-    const node = document.createElement(tag);
-    if (text != null) node.textContent = text;
-    if (cls) node.className = cls;
-    return node;
-  };
-  const link = item => {
-    const a = el('a', item.title);
-    const url = new URL(item.url);
-    if (url.protocol !== 'https:') throw new Error('Invalid source URL');
-    a.href = url.href; a.target = '_blank'; a.rel = 'noopener noreferrer';
-    return a;
-  };
-  const year = document.getElementById('year');
-  const renderTiles = (id, items, key) => {
-    const container = document.getElementById(id);
-    container.replaceChildren();
-    const counts = new Map();
-    items.forEach(item => counts.set(item[key], (counts.get(item[key]) || 0) + 1));
-    const entries = Array.from(counts).sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-    document.getElementById(id + '-empty').textContent = entries.length ? '' : 'No reports for this year.';
-    const max = entries.length ? entries[0][1] : 1;
-    entries.forEach(([name, count]) => {
-      const tile = el('div', null, 'tile');
-      const size = Math.max(2, Math.ceil(4 * Math.sqrt(count / max)));
-      tile.style.gridColumn = `span ${size}`; tile.style.gridRow = `span ${size}`;
-      tile.dataset.level = Math.max(1, Math.ceil(4 * count / max));
-      tile.append(el('span', name), el('strong', String(count)));
-      tile.setAttribute('aria-label', `${name}: ${count} reports`);
-      container.append(tile);
-    });
-  };
-  function render(data) {
-    const items = data.incidents.filter(item => item.date.slice(0,4) === year.value);
-    renderTiles('types', items, 'type'); renderTiles('vendors', items, 'vendor');
-    const top = document.getElementById('top'); top.replaceChildren();
-    const ranked = [...items].sort((a,b) => b.score - a.score || b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
-    ranked.slice(0,10).forEach(item => {
-      const li = el('li'); li.append(link(item), el('span', ` — ${item.vendor} · ${item.type} · ${item.score}/10 · ${item.date}`, 'meta')); top.append(li);
-    });
-    document.getElementById('top-empty').textContent = items.length ? '' : 'No reports for this year.';
-    const months = document.getElementById('months'); months.replaceChildren();
-    if (!items.length) { months.append(el('p', 'No reports for this year.', 'meta')); return; }
-    for (let month = 12; month >= 1; month--) {
-      const selected = items.filter(item => Number(item.date.slice(5,7)) === month).sort((a,b) => b.date.localeCompare(a.date));
-      if (!selected.length) continue;
-      const section = el('section', null, 'month');
-      section.append(el('h3', new Intl.DateTimeFormat('en', {month:'long', timeZone:'UTC'}).format(new Date(Date.UTC(2020,month-1,1)))));
-      selected.forEach(item => {
-        const article = el('article', null, 'incident');
-        const heading = el('h4'); heading.append(link(item));
-        article.append(heading, el('p', `${item.date_label}: ${item.date} · ${item.type} · ${item.source}`, 'meta'),
-          el('p', item.summary), el('p', `Vendor: ${item.vendor} | Attacker: ${item.attacker} | Impact: ${item.impact} | Solution: ${item.solution}`, 'details'));
-        section.append(article);
-      });
-      months.append(section);
-    }
+  $('theme').onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('theme', root.dataset.theme); };
+  const TYPES = ['Breach','Outage','Ransomware','Other'];
+  const SIZES = [[1e7,22,'10M+'],[1e6,16,'1M–10M'],[1e5,11,'100K–1M'],[0,7,'Under 100K']];
+  const el = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; };
+  const svg = (tag, attrs, text) => { const n = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (text != null) n.textContent = text; return n; };
+  const short = new Intl.NumberFormat('en', {notation:'compact', maximumFractionDigits:1}), full = new Intl.NumberFormat('en');
+  const usd = v => '$' + short.format(v);
+  const dayText = v => v < 1 ? `${Math.round(v * 24)} hours` : v === 1 ? '1 day' : `${v} days`;
+  const dateText = s => new Date(s + 'T00:00Z').toLocaleDateString('en', {month:'short', day:'numeric', year:'numeric', timeZone:'UTC'});
+  const people = i => i.people_note ? null : i.people;
+  const sum = (rows, f) => rows.reduce((t, i) => t + (f(i) || 0), 0);
+  const count = rows => { const m = new Map(); rows.forEach(i => m.set(i.sector, (m.get(i.sector) || 0) + 1)); return m; };
+  const countryName = c => new Intl.DisplayNames(['en'], {type:'region'}).of(c);
+  let data, rows = [], sort = ['date', -1], open = null, showAll = false;
+
+  function filter(ignoreSector) {
+    const q = $('search').value.trim().toLowerCase();
+    return data.incidents.filter(i => (!$('period').value || i.date.startsWith($('period').value))
+      && (ignoreSector || !$('sector').value || i.sector === $('sector').value) && (!$('type').value || i.type === $('type').value)
+      && (!$('country').value || i.country === $('country').value)
+      && (!q || `${i.org} ${i.attacker} ${i.via}`.toLowerCase().includes(q)));
   }
-  fetch('/assets/data/incident-insights/incidents.json').then(response => {
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return response.json();
-  }).then(data => {
-    const current = String(new Date().getFullYear());
-    const years = new Set([current, ...data.incidents.map(item => item.date.slice(0,4))]);
-    Array.from(years).sort().reverse().forEach(value => { const option = el('option', value); option.value = value; year.append(option); });
-    year.value = current;
-    document.getElementById('updated').textContent = data.updated ? `Updated ${new Date(data.updated).toLocaleString()} · Coverage since ${data.coverage_start}` : 'Collection has not run yet.';
-    document.getElementById('warning').textContent = data.source_failures.length ? `Sources unavailable on the last update: ${data.source_failures.join(', ')}.` : '';
-    year.addEventListener('change', () => render(data)); render(data);
-  }).catch(error => { document.getElementById('updated').textContent = `Unable to load incident data: ${error.message}`; });
+  function kpis() {
+    const top = [...count(rows)].sort((a, b) => b[1] - a[1])[0], longest = Math.max(0, ...rows.map(i => i.days || 0)), via = rows.filter(i => i.via).length;
+    $('kpis').replaceChildren(...[[full.format(rows.length), 'incidents'], [short.format(sum(rows, people)), 'people affected, where reported'],
+      [usd(sum(rows, i => i.loss_usd)), 'losses, fines and repayments reported'], [longest ? dayText(longest) : '–', 'longest disruption'],
+      [String(via), 'came through a third party']].map(([value, label]) => { const k = el('div', null, 'kpi'); k.append(el('b', value), el('span', label, 'meta')); return k; }));
+    if (top && !$('sector').value) $('kpis').firstChild.lastChild.textContent = `incidents, most in ${top[0].toLowerCase()} (${top[1]})`;
+  }
+  function tip(event, i) {
+    const t = $('tip'); t.replaceChildren(el('strong', i.org), el('div', `${i.sector} · ${i.type} · ${dateText(i.date)}`, 'meta'));
+    if (i.people != null) t.append(el('div', `${full.format(i.people)} ${i.people_note ? i.people_note.toLowerCase() : 'people'}`));
+    if (i.days != null) t.append(el('div', `${dayText(i.days)} of disruption`));
+    if (i.loss_usd != null) t.append(el('div', `${usd(i.loss_usd)}: ${i.loss_note}`));
+    t.hidden = false;
+    const box = event.target.getBoundingClientRect(), w = t.offsetWidth, h = t.offsetHeight;
+    t.style.left = Math.max(8, Math.min(innerWidth - w - 8, box.left + box.width / 2 - w / 2)) + 'px';
+    t.style.top = (box.top - h - 8 > 0 ? box.top - h - 8 : box.bottom + 8) + 'px';
+  }
+  function show(i) {
+    open = i; const at = sorted().indexOf(i); if (at >= 20) showAll = true;
+    table(); const row = $('all').querySelector('.detail'); if (row) { row.previousSibling.scrollIntoView({block:'center'}); row.previousSibling.querySelector('button').focus({preventScroll:true}); }
+  }
+  function timeline() {
+    const box = $('timeline'), W = Math.max(300, box.clientWidth), narrow = W < 640, left = narrow ? 8 : 165, right = 26;
+    if (!rows.length) { box.replaceChildren(el('p', 'No incidents match these filters.', 'meta')); return; }
+    const DAY = 864e5, t = s => Date.parse(s + 'T00:00Z'), times = rows.map(i => t(i.date));
+    const lo = Math.min(...times) - DAY, hi = Math.max(...times) + DAY, x = v => left + 24 + (v - lo) / (hi - lo) * (W - left - right - 24);
+    const g = svg('svg', {role:'group', 'aria-label':'Incidents by sector and date'}), marks = [], labels = []; let y = 4;
+    for (const [name] of [...count(rows)].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))) {
+      const placed = [], head = narrow ? 18 : 0;
+      rows.filter(i => i.sector === name).map(i => ({i, r: i.people == null ? 5 : SIZES.find(s => i.people >= s[0])[1], x: x(t(i.date))})).sort((a, b) => b.r - a.r).forEach(p => {
+        for (let k = 0; ; k++) { p.y = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 3; if (placed.every(o => Math.hypot(o.x - p.x, o.y - p.y) >= o.r + p.r + 2)) break; }
+        placed.push(p);
+      });
+      const up = Math.max(14, ...placed.map(p => p.r - p.y)) + 7, down = Math.max(14, ...placed.map(p => p.r + p.y)) + 7, mid = y + head + up;
+      labels.push(svg('text', {x: narrow ? left : left - 4, y: narrow ? y + 14 : mid + 4, 'text-anchor': narrow ? 'start' : 'end', class:'name'}, name));
+      placed.forEach(p => {
+        const c = svg('circle', {cx:p.x, cy:mid + p.y, r:p.r, class:'bubble' + (p.i.people == null ? ' unknown' : ''), tabindex:0, role:'button', 'aria-label':`${p.i.org}, ${p.i.type}, ${dateText(p.i.date)}`});
+        c.style[p.i.people == null ? 'stroke' : 'fill'] = `var(--${p.i.type})`;
+        c.onmouseenter = c.onfocus = e => tip(e, p.i); c.onmouseleave = c.onblur = () => { $('tip').hidden = true; };
+        c.onclick = () => show(p.i); c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(p.i); } };
+        marks.push(c);
+      });
+      const names = [];
+      placed.filter(p => p.r >= 16).forEach(p => {
+        const w = p.i.org.length * 6.6 + 4, at = p.y + 4;
+        const spot = [p.x + p.r + 5, p.x - p.r - 5 - w].find(a => a > left + 8 && a + w < W && placed.every(o => o === p || o.x + o.r + 12 < a || o.x - o.r - 12 > a + w || Math.abs(o.y - p.y) > o.r + 8) && names.every(n => n.a > a + w || n.a + n.w < a || Math.abs(n.at - at) > 14));
+        if (spot == null) return;
+        names.push({a:spot, w, at}); marks.push(svg('text', {x:spot, y:mid + at, 'pointer-events':'none'}, p.i.org));
+      });
+      y = mid + down; labels.push(svg('line', {x1:narrow ? 0 : left + 8, x2:W, y1:y, y2:y, stroke:'var(--border)'}));
+    }
+    const step = Math.max(1, Math.ceil((hi - lo) / DAY / (W / (narrow ? 90 : 130))));
+    for (let v = lo + DAY; v < hi; v += step * DAY) g.append(svg('line', {x1:x(v), x2:x(v), y1:0, y2:y, stroke:'var(--border)'}), svg('text', {x:x(v), y:y + 18, 'text-anchor':'middle'}, new Date(v).toLocaleDateString('en', {month:'short', day:'numeric', timeZone:'UTC'})));
+    g.setAttribute('viewBox', `0 0 ${W} ${y + 26}`); g.append(...labels, ...marks); box.replaceChildren(g);
+  }
+  function sectors() {
+    const all = filter(true), counts = [...count(all)].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    const stats = counts.map(([name, n]) => { const mine = all.filter(i => i.sector === name); return {name, n, mine, people:sum(mine, people), days:Math.max(0, ...mine.map(i => i.days || 0))}; });
+    const max = k => Math.max(1e-9, ...stats.map(s => s[k]));
+    const bar = (share, text, parts) => {
+      const td = el('td', null, 'bar'), track = el('div', null, 'track'), fill = el('i'); fill.style.width = `${share * 65}%`;
+      (parts || [['var(--muted)', 1]]).forEach(([color, w]) => { const p = el('i'); p.style.background = color; p.style.flex = w; fill.append(p); });
+      if (share) track.append(fill); track.append(el('span', text)); td.append(track); return td;
+    };
+    const head = el('tr'); ['Sector','Incidents','People affected','Longest disruption'].forEach(h => head.append(el('th', h)));
+    $('sectors').replaceChildren(head, ...stats.map(s => {
+      const tr = el('tr'), td = el('td'), b = el('button', s.name, 'link'); b.type = 'button';
+      const on = $('sector').value === s.name; if (on) tr.dataset.on = ''; b.setAttribute('aria-pressed', on);
+      b.onclick = () => { $('sector').value = on ? '' : s.name; render(); }; td.append(b);
+      tr.append(td, bar(s.n / max('n'), s.n, TYPES.map(k => [`var(--${k})`, s.mine.filter(i => i.type === k).length]).filter(p => p[1])),
+        bar(s.people / max('people'), s.people ? short.format(s.people) : 'not reported'), bar(s.days / max('days'), s.days ? dayText(s.days) : 'not reported'));
+      return tr;
+    }));
+  }
+  function rank(id, value, text) {
+    const top = rows.filter(i => value(i)).sort((a, b) => value(b) - value(a)).slice(0, 10), max = top.length ? value(top[0]) : 1;
+    $(id).replaceChildren(...(top.length ? top.flatMap(i => {
+      const b = el('button', i.org, 'link'), track = el('div', null, 'track'), fill = el('i'), part = el('i'); b.type = 'button'; b.onclick = () => show(i);
+      part.style.cssText = `flex:1;background:var(--${i.type})`; fill.style.width = `${value(i) / max * 70}%`; fill.append(part); track.append(fill, el('span', text(value(i)))); return [b, track];
+    }) : [el('p', 'Nothing reported for these filters.', 'meta')]));
+  }
+  function money() {
+    const lines = rows.flatMap(i => [i.loss_usd != null && [i, 'Reported cost', i.loss_usd, i.loss_note], i.ransom_usd != null && [i, 'Ransom demand', i.ransom_usd, i.attacker ? `Demanded by ${i.attacker}` : '']].filter(Boolean)).sort((a, b) => a[1] < b[1] ? 1 : a[1] > b[1] ? -1 : b[2] - a[2]);
+    if (!lines.length) { $('money').replaceChildren(el('caption', 'No amounts reported for these filters.', 'meta')); return; }
+    const head = el('tr'); [['Organization'],['Sector'],['Kind'],['US dollars','num'],['What it covers']].forEach(([h, c]) => head.append(el('th', h, c)));
+    $('money').replaceChildren(head, ...lines.map(([i, kind, amount, note]) => { const tr = el('tr'), td = el('td'), b = el('button', i.org, 'link'); b.type = 'button'; b.onclick = () => show(i); td.append(b); tr.append(td, el('td', i.sector), el('td', kind), el('td', usd(amount), 'num'), el('td', note)); return tr; }));
+  }
+  const sorted = () => [...rows].sort((a, b) => { const [k, d] = sort, u = a[k], v = b[k]; if (u == null || v == null) return (u == null) - (v == null); return (u < v ? -1 : u > v ? 1 : 0) * d || b.date.localeCompare(a.date); });
+  function table() {
+    const head = el('tr');
+    [['date','Reported'],['org','Organization'],['sector','Sector'],['country','Country'],['type','Type'],['people','People','num'],['days','Disruption','num']].forEach(([k, h, c]) => {
+      const th = el('th', null, c), b = el('button', h + (sort[0] === k ? (sort[1] > 0 ? ' ↑' : ' ↓') : '')); b.type = 'button';
+      if (sort[0] === k) th.setAttribute('aria-sort', sort[1] > 0 ? 'ascending' : 'descending');
+      b.onclick = () => { sort = [k, sort[0] === k ? -sort[1] : ['org','sector','country','type'].includes(k) ? 1 : -1]; table(); }; th.append(b); head.append(th);
+    });
+    const list = sorted(), out = [head];
+    list.slice(0, showAll ? Infinity : 20).forEach(i => {
+      const tr = el('tr'), name = el('td'), b = el('button', i.org, 'link'), type = el('td'), dot = el('span', null, 'dot'); b.type = 'button'; b.setAttribute('aria-expanded', open === i); b.onclick = () => { open = open === i ? null : i; table(); };
+      dot.style.background = `var(--${i.type})`; type.append(dot, ' ' + i.type); name.append(b);
+      tr.append(el('td', dateText(i.date)), name, el('td', i.sector), el('td', i.country ? countryName(i.country) : ''), type, el('td', i.people == null ? '' : full.format(i.people) + (i.people_note ? '*' : ''), 'num'), el('td', i.days == null ? '' : dayText(i.days), 'num')); out.push(tr);
+      if (open !== i) return;
+      const more = el('tr', null, 'detail'), td = el('td'), ul = el('ul'); td.colSpan = 7; td.append(el('p', i.summary));
+      if (i.people_note) td.append(el('p', `* ${i.people_note}`, 'meta'));
+      const extra = [i.attacker && `Claimed by or attributed to: ${i.attacker}`, i.via && `Through: ${i.via}`, i.loss_usd != null && `Cost: ${usd(i.loss_usd)}. ${i.loss_note}`, i.ransom_usd != null && `Ransom demanded: ${usd(i.ransom_usd)}`].filter(Boolean);
+      if (extra.length) td.append(el('p', extra.join(' · '), 'meta'));
+      i.sources.forEach(s => { const url = new URL(s.url); if (url.protocol !== 'https:') return; const li = el('li'), a = el('a', s.title); a.href = url.href; a.target = '_blank'; a.rel = 'noopener noreferrer'; li.append(a, el('span', ` ${s.source}, ${dateText(s.date)}`, 'meta')); ul.append(li); });
+      td.append(ul); more.append(td); out.push(more);
+    });
+    $('all').replaceChildren(...out); $('more').hidden = showAll || list.length <= 20; $('more').textContent = `Show all ${list.length}`;
+  }
+  function render() { rows = filter(); if (!rows.includes(open)) open = null; $('tip').hidden = true; kpis(); timeline(); sectors(); rank('people', people, v => short.format(v)); rank('days', i => i.days, dayText); money(); table(); }
+  const options = (id, all, values) => { const add = (v, t) => { const o = el('option', t); o.value = v; $(id).append(o); }; add('', all); values.forEach(v => add(...[].concat(v, v).slice(0, 2))); $(id).onchange = render; };
+
+  const key = (cls, text, style) => { const s = el('span'), d = el('i', null, 'dot'); d.style.cssText = style; s.append(d, text); return s; };
+  $('legend').append(...TYPES.map(k => key('', k, `background:var(--${k})`)), ...[...SIZES].reverse().map(([, r, label]) => key('', label, `width:${r * 2}px;height:${r * 2}px;border:1.5px solid var(--muted)`)), key('', 'People not reported', 'width:10px;height:10px;border:2.5px solid var(--muted)'));
+  $('legend').children[4].before(el('span', '│ People affected:'));
+  $('more').onclick = () => { showAll = true; table(); };
+  $('search').oninput = () => render();
+  $('reset').onclick = () => { ['period','sector','country','type','search'].forEach(id => { $(id).value = ''; }); render(); };
+  fetch('/assets/data/incident-insights/news.json').then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }).then(json => {
+    data = json;
+    const months = [...new Set(data.incidents.map(i => i.date.slice(0, 7)))].sort().reverse(), years = [...new Set(months.map(m => m.slice(0, 4)))];
+    options('period', 'All dates', [...years, ...months.map(m => [m, new Date(m + '-01T00:00Z').toLocaleDateString('en', {month:'long', year:'numeric', timeZone:'UTC'})])]);
+    options('sector', 'All sectors', [...count(data.incidents).keys()].sort()); options('type', 'All types', TYPES);
+    options('country', 'All countries', [...new Set(data.incidents.map(i => i.country).filter(Boolean))].map(c => [c, countryName(c)]).sort((a, b) => a[1].localeCompare(b[1])));
+    $('updated').textContent = `Updated ${new Date(data.updated).toLocaleString()} · News since ${dateText(data.coverage_start)}`;
+    $('warning').textContent = data.source_failures.length ? `Sources unavailable on the last update: ${data.source_failures.join(', ')}.` : '';
+    let width = innerWidth; addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; timeline(); } });
+    render();
+  }).catch(error => { $('updated').textContent = `Unable to load incidents: ${error.message}`; });
 })();
 </script>
 </body>

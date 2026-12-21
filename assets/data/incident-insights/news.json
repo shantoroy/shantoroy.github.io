@@ -1,0 +1,3435 @@
+{
+ "coverage_start": "2026-11-18",
+ "updated": "2026-12-21T21:21:24.735061+00:00",
+ "source_failures": [],
+ "incidents": [
+  {
+   "org": "Libya Telecom and Technology",
+   "country": "LY",
+   "sector": "Technology",
+   "type": "Outage",
+   "date": "2026-12-21",
+   "updated": "2026-12-21",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "An attack on the state telecom disrupted several government websites.",
+   "sources": [
+    {
+     "title": "Hackers target Libyan state-owned telecom provider, disrupting government services",
+     "source": "The Record",
+     "url": "https://therecord.media/libya-telecommunications-ltt-cyberattack-websites-disrupted",
+     "date": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "org": "Guitar Center",
+   "country": "US",
+   "sector": "Retail & supermarkets",
+   "type": "Breach",
+   "date": "2026-12-21",
+   "updated": "2026-12-21",
+   "people": 4400000,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Payment card data was exposed.",
+   "sources": [
+    {
+     "title": "Guitar Center Data Breach Hits Nearly 4.4 Million People",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/guitar-center-data-breach-hits-nearly-4-4-million-people/",
+     "date": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "org": "Eurostar",
+   "country": "BE",
+   "sector": "Transport & travel",
+   "type": "Breach",
+   "date": "2026-12-21",
+   "updated": "2026-12-21",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "Unnamed software supplier",
+   "summary": "Customers' personal and travel information was accessed.",
+   "sources": [
+    {
+     "title": "European railway operator Eurostar discloses data breach",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/european-railway-operator-eurostar-discloses-data-breach/",
+     "date": "2026-12-21"
+    },
+    {
+     "title": "Rail operator Eurostar discloses data breach involving third-party software provider",
+     "source": "The Record",
+     "url": "https://therecord.media/eurostar-cyberattack-europe-trains",
+     "date": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "org": "Coinbase",
+   "country": "US",
+   "sector": "Banking & finance",
+   "type": "Breach",
+   "date": "2026-12-21",
+   "updated": "2026-12-21",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "Identity verification provider",
+   "summary": "Customer identity verification information was exposed.",
+   "sources": [
+    {
+     "title": "Coinbase data breach exposes customer KYC verification information",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/coinbase-data-breach-exposes-customer-kyc-verification-information/",
+     "date": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "org": "Konami",
+   "country": "JP",
+   "sector": "Media & gaming",
+   "type": "Breach",
+   "date": "2026-12-19",
+   "updated": "2026-12-21",
+   "people": 2240000,
+   "people_note": "Accounts, upper estimate",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Online store account data going back to 2003 was accessed.",
+   "sources": [
+    {
+     "title": "Konami breach impacts up to 2.24 million accounts dating back to 2003",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
+     "date": "2026-12-19"
+    },
+    {
+     "title": "Konami Data Breach May Affect 2.2 Million Records",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/konami-data-breach-may-affect-2-2-million-records/",
+     "date": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "org": "Tauron",
+   "country": "PL",
+   "sector": "Energy & utilities",
+   "type": "Breach",
+   "date": "2026-12-18",
+   "updated": "2026-12-18",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "The energy supplier is investigating a possible data breach.",
+   "sources": [
+    {
+     "title": "Polish energy giants report cyberattacks, warn of service disruptions, possible data theft",
+     "source": "The Record",
+     "url": "https://therecord.media/poland-orlen-tauron-cyber-incidents-disruptions",
+     "date": "2026-12-18"
+    },
+    {
+     "title": "Polish energy giants hit by cyberattacks disrupting gas station sales",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/",
+     "date": "2026-12-18"
+    },
+    {
+     "title": "Hackers Hit 2 Polish Energy Companies, Cause Disruption",
+     "source": "Dark Reading",
+     "url": "https://www.darkreading.com/cyberattacks-data-breaches/hackers-hit-2-polish-energy-companies-disruption",
+     "date": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "org": "Quest Diagnostics",
+   "country": "US",
+   "sector": "Healthcare",
+   "type": "Breach",
+   "date": "2026-12-18",
+   "updated": "2026-12-21",
+   "people": 2450000,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Personal, medical and insurance details were taken from a lab services system.",
+   "sources": [
+    {
+     "title": "Quest Diagnostics breach exposes health data of 2.45 million patients",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
+     "date": "2026-12-18"
+    },
+    {
+     "title": "Quest Diagnostics Data Breach Impacts 2.45 Million People",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/quest-diagnostics-data-breach-impacts-2-45-million-people/",
+     "date": "2026-12-21"
+    },
+    {
+     "title": "Quest Diagnostics says data stolen in cyberattack affects more than 2.4 million people",
+     "source": "The Record",
+     "url": "https://therecord.media/quest-cyberattack-data-sec",
+     "date": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "org": "Orlen",
+   "country": "PL",
+   "sector": "Energy & utilities",
+   "type": "Outage",
+   "date": "2026-12-18",
+   "updated": "2026-12-18",
+   "people": null,
+   "people_note": "",
+   "days": 1,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Fuel distribution and gas station sales were disrupted; depots were restored by December 18.",
+   "sources": [
+    {
+     "title": "Polish energy giants report cyberattacks, warn of service disruptions, possible data theft",
+     "source": "The Record",
+     "url": "https://therecord.media/poland-orlen-tauron-cyber-incidents-disruptions",
+     "date": "2026-12-18"
+    },
+    {
+     "title": "Polish energy giants hit by cyberattacks disrupting gas station sales",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/",
+     "date": "2026-12-18"
+    },
+    {
+     "title": "Hackers Hit 2 Polish Energy Companies, Cause Disruption",
+     "source": "Dark Reading",
+     "url": "https://www.darkreading.com/cyberattacks-data-breaches/hackers-hit-2-polish-energy-companies-disruption",
+     "date": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "org": "Microsoft Azure",
+   "country": "US",
+   "sector": "Technology",
+   "type": "Outage",
+   "date": "2026-12-18",
+   "updated": "2026-12-18",
+   "people": null,
+   "people_note": "",
+   "days": 0.77,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "An internal security scan knocked storage servers offline across regions for about 18.5 hours. This was not an attack.",
+   "sources": [
+    {
+     "title": "Microsoft Security Scan Triggered Major Azure Outage",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/microsoft-security-scan-triggered-major-azure-outage/",
+     "date": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "org": "HM Revenue & Customs",
+   "country": "GB",
+   "sector": "Government",
+   "type": "Breach",
+   "date": "2026-12-18",
+   "updated": "2026-12-21",
+   "people": 8500000,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Names and addresses were stolen in 2023 and the people affected were not told.",
+   "sources": [
+    {
+     "title": "British tax agency was hacked and never told 8.5 million people their data was stolen",
+     "source": "The Record",
+     "url": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims",
+     "date": "2026-12-18"
+    },
+    {
+     "title": "British Tax Agency Data Breach Impacts 8.5 Million",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/british-tax-agency-data-breach-impacts-8-5-million/",
+     "date": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "org": "Redis",
+   "country": "US",
+   "sector": "Technology",
+   "type": "Breach",
+   "date": "2026-12-17",
+   "updated": "2026-12-17",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Customer database backups were exposed and malicious workflows pushed to repositories.",
+   "sources": [
+    {
+     "title": "Redis suffers security breach exposing customer database backups",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/",
+     "date": "2026-12-17"
+    },
+    {
+     "title": "Redis Development Systems Hacked, Customer Data Exposed",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/redis-development-systems-hacked-customer-data-exposed/",
+     "date": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "org": "Government of Alberta",
+   "country": "CA",
+   "sector": "Government",
+   "type": "Breach",
+   "date": "2026-12-17",
+   "updated": "2026-12-17",
+   "people": 5000000,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "More than five million residents were warned that personal information was exposed.",
+   "sources": [
+    {
+     "title": "Canada’s Alberta province says citizen data stolen during cyberattack",
+     "source": "The Record",
+     "url": "https://therecord.media/canada-alberta-cyberattack-data",
+     "date": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "org": "Brunello Cucinelli and Loro Piana",
+   "country": "IT",
+   "sector": "Retail & supermarkets",
+   "type": "Ransomware",
+   "date": "2026-12-17",
+   "updated": "2026-12-17",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": 1550000,
+   "attacker": "",
+   "via": "",
+   "summary": "Both are investigating data theft claims. The ransom demand covers four brands combined.",
+   "sources": [
+    {
+     "title": "Italian luxury fashion houses investigating suspected ransomware attacks",
+     "source": "The Record",
+     "url": "https://therecord.media/italy-fashion-ransomware-cyberattacks",
+     "date": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "org": "Booking.com",
+   "country": "NL",
+   "sector": "Transport & travel",
+   "type": "Breach",
+   "date": "2026-12-17",
+   "updated": "2026-12-17",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "Identity verification provider",
+   "summary": "Identity documents were exposed through a third party.",
+   "sources": [
+    {
+     "title": "Booking.com warns of third-party breach exposing ID verification data",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/",
+     "date": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "org": "Abbott",
+   "country": "US",
+   "sector": "Healthcare",
+   "type": "Breach",
+   "date": "2026-12-17",
+   "updated": "2026-12-17",
+   "people": 14500000,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "The Cancer Diagnostics business, formerly Exact Sciences, was breached.",
+   "sources": [
+    {
+     "title": "Abbott Suffers 14M+ Data Breach & Class 1 Device Recall",
+     "source": "Dark Reading",
+     "url": "https://www.darkreading.com/cyberattacks-data-breaches/abbott-14m-data-breach-class-1-device-recall",
+     "date": "2026-12-17"
+    },
+    {
+     "title": "Abbott Data Breach Reportedly Impacts 14.5 Million People",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/abbott-data-breach-reportedly-impacts-14-5-million-people/",
+     "date": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "org": "U.S. Department of Justice",
+   "country": "US",
+   "sector": "Government",
+   "type": "Breach",
+   "date": "2026-12-16",
+   "updated": "2026-12-17",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "The emergency communications system was breached through the NemesIIS flaw.",
+   "sources": [
+    {
+     "title": "US Justice Department confirms cyberattack amid AI hacking wave",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
+     "date": "2026-12-16"
+    },
+    {
+     "title": "US Justice Department Reportedly Hacked via NemesIIS Vulnerability",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/us-justice-department-reportedly-hacked-via-nemesiis-vulnerability/",
+     "date": "2026-12-17"
+    },
+    {
+     "title": "Hackers Breach U.S. Justice Department Emergency Alert System Using AI-Assisted Attack Tools",
+     "source": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html",
+     "date": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "org": "Resy",
+   "country": "US",
+   "sector": "Retail & supermarkets",
+   "type": "Outage",
+   "date": "2026-12-16",
+   "updated": "2026-12-16",
+   "people": null,
+   "people_note": "",
+   "days": 0.3,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "The restaurant booking service was offline for more than seven hours.",
+   "sources": [
+    {
+     "title": "Resy dining reservation service taken offline after security incident",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/resy-dining-reservation-service-taken-offline-after-security-incident/",
+     "date": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "org": "OMEGA",
+   "country": "CH",
+   "sector": "Retail & supermarkets",
+   "type": "Breach",
+   "date": "2026-12-16",
+   "updated": "2026-12-16",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "Third-party component",
+   "summary": "Customers' personal data was accessed.",
+   "sources": [
+    {
+     "title": "Luxury watchmaker OMEGA discloses data breach impacting customers",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers/",
+     "date": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "org": "NHS Dumfries and Galloway",
+   "country": "GB",
+   "sector": "Healthcare",
+   "type": "Ransomware",
+   "date": "2026-12-16",
+   "updated": "2026-12-16",
+   "people": 474741,
+   "people_note": "",
+   "days": null,
+   "loss_usd": 131344,
+   "loss_note": "£102,900 regulatory fine",
+   "ransom_usd": null,
+   "attacker": "INC Ransom",
+   "via": "",
+   "summary": "The health board was fined over a 2024 attack that exposed two decades of patient data.",
+   "sources": [
+    {
+     "title": "Scottish health board warned twice before hackers stole two decades of patient data",
+     "source": "The Record",
+     "url": "https://therecord.media/nhs-cyberattack-scotland-ransomware",
+     "date": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "org": "Julia programming language",
+   "country": null,
+   "sector": "Technology",
+   "type": "Breach",
+   "date": "2026-12-16",
+   "updated": "2026-12-16",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "AWS keys and package publishing tokens were stolen from build systems.",
+   "sources": [
+    {
+     "title": "Hackers Breach Julia Programming Language CI Systems, Steal AWS Keys and PyPI Tokens",
+     "source": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/hackers-breach-julia-programming.html",
+     "date": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "org": "Hostelworld",
+   "country": "IE",
+   "sector": "Transport & travel",
+   "type": "Breach",
+   "date": "2026-12-16",
+   "updated": "2026-12-16",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Guest booking information and contact details were accessed.",
+   "sources": [
+    {
+     "title": "Hostelworld data breach exposes guest bookings, contact details",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/hostelworld-data-breach-exposes-guest-bookings-contact-details/",
+     "date": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "org": "City of Omaha and Douglas County",
+   "country": "US",
+   "sector": "Government",
+   "type": "Outage",
+   "date": "2026-12-16",
+   "updated": "2026-12-16",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Several city and county offices closed; recovery could take days or weeks.",
+   "sources": [
+    {
+     "title": "City of Omaha and surrounding county government offices closed after cyberattack",
+     "source": "The Record",
+     "url": "https://therecord.media/omaha-and-county-offices-closed-cyberattack",
+     "date": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "org": "Athene",
+   "country": "US",
+   "sector": "Insurance",
+   "type": "Breach",
+   "date": "2026-12-16",
+   "updated": "2026-12-16",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "The insurer disclosed an intrusion with potential data exposure.",
+   "sources": [
+    {
+     "title": "Cyberattack Wave Hits US Insurers as MetLife, Athene, Allstate Disclose Incidents",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/cyberattack-wave-hits-us-insurers-as-metlife-athene-allstate-come-forward/",
+     "date": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "org": "Allstate",
+   "country": "US",
+   "sector": "Insurance",
+   "type": "Outage",
+   "date": "2026-12-16",
+   "updated": "2026-12-16",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": 10000000,
+   "loss_note": "Reported planned reimbursement to agencies, from unnamed sources",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Service disruptions were blamed on an AI-driven attack detected November 18.",
+   "sources": [
+    {
+     "title": "Cyberattack Wave Hits US Insurers as MetLife, Athene, Allstate Disclose Incidents",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/cyberattack-wave-hits-us-insurers-as-metlife-athene-allstate-come-forward/",
+     "date": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "org": "Trend Micro",
+   "country": "JP",
+   "sector": "Technology",
+   "type": "Breach",
+   "date": "2026-12-15",
+   "updated": "2026-12-16",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Partner portal credentials and contact details were stolen through the NemesIIS flaw.",
+   "sources": [
+    {
+     "title": "Trend Micro discloses data breach after NemesIIS attacks",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/",
+     "date": "2026-12-15"
+    },
+    {
+     "title": "Trend Micro Hacked via NemesIIS Vulnerability",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/trend-micro-hacked-via-nemesiis-vulnerability/",
+     "date": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "org": "Redsys",
+   "country": "ES",
+   "sector": "Banking & finance",
+   "type": "Breach",
+   "date": "2026-12-15",
+   "updated": "2026-12-15",
+   "people": 500000,
+   "people_note": "Payment cards reported exposed",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Part of the payment gateway was breached.",
+   "sources": [
+    {
+     "title": "Hackers breach Redsys payment gateway, 500,000 credit cards exposed",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/",
+     "date": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "org": "MetLife",
+   "country": "US",
+   "sector": "Insurance",
+   "type": "Breach",
+   "date": "2026-12-15",
+   "updated": "2026-12-16",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Data on US group benefits portals was exposed; some systems were offline for several hours.",
+   "sources": [
+    {
+     "title": "MetLife confirms cyberattack that exposed data on employee benefits portals",
+     "source": "The Record",
+     "url": "https://therecord.media/metlife-confirms-cyberattack-that-exposed-data-on-employee-benefits-portals",
+     "date": "2026-12-15"
+    },
+    {
+     "title": "Insurance giant MetLife discloses breach of groups benefits portals",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/insurance-giant-metlife-discloses-breach-of-groups-benefits-portals/",
+     "date": "2026-12-16"
+    },
+    {
+     "title": "Cyberattack Wave Hits US Insurers as MetLife, Athene, Allstate Disclose Incidents",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/cyberattack-wave-hits-us-insurers-as-metlife-athene-allstate-come-forward/",
+     "date": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "org": "DEUTZ",
+   "country": "DE",
+   "sector": "Manufacturing",
+   "type": "Breach",
+   "date": "2026-12-15",
+   "updated": "2026-12-15",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "Hosting provider",
+   "summary": "Hijacked SerDia updates pushed malware to hundreds of organizations.",
+   "sources": [
+    {
+     "title": "Supply Chain Attack on Engine Manufacturer Impacts Hundreds of Organizations",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/supply-chain-attack-on-engine-manufacturer-impacts-hundreds-of-organizations/",
+     "date": "2026-12-15"
+    },
+    {
+     "title": "AI-powered attack hijacked DEUTZ SerDia updates to push infostealer",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/",
+     "date": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "org": "Barnes & Noble",
+   "country": "US",
+   "sector": "Retail & supermarkets",
+   "type": "Breach",
+   "date": "2026-12-15",
+   "updated": "2026-12-15",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "Unnamed service provider",
+   "summary": "Customer data was exposed through a service provider.",
+   "sources": [
+    {
+     "title": "Barnes & Noble discloses data breach exposing customer info",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/",
+     "date": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "org": "MedCom Solutions",
+   "country": "US",
+   "sector": "Healthcare",
+   "type": "Breach",
+   "date": "2026-12-14",
+   "updated": "2026-12-14",
+   "people": 503779,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "Hosting provider",
+   "summary": "Patient information was stolen from servers hosted by a third party.",
+   "sources": [
+    {
+     "title": "MedCom Solutions Data Breach Affects 500,000 People",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/medcom-solutions-data-breach-affects-500000-people/",
+     "date": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "org": "Mailbird",
+   "country": null,
+   "sector": "Technology",
+   "type": "Breach",
+   "date": "2026-12-14",
+   "updated": "2026-12-14",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "The official installer and updates were modified to deliver malware.",
+   "sources": [
+    {
+     "title": "Official Windows Mailbird installer compromised to push malware",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/",
+     "date": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "org": "Etherscan",
+   "country": "MY",
+   "sector": "Banking & finance",
+   "type": "Breach",
+   "date": "2026-12-14",
+   "updated": "2026-12-14",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Some servers were compromised through ASP.NET and IIS flaws.",
+   "sources": [
+    {
+     "title": "Etherscan Says Attackers Exploited ASP.NET and IIS Flaws to Breach Some Servers",
+     "source": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html",
+     "date": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "org": "Deloitte",
+   "country": "US",
+   "sector": "Professional services",
+   "type": "Breach",
+   "date": "2026-12-14",
+   "updated": "2026-12-18",
+   "people": 390000,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Payroll data of nearly 390,000 employees was stolen in September.",
+   "sources": [
+    {
+     "title": "Deloitte discloses data breach affecting employee payroll info",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/deloitte-discloses-data-breach-affecting-employee-payroll-info/",
+     "date": "2026-12-14"
+    },
+    {
+     "title": "Deloitte Notifies US Employees of Payroll Data Breach",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/deloitte-notifies-us-employees-of-payroll-data-breach/",
+     "date": "2026-12-14"
+    },
+    {
+     "title": "Deloitte data breach exposed info of nearly 390,000 employees",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/",
+     "date": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "org": "Fenris Creations",
+   "country": "IS",
+   "sector": "Media & gaming",
+   "type": "Breach",
+   "date": "2026-12-12",
+   "updated": "2026-12-12",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "EVE Online characters can be linked to players' real identities.",
+   "sources": [
+    {
+     "title": "EVE Online data breach exposes players' real-world identities",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
+     "date": "2026-12-12"
+    }
+   ]
+  },
+  {
+   "org": "U.S. Cyber Command",
+   "country": "US",
+   "sector": "Government",
+   "type": "Breach",
+   "date": "2026-12-11",
+   "updated": "2026-12-11",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Unknown attackers reportedly breached the command.",
+   "sources": [
+    {
+     "title": "Hackers reportedly breach US Cyber Command, target Pentagon",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/hackers-reportedly-breach-us-cyber-command-target-pentagon/",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "org": "Ryanair, Jet2 and Virgin Atlantic",
+   "country": "IE",
+   "sector": "Transport & travel",
+   "type": "Breach",
+   "date": "2026-12-11",
+   "updated": "2026-12-14",
+   "people": 575000,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "APEXX Global (payments)",
+   "summary": "Passenger data was exposed through a shared payment provider; about 500,000 were Ryanair passengers.",
+   "sources": [
+    {
+     "title": "Ryanair data breach at payment provider impacts 500,000 passengers",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/",
+     "date": "2026-12-11"
+    },
+    {
+     "title": "Five European Airlines Disclose Customer Data Breaches",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/five-european-airlines-disclose-customer-data-breaches/",
+     "date": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "org": "Logitech",
+   "country": "CH",
+   "sector": "Technology",
+   "type": "Outage",
+   "date": "2026-12-11",
+   "updated": "2026-12-11",
+   "people": null,
+   "people_note": "",
+   "days": 2,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "The Harmony cloud outage left remotes unusable. No attack was reported.",
+   "sources": [
+    {
+     "title": "Logitech Harmony cloud outage leaves TV remotes unusable for days",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/technology/logitech-harmony-cloud-outage-leaves-tv-remotes-unusable-for-days/",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "org": "GitHub",
+   "country": "US",
+   "sector": "Technology",
+   "type": "Breach",
+   "date": "2026-12-11",
+   "updated": "2026-12-11",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "TeamPCP",
+   "via": "",
+   "summary": "About 4,300 internal repositories were copied in May, exposing some enterprise customer data.",
+   "sources": [
+    {
+     "title": "GitHub says hackers breached 4,300 internal repos in May incident",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident/",
+     "date": "2026-12-11"
+    },
+    {
+     "title": "GitHub Confirms Enterprise Customer Data Exposure in Breach of About 4,300 Internal Repositories",
+     "source": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html",
+     "date": "2026-12-11"
+    },
+    {
+     "title": "GitHub Confirms Customer Data Stolen in May Cyberattack",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/github-confirms-customer-data-stolen-in-may-cyberattack/",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "org": "Czech Ministry of the Interior",
+   "country": "CZ",
+   "sector": "Government",
+   "type": "Outage",
+   "date": "2026-12-11",
+   "updated": "2026-12-16",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "IT systems were taken offline; full internal recovery could take months.",
+   "sources": [
+    {
+     "title": "Czech government shuts down IT systems to contain cyberattack",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/",
+     "date": "2026-12-11"
+    },
+    {
+     "title": "Czech PM blames years of security failures for Interior Ministry cyberattack",
+     "source": "The Record",
+     "url": "https://therecord.media/czech-republic-cyberattack-babis",
+     "date": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "org": "Avant",
+   "country": "US",
+   "sector": "Banking & finance",
+   "type": "Breach",
+   "date": "2026-12-11",
+   "updated": "2026-12-11",
+   "people": 11000000,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "N0n",
+   "via": "",
+   "summary": "The online lender disclosed a breach affecting nearly 11 million people.",
+   "sources": [
+    {
+     "title": "Avant Data Breach Impacts Close to 11 Million People",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/avant-data-breach-impacts-close-to-11-million-people/",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "org": "FBI",
+   "country": "US",
+   "sector": "Government",
+   "type": "Breach",
+   "date": "2026-12-10",
+   "updated": "2026-12-11",
+   "people": 100000,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "ShinyHunters",
+   "via": "",
+   "summary": "The jobs portal breach exposed at least 100,000 people, and the total is expected to rise.",
+   "sources": [
+    {
+     "title": "ShinyHunters FBI breach exposed sensitive data of at least 100,000 people",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/shinyhunters-fbi-breach-exposed-sensitive-data-of-at-least-100-000-people/",
+     "date": "2026-12-10"
+    },
+    {
+     "title": "Raskin demands answers from FBI director over hacks that compromised sensitive data",
+     "source": "The Record",
+     "url": "https://therecord.media/raskin-demands-answers-from-fbi-patel-over-data-breaches",
+     "date": "2026-12-10"
+    },
+    {
+     "title": "Hack of FBI Jobs Portal Compromised Personal Information on at Least 100,000 People, Lawmaker Says",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/hack-of-fbi-jobs-portal-compromised-personal-information-on-at-least-100000-people-lawmaker-says/",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "org": "Munich Re Group",
+   "country": "DE",
+   "sector": "Insurance",
+   "type": "Outage",
+   "date": "2026-12-09",
+   "updated": "2026-12-09",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Internet-facing systems were taken offline worldwide.",
+   "sources": [
+    {
+     "title": "Cyberattacks Hit Several Munich Re Group Companies",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/cyberattacks-hit-several-munich-re-group-companies/",
+     "date": "2026-12-09"
+    }
+   ]
+  },
+  {
+   "org": "International Bank of Commerce",
+   "country": "US",
+   "sector": "Banking & finance",
+   "type": "Breach",
+   "date": "2026-12-09",
+   "updated": "2026-12-09",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Social Security numbers and account details were stolen before an extortion threat.",
+   "sources": [
+    {
+     "title": "International Bank of Commerce says hackers stole customer data before extortion threat",
+     "source": "The Record",
+     "url": "https://therecord.media/texas-bank-cyberattack-ransomware",
+     "date": "2026-12-09"
+    }
+   ]
+  },
+  {
+   "org": "Democratic Party for the People (Japan)",
+   "country": "JP",
+   "sector": "Other",
+   "type": "Breach",
+   "date": "2026-12-09",
+   "updated": "2026-12-09",
+   "people": 900,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Information about nearly 900 members and supporters was stolen.",
+   "sources": [
+    {
+     "title": "Japanese opposition party discloses data breach affecting hundreds of members",
+     "source": "The Record",
+     "url": "https://therecord.media/japan-cyberattack-political-party",
+     "date": "2026-12-09"
+    }
+   ]
+  },
+  {
+   "org": "Transnet Port Terminals",
+   "country": "ZA",
+   "sector": "Transport & travel",
+   "type": "Outage",
+   "date": "2026-12-08",
+   "updated": "2026-12-08",
+   "people": null,
+   "people_note": "",
+   "days": 3,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Container terminals in Durban stopped after the terminal operating system was taken offline.",
+   "sources": [
+    {
+     "title": "South Africa’s Ports Operator Races to Restore Container Terminal Operations After Cyberattack",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/south-africas-ports-operator-races-to-restore-container-terminal-operations-after-cyberattack/",
+     "date": "2026-12-08"
+    },
+    {
+     "title": "South Africa port operator declares Force Majeure after cyberattack",
+     "source": "The Record",
+     "url": "https://therecord.media/south-africa-port-operator-declares-force-majeure-cyberattack",
+     "date": "2026-12-08"
+    }
+   ]
+  },
+  {
+   "org": "Texas Workforce Commission",
+   "country": "US",
+   "sector": "Government",
+   "type": "Outage",
+   "date": "2026-12-08",
+   "updated": "2026-12-08",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "The unemployment benefits portal was down for days after residents reported hijacked accounts.",
+   "sources": [
+    {
+     "title": "Texas Workforce Commission down for days amid account hijack reports",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/texas-workforce-commission-down-for-days-amid-account-hijack-reports/",
+     "date": "2026-12-08"
+    }
+   ]
+  },
+  {
+   "org": "Nestlé",
+   "country": "CH",
+   "sector": "Manufacturing",
+   "type": "Breach",
+   "date": "2026-12-08",
+   "updated": "2026-12-21",
+   "people": 1000000,
+   "people_note": "Accounts",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": 80000000,
+   "attacker": "Emperador; The CABAL",
+   "via": "",
+   "summary": "Employee, consumer and partner data was accessed.",
+   "sources": [
+    {
+     "title": "Nestlé investigates cyberattack claimed by two hacking groups",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/nestl-investigates-cyberattack-claimed-by-two-hacking-groups/",
+     "date": "2026-12-08"
+    },
+    {
+     "title": "Nestlé confirms data breach after two hacking groups claim responsibility",
+     "source": "The Record",
+     "url": "https://therecord.media/nestle-data-breach-two-groups-claim-hack",
+     "date": "2026-12-10"
+    },
+    {
+     "title": "Nestlé confirms cyberattack impacting customer, partner data",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/nestl-confirms-cyberattack-impacting-customer-partner-data/",
+     "date": "2026-12-10"
+    },
+    {
+     "title": "Nestle Confirms Hackers Accessed Employee and Consumer Data",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/nestle-confirms-hackers-accessed-employee-and-consumer-data/",
+     "date": "2026-12-10"
+    },
+    {
+     "title": "Nestlé data breach exposed information of 1 million accounts",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/nestl-data-breach-exposed-information-of-1-million-accounts/",
+     "date": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "org": "Latitude.sh",
+   "country": null,
+   "sector": "Technology",
+   "type": "Outage",
+   "date": "2026-12-08",
+   "updated": "2026-12-09",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Virtual machines and management services were suspended; some customer servers were then hacked.",
+   "sources": [
+    {
+     "title": "Cloud Infra Provider Latitude Shuts Down VMs, Urges Credential Rotation After Security Incident",
+     "source": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/cloud-infra-provider-latitude-shuts.html",
+     "date": "2026-12-08"
+    },
+    {
+     "title": "Bare metal host Latitude.sh breach led to customer server hacks",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/bare-metal-host-latitudesh-breach-led-to-customer-server-hacks/",
+     "date": "2026-12-09"
+    }
+   ]
+  },
+  {
+   "org": "Fortra",
+   "country": "US",
+   "sector": "Technology",
+   "type": "Outage",
+   "date": "2026-12-08",
+   "updated": "2026-12-09",
+   "people": null,
+   "people_note": "",
+   "days": 10,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Cobalt Strike licenses were revoked and email security services disrupted from November 29 to December 9.",
+   "sources": [
+    {
+     "title": "Fortra Revokes All Current Cobalt Strike License Keys After Reported AI-Driven Cyberattack",
+     "source": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/fortra-revokes-all-current-cobalt.html",
+     "date": "2026-12-08"
+    },
+    {
+     "title": "Fortra revokes all Cobalt Strike license keys after cyberattack",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/fortra-revokes-all-cobalt-strike-license-keys-after-cyberattack/",
+     "date": "2026-12-08"
+    },
+    {
+     "title": "Fortra Confirms Cobalt Strike Disruption Was a Cyberattack",
+     "source": "Dark Reading",
+     "url": "https://www.darkreading.com/cyberattacks-data-breaches/fortra-confirms-cobalt-strike-disruption-cyberattack",
+     "date": "2026-12-09"
+    },
+    {
+     "title": "Cobalt Strike Licenses Revoked After Mysterious Fortra Security Incident",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/cobalt-strike-licenses-revoked-after-mysterious-fortra-security-incident/",
+     "date": "2026-12-09"
+    }
+   ]
+  },
+  {
+   "org": "Australia Post",
+   "country": "AU",
+   "sector": "Transport & travel",
+   "type": "Breach",
+   "date": "2026-12-08",
+   "updated": "2026-12-09",
+   "people": 5300000,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "About 5 million customers and 335,000 current and former employees had data stolen.",
+   "sources": [
+    {
+     "title": "Australian postal service hack impacts 5 million, exposes employee salary and investment data",
+     "source": "The Record",
+     "url": "https://therecord.media/australia-post-hacked-employee-customer-data-breached",
+     "date": "2026-12-08"
+    },
+    {
+     "title": "Australia Post discloses data breach affecting 5 million customers",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/australia-post-discloses-data-breach-affecting-5-million-customers/",
+     "date": "2026-12-08"
+    },
+    {
+     "title": "Australia Post Data Breach Impacts 5.3 Million People",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/australia-post-data-breach-impacts-5-3-million-people/",
+     "date": "2026-12-09"
+    }
+   ]
+  },
+  {
+   "org": "AGCO",
+   "country": "US",
+   "sector": "Manufacturing",
+   "type": "Outage",
+   "date": "2026-12-08",
+   "updated": "2026-12-08",
+   "people": null,
+   "people_note": "",
+   "days": 23,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "The PTx smart-farming business was shut down from November 15, delaying orders. Not restored at last report.",
+   "sources": [
+    {
+     "title": "Farm equipment giant AGCO reports business and manufacturing disruption after cyberattack",
+     "source": "The Record",
+     "url": "https://therecord.media/agco-agriculture-company-ptx-hacked",
+     "date": "2026-12-08"
+    },
+    {
+     "title": "AGCO cyberattack disrupts manufacturing, delays customer orders",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/agco-cyberattack-disrupts-manufacturing-delays-customer-orders/",
+     "date": "2026-12-08"
+    }
+   ]
+  },
+  {
+   "org": "UNHCR",
+   "country": null,
+   "sector": "Other",
+   "type": "Breach",
+   "date": "2026-12-07",
+   "updated": "2026-12-07",
+   "people": 660000,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Refugees' personal details were exposed, with health information for about 140,000 of them.",
+   "sources": [
+    {
+     "title": "UN Refugee Agency says 660,000 impacted by data breach",
+     "source": "The Record",
+     "url": "https://therecord.media/unhcr-says-660000-impacted-data-breach-refugees",
+     "date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "org": "NRG Energy",
+   "country": "US",
+   "sector": "Energy & utilities",
+   "type": "Breach",
+   "date": "2026-12-07",
+   "updated": "2026-12-07",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "LockBit",
+   "via": "",
+   "summary": "Customer data was stolen from its Direct Energy subsidiary.",
+   "sources": [
+    {
+     "title": "US Power Giant NRG Reveals Customer Data Theft",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/us-power-giant-nrg-reveals-customer-data-theft/",
+     "date": "2026-12-07"
+    },
+    {
+     "title": "NRG Energy discloses data breach exposing customer information",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/nrg-energy-discloses-data-breach-exposing-customer-information/",
+     "date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "org": "NHN Cloud",
+   "country": "KR",
+   "sector": "Technology",
+   "type": "Breach",
+   "date": "2026-12-07",
+   "updated": "2026-12-07",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Attackers compromised cloud infrastructure through NVIDIA driver flaws.",
+   "sources": [
+    {
+     "title": "Hackers exploit NVIDIA driver flaws in NHN Cloud hypervisor breach",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/",
+     "date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "org": "LG Energy Solution",
+   "country": "KR",
+   "sector": "Manufacturing",
+   "type": "Outage",
+   "date": "2026-12-07",
+   "updated": "2026-12-08",
+   "people": null,
+   "people_note": "",
+   "days": 2,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Production stopped at all 15 plants worldwide; 10 had resumed within about two days.",
+   "sources": [
+    {
+     "title": "LG Energy Solution cyberattack disrupts global production",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production/",
+     "date": "2026-12-07"
+    },
+    {
+     "title": "Battery giant LG Energy Solution restarts some factories after cyberattack halts production",
+     "source": "The Record",
+     "url": "https://therecord.media/lg-energy-cyberattack-factories",
+     "date": "2026-12-07"
+    },
+    {
+     "title": "South Korean Battery Maker LG Energy Solution Resumes Production Following Cyberattack",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/south-korean-battery-maker-lg-energy-solution-resumes-production-following-cyberattack/",
+     "date": "2026-12-08"
+    }
+   ]
+  },
+  {
+   "org": "HashiCorp",
+   "country": "US",
+   "sector": "Technology",
+   "type": "Breach",
+   "date": "2026-12-07",
+   "updated": "2026-12-12",
+   "people": null,
+   "people_note": "",
+   "days": 3,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Release-signing secrets were likely stolen through two bot accounts, and the HCP Terraform service was suspended. Still offline at last report.",
+   "sources": [
+    {
+     "title": "HashiCorp GitHub breach exposes keys used to publish software",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/",
+     "date": "2026-12-07"
+    },
+    {
+     "title": "HashiCorp Restricts Software Releases Following Cyberattack",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/hashicorp-restricts-software-releases-following-cyberattack/",
+     "date": "2026-12-08"
+    },
+    {
+     "title": "HashiCorp confirms Terraform cloud breach, suspends services",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/",
+     "date": "2026-12-09"
+    },
+    {
+     "title": "HashiCorp Confirms HCP Terraform Breach Impacted Customers as Service Remains Offline",
+     "source": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html",
+     "date": "2026-12-12"
+    }
+   ]
+  },
+  {
+   "org": "Greek tax authority (myAADE)",
+   "country": "GR",
+   "sector": "Government",
+   "type": "Outage",
+   "date": "2026-12-07",
+   "updated": "2026-12-07",
+   "people": null,
+   "people_note": "",
+   "days": 0.125,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "The tax portal was offline for nearly three hours; no evidence of leaked citizen data.",
+   "sources": [
+    {
+     "title": "Greece takes tax portal offline amid investigation into cyberattack",
+     "source": "The Record",
+     "url": "https://therecord.media/greece-tax-portal-myaade-disruption",
+     "date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "org": "Principal Financial Group",
+   "country": "US",
+   "sector": "Banking & finance",
+   "type": "Outage",
+   "date": "2026-12-06",
+   "updated": "2026-12-11",
+   "people": null,
+   "people_note": "",
+   "days": 13,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Customer systems were taken offline on December 3, blocking access to retirement accounts for nearly two weeks.",
+   "sources": [
+    {
+     "title": "Principal Financial Group hit by cyberattack, takes systems offline",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/",
+     "date": "2026-12-06"
+    },
+    {
+     "title": "Cyberattack on investment giant Principal bars millions from accessing retirement accounts",
+     "source": "The Record",
+     "url": "https://therecord.media/principal-investments-cyberattack-disruption-for-customers",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "org": "Monash IVF Group",
+   "country": "AU",
+   "sector": "Healthcare",
+   "type": "Breach",
+   "date": "2026-12-06",
+   "updated": "2026-12-06",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Health and fertility treatment information about some patients was stolen.",
+   "sources": [
+    {
+     "title": "Monash IVF data breach exposes fertility, patient data",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/monash-ivf-data-breach-exposes-fertility-patient-data/",
+     "date": "2026-12-06"
+    }
+   ]
+  },
+  {
+   "org": "Liberty Mutual",
+   "country": "US",
+   "sector": "Insurance",
+   "type": "Breach",
+   "date": "2026-12-06",
+   "updated": "2026-12-06",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "Redwire",
+   "via": "Unnamed vendor",
+   "summary": "An extortion group emailed customers claiming to hold their data.",
+   "sources": [
+    {
+     "title": "Liberty Mutual investigates data breach after hackers email customers",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers/",
+     "date": "2026-12-06"
+    }
+   ]
+  },
+  {
+   "org": "Mixpanel",
+   "country": "US",
+   "sector": "Technology",
+   "type": "Breach",
+   "date": "2026-12-05",
+   "updated": "2026-12-07",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Attackers used a flaw in third-party software to get in; credentials were reset.",
+   "sources": [
+    {
+     "title": "Mixpanel discloses new security breach impacting customers",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/",
+     "date": "2026-12-05"
+    },
+    {
+     "title": "Mixpanel Resets Credentials in Response to Cyberattack",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/mixpanel-resets-credentials-in-response-to-cyberattack/",
+     "date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "org": "Woolworths Group",
+   "country": "AU",
+   "sector": "Retail & supermarkets",
+   "type": "Outage",
+   "date": "2026-12-04",
+   "updated": "2026-12-15",
+   "people": 14000000,
+   "people_note": "",
+   "days": 7,
+   "loss_usd": 116000000,
+   "loss_note": "A$180 million in reported lost sales",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Two attacks exposed up to 14 million customer records, stopped online shopping and left shelves empty. Losses were still growing at last report.",
+   "sources": [
+    {
+     "title": "Woolworths discloses data breach affecting up to 14 million Australians",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians/",
+     "date": "2026-12-04"
+    },
+    {
+     "title": "Woolworths shuts down website, online shopping after new breach",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/woolworths-shuts-down-website-online-shopping-after-new-breach/",
+     "date": "2026-12-08"
+    },
+    {
+     "title": "Major Australian grocery chain takes down online platforms following cyber incident",
+     "source": "The Record",
+     "url": "https://therecord.media/major-australian-grocery-chain-takes-down-online-platforms",
+     "date": "2026-12-10"
+    },
+    {
+     "title": "Woolworths reports $180 million sales loss after cyberattacks",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks/",
+     "date": "2026-12-15"
+    },
+    {
+     "title": "Cyberattack Leaves Shelves Empty and Halts Online Shopping at Australia’s Woolworths Grocery Stores",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/cyberattack-leaves-shelves-empty-and-halts-online-shopping-at-australias-woolworths-grocery-stores/",
+     "date": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "org": "Texas Commission on Environmental Quality",
+   "country": "US",
+   "sector": "Government",
+   "type": "Outage",
+   "date": "2026-12-04",
+   "updated": "2026-12-04",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "A cyberattack caused outages at the agency's offices.",
+   "sources": [
+    {
+     "title": "Texas investigating cyberattack on state environmental agency",
+     "source": "The Record",
+     "url": "https://therecord.media/texas-cyberattack-environmental-outage",
+     "date": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "org": "Poland's National Public Health Institute",
+   "country": "PL",
+   "sector": "Government",
+   "type": "Outage",
+   "date": "2026-12-04",
+   "updated": "2026-12-04",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Connections with some external services were cut after a November 30 incident.",
+   "sources": [
+    {
+     "title": "Polish public health institute restricts IT access after cyber incident",
+     "source": "The Record",
+     "url": "https://therecord.media/polish-national-public-health-institute-cyber-disruption",
+     "date": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "org": "G.SKILL",
+   "country": "TW",
+   "sector": "Technology",
+   "type": "Breach",
+   "date": "2026-12-04",
+   "updated": "2026-12-04",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Download links on the official website were changed to serve malware.",
+   "sources": [
+    {
+     "title": "G.SKILL website hacked to distribute malware in software downloads",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/",
+     "date": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "org": "Acquia",
+   "country": "US",
+   "sector": "Technology",
+   "type": "Breach",
+   "date": "2026-12-04",
+   "updated": "2026-12-04",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Customers were told to replace any credentials stored in their environments.",
+   "sources": [
+    {
+     "title": "Acquia Data Breach Puts Customer Credentials at Risk",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/acquia-data-breach-puts-customer-credentials-at-risk/",
+     "date": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "org": "Port of Rotterdam Authority",
+   "country": "NL",
+   "sector": "Transport & travel",
+   "type": "Breach",
+   "date": "2026-12-03",
+   "updated": "2026-12-03",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Employees' personal information was accessed.",
+   "sources": [
+    {
+     "title": "Port of Rotterdam investigating theft of employee data",
+     "source": "The Record",
+     "url": "https://therecord.media/rotterdam-port-cyberattack-data",
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Port of Rotterdam Authority discloses data breach after cyberattack",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/port-of-rotterdam-authority-investigates-data-breach-exposing-employee-info/",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  {
+   "org": "DoorDash",
+   "country": "US",
+   "sector": "Retail & supermarkets",
+   "type": "Breach",
+   "date": "2026-12-03",
+   "updated": "2026-12-07",
+   "people": 274000000,
+   "people_note": "Email addresses allegedly from the hack",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Names, emails, phone numbers and delivery locations were stolen.",
+   "sources": [
+    {
+     "title": "DoorDash discloses data breach caused by AI-powered cyberattack",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/",
+     "date": "2026-12-03"
+    },
+    {
+     "title": "DoorDash User Information Compromised in AI-Assisted Attack",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/doordash-user-information-compromised-in-ai-assisted-attack/",
+     "date": "2026-12-04"
+    },
+    {
+     "title": "DoorDash hack allegedly exposed 274 million email addresses",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/doordash-hack-allegedly-exposed-274-million-email-addresses/",
+     "date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "org": "BRED Banque Populaire",
+   "country": "FR",
+   "sector": "Banking & finance",
+   "type": "Breach",
+   "date": "2026-12-03",
+   "updated": "2026-12-03",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Customer and banking data was exposed; online banking was suspended and some transactions restricted. The bank said fewer than 3% of 1.7 million customers were affected.",
+   "sources": [
+    {
+     "title": "Cyberattack on French bank BRED exposes customer data, disrupts transactions",
+     "source": "The Record",
+     "url": "https://therecord.media/france-cyberattack-bred-breach",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  {
+   "org": "American Bar Association",
+   "country": "US",
+   "sector": "Professional services",
+   "type": "Outage",
+   "date": "2026-12-03",
+   "updated": "2026-12-03",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "The website was taken offline during AI-powered malicious activity.",
+   "sources": [
+    {
+     "title": "American Bar Association battles AI-powered cyberattack",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/american-bar-association-battles-ai-powered-cyberattack/",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  {
+   "org": "Proliance Surgeons",
+   "country": "US",
+   "sector": "Healthcare",
+   "type": "Breach",
+   "date": "2026-12-02",
+   "updated": "2026-12-02",
+   "people": 1689801,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "Payouts King",
+   "via": "",
+   "summary": "Patient information was exposed in an attack claimed by the Payouts King group.",
+   "sources": [
+    {
+     "title": "Proliance Surgeons, Omni Insurance Data Breaches Each Affect Over 1 Million",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/proliance-surgeons-omni-insurance-data-breaches-each-affect-over-1-million/",
+     "date": "2026-12-02"
+    }
+   ]
+  },
+  {
+   "org": "Osaic Wealth",
+   "country": "US",
+   "sector": "Banking & finance",
+   "type": "Breach",
+   "date": "2026-12-02",
+   "updated": "2026-12-02",
+   "people": 3336120,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Names, Social Security numbers and account numbers were accessed.",
+   "sources": [
+    {
+     "title": "Osaic Wealth data breach impacts personal info of 3.3 million people",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/osaic-wealth-data-breach-impacts-personal-info-of-33-million-people/",
+     "date": "2026-12-02"
+    },
+    {
+     "title": "Osaic Wealth Data Breach Affects 3.3 Million Individuals",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/osaic-wealth-data-breach-affects-3-3-million-individuals/",
+     "date": "2026-12-02"
+    }
+   ]
+  },
+  {
+   "org": "Omni Insurance",
+   "country": "US",
+   "sector": "Insurance",
+   "type": "Breach",
+   "date": "2026-12-02",
+   "updated": "2026-12-02",
+   "people": 1490000,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "The insurer reported a data breach affecting about 1.49 million people.",
+   "sources": [
+    {
+     "title": "Proliance Surgeons, Omni Insurance Data Breaches Each Affect Over 1 Million",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/proliance-surgeons-omni-insurance-data-breaches-each-affect-over-1-million/",
+     "date": "2026-12-02"
+    }
+   ]
+  },
+  {
+   "org": "Kyiv electricity distributor",
+   "country": "UA",
+   "sector": "Energy & utilities",
+   "type": "Outage",
+   "date": "2026-12-02",
+   "updated": "2026-12-02",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "Russian hackers",
+   "via": "",
+   "summary": "The website residents use to check outage schedules was disrupted.",
+   "sources": [
+    {
+     "title": "Russian hackers target Kyiv electric utility website amid widespread power outages",
+     "source": "The Record",
+     "url": "https://therecord.media/russia-kyiv-cyberattack-electricity",
+     "date": "2026-12-02"
+    }
+   ]
+  },
+  {
+   "org": "INIT Cloud Solutions",
+   "country": "DE",
+   "sector": "Transport & travel",
+   "type": "Outage",
+   "date": "2026-12-02",
+   "updated": "2026-12-02",
+   "people": null,
+   "people_note": "",
+   "days": 6,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Ticketing for several German transit operators was disrupted for nearly a week.",
+   "sources": [
+    {
+     "title": "German public transportation apps disrupted for week after suspected cyberattack",
+     "source": "The Record",
+     "url": "https://therecord.media/germany-transit-cyberattack-ticketing-system-disrupted",
+     "date": "2026-12-02"
+    }
+   ]
+  },
+  {
+   "org": "Foxconn",
+   "country": "TW",
+   "sector": "Manufacturing",
+   "type": "Ransomware",
+   "date": "2026-12-02",
+   "updated": "2026-12-03",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": 15000000,
+   "attacker": "WhiteArmor",
+   "via": "",
+   "summary": "The group claims it stole 55 GB, including recruitment and employee records.",
+   "sources": [
+    {
+     "title": "Foxconn confirms security breach after hackers demand $15 million",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/foxconn-confirms-security-breach-after-hackers-demand-15-million/",
+     "date": "2026-12-02"
+    },
+    {
+     "title": "Accenture, Foxconn confirm breaches after ransomware groups claim attacks",
+     "source": "The Record",
+     "url": "https://therecord.media/accenture-foxconn-ransomware-cyber",
+     "date": "2026-12-02"
+    },
+    {
+     "title": "Foxconn Confirms Server Hack Amid $15 Million Extortion Attempt",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/foxconn-confirms-server-hack-amid-15-million-extortion-attempt/",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  {
+   "org": "Accenture",
+   "country": "IE",
+   "sector": "Professional services",
+   "type": "Ransomware",
+   "date": "2026-12-02",
+   "updated": "2026-12-03",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "INC Ransom",
+   "via": "",
+   "summary": "The company says the incident is limited to one client's service environment; the group claims 35 GB.",
+   "sources": [
+    {
+     "title": "Accenture, Foxconn confirm breaches after ransomware groups claim attacks",
+     "source": "The Record",
+     "url": "https://therecord.media/accenture-foxconn-ransomware-cyber",
+     "date": "2026-12-02"
+    },
+    {
+     "title": "Accenture Responds to INC Ransomware Group’s Data Theft Claims",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/accenture-responds-to-inc-ransomware-groups-data-theft-claims/",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  {
+   "org": "Retirement Systems of Alabama",
+   "country": "US",
+   "sector": "Government",
+   "type": "Outage",
+   "date": "2026-12-01",
+   "updated": "2026-12-01",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Pension systems were taken offline after a cyberattack.",
+   "sources": [
+    {
+     "title": "Government systems in Illinois, Alabama taken down after cybersecurity incidents",
+     "source": "The Record",
+     "url": "https://therecord.media/cyberattacks-at-cook-county-circuit-court-alabama-pension-site",
+     "date": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "org": "JERA",
+   "country": "JP",
+   "sector": "Energy & utilities",
+   "type": "Breach",
+   "date": "2026-12-01",
+   "updated": "2026-12-01",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "More than 400 records were stolen from Japan's largest power producer; operations were unaffected.",
+   "sources": [
+    {
+     "title": "Japan's largest power company JERA hacked, operations unaffected",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/japans-largest-power-company-jera-confirms-breach-operations-unaffected/",
+     "date": "2026-12-01"
+    },
+    {
+     "title": "Hackers Exfiltrate Data From Japanese Power Giant JERA",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/hackers-exfiltrate-data-from-japanese-power-giant-jera/",
+     "date": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "org": "Global Affairs Canada",
+   "country": "CA",
+   "sector": "Government",
+   "type": "Breach",
+   "date": "2026-12-01",
+   "updated": "2026-12-02",
+   "people": 4600,
+   "people_note": "",
+   "days": 3,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "About 125,000 documents were affected in an AI-assisted breach of the export permit system; about 4,600 people and organizations were notified.",
+   "sources": [
+    {
+     "title": "Hackers Breach Canada's Military Export Permit System in Suspected AI-Assisted Attack",
+     "source": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html",
+     "date": "2026-12-01"
+    },
+    {
+     "title": "Canada says AI-driven attack breached its export permit system",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/canada-says-ai-driven-attack-breached-its-export-permit-system/",
+     "date": "2026-12-01"
+    },
+    {
+     "title": "Canadian Government Detects Suspected AI-Assisted Cyberattack, Warns Some Services May Go Offline",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/canadian-government-detects-suspected-ai-assisted-cyberattack-warns-some-services-may-go-offline/",
+     "date": "2026-12-01"
+    },
+    {
+     "title": "Canada Confirms Government Data Stolen in Cyberattack as Carney Warns of AI Threat",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/canada-confirms-government-data-stolen-in-cyberattack-as-carney-warns-of-ai-threat/",
+     "date": "2026-12-02"
+    }
+   ]
+  },
+  {
+   "org": "Cook County Circuit Court",
+   "country": "US",
+   "sector": "Government",
+   "type": "Outage",
+   "date": "2026-12-01",
+   "updated": "2026-12-01",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Court systems were disrupted and the office moved to paper.",
+   "sources": [
+    {
+     "title": "Government systems in Illinois, Alabama taken down after cybersecurity incidents",
+     "source": "The Record",
+     "url": "https://therecord.media/cyberattacks-at-cook-county-circuit-court-alabama-pension-site",
+     "date": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "org": "easyDNS",
+   "country": "CA",
+   "sector": "Technology",
+   "type": "Breach",
+   "date": "2026-11-30",
+   "updated": "2026-12-01",
+   "people": 100000,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Customer contact data, AWS keys and mail password hashes were exposed after its AWS account was breached; about 100,000 users were notified.",
+   "sources": [
+    {
+     "title": "easyDNS data breach exposes customer personal info, AWS keys",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/easydns-data-breach-exposes-customer-personal-info-aws-keys/",
+     "date": "2026-11-30"
+    },
+    {
+     "title": "easyDNS Breach Exposes Customer AWS Keys and Mail Password Hashes, with Key Misuse Reported",
+     "source": "The Hacker News",
+     "url": "https://thehackernews.com/2026/11/easydns-breach-exposes-customer-aws.html",
+     "date": "2026-11-30"
+    },
+    {
+     "title": "easyDNS Data Breach Impacts Customer Information",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/easydns-data-breach-impacts-customer-information/",
+     "date": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "org": "dm-drogerie markt",
+   "country": "DE",
+   "sector": "Retail & supermarkets",
+   "type": "Breach",
+   "date": "2026-11-30",
+   "updated": "2026-11-30",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "Bazaarvoice (product reviews)",
+   "summary": "Customer details were exposed through its product-review provider.",
+   "sources": [
+    {
+     "title": "German drugstore dm discloses Bazaarvoice customer data breach",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/german-drugstore-dm-discloses-bazaarvoice-customer-data-breach/",
+     "date": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "org": "Pacific Blue Cross",
+   "country": "CA",
+   "sector": "Insurance",
+   "type": "Outage",
+   "date": "2026-11-30",
+   "updated": "2026-11-30",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "A cyber incident hit some systems and took the insurer's website offline.",
+   "sources": [
+    {
+     "title": "Insurance provider Pacific Blue Cross investigates cyberattack",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/insurance-provider-pacific-blue-cross-investigates-cyberattack/",
+     "date": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "org": "Jagex",
+   "country": "GB",
+   "sector": "Media & gaming",
+   "type": "Breach",
+   "date": "2026-11-30",
+   "updated": "2026-11-30",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Attackers stole RuneScape player data; players were told to change passwords.",
+   "sources": [
+    {
+     "title": "RuneScape dev discloses breach, warns players to change passwords",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/runescape-devs-warn-players-to-change-their-passwords-after-breach/",
+     "date": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "org": "BilimClass",
+   "country": "KZ",
+   "sector": "Education",
+   "type": "Other",
+   "date": "2026-11-30",
+   "updated": "2026-11-30",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Attackers changed school subject names, prompting a brief shutdown the same day.",
+   "sources": [
+    {
+     "title": "Kazakh education platform has 2nd cyberattack, this time aimed at students",
+     "source": "The Record",
+     "url": "https://therecord.media/kazakhstan-bilimclass-second-breach",
+     "date": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "org": "New Balance Japan",
+   "country": "JP",
+   "sector": "Retail & supermarkets",
+   "type": "Breach",
+   "date": "2026-11-29",
+   "updated": "2026-11-29",
+   "people": 3740000,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "KARTE (customer analytics)",
+   "summary": "Customer records from the online store were exposed through a third-party provider.",
+   "sources": [
+    {
+     "title": "New Balance Japan suffers breach exposing 3.7 million customer records",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/new-balance-japan-suffers-breach-exposing-37-million-customer-records/",
+     "date": "2026-11-29"
+    }
+   ]
+  },
+  {
+   "org": "College Board",
+   "country": "US",
+   "sector": "Education",
+   "type": "Breach",
+   "date": "2026-11-28",
+   "updated": "2026-11-30",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Account-creation and financial-aid systems were accessed and some passwords reset in an AI-assisted attack.",
+   "sources": [
+    {
+     "title": "College Board confirms data breach after unauthorized password changes",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
+     "date": "2026-11-28"
+    },
+    {
+     "title": "SAT Administrator College Board Breached in AI-Assisted Attack",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/sat-administrator-college-board-breached-in-ai-assisted-attack/",
+     "date": "2026-11-30"
+    },
+    {
+     "title": "College Board says ‘sophisticated AI tools’ used to breach user accounts",
+     "source": "The Record",
+     "url": "https://therecord.media/cyberattack-college-board-ai",
+     "date": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "org": "pCloud",
+   "country": "CH",
+   "sector": "Technology",
+   "type": "Breach",
+   "date": "2026-11-27",
+   "updated": "2026-12-02",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "User emails and encrypted pCloud Pass vault copies were accessed; master passwords were not.",
+   "sources": [
+    {
+     "title": "pCloud confirms password manager hack after suspicious login alerts",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/pcloud-confirms-password-manager-hack-after-suspicious-login-alerts/",
+     "date": "2026-11-27"
+    },
+    {
+     "title": "pCloud Says Hackers Accessed Encrypted Password Manager Data",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/pcloud-says-hackers-accessed-encrypted-password-manager-data/",
+     "date": "2026-11-30"
+    },
+    {
+     "title": "pCloud confirms hackers accessed encrypted password vaults",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/pcloud-confirms-hackers-accessed-encrypted-password-vaults/",
+     "date": "2026-12-02"
+    }
+   ]
+  },
+  {
+   "org": "UK Department for Work and Pensions",
+   "country": "GB",
+   "sector": "Government",
+   "type": "Outage",
+   "date": "2026-11-27",
+   "updated": "2026-12-01",
+   "people": null,
+   "people_note": "",
+   "days": 2,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Systems were taken offline after a cyberattack; staff access came back over the weekend and payments continued.",
+   "sources": [
+    {
+     "title": "British government takes services offline following ‘cyber incident’",
+     "source": "The Record",
+     "url": "https://therecord.media/uk-department-work-pensions-cyber-incident",
+     "date": "2026-11-27"
+    },
+    {
+     "title": "UK’s Biggest-Spending Government Department Confirms It Was Hit by a Cyberattack",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/uks-biggest-spending-government-department-confirms-it-was-hit-by-a-cyberattack/",
+     "date": "2026-11-30"
+    },
+    {
+     "title": "UK probes suspected AI-powered cyberattack on pensions department",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/uk-probes-suspected-ai-powered-cyberattack-on-pensions-department/",
+     "date": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "org": "U.S. Air Force",
+   "country": "US",
+   "sector": "Government",
+   "type": "Breach",
+   "date": "2026-11-27",
+   "updated": "2026-11-29",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Attackers got into the Cloud One computing platform; critical parts were reported as not affected.",
+   "sources": [
+    {
+     "title": "US Air Force cloud platform reportedly hacked in latest federal breach",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/us-air-force-cloud-platform-reportedly-hacked-in-latest-federal-breach/",
+     "date": "2026-11-27"
+    },
+    {
+     "title": "Hackers Got Into the Air Force Cloud Computing System but Critical Parts Not Impacted",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/hackers-got-into-the-air-force-cloud-computing-system-but-critical-parts-not-impacted/",
+     "date": "2026-11-29"
+    }
+   ]
+  },
+  {
+   "org": "SAP",
+   "country": "DE",
+   "sector": "Technology",
+   "type": "Breach",
+   "date": "2026-11-27",
+   "updated": "2026-11-27",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Stolen employee tokens were reportedly used to copy and alter source code.",
+   "sources": [
+    {
+     "title": "SAP confirms security incident after suspicious GitHub activity",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/sap-confirms-security-incident-after-suspicious-github-activity/",
+     "date": "2026-11-27"
+    },
+    {
+     "title": "SAP Confirms Cyberattack, Source Code Reportedly Compromised",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/sap-confirms-cyberattack-source-code-reportedly-compromised/",
+     "date": "2026-11-27"
+    },
+    {
+     "title": "Software giant SAP confirms cyber incident amid reports of source code breach",
+     "source": "The Record",
+     "url": "https://therecord.media/sap-germany-cyberattack-github",
+     "date": "2026-11-27"
+    }
+   ]
+  },
+  {
+   "org": "Japan's education ministry",
+   "country": "JP",
+   "sector": "Government",
+   "type": "Breach",
+   "date": "2026-11-27",
+   "updated": "2026-11-27",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "About 164,000 procurement records and 1,700 email addresses may be exposed.",
+   "sources": [
+    {
+     "title": "Japan’s education ministry discloses breach of government procurement system",
+     "source": "The Record",
+     "url": "https://therecord.media/japan-education-ministry-cyberattack",
+     "date": "2026-11-27"
+    }
+   ]
+  },
+  {
+   "org": "Boston Scientific",
+   "country": "US",
+   "sector": "Healthcare",
+   "type": "Breach",
+   "date": "2026-11-27",
+   "updated": "2026-11-30",
+   "people": 177789,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Personal and health information was stolen after a voice-phishing attack discovered in May.",
+   "sources": [
+    {
+     "title": "New Boston Scientific data breach exposes personal, medical info",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/new-boston-scientific-data-breach-exposes-personal-medical-info/",
+     "date": "2026-11-27"
+    },
+    {
+     "title": "Boston Scientific Data Breach Exposes 177,000 People",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/boston-scientific-data-breach-exposes-177000-people/",
+     "date": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "org": "Agence France-Presse",
+   "country": "FR",
+   "sector": "Media & gaming",
+   "type": "Outage",
+   "date": "2026-11-27",
+   "updated": "2026-11-27",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "The AFP Forum news distribution platform was taken offline.",
+   "sources": [
+    {
+     "title": "Cyberattack disrupts global news distribution platform at France’s AFP",
+     "source": "The Record",
+     "url": "https://therecord.media/france-afp-hit-by-cyberattack",
+     "date": "2026-11-27"
+    }
+   ]
+  },
+  {
+   "org": "University Hospital of Guadeloupe",
+   "country": "FR",
+   "sector": "Healthcare",
+   "type": "Ransomware",
+   "date": "2026-11-25",
+   "updated": "2026-11-25",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "A suspected ransomware attack forced cancellations of surgeries, consultations and imaging.",
+   "sources": [
+    {
+     "title": "Suspected ransomware attack disrupts cancer treatments, surgeries at Guadeloupe hospital",
+     "source": "The Record",
+     "url": "https://therecord.media/guadeloupe-ransomware-hospital-cyber",
+     "date": "2026-11-25"
+    }
+   ]
+  },
+  {
+   "org": "U.S. Treasury FinCEN",
+   "country": "US",
+   "sector": "Government",
+   "type": "Outage",
+   "date": "2026-11-25",
+   "updated": "2026-11-25",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Some systems were taken offline after unauthorized access, and filing deadlines were extended.",
+   "sources": [
+    {
+     "title": "U.S. Treasury's Financial Crimes Agency Takes Some Systems Offline After Cyber Intrusion",
+     "source": "The Hacker News",
+     "url": "https://thehackernews.com/2026/11/us-treasurys-fincen-takes-some-systems.html",
+     "date": "2026-11-25"
+    },
+    {
+     "title": "US Treasury’s FinCEN Disconnects Systems Following Cyber Incident",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/us-treasurys-fincen-disconnects-systems-following-cyber-incident/",
+     "date": "2026-11-25"
+    },
+    {
+     "title": "Treasury's FinCEN takes systems offline after cybersecurity incident",
+     "source": "The Record",
+     "url": "https://therecord.media/treasury-fincen-takes-systems-offline-after-cyber-incident",
+     "date": "2026-11-25"
+    }
+   ]
+  },
+  {
+   "org": "Hex.pm",
+   "country": null,
+   "sector": "Technology",
+   "type": "Breach",
+   "date": "2026-11-25",
+   "updated": "2026-11-27",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Commands were run on six production servers; no evidence that packages were changed.",
+   "sources": [
+    {
+     "title": "Hackers Exploited CVSS 10.0 Hex.pm RCE Flaw to Compromise 6 Package Registry Servers",
+     "source": "The Hacker News",
+     "url": "https://thehackernews.com/2026/11/hackers-exploited-cvss-100-hexpm-rce.html",
+     "date": "2026-11-25"
+    },
+    {
+     "title": "Hex Package Manager Warns of Potential Data Breach",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/hex-package-manager-warns-of-potential-data-breach/",
+     "date": "2026-11-27"
+    }
+   ]
+  },
+  {
+   "org": "FIFA",
+   "country": "CH",
+   "sector": "Other",
+   "type": "Breach",
+   "date": "2026-11-25",
+   "updated": "2026-11-26",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "Handsome Boy Hacking Club",
+   "via": "",
+   "summary": "Limited personal and business information was stolen; the group claims 12 GB.",
+   "sources": [
+    {
+     "title": "FIFA says hackers accessed ‘limited set of personal and business information’",
+     "source": "The Record",
+     "url": "https://therecord.media/fifa-data-breach-limited",
+     "date": "2026-11-25"
+    },
+    {
+     "title": "FIFA Says It Has Been Victim of a Cyberattack Accessing ‘Personal and Business Information’",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/fifa-says-it-has-been-victim-of-a-cyberattack-accessing-personal-and-business-information/",
+     "date": "2026-11-26"
+    }
+   ]
+  },
+  {
+   "org": "1Password",
+   "country": "CA",
+   "sector": "Technology",
+   "type": "Breach",
+   "date": "2026-11-25",
+   "updated": "2026-12-18",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "A stolen developer token was used to push code and download customer account records; vaults were not accessed.",
+   "sources": [
+    {
+     "title": "1Password customer data stolen after employee GitHub account breach",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/1password-customer-data-stolen-after-employee-github-account-breach/",
+     "date": "2026-11-25"
+    },
+    {
+     "title": "1Password Hacked, Customer Data and Source Code Stolen in GitHub Account Breach",
+     "source": "The Hacker News",
+     "url": "https://thehackernews.com/2026/11/1password-hacked-customer-data-and.html",
+     "date": "2026-11-26"
+    },
+    {
+     "title": "1Password Breach Exposes Customer Data, Internal Source Code",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/1password-breach-exposes-customer-data-internal-source-code/",
+     "date": "2026-11-26"
+    },
+    {
+     "title": "What We Missed: 1Password Breached Via GitHub Account",
+     "source": "Dark Reading",
+     "url": "https://www.darkreading.com/cyberattacks-data-breaches/what-we-missed-1password-breached-via-github-account",
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Fake Job Interview Led to 1Password Data Breach",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/fake-job-interview-led-to-1password-data-breach/",
+     "date": "2026-12-18"
+    },
+    {
+     "title": "1Password links November security breach to fake job interview",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/",
+     "date": "2026-12-18"
+    },
+    {
+     "title": "1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft",
+     "source": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html",
+     "date": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "org": "Turnitin",
+   "country": "US",
+   "sector": "Education",
+   "type": "Breach",
+   "date": "2026-11-24",
+   "updated": "2026-11-30",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Attackers had access to certain systems between October 1 and November 23, exposing student data.",
+   "sources": [
+    {
+     "title": "Turnitin discloses cyberattack affecting customer-facing systems",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/turnitin-discloses-cyberattack-affecting-customer-facing-systems/",
+     "date": "2026-11-24"
+    },
+    {
+     "title": "Plagiarism Checker Turnitin Investigating Cyberattack",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/plagiarism-checker-turnitin-investigating-cyberattack/",
+     "date": "2026-11-25"
+    },
+    {
+     "title": "Turnitin confirms student data exposed in education platform breach",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/turnitin-confirms-student-data-exposed-in-education-platform-breach/",
+     "date": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "org": "State of Colorado",
+   "country": "US",
+   "sector": "Government",
+   "type": "Breach",
+   "date": "2026-11-24",
+   "updated": "2026-11-27",
+   "people": 100000,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "The myColorado digital ID app was taken down and user-uploaded data accessed; later reports put the total at about 100,000.",
+   "sources": [
+    {
+     "title": "Colorado says cyberattack took down myColorado app, warns 150,000 had data stolen",
+     "source": "The Record",
+     "url": "https://therecord.media/mycolorado-app-down-data-breach",
+     "date": "2026-11-24"
+    },
+    {
+     "title": "100,000 Potentially Impacted by Colorado Data Breach",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/100000-potentially-impacted-by-colorado-data-breach/",
+     "date": "2026-11-27"
+    }
+   ]
+  },
+  {
+   "org": "Radware",
+   "country": "IL",
+   "sector": "Technology",
+   "type": "Breach",
+   "date": "2026-11-24",
+   "updated": "2026-11-24",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Some customers' account details and cloud access keys were accessed.",
+   "sources": [
+    {
+     "title": "Radware discloses breach exposing customer cloud access keys",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/radware-discloses-breach-exposing-customer-cloud-access-keys/",
+     "date": "2026-11-24"
+    }
+   ]
+  },
+  {
+   "org": "Rackspace",
+   "country": "US",
+   "sector": "Technology",
+   "type": "Breach",
+   "date": "2026-11-24",
+   "updated": "2026-11-24",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "The Spot cloud platform is being shut down after customer Kubernetes secrets were accessed.",
+   "sources": [
+    {
+     "title": "Rackspace shuts down Spot cloud platform after security breach",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/rackspace-shuts-down-spot-cloud-platform-after-security-breach/",
+     "date": "2026-11-24"
+    }
+   ]
+  },
+  {
+   "org": "European Commission",
+   "country": "BE",
+   "sector": "Government",
+   "type": "Breach",
+   "date": "2026-11-24",
+   "updated": "2026-11-24",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "Data was stolen from the EU Academy learning platform.",
+   "sources": [
+    {
+     "title": "European Commission confirms data theft in EU Academy breach",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/european-commission-confirms-data-theft-in-eu-academy-breach/",
+     "date": "2026-11-24"
+    }
+   ]
+  },
+  {
+   "org": "CIA",
+   "country": "US",
+   "sector": "Government",
+   "type": "Breach",
+   "date": "2026-11-24",
+   "updated": "2026-11-25",
+   "people": null,
+   "people_note": "",
+   "days": null,
+   "loss_usd": null,
+   "loss_note": "",
+   "ransom_usd": null,
+   "attacker": "",
+   "via": "",
+   "summary": "An unclassified intelligence analysis system was reportedly breached.",
+   "sources": [
+    {
+     "title": "An Unclassified CIA System Was Breached in a Cyberattack, AP Source Says",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/an-unclassified-cia-system-was-breached-in-a-cyberattack-ap-source-says/",
+     "date": "2026-11-24"
+    },
+    {
+     "title": "Hackers reportedly breached CIA intelligence analysis system",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/hackers-reportedly-breached-cia-intelligence-analysis-system/",
+     "date": "2026-11-25"
+    }
+   ]
+  }
+ ],
+ "seen": [
+  "https://krebsonsecurity.com/2026/11/attackers-used-optimizely-to-a-b-test-malware-on-top-websites/",
+  "https://krebsonsecurity.com/2026/11/cto-of-ransomwarehelp-indicted-for-wire-fraud/",
+  "https://thehackernews.com/2026/11/1password-hacked-customer-data-and.html",
+  "https://thehackernews.com/2026/11/com-affiliated-hackers-hijack-cloud.html",
+  "https://thehackernews.com/2026/11/easydns-breach-exposes-customer-aws.html",
+  "https://thehackernews.com/2026/11/hackers-compromise-24-check-point.html",
+  "https://thehackernews.com/2026/11/hackers-exploit-10-vulnerabilities.html",
+  "https://thehackernews.com/2026/11/hackers-exploit-two-geoserver-flaws-as.html",
+  "https://thehackernews.com/2026/11/hackers-exploited-cvss-100-hexpm-rce.html",
+  "https://thehackernews.com/2026/11/hackers-trojanize-official-q-dir-and.html",
+  "https://thehackernews.com/2026/11/microsoft-store-app-found-delivering.html",
+  "https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html",
+  "https://thehackernews.com/2026/11/okta-links-shinyhunters-associated.html",
+  "https://thehackernews.com/2026/11/suspected-vietnam-linked-hackers-target.html",
+  "https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html",
+  "https://thehackernews.com/2026/11/us-treasurys-fincen-takes-some-systems.html",
+  "https://thehackernews.com/2026/11/wordpress-blocks-six-backdoored-wp.html",
+  "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html",
+  "https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html",
+  "https://thehackernews.com/2026/12/cloud-infra-provider-latitude-shuts.html",
+  "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html",
+  "https://thehackernews.com/2026/12/fortra-revokes-all-current-cobalt.html",
+  "https://thehackernews.com/2026/12/github-commit-history-exposes-80409.html",
+  "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html",
+  "https://thehackernews.com/2026/12/hackers-abuse-jsdelivr-and-lowes-cdns.html",
+  "https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html",
+  "https://thehackernews.com/2026/12/hackers-breach-julia-programming.html",
+  "https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html",
+  "https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html",
+  "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html",
+  "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html",
+  "https://thehackernews.com/2026/12/hackers-poison-wordpress-plugin.html",
+  "https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html",
+  "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html",
+  "https://thehackernews.com/2026/12/iran-linked-hackers-escalate-campaign.html",
+  "https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html",
+  "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
+  "https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html",
+  "https://thehackernews.com/2026/12/perplexity-uncovers-autonomous-ai.html",
+  "https://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html",
+  "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html",
+  "https://thehackernews.com/2026/12/thai-opposition-leaders-iphone-hacked.html",
+  "https://therecord.media/accenture-foxconn-ransomware-cyber",
+  "https://therecord.media/agco-agriculture-company-ptx-hacked",
+  "https://therecord.media/australia-post-hacked-employee-customer-data-breached",
+  "https://therecord.media/britain-delays-national-cyber-action-plan-again",
+  "https://therecord.media/british-brands-report-wave-of-christmas-breaches",
+  "https://therecord.media/british-tax-agency-hacked-and-never-told-victims",
+  "https://therecord.media/canada-alberta-cyberattack-data",
+  "https://therecord.media/crypto-thefts-hit-record-ten-billion",
+  "https://therecord.media/cyberattack-college-board-ai",
+  "https://therecord.media/cyberattacks-at-cook-county-circuit-court-alabama-pension-site",
+  "https://therecord.media/czech-republic-cyberattack-babis",
+  "https://therecord.media/eurostar-cyberattack-europe-trains",
+  "https://therecord.media/fifa-data-breach-limited",
+  "https://therecord.media/france-afp-hit-by-cyberattack",
+  "https://therecord.media/france-cyberattack-bred-breach",
+  "https://therecord.media/germany-transit-cyberattack-ticketing-system-disrupted",
+  "https://therecord.media/greece-tax-portal-myaade-disruption",
+  "https://therecord.media/guadeloupe-ransomware-hospital-cyber",
+  "https://therecord.media/idscan-data-breach-warning-congressional-letter",
+  "https://therecord.media/italy-fashion-ransomware-cyberattacks",
+  "https://therecord.media/japan-cyberattack-political-party",
+  "https://therecord.media/japan-education-ministry-cyberattack",
+  "https://therecord.media/kazakhstan-bilimclass-second-breach",
+  "https://therecord.media/lg-energy-cyberattack-factories",
+  "https://therecord.media/libya-telecommunications-ltt-cyberattack-websites-disrupted",
+  "https://therecord.media/major-australian-grocery-chain-takes-down-online-platforms",
+  "https://therecord.media/metlife-confirms-cyberattack-that-exposed-data-on-employee-benefits-portals",
+  "https://therecord.media/microsoft-china-salt-typhoon-using-artex-ai-tool",
+  "https://therecord.media/moscow-film-school-suspens-instructor-hack-sexual-harassment",
+  "https://therecord.media/mycolorado-app-down-data-breach",
+  "https://therecord.media/nemesiis-autohunt",
+  "https://therecord.media/nestle-data-breach-two-groups-claim-hack",
+  "https://therecord.media/nhs-cyberattack-scotland-ransomware",
+  "https://therecord.media/omaha-and-county-offices-closed-cyberattack",
+  "https://therecord.media/passport-systems-breached-hacked-researcher-eaton-zveare",
+  "https://therecord.media/poland-orlen-tauron-cyber-incidents-disruptions",
+  "https://therecord.media/polish-national-public-health-institute-cyber-disruption",
+  "https://therecord.media/principal-investments-cyberattack-disruption-for-customers",
+  "https://therecord.media/quest-cyberattack-data-sec",
+  "https://therecord.media/ransomware-doj-indictment-recovery",
+  "https://therecord.media/raskin-demands-answers-from-fbi-patel-over-data-breaches",
+  "https://therecord.media/rotterdam-port-cyberattack-data",
+  "https://therecord.media/russia-kyiv-cyberattack-electricity",
+  "https://therecord.media/russian-hacker-artem-revenskii-sentenced",
+  "https://therecord.media/sap-germany-cyberattack-github",
+  "https://therecord.media/social-security-cuts-links-to-state-systems-unemployment",
+  "https://therecord.media/south-africa-port-operator-declares-force-majeure-cyberattack",
+  "https://therecord.media/texas-bank-cyberattack-ransomware",
+  "https://therecord.media/texas-cyberattack-environmental-outage",
+  "https://therecord.media/treasury-fincen-takes-systems-offline-after-cyber-incident",
+  "https://therecord.media/uk-department-work-pensions-cyber-incident",
+  "https://therecord.media/uk-national-cyber-action-plan",
+  "https://therecord.media/unhcr-says-660000-impacted-data-breach-refugees",
+  "https://www.bleepingcomputer.com/news/security/1password-customer-data-stolen-after-employee-github-account-breach/",
+  "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/",
+  "https://www.bleepingcomputer.com/news/security/agco-cyberattack-disrupts-manufacturing-delays-customer-orders/",
+  "https://www.bleepingcomputer.com/news/security/ai-assisted-hackers-stole-auth-secrets-in-apereo-cas-attacks/",
+  "https://www.bleepingcomputer.com/news/security/ai-pentest-tool-used-to-breach-isps-linux-servers-steal-customer-data/",
+  "https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/",
+  "https://www.bleepingcomputer.com/news/security/american-bar-association-battles-ai-powered-cyberattack/",
+  "https://www.bleepingcomputer.com/news/security/australia-post-discloses-data-breach-affecting-5-million-customers/",
+  "https://www.bleepingcomputer.com/news/security/bare-metal-host-latitudesh-breach-led-to-customer-server-hacks/",
+  "https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/",
+  "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/",
+  "https://www.bleepingcomputer.com/news/security/canada-says-ai-driven-attack-breached-its-export-permit-system/",
+  "https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-patch-critical-hfs-flaw-exploited-in-attacks-by-thursday/",
+  "https://www.bleepingcomputer.com/news/security/cisa-warns-of-hackers-using-ai-tools-to-target-federal-agencies/",
+  "https://www.bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data/",
+  "https://www.bleepingcomputer.com/news/security/coinbase-data-breach-exposes-customer-kyc-verification-information/",
+  "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
+  "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/",
+  "https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/",
+  "https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/",
+  "https://www.bleepingcomputer.com/news/security/deloitte-discloses-data-breach-affecting-employee-payroll-info/",
+  "https://www.bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants/",
+  "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/",
+  "https://www.bleepingcomputer.com/news/security/doordash-hack-allegedly-exposed-274-million-email-addresses/",
+  "https://www.bleepingcomputer.com/news/security/drupal-warns-of-new-access-bypass-flaw-exploited-in-attacks/",
+  "https://www.bleepingcomputer.com/news/security/easydns-data-breach-exposes-customer-personal-info-aws-keys/",
+  "https://www.bleepingcomputer.com/news/security/emperador-ransomware-uses-new-systemkiller-tool-to-disable-security/",
+  "https://www.bleepingcomputer.com/news/security/european-commission-confirms-data-theft-in-eu-academy-breach/",
+  "https://www.bleepingcomputer.com/news/security/european-railway-operator-eurostar-discloses-data-breach/",
+  "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
+  "https://www.bleepingcomputer.com/news/security/exposed-ransomware-server-reveals-238-compromised-fortigate-firewalls/",
+  "https://www.bleepingcomputer.com/news/security/fortra-revokes-all-cobalt-strike-license-keys-after-cyberattack/",
+  "https://www.bleepingcomputer.com/news/security/foxconn-confirms-security-breach-after-hackers-demand-15-million/",
+  "https://www.bleepingcomputer.com/news/security/german-drugstore-dm-discloses-bazaarvoice-customer-data-breach/",
+  "https://www.bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident/",
+  "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/",
+  "https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/",
+  "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
+  "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/",
+  "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
+  "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/",
+  "https://www.bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/",
+  "https://www.bleepingcomputer.com/news/security/hackers-now-exploit-critical-drupal-rce-flaw-to-hijack-sites/",
+  "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/",
+  "https://www.bleepingcomputer.com/news/security/hackers-reportedly-breach-us-cyber-command-target-pentagon/",
+  "https://www.bleepingcomputer.com/news/security/hackers-reportedly-breached-cia-intelligence-analysis-system/",
+  "https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/",
+  "https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/",
+  "https://www.bleepingcomputer.com/news/security/hostelworld-data-breach-exposes-guest-bookings-contact-details/",
+  "https://www.bleepingcomputer.com/news/security/insurance-giant-metlife-discloses-breach-of-groups-benefits-portals/",
+  "https://www.bleepingcomputer.com/news/security/insurance-provider-pacific-blue-cross-investigates-cyberattack/",
+  "https://www.bleepingcomputer.com/news/security/japans-largest-power-company-jera-confirms-breach-operations-unaffected/",
+  "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
+  "https://www.bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production/",
+  "https://www.bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers/",
+  "https://www.bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers/",
+  "https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/",
+  "https://www.bleepingcomputer.com/news/security/monash-ivf-data-breach-exposes-fertility-patient-data/",
+  "https://www.bleepingcomputer.com/news/security/nemesiis-exploitation-from-reconnaissance-to-ransomware/",
+  "https://www.bleepingcomputer.com/news/security/nestl-confirms-cyberattack-impacting-customer-partner-data/",
+  "https://www.bleepingcomputer.com/news/security/nestl-data-breach-exposed-information-of-1-million-accounts/",
+  "https://www.bleepingcomputer.com/news/security/nestl-investigates-cyberattack-claimed-by-two-hacking-groups/",
+  "https://www.bleepingcomputer.com/news/security/new-balance-japan-suffers-breach-exposing-37-million-customer-records/",
+  "https://www.bleepingcomputer.com/news/security/new-boston-scientific-data-breach-exposes-personal-medical-info/",
+  "https://www.bleepingcomputer.com/news/security/nrg-energy-discloses-data-breach-exposing-customer-information/",
+  "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/",
+  "https://www.bleepingcomputer.com/news/security/osaic-wealth-data-breach-impacts-personal-info-of-33-million-people/",
+  "https://www.bleepingcomputer.com/news/security/pcloud-confirms-hackers-accessed-encrypted-password-vaults/",
+  "https://www.bleepingcomputer.com/news/security/pcloud-confirms-password-manager-hack-after-suspicious-login-alerts/",
+  "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/",
+  "https://www.bleepingcomputer.com/news/security/port-of-rotterdam-authority-investigates-data-breach-exposing-employee-info/",
+  "https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/",
+  "https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/",
+  "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
+  "https://www.bleepingcomputer.com/news/security/rackspace-shuts-down-spot-cloud-platform-after-security-breach/",
+  "https://www.bleepingcomputer.com/news/security/radware-discloses-breach-exposing-customer-cloud-access-keys/",
+  "https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/",
+  "https://www.bleepingcomputer.com/news/security/resy-dining-reservation-service-taken-offline-after-security-incident/",
+  "https://www.bleepingcomputer.com/news/security/runescape-devs-warn-players-to-change-their-passwords-after-breach/",
+  "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/",
+  "https://www.bleepingcomputer.com/news/security/sap-confirms-security-incident-after-suspicious-github-activity/",
+  "https://www.bleepingcomputer.com/news/security/shinyhunters-fbi-breach-exposed-sensitive-data-of-at-least-100-000-people/",
+  "https://www.bleepingcomputer.com/news/security/shinyhunters-resurfaces-after-fbi-arrests-uses-old-pgp-keys-as-proof/",
+  "https://www.bleepingcomputer.com/news/security/texas-workforce-commission-down-for-days-amid-account-hijack-reports/",
+  "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/",
+  "https://www.bleepingcomputer.com/news/security/turnitin-confirms-student-data-exposed-in-education-platform-breach/",
+  "https://www.bleepingcomputer.com/news/security/turnitin-discloses-cyberattack-affecting-customer-facing-systems/",
+  "https://www.bleepingcomputer.com/news/security/uk-probes-suspected-ai-powered-cyberattack-on-pensions-department/",
+  "https://www.bleepingcomputer.com/news/security/us-air-force-cloud-platform-reportedly-hacked-in-latest-federal-breach/",
+  "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
+  "https://www.bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians/",
+  "https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks/",
+  "https://www.bleepingcomputer.com/news/security/woolworths-shuts-down-website-online-shopping-after-new-breach/",
+  "https://www.bleepingcomputer.com/news/technology/logitech-harmony-cloud-outage-leaves-tv-remotes-unusable-for-days/",
+  "https://www.darkreading.com/application-security/what-we-missed-chinese-code-air-force-platform-one",
+  "https://www.darkreading.com/cyberattacks-data-breaches/abbott-14m-data-breach-class-1-device-recall",
+  "https://www.darkreading.com/cyberattacks-data-breaches/cyprus-espionage-target-iranian-hackers",
+  "https://www.darkreading.com/cyberattacks-data-breaches/emperador-ransomware-attack-one-company-another",
+  "https://www.darkreading.com/cyberattacks-data-breaches/fortra-confirms-cobalt-strike-disruption-cyberattack",
+  "https://www.darkreading.com/cyberattacks-data-breaches/hackers-hit-2-polish-energy-companies-disruption",
+  "https://www.darkreading.com/cyberattacks-data-breaches/south-korea-singapore-hong-kong-scramble-financial-breaches",
+  "https://www.darkreading.com/cyberattacks-data-breaches/what-we-missed-1password-breached-via-github-account",
+  "https://www.darkreading.com/cybersecurity-operations/alias-researcher-unmasked-ransomware-actors",
+  "https://www.securityweek.com/100000-potentially-impacted-by-colorado-data-breach/",
+  "https://www.securityweek.com/1password-breach-exposes-customer-data-internal-source-code/",
+  "https://www.securityweek.com/abbott-data-breach-reportedly-impacts-14-5-million-people/",
+  "https://www.securityweek.com/accenture-responds-to-inc-ransomware-groups-data-theft-claims/",
+  "https://www.securityweek.com/acquia-data-breach-puts-customer-credentials-at-risk/",
+  "https://www.securityweek.com/an-unclassified-cia-system-was-breached-in-a-cyberattack-ap-source-says/",
+  "https://www.securityweek.com/australia-post-data-breach-impacts-5-3-million-people/",
+  "https://www.securityweek.com/avant-data-breach-impacts-close-to-11-million-people/",
+  "https://www.securityweek.com/boston-scientific-data-breach-exposes-177000-people/",
+  "https://www.securityweek.com/british-leader-says-russia-was-behind-a-cyberattack-on-the-uk-energy-sector-in-june/",
+  "https://www.securityweek.com/british-tax-agency-data-breach-impacts-8-5-million/",
+  "https://www.securityweek.com/canada-confirms-government-data-stolen-in-cyberattack-as-carney-warns-of-ai-threat/",
+  "https://www.securityweek.com/canadian-government-detects-suspected-ai-assisted-cyberattack-warns-some-services-may-go-offline/",
+  "https://www.securityweek.com/cobalt-strike-licenses-revoked-after-mysterious-fortra-security-incident/",
+  "https://www.securityweek.com/cyberattack-leaves-shelves-empty-and-halts-online-shopping-at-australias-woolworths-grocery-stores/",
+  "https://www.securityweek.com/cyberattack-wave-hits-us-insurers-as-metlife-athene-allstate-come-forward/",
+  "https://www.securityweek.com/cyberattacks-hit-several-munich-re-group-companies/",
+  "https://www.securityweek.com/deloitte-notifies-us-employees-of-payroll-data-breach/",
+  "https://www.securityweek.com/doordash-user-information-compromised-in-ai-assisted-attack/",
+  "https://www.securityweek.com/easydns-data-breach-impacts-customer-information/",
+  "https://www.securityweek.com/eu-sanctions-iranian-hackers-over-supermarket-refrigerator-attacks/",
+  "https://www.securityweek.com/fake-job-interview-led-to-1password-data-breach/",
+  "https://www.securityweek.com/fifa-says-it-has-been-victim-of-a-cyberattack-accessing-personal-and-business-information/",
+  "https://www.securityweek.com/five-european-airlines-disclose-customer-data-breaches/",
+  "https://www.securityweek.com/foxconn-confirms-server-hack-amid-15-million-extortion-attempt/",
+  "https://www.securityweek.com/github-confirms-customer-data-stolen-in-may-cyberattack/",
+  "https://www.securityweek.com/guitar-center-data-breach-hits-nearly-4-4-million-people/",
+  "https://www.securityweek.com/hack-of-fbi-jobs-portal-compromised-personal-information-on-at-least-100000-people-lawmaker-says/",
+  "https://www.securityweek.com/hackers-exfiltrate-data-from-japanese-power-giant-jera/",
+  "https://www.securityweek.com/hackers-exploit-unpatched-flaw-in-defunct-idunno-anticsrf-library/",
+  "https://www.securityweek.com/hackers-got-into-the-air-force-cloud-computing-system-but-critical-parts-not-impacted/",
+  "https://www.securityweek.com/hashicorp-restricts-software-releases-following-cyberattack/",
+  "https://www.securityweek.com/hex-package-manager-warns-of-potential-data-breach/",
+  "https://www.securityweek.com/in-other-news-cyber-command-hack-celebrity-passports-exposed-chinese-car-ban/",
+  "https://www.securityweek.com/in-other-news-deloitte-breach-affects-390k-googles-gemini-titanium-record-crypto-theft/",
+  "https://www.securityweek.com/in-other-news-tanker-cyberattacks-eu-quantum-act-new-virustotal-capabilities/",
+  "https://www.securityweek.com/konami-data-breach-may-affect-2-2-million-records/",
+  "https://www.securityweek.com/medcom-solutions-data-breach-affects-500000-people/",
+  "https://www.securityweek.com/microsoft-security-scan-triggered-major-azure-outage/",
+  "https://www.securityweek.com/mitel-micollab-zero-days-exploited-in-suspected-ai-assisted-attacks/",
+  "https://www.securityweek.com/mixpanel-resets-credentials-in-response-to-cyberattack/",
+  "https://www.securityweek.com/nestle-confirms-hackers-accessed-employee-and-consumer-data/",
+  "https://www.securityweek.com/osaic-wealth-data-breach-affects-3-3-million-individuals/",
+  "https://www.securityweek.com/pcloud-says-hackers-accessed-encrypted-password-manager-data/",
+  "https://www.securityweek.com/plagiarism-checker-turnitin-investigating-cyberattack/",
+  "https://www.securityweek.com/proliance-surgeons-omni-insurance-data-breaches-each-affect-over-1-million/",
+  "https://www.securityweek.com/quest-diagnostics-data-breach-impacts-2-45-million-people/",
+  "https://www.securityweek.com/recently-patched-fortiweb-vulnerability-comes-under-attack/",
+  "https://www.securityweek.com/redis-development-systems-hacked-customer-data-exposed/",
+  "https://www.securityweek.com/sap-confirms-cyberattack-source-code-reportedly-compromised/",
+  "https://www.securityweek.com/sat-administrator-college-board-breached-in-ai-assisted-attack/",
+  "https://www.securityweek.com/shinyhunters-claims-comeback-new-inception-group-rejects-alleged-ties/",
+  "https://www.securityweek.com/south-africas-ports-operator-races-to-restore-container-terminal-operations-after-cyberattack/",
+  "https://www.securityweek.com/south-korean-battery-maker-lg-energy-solution-resumes-production-following-cyberattack/",
+  "https://www.securityweek.com/supply-chain-attack-on-engine-manufacturer-impacts-hundreds-of-organizations/",
+  "https://www.securityweek.com/suspected-kazu-ransomware-operator-arrested-in-morocco/",
+  "https://www.securityweek.com/trend-micro-hacked-via-nemesiis-vulnerability/",
+  "https://www.securityweek.com/uks-biggest-spending-government-department-confirms-it-was-hit-by-a-cyberattack/",
+  "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/",
+  "https://www.securityweek.com/us-justice-department-reportedly-hacked-via-nemesiis-vulnerability/",
+  "https://www.securityweek.com/us-power-giant-nrg-reveals-customer-data-theft/",
+  "https://www.securityweek.com/us-treasurys-fincen-disconnects-systems-following-cyber-incident/"
+ ]
+}
