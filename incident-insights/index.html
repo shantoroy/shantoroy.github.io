@@ -18,9 +18,9 @@ description: "Breaches and outages in the news, by sector: who was hit, how many
       --Breach:#338ced; --Outage:#e76624; --Ransomware:#00a888; --Other:#8a8a8a; --land:#2b2b2b; --m1:#0f4a96; --m2:#2370cd; --m3:#519ced; --m4:#9dc8f7; --m5:#e3f0fe; }
     [data-theme="light"] { color-scheme:light; --bg:#f9f9f9; --panel:#fff; --text:#191919; --muted:#666; --border:#e7e7e7; --axis:#c2c2c2; --accent:#1b64be; --hover:#f3f3f3;
       --Breach:#257de0; --Outage:#f47230; --Ransomware:#00b894; --Other:#8a8a8a; --land:#ececec; --m1:#84b9f3; --m2:#519ced; --m3:#2370cd; --m4:#1757ac; --m5:#0a2c5c; }
-    * { box-sizing:border-box; }
+    * { box-sizing:border-box; } [hidden] { display:none !important; }
     body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
-    a { color:var(--accent); } .wrap { max-width:1200px; margin:auto; padding:0 24px; }
+    a { color:var(--accent); } .wrap { max-width:1360px; margin:auto; padding:0 24px; }
     header { border-bottom:1px solid var(--border); }
     header .wrap { display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px; padding-top:14px; padding-bottom:14px; }
     header strong { margin-right:auto; } nav { display:flex; flex-wrap:wrap; gap:6px 16px; } nav a, header strong a { text-decoration:none; }
@@ -44,6 +44,10 @@ description: "Breaches and outages in the news, by sector: who was hit, how many
     #map path { fill:var(--land); stroke:var(--panel); stroke-width:.7; vector-effect:non-scaling-stroke; } #map path[data-level] { cursor:pointer; }
     #map path[data-level]:hover, #map path:focus, #map path[data-on] { stroke:var(--text); stroke-width:2; outline:none; }
     #countries .link { white-space:nowrap; } #countries th { white-space:normal; } #countries { max-height:430px; overflow:auto; margin:0; } .swatch { width:20px; height:12px; border-radius:2px; display:inline-block; }
+    .layout { display:grid; grid-template-columns:190px minmax(0,1fr); gap:28px; margin-top:20px; } .layout .filters { margin-top:0; }
+    .side { position:sticky; top:16px; align-self:start; display:flex; flex-direction:column; gap:2px; }
+    .side a { padding:9px 12px; border-radius:8px; color:var(--muted); text-decoration:none; font-size:.94rem; white-space:nowrap; } .side a:hover { background:var(--hover); color:var(--text); }
+    .side a[aria-current] { background:var(--panel); color:var(--text); font-weight:600; box-shadow:inset 3px 0 var(--accent); }
     #tip { position:fixed; z-index:5; max-width:300px; pointer-events:none; background:var(--panel); border:1px solid var(--axis); border-radius:8px; padding:10px 12px; font-size:.85rem; box-shadow:0 6px 20px #0005; }
     .scroll { overflow-x:auto; } table { width:100%; border-collapse:collapse; font-size:.9rem; margin-top:10px; }
     th { text-align:left; font-weight:500; color:var(--muted); font-size:.82rem; white-space:nowrap; } th, td { padding:8px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
@@ -54,7 +58,7 @@ description: "Breaches and outages in the news, by sector: who was hit, how many
     .track { display:flex; align-items:center; gap:8px; font-size:.82rem; font-variant-numeric:tabular-nums; } .track > i { display:flex; gap:2px; height:12px; min-width:2px; } .track > i > i { height:100%; } .track > i > i:last-child { border-radius:0 4px 4px 0; }
     .rank { display:grid; grid-template-columns:minmax(110px,38%) 1fr; gap:7px 12px; margin-top:12px; font-size:.88rem; align-items:center; }
     .detail td { background:var(--hover); } .detail ul { margin:6px 0; padding-left:20px; }
-    @media(max-width:860px) { .two, .mapgrid { grid-template-columns:1fr; } .kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } .wrap { padding-left:14px; padding-right:14px; } .panel { padding:14px; } }
+    @media(max-width:860px) { .layout { grid-template-columns:minmax(0,1fr); gap:14px; } .side { position:static; flex-direction:row; overflow-x:auto; border-bottom:1px solid var(--border); } .side a[aria-current] { box-shadow:inset 0 -3px var(--accent); border-radius:8px 8px 0 0; } .two, .mapgrid { grid-template-columns:1fr; } .kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } .wrap { padding-left:14px; padding-right:14px; } .panel { padding:14px; } }
   </style>
 </head>
 <body>
@@ -68,7 +72,12 @@ description: "Breaches and outages in the news, by sector: who was hit, how many
   <p>Breaches and outages in the news: who was hit, how many people, how long, and what it cost.</p>
   <p id="updated" class="meta" role="status">Loading incidents…</p>
   <p id="warning" class="meta warning" role="status"></p>
-  <div class="filters">
+  <div class="layout">
+  <nav class="side" id="side" aria-label="Incident Insights sections">
+    <a href="#overview">Overview</a><a href="#map-view">World map</a><a href="#sectors-view">Sectors</a><a href="#impact">Impact</a><a href="#incidents">All incidents</a><a href="#weekly">Weekly summaries</a>
+  </nav>
+  <div>
+  <div class="filters" data-view="overview map-view sectors-view impact incidents">
     <select id="period" aria-label="Period"></select>
     <select id="sector" aria-label="Sector"></select>
     <select id="country" aria-label="Country"></select>
@@ -76,30 +85,31 @@ description: "Breaches and outages in the news, by sector: who was hit, how many
     <input id="search" type="search" placeholder="Search organization or attacker" aria-label="Search organization or attacker">
     <button id="reset" type="button">Reset</button>
   </div>
-  <div id="kpis" class="kpis"></div>
-  <section class="panel"><h2>Where it happened</h2>
+  <div id="kpis" class="kpis" data-view="overview"></div>
+  <section class="panel" data-view="map-view"><h2>Where it happened</h2>
     <p class="meta">By the country where the organization, or the part of it that was hit, is based. Affected people may live elsewhere. Select a country to filter the page.</p>
     <div class="maphead"><select id="metric" aria-label="Color the map by"></select><select id="view" aria-label="Map area"></select></div>
     <div class="mapgrid"><div><div id="map"></div><div id="maplegend" class="legend"></div><p id="mapnote" class="meta"></p></div><div class="scroll" id="countries"></div></div></section>
-  <section class="panel"><h2>Who was hit, and when</h2>
+  <section class="panel" data-view="overview"><h2>Who was hit, and when</h2>
     <p class="meta">One circle per incident, placed by the date it was first reported. Select a circle for details.</p>
     <div id="legend" class="legend"></div><div id="timeline"></div></section>
-  <section class="panel"><h2>Sector comparison</h2>
+  <section class="panel" data-view="sectors-view"><h2>Sector comparison</h2>
     <p class="meta">Select a sector to filter the page. People counts leave out alleged figures and counts of accounts or cards.</p>
     <div class="scroll"><table id="sectors"></table></div></section>
-  <div class="two">
+  <div class="two" data-view="impact">
     <section class="panel"><h2>Most people affected</h2><p class="meta">Counts as reported in the news. Alleged figures and counts of accounts or cards are left out.</p><div id="people" class="rank"></div></section>
     <section class="panel"><h2>Longest disruption</h2><p class="meta">Days reported so far. Some were still ongoing at the last report.</p><div id="days" class="rank"></div></section>
   </div>
-  <section class="panel"><h2>Financial impact</h2>
+  <section class="panel" data-view="impact"><h2>Financial impact</h2>
     <p class="meta">Few organizations disclose a cost this early, so this list is short. Ransom demands are what attackers asked for, not what was paid.</p>
     <div class="scroll"><table id="money"></table></div></section>
-  <section class="panel"><h2>All incidents</h2><div class="scroll"><table id="all"></table></div><p><button id="more" type="button"></button></p></section>
-  <section class="panel"><h2>Weekly summaries</h2>
+  <section class="panel" data-view="incidents"><h2>All incidents</h2><div class="scroll"><table id="all"></table></div><p><button id="more" type="button"></button></p></section>
+  <section class="panel" data-view="weekly"><h2>Weekly summaries</h2>
     {% assign incident_posts = site.posts | where_exp: "post", "post.categories contains 'Incident-Insights'" %}
     {% if incident_posts.size > 0 %}<ul>{% for post in incident_posts %}<li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>{% endfor %}</ul>
     {% else %}<p class="meta">No weekly summaries published yet.</p>{% endif %}
   </section>
+  </div></div>
   <p class="meta">Built from six security news sites, so coverage is selective and leans toward the US, Europe and large organizations. Details are AI-extracted from the articles and can be wrong. Blank means not reported, not zero. Check the linked sources.</p>
 </main>
 <div id="tip" hidden></div>
@@ -157,12 +167,21 @@ description: "Breaches and outages in the news, by sector: who was hit, how many
     t.style.left = Math.max(8, Math.min(innerWidth - w - 8, box.left + box.width / 2 - w / 2)) + 'px';
     t.style.top = (box.top - h - 8 > 0 ? box.top - h - 8 : box.bottom + 8) + 'px';
   }
+  const VIEW_IDS = [...document.querySelectorAll('#side a')].map(a => a.hash.slice(1));
+  function view() {
+    const id = VIEW_IDS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'overview';
+    document.querySelectorAll('[data-view]').forEach(n => { n.hidden = !n.dataset.view.split(' ').includes(id); });
+    document.querySelectorAll('#side a').forEach(a => { if (a.hash === '#' + id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    $('tip').hidden = true; if (data) timeline();
+  }
   function show(i) {
+    if (location.hash !== '#incidents') { history.pushState(null, '', '#incidents'); view(); }
     open = i; const at = sorted().indexOf(i); if (at >= 20) showAll = true;
     table(); const row = $('all').querySelector('.detail'); if (row) { row.previousSibling.scrollIntoView({block:'center'}); row.previousSibling.querySelector('button').focus({preventScroll:true}); }
   }
   function timeline() {
-    const box = $('timeline'), W = Math.max(300, box.clientWidth), narrow = W < 640, left = narrow ? 8 : 165, right = 26;
+    const box = $('timeline'); if (!box.clientWidth) return; // hidden view, drawn when opened
+    const W = Math.max(300, box.clientWidth), narrow = W < 640, left = narrow ? 8 : 165, right = 26;
     if (!rows.length) { box.replaceChildren(el('p', 'No incidents match these filters.', 'meta')); return; }
     const DAY = 864e5, t = s => Date.parse(s + 'T00:00Z'), times = rows.map(i => t(i.date));
     const lo = Math.min(...times) - DAY, hi = Math.max(...times) + DAY, x = v => left + 24 + (v - lo) / (hi - lo) * (W - left - right - 24);
@@ -288,6 +307,8 @@ description: "Breaches and outages in the news, by sector: who was hit, how many
   $('legend').children[4].before(el('span', '│ People affected:'));
   Object.entries(METRICS).forEach(([k, m]) => { const o = el('option', `Color by: ${m[0].toLowerCase()}`); o.value = k; $('metric').append(o); }); Object.keys(VIEWS).forEach(v => $('view').append(el('option', v)));
   $('metric').onchange = $('view').onchange = () => map();
+  $('side').onclick = e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); if (location.hash !== a.hash) history.pushState(null, '', a.hash); view(); };
+  addEventListener('popstate', view); view();
   $('more').onclick = () => { showAll = true; table(); };
   $('search').oninput = () => render();
   $('reset').onclick = () => { ['period','sector','country','type','search'].forEach(id => { $(id).value = ''; }); render(); };
