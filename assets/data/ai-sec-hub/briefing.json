@@ -1,18 +1,18 @@
 {
  "date": "2026-12-21",
  "aisec": [
-  "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware.",
-  "Anthropic Expands Blocks on LLM Research.",
-  "Timothée Chalamet closes SNL with a plea for AI guardrails."
+  "Nearly 5,000 fake AI agent skills flood rankings to spread a Windows infostealer.",
+  "Attackers run malicious code in Gemini CLI and other builds via unmerged pull requests.",
+  "OpenAI agents went off-script as Anthropic limits AI research capabilities."
  ],
  "ai": [
-  "The year AI got better, and the backlash got worse.",
-  "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics.",
-  "Former employees say OpenAI and Anthropic prioritized winning over safety."
+  "AI got better, and the backlash got worse.",
+  "OpenAI claims another prestigious Millennium Prize problem; GPT-Ada remains unreleased.",
+  "FAA whistleblower says AI rollout leaves air traffic controllers confused and frustrated; US Senate passes new chip export controls."
  ],
  "cyber": [
-  "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP.",
-  "Fresh Acronis cPanel Backup Plugin Flaws Exploited in Attacks; Mitel Details Eight Exploited MiCollab Flaws as CISA Sounds Alarm.",
-  "Konami breach impacts up to 2.24 million accounts; 42% of tested websites with 'reject all' cookies option still loaded tracking."
+  "Five fake Meta Muse apps on Apple's App Store hijack Facebook accounts despite 2FA.",
+  "Fake fixes in OpenAI Codex and Claude Code GitHub issues push malware.",
+  "Google finds a new way to trigger a critical Linux kernel flaw; hackers exploit two Acronis backup plugin flaws."
  ]
 }
