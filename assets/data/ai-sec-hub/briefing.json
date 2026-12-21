@@ -1,18 +1,18 @@
 {
- "date": "2026-12-20",
+ "date": "2026-12-21",
  "aisec": [
-  "• Exploited ServiceNow AI Platform flaws enable unauthenticated code execution; LiteLLM proxy flaws threaten admin access and AI provider API keys.",
-  "• AI agent discovery and identity protection feature in Palo Alto Networks’ Clutch Security deal.",
-  "• AI guardrails face scrutiny, alongside automated prompt-injection red-teaming for LLM endpoints."
+  "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware.",
+  "Anthropic Expands Blocks on LLM Research.",
+  "Timothée Chalamet closes SNL with a plea for AI guardrails."
  ],
  "ai": [
-  "• Real-time AI models and live video are in focus, with Thinking Machines’ limited preview and new video features from OpenAI.",
-  "• Anthropic is seeking scientific tests of Claude’s biology discoveries, while research examines human oversight of agent-mediated AI.",
-  "• AI development pace, inference, voice controls and efficient agentic coding feature in industry updates."
+  "The year AI got better, and the backlash got worse.",
+  "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics.",
+  "Former employees say OpenAI and Anthropic prioritized winning over safety."
  ],
  "cyber": [
-  "• CISA flags 21 actively attacked flaws, while Drupal and Acronis vulnerabilities also appear in attack headlines.",
-  "• Account hijacks and theft feature in headlines about fake Meta Muse apps, a 1Password incident and record crypto theft.",
-  "• Attacks disrupt two Polish energy companies; other headlines cover backup flaws and malware lures in developer forums."
+  "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP.",
+  "Fresh Acronis cPanel Backup Plugin Flaws Exploited in Attacks; Mitel Details Eight Exploited MiCollab Flaws as CISA Sounds Alarm.",
+  "Konami breach impacts up to 2.24 million accounts; 42% of tested websites with 'reject all' cookies option still loaded tracking."
  ]
 }
