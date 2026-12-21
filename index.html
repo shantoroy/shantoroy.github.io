@@ -312,12 +312,12 @@ description: "Shanto Roy is an AI Security Engineer (PhD, Cybersecurity) securin
       .g3, .g2, .g4 { grid-template-columns: 1fr; } .lab-feat { flex-direction: column; gap: 10px; }
       .stats { grid-template-columns: repeat(2, 1fr); margin-top: 40px; }
     }
-    .links a, .links .labm > summary { white-space: nowrap; }
+    .links > a, .links .labm > summary { white-space: nowrap; }
     header.nav .wrap { max-width: 1320px; }
     @media (max-width: 1320px) {
       .burger { display: inline-block; }
       .links .labm-menu { position: static; width: auto; box-shadow: none; margin-top: 6px; }
-      .links { position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; align-items: stretch; background: var(--bg2); padding: 12px 24px 20px; border-bottom: 1px solid var(--border); display: none; }
+      .links { position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; align-items: stretch; background: var(--bg2); padding: 12px 24px 20px; border-bottom: 1px solid var(--border); display: none; max-height: calc(100vh - 64px); max-height: calc(100dvh - 64px); overflow-y: auto; }
       .links.open { display: flex; }
     }
 
