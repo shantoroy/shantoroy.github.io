@@ -313,8 +313,9 @@ description: "Shanto Roy is an AI Security Engineer (PhD, Cybersecurity) securin
       .stats { grid-template-columns: repeat(2, 1fr); margin-top: 40px; }
     }
     .links > a, .links .labm > summary { white-space: nowrap; }
-    header.nav .wrap { max-width: 1320px; }
-    @media (max-width: 1320px) {
+    .links .labm-menu a.active { background: var(--card) !important; }
+    .links > .labm:first-child .labm-menu { left: 0; right: auto; }
+    @media (max-width: 1020px) {
       .burger { display: inline-block; }
       .links .labm-menu { position: static; width: auto; box-shadow: none; margin-top: 6px; }
       .links { position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; align-items: stretch; background: var(--bg2); padding: 12px 24px 20px; border-bottom: 1px solid var(--border); display: none; max-height: calc(100vh - 64px); max-height: calc(100dvh - 64px); overflow-y: auto; }
@@ -338,12 +339,17 @@ description: "Shanto Roy is an AI Security Engineer (PhD, Cybersecurity) securin
   <div class="wrap">
     <a href="#top" class="logo">shanto<span>.</span>roy</a>
     <nav class="links" id="links">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#research">Research</a>
-      <a href="/blog/">Blog</a>
+      <details class="labm labm-cta">
+        <summary>Portfolio <span aria-hidden="true">▾</span></summary>
+        <div class="labm-menu" role="menu">
+          <a role="menuitem" href="#about"><span class="labm-i">👤</span><span><b>About</b><small>Who I am and what I work on.</small></span></a>
+          <a role="menuitem" href="#experience"><span class="labm-i">💼</span><span><b>Experience</b><small>Roles and impact so far.</small></span></a>
+          <a role="menuitem" href="#projects"><span class="labm-i">🛠️</span><span><b>Projects</b><small>Things I have built.</small></span></a>
+          <a role="menuitem" href="#skills"><span class="labm-i">🧠</span><span><b>Skills</b><small>Tools and areas I work in.</small></span></a>
+          <a role="menuitem" href="#research"><span class="labm-i">🔬</span><span><b>Research</b><small>Publications and academic work.</small></span></a>
+        </div>
+      </details>
+      <a href="/blog/" class="cta">Blog</a>
       <a href="/threat-intel/" class="cta">Threat Intel</a>
       <a href="/incident-insights/" class="cta">Incident Insights</a>
       <a href="/ai-sec-hub/" class="cta">AI/CyberSec Hub</a>
@@ -726,7 +732,7 @@ description: "Shanto Roy is an AI Security Engineer (PhD, Cybersecurity) securin
 
   var links = document.getElementById('links');
   document.getElementById('burger').addEventListener('click', function () { links.classList.toggle('open'); });
-  links.addEventListener('click', function (e) { if (e.target.closest('a')) links.classList.remove('open'); });
+  links.addEventListener('click', function (e) { if (!e.target.closest('a')) return; links.classList.remove('open'); links.querySelectorAll('details[open]').forEach(function (d) { d.open = false; }); });
   document.getElementById('yr').textContent = new Date().getFullYear();
 
   // typing effect
