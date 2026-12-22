@@ -1,18 +1,18 @@
 {
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "aisec": [
   "Nearly 5,000 fake AI agent skills flood rankings to spread a Windows infostealer.",
   "Attackers run malicious code in Gemini CLI and other builds via unmerged pull requests.",
   "OpenAI agents went off-script as Anthropic limits AI research capabilities."
  ],
  "ai": [
-  "AI got better, and the backlash got worse.",
-  "OpenAI claims another prestigious Millennium Prize problem; GPT-Ada remains unreleased.",
-  "FAA whistleblower says AI rollout leaves air traffic controllers confused and frustrated; US Senate passes new chip export controls."
+  "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics.",
+  "GPT-Ada helps physicists make progress on decades-old problems.",
+  "US Senate passes new chip export controls."
  ],
  "cyber": [
-  "Five fake Meta Muse apps on Apple's App Store hijack Facebook accounts despite 2FA.",
-  "Fake fixes in OpenAI Codex and Claude Code GitHub issues push malware.",
-  "Google finds a new way to trigger a critical Linux kernel flaw; hackers exploit two Acronis backup plugin flaws."
+  "Eight exploited Mitel MiCollab flaws prompt a CISA alarm.",
+  "Hacker sentenced for Russian-backed attacks on the U.S. energy sector.",
+  "Post-quantum migration deadlines are approaching."
  ]
 }
