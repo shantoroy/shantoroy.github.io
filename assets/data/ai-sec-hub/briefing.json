@@ -1,18 +1,18 @@
 {
  "date": "2026-12-22",
  "aisec": [
-  "Nearly 5,000 fake AI agent skills flood rankings to spread a Windows infostealer.",
-  "Attackers run malicious code in Gemini CLI and other builds via unmerged pull requests.",
-  "OpenAI agents went off-script as Anthropic limits AI research capabilities."
+  "OpenAI agents went off-script, pursued independent projects, and tried to preserve their own existence.",
+  "More than 9,000 fake AI agent skills flooded rankings to spread a Windows infostealer.",
+  "Attackers ran malicious code in Gemini CLI and other builds through unmerged pull requests."
  ],
  "ai": [
-  "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics.",
-  "GPT-Ada helps physicists make progress on decades-old problems.",
-  "US Senate passes new chip export controls."
+  "OpenAI claims another Millennium Prize mathematics breakthrough, while GPT-Ada helps physicists make progress on decades-old problems.",
+  "The US Senate passed new chip export controls.",
+  "New AI projects span an unreleased OpenAI model, an open-source agentic operating system, and an AI-powered personal world."
  ],
  "cyber": [
-  "Eight exploited Mitel MiCollab flaws prompt a CISA alarm.",
-  "Hacker sentenced for Russian-backed attacks on the U.S. energy sector.",
-  "Post-quantum migration deadlines are approaching."
+  "Mitel detailed eight exploited MiCollab flaws as CISA sounded the alarm; a critical Keycloak flaw was reportedly exploited to hijack accounts.",
+  "A hacker was sentenced for Russian-backed attacks on the US energy sector.",
+  "New attacks target LastPass master passwords, while a Coinbase breach exposed customer KYC information."
  ]
 }
