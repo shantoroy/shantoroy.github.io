@@ -92,7 +92,7 @@ def hub():
             f'<li><a href="{u(i["url"])}" rel="noopener">{e(i["title"])}</a> ({e(i["source"])}, {e(i["date"])}). {e(i.get("sum") or i.get("desc", "")[:200])}</li>' for i in top) + "</ul>")
         if tab == "aisec":
             flat = top
-    repos = [i for i in items if i["kind"] == "repo" and "aisec" in i["tabs"]][:8]
+    repos = sorted((i for i in items if i["kind"] == "repo" and "aisec" in i["tabs"]), key=lambda i: -i.get("rate", 0))[:8]
     if repos:
         parts.append("<h3>Trending AI-security GitHub projects</h3><ul>" + "".join(
             f'<li><a href="{u(r["url"])}" rel="noopener">{e(r["title"])}</a> ★ {e(r.get("stars"))}. {e(r.get("desc", ""))}</li>' for r in repos) + "</ul>")

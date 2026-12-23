@@ -232,6 +232,42 @@ REPO_QUERIES = [
 ]
 
 
+def drop_suspicious(repos):
+    """Drop recent repos that look like copycats or have bought stars, and everything else by the same owner.
+
+    Signs: the same name as a repo with 10x the stars, or hundreds of stars with under 3% as many forks.
+    shortcut: a heuristic that a careful fake can pass, check owner age and followers if fakes get through.
+    """
+    top, bad = {}, set()
+    for r in repos:
+        name = r["title"].split("/")[-1].lower()
+        top[name] = max(top.get(name, 0), r["stars"])
+    for r in repos:
+        owner, name = r["title"].lower().split("/")
+        copycat = top[name] >= 10 * r["stars"]
+        few_forks = r["stars"] >= 200 and r["forks"] < 0.03 * r["stars"]
+        if r["created"] >= date_ago(60) and (copycat or few_forks):
+            log(f"repos: dropping {owner} ({r['title']}: {r['stars']} stars, {r['forks']} forks)")
+            bad.add(owner)
+    return [r for r in repos if r["title"].lower().split("/")[0] not in bad]
+
+
+def drop_unwatched(repos):
+    """Drop recent repos that almost nobody watches: bought stars rarely come with watchers."""
+    out = []
+    for r in repos:
+        if r["created"] >= date_ago(60):
+            try:
+                info = json.loads(http(f"https://api.github.com/repos/{r['title']}", GH_HEADERS, retries=1, timeout=15))
+                if info["subscribers_count"] < 2:
+                    log(f"repos: dropping {r['title']}: {r['stars']} stars, {info['subscribers_count']} watchers")
+                    continue
+            except Exception as exc:
+                log(f"warn: watchers {r['title']}: {exc}")
+        out.append(r)
+    return out
+
+
 def collect_repos():
     repos = {}
     for hint, topic, extra in REPO_QUERIES:
@@ -244,13 +280,14 @@ def collect_repos():
                     "id": r["html_url"], "title": r["full_name"], "url": r["html_url"], "source": "GitHub",
                     "kind": "repo", "date": (r.get("pushed_at") or "")[:10] or NOW.date().isoformat(),
                     "desc": clean(r.get("description"))[:240], "tabs": [], "stars": r["stargazers_count"],
-                    "lang": r.get("language") or ""})
+                    "lang": r.get("language") or "", "created": (r.get("created_at") or "")[:10],
+                    "forks": r.get("forks_count") or 0})
                 if hint not in o["tabs"]:
                     o["tabs"].append(hint)
         except Exception as exc:
             log(f"warn: repos {topic}: {exc}")
         time.sleep(2.2)
-    out = sorted(repos.values(), key=lambda r: -r["stars"])
+    out = drop_unwatched(drop_suspicious(sorted(repos.values(), key=lambda r: -r["stars"])))
     for r in out:
         r["tabs"] = merge_tabs(r["tabs"], classify(r["title"], r["desc"], ""))
     log(f"repos: {len(out)}")
@@ -325,6 +362,30 @@ def load(name, default):
         return default
 
 
+def add_growth(repos, history, today=None):
+    """Set each repo's star growth and return the updated history ({url: {day: stars}}, about a week).
+
+    rate: stars gained per day, used for ranking. gain/gain_days: the measured change behind it;
+    left out when a repo has no earlier count, where rate is its average since it was created.
+    """
+    today = today or NOW.date()
+    for r in repos:
+        stars, seen = r.get("stars", 0), history.setdefault(r["id"], {})
+        age = max(1, (today - dt.date.fromisoformat(r["created"])).days) if r.get("created") else None
+        week_ago = (today - dt.timedelta(days=7)).isoformat()
+        earlier = sorted(d for d in seen if d < today.isoformat())
+        base = max((d for d in earlier if d <= week_ago), default=min(earlier, default=None))
+        if age and age <= 7:
+            r["gain"], r["gain_days"] = stars, age
+        elif base:
+            r["gain"], r["gain_days"] = stars - seen[base], (today - dt.date.fromisoformat(base)).days
+        r["rate"] = round(r["gain"] / r["gain_days"] if "gain" in r else stars / age if age else 0, 1)
+        seen[today.isoformat()] = stars
+    cutoff = (today - dt.timedelta(days=9)).isoformat()
+    kept = {u: {d: n for d, n in days.items() if d >= cutoff} for u, days in history.items()}
+    return {u: days for u, days in kept.items() if days}
+
+
 def main():
     os.makedirs(DATA, exist_ok=True)
     old = {i["id"]: i for i in load("items.json", [])}
@@ -350,6 +411,7 @@ def main():
 
     summarize(store)
     brief = briefing(store, load("briefing.json", {}))
+    stars = add_growth(repos, load("stars.json", {}))
     for r in repos:
         if r["id"] in old:
             r["tabs"] = old[r["id"]]["tabs"]
@@ -358,6 +420,9 @@ def main():
     rows = sorted(store.values(), key=lambda i: (i["date"], i.get("stars", 0)), reverse=True)
     with open(f"{DATA}/items.json", "w") as f:
         f.write("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in rows) + "\n]\n")
+    if repos:
+        with open(f"{DATA}/stars.json", "w") as f:
+            json.dump(stars, f, indent=0, sort_keys=True)
     with open(f"{DATA}/briefing.json", "w") as f:
         json.dump(brief, f, ensure_ascii=False, indent=1)
     counts = {k: sum(1 for r in rows if r["kind"] == k) for k in ("news", "blog", "paper", "community", "repo")}

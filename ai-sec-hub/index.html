@@ -271,6 +271,7 @@ description: "AI security and cybersecurity news updated through the day: LLM se
     .row p { font-size: .84rem; color: var(--muted); margin: 4px 0 4px; }
     .row .meta { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: .74rem; color: var(--muted); align-items: center; }
     .row .meta a { color: var(--accent2); }
+    .row .meta .gain { color: var(--text); font-weight: 600; }
     .ai-dot { color: var(--accent3); font-weight: 700; }
     .panel .btn { width: 100%; margin: 8px 0 10px; padding: 8px; font-size: .85rem; }
     .search { margin-top: 18px; }
@@ -388,7 +389,7 @@ description: "AI security and cybersecurity news updated through the day: LLM se
     ['news', 'News & Blogs', ['news', 'blog']],
     ['papers', 'Research Papers (arXiv)', ['paper']],
     ['community', 'Community Discussions', ['community']],
-    ['repos', 'GitHub Projects', ['repo']]
+    ['repos', 'Trending GitHub Projects', ['repo']]
   ];
   var state = { tab: 'aisec', q: '', open: {} }, items = [], brief = {}, meta = {}, today = new Date();
   // Data timestamps are "YYYY-MM-DD HH:MM UTC"; show them in the visitor's own time zone.
@@ -438,7 +439,12 @@ description: "AI security and cybersecurity news updated through the day: LLM se
 
   function row(i) {
     var m = [esc(i.source)];
-    if (i.kind === 'repo') { m.push('★ ' + (i.stars || 0).toLocaleString()); if (i.lang) m.push(esc(i.lang)); m.push('updated ' + ago(i.date)); }
+    if (i.kind === 'repo') {
+      if (i.created && today - new Date(i.created) < 30 * 864e5) m.push('<span class="tag" title="Created ' + esc(i.created) + '">New</span>');
+      if (i.gain > 0) m.push('<b class="gain">+' + i.gain.toLocaleString() + ' ★ in ' + (i.gain_days === 1 ? '1 day' : i.gain_days + ' days') + '</b>');
+      else if (i.gain == null && i.rate >= 1) m.push('<b class="gain" title="Average since the project was created">about ' + Math.round(i.rate).toLocaleString() + ' ★ a day</b>');
+      m.push('★ ' + (i.stars || 0).toLocaleString() + ' total'); if (i.lang) m.push(esc(i.lang)); m.push('updated ' + ago(i.date));
+    }
     else {
       m.push(ago(i.date));
       if (i.authors) m.push(esc(i.authors));
@@ -463,7 +469,7 @@ description: "AI security and cybersecurity news updated through the day: LLM se
     var base = items.filter(function (i) { return i.tabs.indexOf(state.tab) >= 0 && (!state.q || i._h.indexOf(state.q) >= 0); });
     $('panels').innerHTML = PANELS.map(function (p) {
       var list = base.filter(function (i) { return p[2].indexOf(i.kind) >= 0; });
-      if (p[0] === 'repos') list.sort(function (a, b) { return b.stars - a.stars; });
+      if (p[0] === 'repos') list.sort(function (a, b) { return (b.rate || 0) - (a.rate || 0) || b.stars - a.stars; });
       if (p[0] === 'community') list.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : (b.points || 0) - (a.points || 0); });
       var n = state.open[p[0]] || 8, shown = list.slice(0, n);
       return '<div class="card panel"><h3>' + p[1] + ' <span>' + list.length + '</span></h3>' +
