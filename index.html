@@ -249,6 +249,17 @@ description: "Shanto Roy is an AI Security Engineer (PhD, Cybersecurity) securin
     .lab-card .tag { margin-top: 10px; }
     @media (max-width: 1100px) and (min-width: 901px) { .g4 { grid-template-columns: repeat(2, 1fr); } }
 
+    /* new today */
+    .pills { display: flex; flex-wrap: wrap; gap: 10px; }
+    a.pill { color: var(--text); font-weight: 600; border-color: color-mix(in srgb, var(--accent2) 55%, transparent); transition: .2s; } a.pill:hover { border-color: var(--accent2); }
+    #today { padding: 56px 0 72px; } #today h2 { margin-bottom: 10px; } #today .labs-sub { margin-bottom: 28px; }
+    .today-top { grid-template-columns: 1.35fr 1fr; margin-bottom: 20px; }
+    .brief { border-left: 3px solid var(--accent2); }
+    .brief li { position: relative; padding: 5px 0 5px 20px; color: var(--text); } .brief li::before { content: "▸"; position: absolute; left: 0; color: var(--accent2); }
+    .fresh a { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-bottom: 1px dashed var(--border); color: var(--text); font-size: .94rem; } .fresh li:last-child a { border: 0; }
+    .fresh a:hover { color: var(--accent2); } .fresh small { color: var(--muted); white-space: nowrap; }
+    @media (max-width: 900px) { .today-top { grid-template-columns: 1fr; } }
+
     /* about */
     .about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: start; }
     .about p { color: var(--muted); margin-bottom: 16px; font-size: 1.02rem; }
@@ -367,7 +378,10 @@ description: "Shanto Roy is an AI Security Engineer (PhD, Cybersecurity) securin
   <section class="hero">
     <div class="wrap">
       <div>
-        <span class="pill"><i class="dot"></i> AI Platform Security Engineer @ Charles Schwab</span>
+        <div class="pills">
+          <span class="pill"><i class="dot"></i> AI Platform Security Engineer @ Charles Schwab</span>
+          <a class="pill" href="#today">⚡ <span id="fresh">New AI security news every day</span> ↓</a>
+        </div>
         <h1>Hi, I'm <span class="grad">Shanto Roy</span></h1>
         <p class="role mono"><b id="typed"></b><span class="caret"></span></p>
         <p class="lede">PhD in Cybersecurity turned enterprise AI security engineer. I design guardrails, monitoring and governance so organizations can adopt LLMs, agents and MCP safely — blending academic security research with hands-on SRE operations.</p>
@@ -392,6 +406,38 @@ description: "Shanto Roy is an AI Security Engineer (PhD, Cybersecurity) securin
         <div class="stat"><b class="grad" data-count="50" data-suffix="+">0</b><span>Applications supported as SRE</span></div>
         <div class="stat"><b class="grad" data-count="6">0</b><span>Industry certifications</span></div>
         <div class="stat"><b class="grad" data-count="6" data-suffix="+">0</b><span>Peer-reviewed security papers</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW TODAY: the briefing and counts load from the daily data files; digests and labs are filled in when the site builds -->
+  <section id="today">
+    <div class="wrap reveal">
+      <div class="eyebrow">Free · Updated daily</div>
+      <h2>More than a portfolio: <span class="grad">learn something new every day</span></h2>
+      <p class="labs-sub">I also run live AI security and cybersecurity dashboards, daily news digests and hands-on labs here. Come back tomorrow and there will be more.</p>
+      <div class="grid today-top">
+        <a class="card brief" href="/ai-sec-hub/">
+          <h3 id="brief-title">Today in AI security</h3>
+          <ul id="brief-list"><li>The day's AI security news, papers and trending projects, with a short briefing.</li></ul>
+          <span class="more">Open the AI/CyberSec Hub →</span>
+        </a>
+        <div class="card">
+          <h3>Latest digests</h3>
+          <ul class="fresh">
+            {%- assign series = "AI-Security-Digest:AI security news,AI-Digest:AI news,Cybersecurity-Digest:Cybersecurity news,Threat-Intel-Digest:Vulnerabilities to patch,Incident-Insights:Breaches and outages (weekly)" | split: "," %}
+            {%- for x in series %}{% assign kv = x | split: ":" %}{% assign key = kv[0] %}{% assign d = site.categories[key] | first %}{% if d %}
+            <li><a href="{{ d.url | relative_url }}"><span>{{ kv[1] }}</span><small>{{ d.date | date: "%b %-d" }}</small></a></li>
+            {%- endif %}{% endfor %}
+          </ul>
+          <a class="more" href="/feed.xml">Follow by RSS →</a>
+        </div>
+      </div>
+      <div class="grid g4">
+        <a class="card" href="/threat-intel/"><span class="ico">📡</span><h3>Threat Intel</h3><p><span id="kev">Known exploited</span> vulnerabilities to search, plus critical CVEs and advisories.</p><span class="more">See what's exploited →</span></a>
+        <a class="card" href="/incident-insights/"><span class="ico">🗺️</span><h3>Incident Insights</h3><p>Who got breached, where and how badly, on a world map with trends.</p><span class="more">Explore incidents →</span></a>
+        <a class="card" href="/labs/"><span class="ico">🧪</span><h3>{{ site.data.labs.labs.size }} hands-on labs</h3><p>Secure a company's AI, triage real vulnerabilities and design AI agents.</p><span class="more">Try a lab →</span></a>
+        <a class="card" href="/resources/"><span class="ico">🎓</span><h3>Study resources</h3><p>Cheat sheets, interview questions and certification practice.</p><span class="more">Start learning →</span></a>
       </div>
     </div>
   </section>
@@ -768,6 +814,19 @@ description: "Shanto Roy is an AI Security Engineer (PhD, Cybersecurity) securin
   document.querySelectorAll('.stat b').forEach(function (n) {
     new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { count(n); o.disconnect(); } }).observe(n);
   });
+
+  // new today: keep the built-in text if a file is missing or old
+  function load(path, use) { fetch('/assets/data/' + path).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(use).catch(function () {}); }
+  load('ai-sec-hub/meta.json', function (m) {
+    var h = Math.floor((Date.now() - Date.parse(m.updated.replace(' UTC', 'Z').replace(' ', 'T'))) / 36e5);
+    if (h >= 0 && h < 24) document.getElementById('fresh').textContent = 'AI security news updated ' + (h < 1 ? 'just now' : h + (h === 1 ? ' hour ago' : ' hours ago'));
+  });
+  load('ai-sec-hub/briefing.json', function (b) {
+    if (!b.aisec || !b.aisec.length) return;
+    document.getElementById('brief-title').textContent = 'AI security briefing · ' + new Date(b.date + 'T00:00Z').toLocaleDateString('en', { month: 'long', day: 'numeric', timeZone: 'UTC' });
+    document.getElementById('brief-list').replaceChildren.apply(document.getElementById('brief-list'), b.aisec.map(function (t) { var li = document.createElement('li'); li.textContent = t; return li; }));
+  });
+  load('threat-intel/meta.json', function (m) { if (m.kev) document.getElementById('kev').textContent = m.kev.toLocaleString('en') + ' known exploited'; });
 
   // active nav link
   var secs = document.querySelectorAll('section[id]'), as = document.querySelectorAll('.links a[href^="#"]');
