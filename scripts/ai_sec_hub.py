@@ -127,7 +127,7 @@ def mk(title, url, source, kind, date, desc, hint, **extra):
 
 
 # ---------------------------------------------------------------- collectors
-def feed_items(name, url, kind, hint):
+def feed_items(name, url, kind, hint, limit=MAX_PER_SOURCE):
     root = ET.fromstring(http(url, retries=2, timeout=30))
     out = []
     for it in root.iter("item"):
@@ -140,7 +140,7 @@ def feed_items(name, url, kind, hint):
         out.append(mk(clean(e.findtext("a:title", namespaces=NS)), ln, name, kind,
                       parse_date(e.findtext("a:published", namespaces=NS) or e.findtext("a:updated", namespaces=NS)),
                       clean(summary), hint))
-    return [o for o in out if o][:MAX_PER_SOURCE]
+    return [o for o in out if o][:limit]
 
 
 def collect_feeds():

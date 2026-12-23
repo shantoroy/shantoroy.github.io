@@ -1,8 +1,326 @@
 {
  "coverage_start": "2026-11-18",
- "updated": "2026-12-21T21:21:24.735061+00:00",
+ "updated": "2026-12-23T03:14:46.015270+00:00",
  "source_failures": [],
  "incidents": [
+  {
+   "org": "Rolex",
+   "country": null,
+   "sector": "Manufacturing",
+   "type": "Breach",
+   "people": null,
+   "days": null,
+   "loss_usd": null,
+   "ransom_usd": null,
+   "people_note": "",
+   "loss_note": "",
+   "attacker": "",
+   "via": "",
+   "summary": "Rolex confirmed that an unknown third party accessed internal systems and customer data may have been exposed. Notifications were sent to customers in Switzerland, the UK, Australia, and Singapore; the number affected was not disclosed.",
+   "date": "2026-12-23",
+   "updated": "2026-12-23",
+   "sources": [
+    {
+     "title": "【資安日報】12月22日，Samba存在重大漏洞，攻擊者無須帳號就可能取得敏感資料或執行任意程式碼",
+     "source": "iThome",
+     "url": "https://www.ithome.com.tw/news/181565",
+     "date": "2026-12-23"
+    },
+    {
+     "title": "Rolex證實12月上旬發現遭駭，疑外洩多國客戶資料",
+     "source": "iThome",
+     "url": "https://www.ithome.com.tw/news/181559",
+     "date": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "org": "Guardicore",
+   "country": "IL",
+   "sector": "Technology",
+   "type": "Breach",
+   "people": null,
+   "days": null,
+   "loss_usd": null,
+   "ransom_usd": null,
+   "people_note": "",
+   "loss_note": "",
+   "attacker": "",
+   "via": "",
+   "summary": "Unauthorized access occurred in the technical environment of Guardicore, an Akamai cybersecurity company. Akamai said it had no evidence that customer environments or other Akamai services were affected.",
+   "date": "2026-12-23",
+   "updated": "2026-12-23",
+   "sources": [
+    {
+     "title": "【資安日報】12月22日，Samba存在重大漏洞，攻擊者無須帳號就可能取得敏感資料或執行任意程式碼",
+     "source": "iThome",
+     "url": "https://www.ithome.com.tw/news/181565",
+     "date": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "org": "Feng Hsin Steel",
+   "country": "TW",
+   "sector": "Manufacturing",
+   "type": "Other",
+   "people": null,
+   "days": null,
+   "loss_usd": null,
+   "ransom_usd": null,
+   "people_note": "",
+   "loss_note": "",
+   "attacker": "",
+   "via": "",
+   "summary": "Feng Hsin Steel reported a cyberattack that infected some servers and computers. Some work temporarily shifted to manual processes, but the company reported no evidence of data leakage or major operational impact.",
+   "date": "2026-12-23",
+   "updated": "2026-12-23",
+   "sources": [
+    {
+     "title": "【資安日報】12月22日，Samba存在重大漏洞，攻擊者無須帳號就可能取得敏感資料或執行任意程式碼",
+     "source": "iThome",
+     "url": "https://www.ithome.com.tw/news/181565",
+     "date": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "org": "Bank of Maharashtra",
+   "country": "IN",
+   "sector": "Banking & finance",
+   "type": "Breach",
+   "people": null,
+   "days": null,
+   "loss_usd": null,
+   "ransom_usd": null,
+   "people_note": "",
+   "loss_note": "About 925 million Indian rupees was illegally transferred and later returned.",
+   "attacker": "",
+   "via": "",
+   "summary": "Attackers allegedly manipulated OTP verification and bypassed dual approval on the MahaPay payment platform to make 1,113 unauthorized transfers from December 14 to 17. The bank returned the transferred funds to the affected accounts.",
+   "date": "2026-12-23",
+   "updated": "2026-12-23",
+   "sources": [
+    {
+     "title": "【資安日報】12月22日，Samba存在重大漏洞，攻擊者無須帳號就可能取得敏感資料或執行任意程式碼",
+     "source": "iThome",
+     "url": "https://www.ithome.com.tw/news/181565",
+     "date": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "org": "nib Group",
+   "country": "AU",
+   "sector": "Insurance",
+   "type": "Breach",
+   "people": 60000,
+   "days": null,
+   "loss_usd": null,
+   "ransom_usd": null,
+   "people_note": "",
+   "loss_note": "",
+   "attacker": "",
+   "via": "",
+   "summary": "A cyberattack accessed an internal document storage system containing information on 60,000 policyholders, as well as some corporate records. The company said the incident was isolated and its operations remained fully functional.",
+   "date": "2026-12-22",
+   "updated": "2026-12-22",
+   "sources": [
+    {
+     "title": "nib breach hits \"internal document storage system\"",
+     "source": "iTnews",
+     "url": "https://www.itnews.com.au/news/nib-breach-hits-internal-document-storage-system-631240?utm_source=feed&utm_medium=rss&utm_campaign=iTnews+",
+     "date": "2026-12-22"
+    }
+   ]
+  },
+  {
+   "org": "e-hon",
+   "country": "JP",
+   "sector": "Retail & supermarkets",
+   "type": "Breach",
+   "people": 3000000,
+   "days": null,
+   "loss_usd": null,
+   "ransom_usd": null,
+   "people_note": "members",
+   "loss_note": "",
+   "attacker": "",
+   "via": "",
+   "summary": "The e-hon online bookstore was compromised, potentially exposing personal information of about three million members, including names, addresses, contact details, and login passwords.",
+   "date": "2026-12-22",
+   "updated": "2026-12-22",
+   "sources": [
+    {
+     "title": "「全国書店ネットワークe-hon」、会員情報流出の可能性",
+     "source": "Security NEXT",
+     "url": "https://www.security-next.com/194548",
+     "date": "2026-12-22"
+    }
+   ]
+  },
+  {
+   "org": "Sumitomo Mitsui Trust Bank",
+   "country": "JP",
+   "sector": "Banking & finance",
+   "type": "Breach",
+   "people": null,
+   "days": null,
+   "loss_usd": null,
+   "ransom_usd": null,
+   "people_note": "Approximately 3.6 million defined-contribution pension records and 170,000 savings-plan records may have been exposed; unique people are not specified.",
+   "loss_note": "",
+   "attacker": "",
+   "via": "",
+   "summary": "The bank said its customer Life Guide service and related systems were compromised, potentially exposing customer information. Some records may also have included bank account details or cash-card PINs.",
+   "date": "2026-12-22",
+   "updated": "2026-12-22",
+   "sources": [
+    {
+     "title": "確定拠出年金の案内システムで個人情報流出か - 三井住友信託銀",
+     "source": "Security NEXT",
+     "url": "https://www.security-next.com/194537",
+     "date": "2026-12-22"
+    }
+   ]
+  },
+  {
+   "org": "SS Bodyguard",
+   "country": "JP",
+   "sector": "Retail & supermarkets",
+   "type": "Breach",
+   "people": 634,
+   "days": null,
+   "loss_usd": null,
+   "ransom_usd": null,
+   "people_note": "",
+   "loss_note": "",
+   "attacker": "",
+   "via": "",
+   "summary": "The online store was accessed through a system vulnerability and its payment application was tampered with. Payment-card details for 634 customers may have been exposed, and some may have been misused.",
+   "date": "2026-12-22",
+   "updated": "2026-12-22",
+   "sources": [
+    {
+     "title": "防犯グッズの通販サイトに不正アクセス - 顧客情報流出の可能性",
+     "source": "Security NEXT",
+     "url": "https://www.security-next.com/194418",
+     "date": "2026-12-22"
+    }
+   ]
+  },
+  {
+   "org": "Resona Bank",
+   "country": "JP",
+   "sector": "Banking & finance",
+   "type": "Breach",
+   "people": null,
+   "days": null,
+   "loss_usd": null,
+   "ransom_usd": null,
+   "people_note": "",
+   "loss_note": "",
+   "attacker": "",
+   "via": "",
+   "summary": "A cyberattack accessed Resona Bank's condominium payment-approval service, which the bank suspended the following day. Data potentially accessed included contact and account details for 10 management companies and 4,077 condominium associations, as well as about 30,000 payment records.",
+   "date": "2026-12-22",
+   "updated": "2026-12-22",
+   "sources": [
+    {
+     "title": "マンション管理向け振込承認サービスで情報流出か - りそな銀",
+     "source": "Security NEXT",
+     "url": "https://www.security-next.com/194336",
+     "date": "2026-12-22"
+    }
+   ]
+  },
+  {
+   "org": "Ivanti",
+   "country": null,
+   "sector": "Technology",
+   "type": "Outage",
+   "people": null,
+   "days": null,
+   "loss_usd": null,
+   "ransom_usd": null,
+   "people_note": "",
+   "loss_note": "",
+   "attacker": "Storm-3429",
+   "via": "",
+   "summary": "Ivanti took its IT Service Management cloud environment offline after detecting unauthorized access across regions. The company said a small number of customers might have had data affected.",
+   "date": "2026-12-22",
+   "updated": "2026-12-23",
+   "sources": [
+    {
+     "title": "Ivanti stoppt IT-Service-Management-Cloud nach Cybervorfall",
+     "source": "heise Security",
+     "url": "https://www.heise.de/news/Ivanti-stoppt-IT-Service-Management-Cloud-nach-Cybervorfall-11568976.html",
+     "date": "2026-12-22"
+    },
+    {
+     "title": "Ivanti suspende ITSM em nuvem após incidente e orienta revisar credenciais",
+     "source": "Minuto da Segurança",
+     "url": "https://minutodaseguranca.blog.br/ivanti-itsm-nuvem-incidente-credenciais/",
+     "date": "2026-12-22"
+    },
+    {
+     "title": "Ivanti ITSM雲端服務遭AI攻擊全面停擺，部分遭竊憑證已被用於入侵客戶環境",
+     "source": "iThome",
+     "url": "https://www.ithome.com.tw/news/181570",
+     "date": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "org": "GU Health",
+   "country": "AU",
+   "sector": "Insurance",
+   "type": "Breach",
+   "people": null,
+   "days": null,
+   "loss_usd": null,
+   "ransom_usd": null,
+   "people_note": "Fewer than 50 policyholders",
+   "loss_note": "",
+   "attacker": "",
+   "via": "Third-party support ticketing system",
+   "summary": "A separate incident breached a support ticketing system used by GU Health. Claims or banking information of fewer than 50 policyholders may have been accessed.",
+   "date": "2026-12-22",
+   "updated": "2026-12-22",
+   "sources": [
+    {
+     "title": "nib breach hits \"internal document storage system\"",
+     "source": "iTnews",
+     "url": "https://www.itnews.com.au/news/nib-breach-hits-internal-document-storage-system-631240?utm_source=feed&utm_medium=rss&utm_campaign=iTnews+",
+     "date": "2026-12-22"
+    }
+   ]
+  },
+  {
+   "org": "Afterbuy",
+   "country": "DE",
+   "sector": "Technology",
+   "type": "Outage",
+   "people": null,
+   "days": null,
+   "loss_usd": null,
+   "ransom_usd": null,
+   "people_note": "",
+   "loss_note": "",
+   "attacker": "",
+   "via": "",
+   "summary": "Afterbuy took its e-commerce platform offline after a cyberattack, disrupting merchants during the holiday shopping period. The service was gradually restored, while some features remained unavailable; investigators said personal data was likely exfiltrated.",
+   "date": "2026-12-22",
+   "updated": "2026-12-22",
+   "sources": [
+    {
+     "title": "Afterbuy nach Cyberangriff: Neustart im Weihnachtsgeschäft",
+     "source": "heise Security",
+     "url": "https://www.heise.de/news/Afterbuy-nach-Cyberangriff-Neustart-im-Weihnachtsgeschaeft-11569823.html",
+     "date": "2026-12-22"
+    }
+   ]
+  },
   {
    "org": "Libya Telecom and Technology",
    "country": "LY",
@@ -115,7 +433,7 @@
    "sector": "Media & gaming",
    "type": "Breach",
    "date": "2026-12-19",
-   "updated": "2026-12-21",
+   "updated": "2026-12-23",
    "people": 2240000,
    "people_note": "Accounts, upper estimate",
    "days": null,
@@ -137,6 +455,12 @@
      "source": "SecurityWeek",
      "url": "https://www.securityweek.com/konami-data-breach-may-affect-2-2-million-records/",
      "date": "2026-12-21"
+    },
+    {
+     "title": "【資安日報】12月22日，Samba存在重大漏洞，攻擊者無須帳號就可能取得敏感資料或執行任意程式碼",
+     "source": "iThome",
+     "url": "https://www.ithome.com.tw/news/181565",
+     "date": "2026-12-23"
     }
    ]
   },
@@ -146,7 +470,7 @@
    "sector": "Energy & utilities",
    "type": "Breach",
    "date": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-23",
    "people": null,
    "people_note": "",
    "days": null,
@@ -174,6 +498,12 @@
      "source": "Dark Reading",
      "url": "https://www.darkreading.com/cyberattacks-data-breaches/hackers-hit-2-polish-energy-companies-disruption",
      "date": "2026-12-18"
+    },
+    {
+     "title": "兩家波蘭能源業者遭網攻，Orlen一度中斷油庫出貨，Tauron傳客戶個資疑外洩",
+     "source": "iThome",
+     "url": "https://www.ithome.com.tw/news/181579",
+     "date": "2026-12-23"
     }
    ]
   },
@@ -220,7 +550,7 @@
    "sector": "Energy & utilities",
    "type": "Outage",
    "date": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-23",
    "people": null,
    "people_note": "",
    "days": 1,
@@ -248,6 +578,12 @@
      "source": "Dark Reading",
      "url": "https://www.darkreading.com/cyberattacks-data-breaches/hackers-hit-2-polish-energy-companies-disruption",
      "date": "2026-12-18"
+    },
+    {
+     "title": "兩家波蘭能源業者遭網攻，Orlen一度中斷油庫出貨，Tauron傳客戶個資疑外洩",
+     "source": "iThome",
+     "url": "https://www.ithome.com.tw/news/181579",
+     "date": "2026-12-23"
     }
    ]
   },
@@ -282,7 +618,7 @@
    "sector": "Government",
    "type": "Breach",
    "date": "2026-12-18",
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "people": 8500000,
    "people_note": "",
    "days": null,
@@ -304,6 +640,12 @@
      "source": "SecurityWeek",
      "url": "https://www.securityweek.com/british-tax-agency-data-breach-impacts-8-5-million/",
      "date": "2026-12-21"
+    },
+    {
+     "title": "ICO Reprimands HMRC for Six-Year-Old Unpatched Flaw",
+     "source": "Infosecurity Magazine",
+     "url": "https://www.infosecurity-magazine.com/news/ico-reprimands-hmrc-sixyearold/",
+     "date": "2026-12-22"
     }
    ]
   },
@@ -450,7 +792,7 @@
    "sector": "Government",
    "type": "Breach",
    "date": "2026-12-16",
-   "updated": "2026-12-17",
+   "updated": "2026-12-23",
    "people": null,
    "people_note": "",
    "days": null,
@@ -478,6 +820,18 @@
      "source": "The Hacker News",
      "url": "https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html",
      "date": "2026-12-17"
+    },
+    {
+     "title": "【資安日報】12月22日，Samba存在重大漏洞，攻擊者無須帳號就可能取得敏感資料或執行任意程式碼",
+     "source": "iThome",
+     "url": "https://www.ithome.com.tw/news/181565",
+     "date": "2026-12-23"
+    },
+    {
+     "title": "美國司法部緊急通訊系統傳出遭駭，員工電話號碼及簡訊資料疑遭存取",
+     "source": "iThome",
+     "url": "https://www.ithome.com.tw/news/181560",
+     "date": "2026-12-23"
     }
    ]
   },
@@ -1315,7 +1669,7 @@
    "sector": "Manufacturing",
    "type": "Breach",
    "date": "2026-12-08",
-   "updated": "2026-12-21",
+   "updated": "2026-12-23",
    "people": 1000000,
    "people_note": "Accounts",
    "days": null,
@@ -1355,6 +1709,18 @@
      "source": "BleepingComputer",
      "url": "https://www.bleepingcomputer.com/news/security/nestl-data-breach-exposed-information-of-1-million-accounts/",
      "date": "2026-12-21"
+    },
+    {
+     "title": "【資安日報】12月22日，Samba存在重大漏洞，攻擊者無須帳號就可能取得敏感資料或執行任意程式碼",
+     "source": "iThome",
+     "url": "https://www.ithome.com.tw/news/181565",
+     "date": "2026-12-23"
+    },
+    {
+     "title": "雀巢證實遭駭，外洩資料可能包含逾百萬組電子郵件地址",
+     "source": "iThome",
+     "url": "https://www.ithome.com.tw/news/181556",
+     "date": "2026-12-23"
     }
    ]
   },
@@ -3171,8 +3537,11 @@
   }
  ],
  "seen": [
+  "https://ciso.economictimes.indiatimes.com/news/data-breaches/att-to-invest-75-million-in-cybersecurity-after-2024-breach-exposed-data-of-109-million-customers/136937167",
+  "https://databreaches.net/2026/12/22/rethinking-data-breach-notification-laws-regulatory-expectations-must-evolve/",
   "https://krebsonsecurity.com/2026/11/attackers-used-optimizely-to-a-b-test-malware-on-top-websites/",
   "https://krebsonsecurity.com/2026/11/cto-of-ransomwarehelp-indicted-for-wire-fraud/",
+  "https://minutodaseguranca.blog.br/ivanti-itsm-nuvem-incidente-credenciais/",
   "https://thehackernews.com/2026/11/1password-hacked-customer-data-and.html",
   "https://thehackernews.com/2026/11/com-affiliated-hackers-hijack-cloud.html",
   "https://thehackernews.com/2026/11/easydns-breach-exposes-customer-aws.html",
@@ -3360,6 +3729,7 @@
   "https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks/",
   "https://www.bleepingcomputer.com/news/security/woolworths-shuts-down-website-online-shopping-after-new-breach/",
   "https://www.bleepingcomputer.com/news/technology/logitech-harmony-cloud-outage-leaves-tv-remotes-unusable-for-days/",
+  "https://www.computerweekly.com/news/366655726/Top-10-cyber-crime-stories-of-2026",
   "https://www.darkreading.com/application-security/what-we-missed-chinese-code-air-force-platform-one",
   "https://www.darkreading.com/cyberattacks-data-breaches/abbott-14m-data-breach-class-1-device-recall",
   "https://www.darkreading.com/cyberattacks-data-breaches/cyprus-espionage-target-iranian-hackers",
@@ -3369,6 +3739,26 @@
   "https://www.darkreading.com/cyberattacks-data-breaches/south-korea-singapore-hong-kong-scramble-financial-breaches",
   "https://www.darkreading.com/cyberattacks-data-breaches/what-we-missed-1password-breached-via-github-account",
   "https://www.darkreading.com/cybersecurity-operations/alias-researcher-unmasked-ransomware-actors",
+  "https://www.heise.de/news/Afterbuy-nach-Cyberangriff-Neustart-im-Weihnachtsgeschaeft-11569823.html",
+  "https://www.heise.de/news/Ivanti-stoppt-IT-Service-Management-Cloud-nach-Cybervorfall-11568976.html",
+  "https://www.infosecurity-magazine.com/news/ico-reprimands-hmrc-sixyearold/",
+  "https://www.ithome.com.tw/news/181556",
+  "https://www.ithome.com.tw/news/181559",
+  "https://www.ithome.com.tw/news/181560",
+  "https://www.ithome.com.tw/news/181562",
+  "https://www.ithome.com.tw/news/181565",
+  "https://www.ithome.com.tw/news/181570",
+  "https://www.ithome.com.tw/news/181575",
+  "https://www.ithome.com.tw/news/181579",
+  "https://www.itnews.com.au/news/nib-breach-hits-internal-document-storage-system-631240?utm_source=feed&utm_medium=rss&utm_campaign=iTnews+",
+  "https://www.scmp.com/business/banking-finance/article/3378945/hong-kong-finance-staff-scrap-christmas-holidays-amid-cyberattack-fears-sources-say",
+  "https://www.scmp.com/tech/big-tech/article/3378975/deepseeks-new-open-weight-ai-model-beats-rivals-able-hack-systems-23-us-cents",
+  "https://www.scmp.com/tech/tech-trends/article/3378983/hong-kong-hit-45m-times-30-days-how-are-asian-firms-handling-ai-era-cyberattacks",
+  "https://www.security-next.com/194336",
+  "https://www.security-next.com/194418",
+  "https://www.security-next.com/194537",
+  "https://www.security-next.com/194548",
+  "https://www.security-next.com/194562",
   "https://www.securityweek.com/100000-potentially-impacted-by-colorado-data-breach/",
   "https://www.securityweek.com/1password-breach-exposes-customer-data-internal-source-code/",
   "https://www.securityweek.com/abbott-data-breach-reportedly-impacts-14-5-million-people/",
@@ -3431,5 +3821,136 @@
   "https://www.securityweek.com/us-justice-department-reportedly-hacked-via-nemesiis-vulnerability/",
   "https://www.securityweek.com/us-power-giant-nrg-reveals-customer-data-theft/",
   "https://www.securityweek.com/us-treasurys-fincen-disconnects-systems-following-cyber-incident/"
- ]
+ ],
+ "sources": [
+  {
+   "name": "The Hacker News",
+   "region": "Worldwide"
+  },
+  {
+   "name": "BleepingComputer",
+   "region": "Worldwide"
+  },
+  {
+   "name": "Dark Reading",
+   "region": "Worldwide"
+  },
+  {
+   "name": "SecurityWeek",
+   "region": "Worldwide"
+  },
+  {
+   "name": "Krebs on Security",
+   "region": "Worldwide"
+  },
+  {
+   "name": "The Record",
+   "region": "Worldwide"
+  },
+  {
+   "name": "DataBreaches.net",
+   "region": "Worldwide"
+  },
+  {
+   "name": "Security Affairs",
+   "region": "Worldwide"
+  },
+  {
+   "name": "The Cyber Express",
+   "region": "Worldwide"
+  },
+  {
+   "name": "TechCrunch Security",
+   "region": "Worldwide"
+  },
+  {
+   "name": "The Register",
+   "region": "United Kingdom"
+  },
+  {
+   "name": "Infosecurity Magazine",
+   "region": "United Kingdom"
+  },
+  {
+   "name": "Computer Weekly",
+   "region": "United Kingdom"
+  },
+  {
+   "name": "heise Security",
+   "region": "Germany"
+  },
+  {
+   "name": "ZATAZ",
+   "region": "France"
+  },
+  {
+   "name": "ETCISO",
+   "region": "India"
+  },
+  {
+   "name": "Security NEXT",
+   "region": "Japan"
+  },
+  {
+   "name": "iThome",
+   "region": "Taiwan"
+  },
+  {
+   "name": "SCMP Tech",
+   "region": "China & Hong Kong"
+  },
+  {
+   "name": "Rappler Technology",
+   "region": "Philippines"
+  },
+  {
+   "name": "iTnews",
+   "region": "Australia"
+  },
+  {
+   "name": "Minuto da Segurança",
+   "region": "Brazil"
+  },
+  {
+   "name": "Ciberseguridad LATAM",
+   "region": "Latin America"
+  },
+  {
+   "name": "ITWeb",
+   "region": "South Africa"
+  },
+  {
+   "name": "TechCentral",
+   "region": "South Africa"
+  },
+  {
+   "name": "Security Middle East",
+   "region": "Middle East"
+  }
+ ],
+ "wider_since": "2026-12-23",
+ "briefs": {
+  "7": {
+   "from": "2026-12-17",
+   "to": "2026-12-23",
+   "incidents": 27,
+   "points": [
+    "Abbott’s Cancer Diagnostics business was breached, affecting 14.5 million people.",
+    "HM Revenue & Customs names and addresses stolen in 2023 affected 8.5 million people who were not told.",
+    "Breaches dominated the incidents; technology was the most affected sector, and the US and Japan had the most incidents.",
+    "Booking.com customers’ identity documents and Coinbase customers’ identity-verification information were exposed through the same provider."
+   ]
+  },
+  "30": {
+   "from": "2026-11-24",
+   "to": "2026-12-23",
+   "incidents": 118,
+   "points": [
+    "DoorDash customers’ names, phone numbers and delivery locations were stolen, while 274 million email addresses were allegedly linked to the hack.",
+    "Woolworths Group attacks exposed up to 14 million customer records, halted online shopping and left shelves empty for seven days.",
+    "Breaches accounted for 80 of 118 incidents; technology and government were the most affected sectors, and the US had the most incidents.",
+    "INC Ransom was linked to two incidents, including a ransomware attack on NHS Dumfries and Galloway that exposed two decades of patient data."
+   ]
+  }
+ }
 }

@@ -44,6 +44,43 @@ class IncidentInsightsTests(unittest.TestCase):
             with patch.object(insights, "ask_ai", return_value=reply(item, incident(), incident(org="Bank"))):
                 self.assertEqual(len(insights.analyze([item])[item["id"]]), 2)
 
+    def test_prompt_lists_the_allowed_values(self):
+        with patch.object(insights, "article_text", return_value="text"), \
+             patch.object(insights, "ask_ai", return_value=reply(article(), incident())) as ai:
+            insights.analyze([article()], ["Known Shop"])
+        prompt = ai.call_args[0][0]
+        for text in ("Banking & finance", "Ransomware", "Known Shop"):
+            self.assertIn(text, prompt)
+        self.assertNotIn("sorted(", prompt)
+
+    def test_one_bad_article_does_not_lose_the_others(self):
+        good, bad = article(), article("https://example.com/bad")
+        text = json.dumps([{"id": good["id"], "incidents": [incident()]}, {"id": bad["id"], "incidents": [incident(sector="Shops")]},
+                           {"id": "https://example.com/unknown", "incidents": []}])
+        with patch.object(insights, "article_text", return_value="text"), patch.object(insights, "ask_ai", return_value=text):
+            self.assertEqual(list(insights.analyze([good, bad])), [good["id"]])
+
+    def test_screen_accepts_other_languages(self):
+        item = {"url": "https://example.com/a", "date": "2026-12-08", "source": "Example", "desc": ""}
+        for title in ("Afterbuy nach Cyberangriff", "Cyberattaque : les données dérobées", "Vazamento de dados em banco",
+                      "Filtración de datos en hospital", "会員情報流出の可能性", "客戶個資疑外洩"):
+            with self.subTest(title=title):
+                self.assertIsNotNone(insights.news_candidate({**item, "title": title}))
+        self.assertIsNone(insights.news_candidate({**item, "title": "Melhor monitor para comprar"}))
+
+    def test_briefs_cover_each_period_and_keep_the_old_one_on_failure(self):
+        today, rows = dt.date(2026, 12, 22), []
+        for org, day in (("Recent", "2026-12-16"), ("Earlier", "2026-12-15"), ("Old", "2026-11-22")):
+            insights.merge(rows, article(f"https://example.com/{org}", day), incident(org=org))
+        with patch.object(insights, "ask_ai", return_value='```{"7": ["a"], "30": ["b", "c"]}```') as ai:
+            result = insights.briefs(rows, today, {})
+        self.assertEqual((result["7"]["incidents"], result["7"]["from"], result["7"]["points"]), (1, "2026-12-16", ["a"]))
+        self.assertEqual((result["30"]["incidents"], result["30"]["from"]), (2, "2026-11-23"))
+        self.assertNotIn('"Old"', ai.call_args[0][0])
+        for text in (None, "nonsense", '{"7": [], "30": ["b"]}', '{"7": "a", "30": ["b"]}'):
+            with self.subTest(text=text), patch.object(insights, "ask_ai", return_value=text):
+                self.assertEqual(insights.briefs(rows, today, {"kept": 1}), {"kept": 1})
+
     def test_article_text_falls_back_to_snippet(self):
         with patch.object(insights, "http", side_effect=OSError("429")):
             self.assertEqual(insights.article_text(article()), "Snippet")
@@ -85,6 +122,7 @@ class IncidentInsightsTests(unittest.TestCase):
             path.write_text(json.dumps({"coverage_start": "2026-11-18", "incidents": [], "seen": []}))
             original = path.read_text()
             with patch.object(insights, "DATA", path), patch.object(insights, "weekly_post"), \
+                 patch.object(insights, "briefs", return_value={}), \
                  patch.object(insights, "article_text", return_value="text"), \
                  patch.object(insights, "source_candidates", return_value=([article()], [])), \
                  patch.object(insights, "ask_ai", return_value="invalid") as ai:
