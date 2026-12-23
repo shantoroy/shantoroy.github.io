@@ -68,16 +68,37 @@ class IncidentInsightsTests(unittest.TestCase):
                 self.assertIsNotNone(insights.news_candidate({**item, "title": title}))
         self.assertIsNone(insights.news_candidate({**item, "title": "Melhor monitor para comprar"}))
 
-    def test_briefs_cover_each_period_and_keep_the_old_one_on_failure(self):
+    def test_stats_are_correct_and_name_no_organization(self):
+        rows = [incident(org="Acme", date="2026-12-19", people=9_000_000, via="Vendor Ltd"),
+                incident(org="Acme2", date="2026-12-21", people=1_000_000, sector="Technology", days=4),
+                incident(org="Acme3", date="2026-12-21", people=50, people_note="accounts", days=1),
+                incident(org="Acme4", date="2026-12-21", type="Outage", country=None)]
+        result = insights.stats(rows, [incident(sector="Technology")])
+        self.assertEqual((result["incidents"], result["countries_hit"], result["reported_on_a_weekend"]), (4, 1, "25%"))
+        self.assertEqual(result["busiest_day"], {"date": "Monday, December 21", "incidents": 3})
+        self.assertEqual(result["people_affected"]["total"], "10 million")
+        self.assertEqual(result["people_affected"]["share_from_the_single_largest_incident"], "90%")
+        self.assertEqual(result["disruptions_with_known_length"], {"incidents": 2, "median_days": 2.5, "longest_days": 4})
+        self.assertIn({"name": "Technology", "incidents": 1, "share": "25%", "share_in_previous_period": "100%"}, result["sectors"])
+        self.assertNotRegex(json.dumps(result), "Acme|Vendor")
+
+    def test_briefs_drop_invented_numbers_and_keep_the_old_one_on_failure(self):
         today, rows = dt.date(2026, 12, 22), []
         for org, day in (("Recent", "2026-12-16"), ("Earlier", "2026-12-15"), ("Old", "2026-11-22")):
             insights.merge(rows, article(f"https://example.com/{org}", day), incident(org=org))
-        with patch.object(insights, "ask_ai", return_value='```{"7": ["a"], "30": ["b", "c"]}```') as ai:
-            result = insights.briefs(rows, today, {})
-        self.assertEqual((result["7"]["incidents"], result["7"]["from"], result["7"]["points"]), (1, "2026-12-16", ["a"]))
+        good = json.dumps({"7": ["1 incident.", "All 100% were breaches.", "Up 73%."], "30": ["2 incidents.", "In 30 days."]})
+        with patch.object(insights, "ask_ai", return_value=f"```{good}```") as ai:
+            result = insights.briefs(rows, today, {}, "2026-12-01")
+        self.assertEqual(result["7"], {"from": "2026-12-16", "to": "2026-12-22", "incidents": 1,
+                                       "points": ["1 incident.", "All 100% were breaches."]})
         self.assertEqual((result["30"]["incidents"], result["30"]["from"]), (2, "2026-11-23"))
-        self.assertNotIn('"Old"', ai.call_args[0][0])
-        for text in (None, "nonsense", '{"7": [], "30": ["b"]}', '{"7": "a", "30": ["b"]}'):
+        for org in ("Recent", "Earlier"):
+            self.assertNotIn(org, ai.call_args[0][0])
+        for since, compared in (("2026-12-01", True), ("2026-12-16", False)):
+            with patch.object(insights, "WIDER_SINCE", since), patch.object(insights, "ask_ai", return_value=good) as ai:
+                insights.briefs(rows, today, {}, "2026-12-01")
+                self.assertEqual("share_in_previous_period" in ai.call_args[0][0], compared)
+        for text in (None, "nonsense", '{"7": [], "30": ["2.", "2."]}', '{"7": ["99%", "98%"], "30": ["2.", "2."]}'):
             with self.subTest(text=text), patch.object(insights, "ask_ai", return_value=text):
                 self.assertEqual(insights.briefs(rows, today, {"kept": 1}), {"kept": 1})
 

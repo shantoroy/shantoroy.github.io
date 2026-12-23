@@ -3935,10 +3935,10 @@
    "to": "2026-12-23",
    "incidents": 27,
    "points": [
-    "Abbott’s Cancer Diagnostics business was breached, affecting 14.5 million people.",
-    "HM Revenue & Customs names and addresses stolen in 2023 affected 8.5 million people who were not told.",
-    "Breaches dominated the incidents; technology was the most affected sector, and the US and Japan had the most incidents.",
-    "Booking.com customers’ identity documents and Coinbase customers’ identity-verification information were exposed through the same provider."
+    "Tuesday, December 22 was the busiest day, with 8 reported incidents.",
+    "Healthcare accounted for 49% of people affected.",
+    "Costs were disclosed in 0% of reported incidents, while attackers were named in 4% and the number of people affected was disclosed in 26%.",
+    "Only 2 disruptions had a known length; the median was 0.9 days and the longest was 1 day."
    ]
   },
   "30": {
@@ -3946,10 +3946,10 @@
    "to": "2026-12-23",
    "incidents": 118,
    "points": [
-    "DoorDash customers’ names, phone numbers and delivery locations were stolen, while 274 million email addresses were allegedly linked to the hack.",
-    "Woolworths Group attacks exposed up to 14 million customer records, halted online shopping and left shelves empty for seven days.",
-    "Breaches accounted for 80 of 118 incidents; technology and government were the most affected sectors, and the US had the most incidents.",
-    "INC Ransom was linked to two incidents, including a ransomware attack on NHS Dumfries and Galloway that exposed two decades of patient data."
+    "The United States accounted for 38% of reported incidents, well ahead of Japan at 8%.",
+    "Reported incidents affected 78.6 million people in total, but the median per incident was 660,000; the largest incident accounted for 18%.",
+    "Technology accounted for 21% of reported incidents, just ahead of government at 18%.",
+    "Outages made up 26% of reported incidents, compared with ransomware at 4%."
    ]
   }
  }

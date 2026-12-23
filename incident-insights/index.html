@@ -31,7 +31,7 @@ description: "Breaches and outages in the news, by sector: who was hit, how many
     button { cursor:pointer; } :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
     .filters { display:flex; flex-wrap:wrap; gap:10px; margin:20px 0; } .filters input { flex:1 1 180px; }
     .panel { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:20px; margin-bottom:20px; min-width:0; }
-    .kpis { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin-bottom:20px; }
+    .kpis { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; margin-bottom:20px; }
     .kpi { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
     .kpi b { display:block; font-size:1.7rem; line-height:1.25; font-weight:600; }
     .two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
@@ -60,6 +60,7 @@ description: "Breaches and outages in the news, by sector: who was hit, how many
     .brief h2 { margin:0; } .brief ul { margin:12px 0; padding-left:20px; } .brief li { margin:8px 0; }
     .hit { fill:transparent; } .hit:hover, .hit:focus { fill:var(--text); fill-opacity:.07; outline:none; }
     .detail td { background:var(--hover); } .detail ul { margin:6px 0; padding-left:20px; }
+    @media(max-width:1200px) { .kpis { grid-template-columns:repeat(3,minmax(0,1fr)); } }
     @media(max-width:860px) { .layout { grid-template-columns:minmax(0,1fr); gap:14px; } .side { position:static; flex-direction:row; overflow-x:auto; border-bottom:1px solid var(--border); } .side a[aria-current] { box-shadow:inset 0 -3px var(--accent); border-radius:8px 8px 0 0; } .two, .mapgrid { grid-template-columns:1fr; } .kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } .wrap { padding-left:14px; padding-right:14px; } .panel { padding:14px; } }
   </style>
 </head>
@@ -76,26 +77,24 @@ description: "Breaches and outages in the news, by sector: who was hit, how many
   <p id="warning" class="meta warning" role="status"></p>
   <div class="layout">
   <nav class="side" id="side" aria-label="Incident Insights sections">
-    <a href="#overview">Overview</a><a href="#analytics">Analytics</a><a href="#map-view">World map</a><a href="#sectors-view">Sectors</a><a href="#impact">Impact</a><a href="#incidents">All incidents</a><a href="#weekly">Weekly summaries</a>
+    <a href="#overview">Overview</a><a href="#map-view">World map</a><a href="#sectors-view">Sectors</a><a href="#impact">Impact</a><a href="#incidents">All incidents</a><a href="#weekly">Weekly summaries</a>
   </nav>
   <div>
-  <div class="two" data-view="analytics">
+  <div class="two" data-view="overview">
     <section class="panel brief"><h2>Last 7 days</h2><div id="brief7"></div></section>
     <section class="panel brief"><h2>Last 30 days</h2><div id="brief30"></div></section>
   </div>
-  <div class="filters" data-view="overview analytics map-view sectors-view impact incidents">
+  <div class="filters" data-view="overview map-view sectors-view impact incidents">
     <select id="period" aria-label="Period"></select>
-    <select id="range" aria-label="Analytics period"><option value="7">Last 7 days</option><option value="14">Last 14 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="0">All dates</option></select>
     <select id="sector" aria-label="Sector"></select>
     <select id="country" aria-label="Country"></select>
     <select id="type" aria-label="Incident type"></select>
     <input id="search" type="search" placeholder="Search organization or attacker" aria-label="Search organization or attacker">
     <button id="reset" type="button">Reset</button>
   </div>
-  <div id="kpis" class="kpis" data-view="overview"></div>
-  <div data-view="analytics">
+  <div data-view="overview">
     <p id="rangenote" class="meta"></p>
-    <div id="akpis" class="kpis"></div>
+    <div id="kpis" class="kpis"></div>
     <section class="panel"><h2 id="trendtitle"></h2><p class="meta">By the date each incident was first reported.</p><div id="alegend" class="legend"></div><div id="atrend"></div></section>
     <div class="two">
       <section class="panel"><h2>Running total</h2><p id="cumnote" class="meta"></p><div id="acum"></div></section>
@@ -162,21 +161,14 @@ description: "Breaches and outages in the news, by sector: who was hit, how many
     cost: ['Reported cost', l => sum(l, i => i.loss_usd), usd, [1,1e6,1e7,5e7,1e8]],
   };
   const VIEWS = {World:'0 0 1000 435', Europe:'455 20 165 105', 'North America':'190 15 190 190', 'Asia-Pacific':'640 60 250 350', 'Africa & Middle East':'420 100 270 260', 'South America':'240 170 190 250'};
-  let world, data, rows = [], sort = ['date', -1], open = null, showAll = false;
+  let world, data, dates, rows = [], sort = ['date', -1], open = null, showAll = false;
 
   function filter(ignore) {
     const q = $('search').value.trim().toLowerCase();
-    return data.incidents.filter(i => (ignore === 'period' || !$('period').value || i.date.startsWith($('period').value))
+    return data.incidents.filter(i => (ignore === 'period' || (i.date >= dates.from && i.date <= dates.to))
       && (ignore === 'sector' || !$('sector').value || i.sector === $('sector').value) && (!$('type').value || i.type === $('type').value)
       && (ignore === 'country' || !$('country').value || i.country === $('country').value)
       && (!q || `${i.org} ${i.attacker} ${i.via}`.toLowerCase().includes(q)));
-  }
-  function kpis() {
-    const top = [...count(rows)].sort((a, b) => b[1] - a[1])[0], longest = Math.max(0, ...rows.map(i => i.days || 0)), via = rows.filter(i => i.via).length;
-    $('kpis').replaceChildren(...[[full.format(rows.length), 'incidents'], [short.format(sum(rows, people)), 'people affected, where reported'],
-      [usd(sum(rows, i => i.loss_usd)), 'losses, fines and repayments reported'], [longest ? dayText(longest) : '–', 'longest disruption'],
-      [String(via), 'came through a third party']].map(([value, label]) => { const k = el('div', null, 'kpi'); k.append(el('b', value), el('span', label, 'meta')); return k; }));
-    if (top && !$('sector').value) $('kpis').firstChild.lastChild.textContent = `incidents, most in ${top[0].toLowerCase()} (${top[1]})`;
   }
   function tip(event, i) {
     const lines = [];
@@ -197,8 +189,7 @@ description: "Breaches and outages in the news, by sector: who was hit, how many
     const id = VIEW_IDS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'overview';
     document.querySelectorAll('[data-view]').forEach(n => { n.hidden = !n.dataset.view.split(' ').includes(id); });
     document.querySelectorAll('#side a').forEach(a => { if (a.hash === '#' + id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    $('range').hidden = id !== 'analytics'; $('period').hidden = id === 'analytics';
-    $('tip').hidden = true; if (data) { timeline(); analytics(); }
+    $('tip').hidden = true; if (data) { timeline(); overview(); }
   }
   function show(i) {
     if (location.hash !== '#incidents') { history.pushState(null, '', '#incidents'); view(); }
@@ -247,7 +238,7 @@ description: "Breaches and outages in the news, by sector: who was hit, how many
     const b = (data.briefs || {})[key], box = $('brief' + key);
     if (!b) { box.replaceChildren(el('p', 'The first briefing appears after the next daily update.', 'meta')); return; }
     const ul = el('ul'); b.points.forEach(p => ul.append(el('li', p)));
-    box.replaceChildren(el('p', `${shortDate(b.from)} – ${shortDate(b.to)} · ${plural(b.incidents, 'incident')}`, 'meta'), b.points.length ? ul : el('p', 'No incidents reported.'), el('p', 'Written by AI from the incidents on this page. Filters do not change it.', 'meta'));
+    box.replaceChildren(el('p', `${shortDate(b.from)} – ${shortDate(b.to)} · ${plural(b.incidents, 'incident')}`, 'meta'), b.points.length ? ul : el('p', 'No incidents reported.'), el('p', 'Written by AI from the statistics on this page. Filters do not change it.', 'meta'));
   }
   function niceMax(v) { if (v <= 8) return v <= 4 ? 4 : 8; const p = 10 ** Math.floor(Math.log10(v)); return [1,1.2,2,4,6,8,10,12].map(m => m * p).find(m => m >= v && m % 4 === 0); } // whole numbers on all four gridlines
   function frame(box, max, text, label) {
@@ -289,25 +280,34 @@ description: "Breaches and outages in the news, by sector: who was hit, how many
       if (d != null) track.append(el('span', d > 0 ? `▲ ${d}` : d < 0 ? `▼ ${-d}` : 'same', 'meta')); return [label, track];
     }) : [el('p', 'None reported for these filters.', 'meta')]));
   }
-  function analytics() {
+  // The selected dates, and the same number of days before them when we have data for it.
+  function period() {
+    const v = $('period').value, end = data.updated.slice(0, 10), start = data.coverage_start;
+    if (!v) return {from:start, to:end, days:(stamp(end) - stamp(start)) / DAYMS + 1};
+    let from, to = end;
+    if (v.includes('-')) { const [y, m] = v.split('-').map(Number), close = iso(Date.UTC(y, m, 0)); from = v + '-01'; if (close < end) to = close; }
+    else from = iso(stamp(end) - (v - 1) * DAYMS);
+    const days = (stamp(to) - stamp(from)) / DAYMS + 1, before = iso(stamp(from) - days * DAYMS);
+    return {from:from < start ? start : from, to, days, before:before >= start ? before : null, short:before < start};
+  }
+  function overview() {
     if (!$('atrend').clientWidth) return; // hidden view, drawn when opened
-    const end = data.updated.slice(0, 10), days = +$('range').value || (stamp(end) - stamp(data.coverage_start)) / DAYMS + 1, last = stamp(end), first = last - (days - 1) * DAYMS;
-    const from = iso(Math.max(first, stamp(data.coverage_start))), all = filter('period'), list = all.filter(i => i.date >= from && i.date <= end);
-    const priorFrom = iso(first - days * DAYMS), prior = +$('range').value && priorFrom >= data.coverage_start ? all.filter(i => i.date >= priorFrom && i.date < iso(first)) : null, span = plural(days, 'day');
-    const wider = data.wider_since && data.wider_since > (prior ? priorFrom : from) && data.wider_since <= end;
-    $('rangenote').textContent = `${dateText(from)} – ${dateText(end)}${prior ? `, compared with the ${span} before` : +$('range').value ? '. There is not enough history yet to compare with an earlier period' : ''}.${wider ? ` More news sources were added on ${dateText(data.wider_since)}, so part of any increase comes from wider coverage.` : ''}`;
+    const {from, to, days, before} = dates, last = stamp(to), list = rows, prior = before ? filter('period').filter(i => i.date >= before && i.date < from) : null, span = plural(days, 'day');
+    const wider = data.wider_since && data.wider_since > (before || from) && data.wider_since <= to;
+    $('rangenote').textContent = `${dateText(from)} – ${dateText(to)}${prior ? `, compared with the ${span} before` : dates.short ? '. There is not enough history yet to compare with an earlier period' : ''}.${wider ? ` More news sources were added on ${dateText(data.wider_since)}, so part of any increase comes from wider coverage.` : ''}`;
     document.querySelectorAll('.changenote').forEach(n => { n.textContent = prior ? `Incidents, and the change from the previous ${span}. Select one to filter.` : 'Incidents. Select one to filter.'; });
-    const versus = f => { if (!prior) return ''; const d = f(list) - f(prior); return d ? `, ${short.format(Math.abs(d))} ${d > 0 ? 'more' : 'fewer'} than before` : ', same as before'; };
-    const n = l => l.length, ppl = l => sum(l, people), places = l => new Set(l.map(i => i.country).filter(Boolean)).size, via = l => l.filter(i => i.via).length, longest = Math.max(0, ...list.map(i => i.days || 0));
-    $('akpis').replaceChildren(...[[full.format(n(list)), 'incidents' + versus(n)], [short.format(ppl(list)), 'people affected, where reported' + versus(ppl)], [String(places(list)), 'countries' + versus(places)], [longest ? dayText(longest) : '–', 'longest disruption'], [String(via(list)), 'came through a third party' + versus(via)]].map(([v, t]) => { const k = el('div', null, 'kpi'); k.append(el('b', v), el('span', t, 'meta')); return k; }));
+    const n = l => l.length, ppl = l => sum(l, people), cost = l => sum(l, i => i.loss_usd), places = l => new Set(l.map(i => i.country).filter(Boolean)).size, via = l => l.filter(i => i.via).length, longest = l => Math.max(0, ...l.map(i => i.days || 0));
+    const change = (f, text) => { if (!prior) return ''; const d = f(list) - f(prior); return d ? `${d > 0 ? '▲' : '▼'} ${text(Math.abs(d))} vs previous` : 'Same as previous'; };
+    $('kpis').replaceChildren(...[['Incidents', n, v => full.format(v)], ['People affected', ppl, v => short.format(v)], ['Reported cost', cost, usd], ['Longest disruption', longest, dayText], ['Countries', places, String], ['Via a third party', via, String]].map(([label, f, text]) => {
+      const k = el('div', null, 'kpi'), v = f(list); k.append(el('span', label, 'meta'), el('b', v || f === n ? text(v) : '–'), el('span', change(f, text), 'meta')); return k; }));
     const size = days > 31 ? 7 : 1, buckets = [];
     for (let v = last; v >= stamp(from); v -= size * DAYMS) { const a = iso(Math.max(v - (size - 1) * DAYMS, stamp(from))), b = iso(v); buckets.unshift({label:shortDate(a), title:a === b ? dateText(a) : `${shortDate(a)} – ${dateText(b)}`, rows:list.filter(i => i.date >= a && i.date <= b)}); }
     $('trendtitle').textContent = size === 1 ? 'Incidents per day' : 'Incidents per week';
     columns('atrend', buckets, TYPES.map(k => [`var(--${k})`, l => l.filter(i => i.type === k).length, k]), v => full.format(v), $('trendtitle').textContent);
     columns('apeople', buckets, [['var(--accent)', ppl, 'People']], v => short.format(v), 'People affected');
-    const dates = []; for (let v = stamp(from); v <= last; v += DAYMS) dates.push(iso(v));
+    const each = []; for (let v = stamp(from); v <= last; v += DAYMS) each.push(iso(v));
     const total = (l, d) => d.map(day => l.filter(i => i.date <= day).length);
-    running(total(list, dates), prior && total(prior, dates.map(d => iso(stamp(d) - days * DAYMS))), dates);
+    running(total(list, each), prior && total(prior, each.map(d => iso(stamp(d) - days * DAYMS))), each);
     $('cumnote').textContent = prior ? `Solid: this period. Dashed: the previous ${span}.` : 'Incidents added up over the period.';
     tally('asectors', list, prior, i => i.sector, String, 'sector'); tally('acountries', list, prior, i => i.country, countryName, 'country');
     tally('aattackers', list, null, i => i.attacker, String); tally('avia', list, null, i => i.via, String);
@@ -397,7 +397,7 @@ description: "Breaches and outages in the news, by sector: who was hit, how many
     });
     $('all').replaceChildren(...out); $('more').hidden = showAll || list.length <= 20; $('more').textContent = `Show all ${list.length}`;
   }
-  function render() { rows = filter(); if (!rows.includes(open)) open = null; $('tip').hidden = true; kpis(); map(); timeline(); sectors(); rank('people', people, v => short.format(v)); rank('days', i => i.days, dayText); money(); table(); analytics(); }
+  function render() { dates = period(); rows = filter(); if (!rows.includes(open)) open = null; $('tip').hidden = true; map(); timeline(); sectors(); rank('people', people, v => short.format(v)); rank('days', i => i.days, dayText); money(); table(); overview(); }
   const options = (id, all, values) => { const add = (v, t) => { const o = el('option', t); o.value = v; $(id).append(o); }; add('', all); values.forEach(v => add(...[].concat(v, v).slice(0, 2))); $(id).onchange = render; };
 
   const key = (cls, text, style) => { const s = el('span'), d = el('i', null, 'dot'); d.style.cssText = style; s.append(d, text); return s; };
@@ -410,12 +410,12 @@ description: "Breaches and outages in the news, by sector: who was hit, how many
   addEventListener('popstate', view); view();
   $('more').onclick = () => { showAll = true; table(); };
   $('search').oninput = () => render();
-  $('reset').onclick = () => { ['period','sector','country','type','search'].forEach(id => { $(id).value = ''; }); $('range').value = '7'; render(); };
-  $('range').onchange = () => analytics();
+  $('reset').onclick = () => { ['period','sector','country','type','search'].forEach(id => { $(id).value = ''; }); $('period').value = '7'; render(); };
   fetch('/assets/data/incident-insights/news.json').then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }).then(json => {
     data = json;
-    const months = [...new Set(data.incidents.map(i => i.date.slice(0, 7)))].sort().reverse(), years = [...new Set(months.map(m => m.slice(0, 4)))];
-    options('period', 'All dates', [...years, ...months.map(m => [m, new Date(m + '-01T00:00Z').toLocaleDateString('en', {month:'long', year:'numeric', timeZone:'UTC'})])]);
+    const months = [...new Set(data.incidents.map(i => i.date.slice(0, 7)))].sort().reverse();
+    options('period', 'All dates', [...[7, 14, 30, 90].map(d => [String(d), `Last ${d} days`]), ...months.map(m => [m, new Date(m + '-01T00:00Z').toLocaleDateString('en', {month:'long', year:'numeric', timeZone:'UTC'})])]);
+    $('period').append($('period').firstChild); $('period').value = '7';
     options('sector', 'All sectors', [...count(data.incidents).keys()].sort()); options('type', 'All types', TYPES);
     options('country', 'All countries', [...new Set(data.incidents.map(i => i.country).filter(Boolean))].map(c => [c, countryName(c)]).sort((a, b) => a[1].localeCompare(b[1])));
     $('updated').textContent = `Updated ${new Date(data.updated).toLocaleString()} · News since ${dateText(data.coverage_start)}`;
@@ -423,7 +423,7 @@ description: "Breaches and outages in the news, by sector: who was hit, how many
     ['7', '30'].forEach(brief);
     const regions = new Map(); (data.sources || []).forEach(s => regions.set(s.region, [...(regions.get(s.region) || []), s.name]));
     if (regions.size) { $('sourcecount').textContent = `${data.sources.length} news sources`; $('sourcelist').textContent = [...regions].map(([r, names]) => `${r}: ${names.join(', ')}`).join('. ') + '.'; }
-    let width = innerWidth; addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; timeline(); analytics(); } });
+    let width = innerWidth; addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; timeline(); overview(); } });
     render();
     fetch('/assets/data/incident-insights/world.json').then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }).then(w => { world = w; map(); })
       .catch(error => { $('map').replaceChildren(el('p', `The map could not be loaded (${error.message}). The country list still works.`, 'meta')); });
