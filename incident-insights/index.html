@@ -12,28 +12,42 @@ description: "Breaches and outages in the news, by sector: who was hit, how many
   <title>{{ page.title }} | Shanto Roy</title>
   <meta name="description" content="{{ page.description }}">
   <link rel="canonical" href="{{ '/incident-insights/' | absolute_url }}">
-  <link rel="icon" href="/assets/images/sroy.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root { color-scheme:dark; --bg:#0b0b0b; --panel:#191919; --text:#efefef; --muted:#9c9c9c; --border:#303030; --axis:#474747; --accent:#6aabf1; --hover:#242424;
-      --Breach:#338ced; --Outage:#e76624; --Ransomware:#00a888; --Other:#8a8a8a; --land:#2b2b2b; --m1:#0f4a96; --m2:#2370cd; --m3:#519ced; --m4:#9dc8f7; --m5:#e3f0fe; }
-    [data-theme="light"] { color-scheme:light; --bg:#f9f9f9; --panel:#fff; --text:#191919; --muted:#666; --border:#e7e7e7; --axis:#c2c2c2; --accent:#1b64be; --hover:#f3f3f3;
-      --Breach:#257de0; --Outage:#f47230; --Ransomware:#00b894; --Other:#8a8a8a; --land:#ececec; --m1:#84b9f3; --m2:#519ced; --m3:#2370cd; --m4:#1757ac; --m5:#0a2c5c; }
+    /* Same tokens, header and hero as the AI/CyberSec Hub and Threat Intel pages. Chart colors are its accents, stepped for contrast. */
+    :root { color-scheme:dark; --bg:#0b1020; --bg2:#0f1630; --panel:#151a29; --card:rgba(255,255,255,.04); --text:#e6e9f5; --muted:#99a1be; --border:rgba(255,255,255,.09); --axis:rgba(255,255,255,.24);
+      --accent:#7c8cff; --accent2:#22d3ee; --accent3:#a78bfa; --hover:#1e2438; --ok:#34d399; --grad:linear-gradient(120deg,var(--accent2),var(--accent) 50%,var(--accent3));
+      --Breach:#6b7cf5; --Outage:#e07a2c; --Ransomware:#12a67c; --Other:#8a90a6; --land:#262d42; --m1:#3a46a8; --m2:#5564dc; --m3:#7f8dfb; --m4:#adb7fd; --m5:#e4e7ff; }
+    [data-theme="light"] { color-scheme:light; --bg:#f6f7fb; --bg2:#fff; --panel:#fff; --card:#fff; --text:#12182f; --muted:#576080; --border:rgba(15,22,48,.1); --axis:rgba(15,22,48,.28);
+      --accent:#4f5fe8; --accent2:#0891b2; --accent3:#7c3aed; --hover:#eef0f8; --ok:#059669;
+      --Breach:#4f5fe8; --Outage:#ea580c; --Ransomware:#059669; --Other:#7d849b; --land:#e4e7f0; --m1:#b0b9f7; --m2:#8591f1; --m3:#4f5fe8; --m4:#3441b8; --m5:#182069; }
     * { box-sizing:border-box; } [hidden] { display:none !important; }
-    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
-    a { color:var(--accent); } .wrap { max-width:1360px; margin:auto; padding:0 24px; }
-    header { border-bottom:1px solid var(--border); }
-    header .wrap { display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px; padding-top:14px; padding-bottom:14px; }
-    header strong { margin-right:auto; } nav { display:flex; flex-wrap:wrap; gap:6px 16px; } nav a, header strong a { text-decoration:none; }
-    main { padding-bottom:60px !important; }
-    h1 { font-size:clamp(1.9rem,4vw,2.6rem); margin:36px 0 4px; line-height:1.15; } h2 { margin:0; font-size:1.15rem; } p { margin:6px 0; }
+    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased; }
+    a { color:var(--accent); } .wrap { max-width:1280px; margin:auto; padding:0 24px; }
+    .glow { position:fixed; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(600px 400px at 85% 0%,rgba(124,140,255,.16),transparent 60%),radial-gradient(500px 400px at 0% 40%,rgba(34,211,238,.09),transparent 60%); }
+    header.nav { position:sticky; top:0; z-index:50; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); background:color-mix(in srgb,var(--bg) 72%,transparent); border-bottom:1px solid var(--border); }
+    .nav .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; gap:12px; }
+    .logo { font-weight:800; letter-spacing:-.02em; color:var(--text); text-decoration:none; } .logo span { color:var(--accent2); }
+    .links { display:flex; gap:4px; align-items:center; flex-wrap:wrap; }
+    .links a { padding:6px 12px; border-radius:8px; font-size:.9rem; color:var(--muted); text-decoration:none; transition:.2s; } .links a:hover { color:var(--text); background:var(--card); }
+    .links .icon-btn { height:36px; padding:0 12px; font-size:.85rem; border-radius:10px; background:var(--card); }
+    .hero { padding-top:64px; padding-bottom:28px; } .lede { color:var(--muted); max-width:720px; margin:0; }
+    .eyebrow { font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent2); font-weight:600; }
+    .grad { background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .pill { display:inline-flex; align-items:center; gap:10px; padding:5px 13px; border:1px solid var(--border); background:var(--card); border-radius:999px; font-size:.8rem; color:var(--muted); margin-top:18px; }
+    .pill i { flex:none; width:8px; height:8px; background:var(--ok); border-radius:50%; box-shadow:0 0 0 4px rgba(52,211,153,.2); }
+    footer { padding:36px 0 52px; text-align:center; color:var(--muted); font-size:.84rem; } footer a { color:var(--accent2); text-decoration:none; }
+    h1 { font-size:clamp(2rem,5vw,3.2rem); letter-spacing:-.03em; line-height:1.1; font-weight:800; margin:10px 0 12px; } h2 { margin:0; font-size:1.15rem; letter-spacing:-.02em; } p { margin:6px 0; }
     .meta { color:var(--muted); font-size:.875rem; } .warning:empty { display:none; }
-    select, input, button { color:var(--text); background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:8px 12px; font:inherit; font-size:.9rem; max-width:100%; }
+    select, input, button { color:var(--text); background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:9px 13px; font:inherit; font-size:.9rem; max-width:100%; }
     button { cursor:pointer; } :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
     .filters { display:flex; flex-wrap:wrap; gap:10px; margin:20px 0; } .filters input { flex:1 1 180px; }
-    .panel { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:20px; margin-bottom:20px; min-width:0; }
+    .panel { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:20px; margin-bottom:20px; min-width:0; }
     .kpis { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; margin-bottom:20px; }
-    .kpi { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
-    .kpi b { display:block; font-size:1.7rem; line-height:1.25; font-weight:600; }
+    .kpi { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:14px 16px; }
+    .kpi b { display:block; font-size:1.7rem; line-height:1.25; font-weight:800; letter-spacing:-.02em; }
     .two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
     .legend { display:flex; flex-wrap:wrap; gap:6px 16px; margin:10px 0; font-size:.85rem; color:var(--muted); align-items:center; }
     .legend span { display:inline-flex; align-items:center; gap:6px; } .dot { width:11px; height:11px; border-radius:50%; display:inline-block; }
@@ -44,10 +58,10 @@ description: "Breaches and outages in the news, by sector: who was hit, how many
     #map path { fill:var(--land); stroke:var(--panel); stroke-width:.7; vector-effect:non-scaling-stroke; } #map path[data-level] { cursor:pointer; }
     #map path[data-level]:hover, #map path:focus, #map path[data-on] { stroke:var(--text); stroke-width:2; outline:none; }
     #countries .link { white-space:nowrap; } #countries th { white-space:normal; } #countries { max-height:430px; overflow:auto; margin:0; } .swatch { width:20px; height:12px; border-radius:2px; display:inline-block; }
-    .layout { display:grid; grid-template-columns:190px minmax(0,1fr); gap:28px; margin-top:20px; } .layout .filters { margin-top:0; }
-    .side { position:sticky; top:16px; align-self:start; display:flex; flex-direction:column; gap:2px; }
+    .layout { display:grid; grid-template-columns:190px minmax(0,1fr); gap:28px; } .layout .filters { margin-top:0; }
+    .side { position:sticky; top:84px; align-self:start; display:flex; flex-direction:column; gap:2px; }
     .side a { padding:9px 12px; border-radius:8px; color:var(--muted); text-decoration:none; font-size:.94rem; white-space:nowrap; } .side a:hover { background:var(--hover); color:var(--text); }
-    .side a[aria-current] { background:var(--panel); color:var(--text); font-weight:600; box-shadow:inset 3px 0 var(--accent); }
+    .side a[aria-current] { background:var(--panel); color:var(--text); font-weight:600; box-shadow:inset 3px 0 var(--accent2); }
     #tip { position:fixed; z-index:5; max-width:300px; pointer-events:none; background:var(--panel); border:1px solid var(--axis); border-radius:8px; padding:10px 12px; font-size:.85rem; box-shadow:0 6px 20px #0005; }
     .scroll { overflow-x:auto; } table { width:100%; border-collapse:collapse; font-size:.9rem; margin-top:10px; }
     th { text-align:left; font-weight:500; color:var(--muted); font-size:.82rem; white-space:nowrap; } th, td { padding:8px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
@@ -57,24 +71,38 @@ description: "Breaches and outages in the news, by sector: who was hit, how many
     .link { all:unset; cursor:pointer; color:var(--accent); } .link:focus-visible { outline:2px solid var(--accent); }
     .track { display:flex; align-items:center; gap:8px; font-size:.82rem; font-variant-numeric:tabular-nums; } .track > i { display:flex; gap:2px; height:12px; min-width:2px; } .track > i > i { height:100%; } .track > i > i:last-child { border-radius:0 4px 4px 0; }
     .rank { display:grid; grid-template-columns:minmax(110px,38%) 1fr; gap:7px 12px; margin-top:12px; font-size:.88rem; align-items:center; }
-    .brief h2 { margin:0; } .brief ul { margin:12px 0; padding-left:20px; } .brief li { margin:8px 0; }
+    .brief { border-left:3px solid var(--accent2); } .brief ul { list-style:none; margin:12px 0; padding:0; } .brief li { position:relative; margin:8px 0; padding-left:20px; font-size:.95rem; } .brief li::before { content:"▸"; position:absolute; left:0; color:var(--accent2); }
     .hit { fill:transparent; } .hit:hover, .hit:focus { fill:var(--text); fill-opacity:.07; outline:none; }
     .detail td { background:var(--hover); } .detail ul { margin:6px 0; padding-left:20px; }
     @media(max-width:1200px) { .kpis { grid-template-columns:repeat(3,minmax(0,1fr)); } }
-    @media(max-width:860px) { .layout { grid-template-columns:minmax(0,1fr); gap:14px; } .side { position:static; flex-direction:row; overflow-x:auto; border-bottom:1px solid var(--border); } .side a[aria-current] { box-shadow:inset 0 -3px var(--accent); border-radius:8px 8px 0 0; } .two, .mapgrid { grid-template-columns:1fr; } .kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } .wrap { padding-left:14px; padding-right:14px; } .panel { padding:14px; } }
+    @media(max-width:860px) { .links a:not(.keep):not([role]) { display:none; } .hero { padding-top:40px; } .layout { grid-template-columns:minmax(0,1fr); gap:14px; } .side { position:static; flex-direction:row; overflow-x:auto; border-bottom:1px solid var(--border); } .side a[aria-current] { box-shadow:inset 0 -3px var(--accent2); border-radius:8px 8px 0 0; } .two, .mapgrid { grid-template-columns:1fr; } .kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } .wrap { padding-left:14px; padding-right:14px; } .panel { padding:14px; } }
   </style>
+  {% include favicon.html %}
 </head>
 <body>
-<header><div class="wrap">
-  <strong><a href="/">shanto.roy</a></strong>
-  <nav aria-label="Main navigation"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/threat-intel/">Threat Intel</a><a href="/ai-sec-hub/">AI/CyberSec Hub</a><a href="/incident-insights/" aria-current="page">Incident Insights</a></nav>
-  <button id="theme" type="button" aria-label="Toggle light or dark theme">Light / dark</button>
-</div></header>
-<main class="wrap">
-  <h1>Incident Insights</h1>
-  <p>Breaches and outages in the news: who was hit, how many people, how long, and what it cost.</p>
-  <p id="updated" class="meta" role="status">Loading incidents…</p>
-  <p id="warning" class="meta warning" role="status"></p>
+<div class="glow"></div>
+<header class="nav">
+  <div class="wrap">
+    <a href="/" class="logo">shanto<span>.</span>roy</a>
+    <nav class="links" aria-label="Main navigation">
+      <a href="/" class="keep">Portfolio</a>
+      <a href="/threat-intel/">Threat Intel</a>
+      <a href="/ai-sec-hub/">AI/CyberSec Hub</a>
+      {% include lab-menu.html %}
+      <a href="/blog/" class="keep">Blog</a>
+      <button class="icon-btn" id="theme" type="button" aria-label="Toggle light/dark theme">☀ Light</button>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap hero">
+    <div class="eyebrow">Automated · Updated daily</div>
+    <h1>Incident <span class="grad">Insights</span></h1>
+    <p class="lede">Breaches and outages in the news: who was hit, how many people, how long, and what it cost.</p>
+    <span class="pill"><i></i><span id="updated" role="status">Loading incidents…</span></span>
+    <p id="warning" class="meta warning" role="status"></p>
+  </div>
+  <div class="wrap">
   <div class="layout">
   <nav class="side" id="side" aria-label="Incident Insights sections">
     <a href="#overview">Overview</a><a href="#map-view">World map</a><a href="#sectors-view">Sectors</a><a href="#impact">Impact</a><a href="#incidents">All incidents</a><a href="#weekly">Weekly summaries</a>
@@ -134,14 +162,19 @@ description: "Breaches and outages in the news, by sector: who was hit, how many
   </section>
   </div></div>
   <details class="meta"><summary id="sourcecount">News sources</summary><p id="sourcelist"></p></details>
-  <p class="meta">Coverage is selective and leans toward the US, Europe and large organizations. Details are AI-extracted from the articles and can be wrong. Blank means not reported, not zero. Check the linked sources.</p>
+  </div>
 </main>
+<footer><div class="wrap">
+  <p>Built and automated by <a href="/">Shanto Roy</a> · Also see the <a href="/threat-intel/">Threat Intelligence Dashboard</a>, the <a href="/ai-sec-hub/">AI/CyberSec Hub</a> and the <a href="/blog/">blog</a>.</p>
+  <p>Coverage is selective and leans toward the US, Europe and large organizations. Details are AI-extracted from the articles and can be wrong. Blank means not reported, not zero. Check the linked sources.</p>
+</div></footer>
 <div id="tip" hidden></div>
 <script>
 (() => {
   const $ = id => document.getElementById(id), root = document.documentElement;
   root.dataset.theme = localStorage.getItem('theme') || 'dark';
-  $('theme').onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('theme', root.dataset.theme); };
+  const paint = () => { $('theme').textContent = root.dataset.theme === 'dark' ? '☀ Light' : '☾ Dark'; }; paint();
+  $('theme').onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('theme', root.dataset.theme); paint(); };
   const TYPES = ['Breach','Outage','Ransomware','Other'];
   const SIZES = [[1e7,22,'10M+'],[1e6,16,'1M–10M'],[1e5,11,'100K–1M'],[0,7,'Under 100K']];
   const el = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; };
@@ -276,7 +309,7 @@ description: "Breaches and outages in the news, by sector: who was hit, how many
     $(id).replaceChildren(...(top.length ? top.flatMap(([k, n]) => {
       const track = el('div', null, 'track'), fill = el('i'), part = el('i'), d = old ? n - (old.get(k) || 0) : null; let label = el('span', name(k));
       if (field) { label = el('button', name(k), 'link'); label.type = 'button'; const on = $(field).value === k; label.setAttribute('aria-pressed', on); label.onclick = () => { $(field).value = on ? '' : k; render(); }; }
-      part.style.cssText = 'flex:1;background:var(--accent)'; fill.style.width = `${n / top[0][1] * 60}%`; fill.append(part); track.append(fill, el('span', n));
+      part.style.cssText = 'flex:1;background:var(--grad)'; fill.style.width = `${n / top[0][1] * 60}%`; fill.append(part); track.append(fill, el('span', n));
       if (d != null) track.append(el('span', d > 0 ? `▲ ${d}` : d < 0 ? `▼ ${-d}` : 'same', 'meta')); return [label, track];
     }) : [el('p', 'None reported for these filters.', 'meta')]));
   }
