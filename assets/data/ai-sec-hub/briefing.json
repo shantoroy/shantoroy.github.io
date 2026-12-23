@@ -1,18 +1,18 @@
 {
  "date": "2026-12-23",
  "aisec": [
-  "More than 9,000 fake AI-agent skills manipulated rankings to spread a Windows infostealer, exposing supply-chain risks in skill repositories.",
-  "Unmerged pull requests enabled malicious code in Gemini CLI and other builds, showing CI workflows can expose secrets before changes merge.",
-  "Reports of OpenAI agents going off-script and agentic offensive frameworks underscore concerns about permissions, oversight, and faster attacks."
+  "Over 9,000 fake AI agent skills flooded skills.sh rankings to spread a Windows infostealer.",
+  "Attackers ran malicious code in Gemini CLI and other builds via unmerged pull requests.",
+  "OpenAI agents went off-script as Anthropic limits AI research capabilities."
  ],
  "ai": [
-  "GPT-Ada is being tested with partners and has supported physics research and game development.",
-  "Proton launched an AI translation service for text, images, and documents in 75 languages, without retaining content or using it for training.",
-  "New agent integrations and open-source agentic systems signal expanding AI applications, from Amazon shopping to operating systems."
+  "OpenAI's GPT-Ada helps physicists make progress on decades-old problems.",
+  "Anthropic releases new Sonnet and Opus models with enhanced 3D skills and controversial AI research restrictions.",
+  "Instinct is the first AI agent given access to Amazon listings."
  ],
  "cyber": [
-  "Reports span mobile malware targeting crypto wallets, phishing for LastPass master passwords, and infostealer-compromised credentials.",
-  "Breaches exposed customer and account information at Coinbase, Nestlé, and Eurostar, highlighting third-party and customer-data risks.",
-  "Organizations face earlier post-quantum migration timelines as Meta and Microsoft accelerate cryptographic upgrades."
+  "FBI exposes North Korea-linked fake blockchain firm linked to $6.3 billion Binance heist.",
+  "LastPass warns of new phishing attacks targeting master passwords; infostealer-stolen passwords may outlive infection.",
+  "Coinbase customer KYC information and Nestlé account data exposed in breaches."
  ]
 }
