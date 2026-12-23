@@ -1,0 +1,23 @@
+{%- comment -%} "Explore next" links at the end of automated digests and reports. Links are set in _data/next_steps.yml; other pages show nothing. {%- endcomment -%}
+{%- assign next_ids = nil -%}
+{%- if page.report_type -%}{%- assign next_ids = site.data.next_steps.digests.report -%}{%- endif -%}
+{%- for c in page.categories -%}{%- if site.data.next_steps.digests[c] -%}{%- assign next_ids = site.data.next_steps.digests[c] -%}{%- endif -%}{%- endfor -%}
+{%- if next_ids -%}
+<nav class="next-steps" aria-labelledby="next-steps-title">
+  <h2 id="next-steps-title">Explore next</h2>
+  <div class="next-steps__grid">
+    {%- for id in next_ids -%}{%- assign l = site.data.next_steps.links[id] %}
+    <a href="{{ l.url | relative_url }}"><span aria-hidden="true">{{ l.icon }}</span><span><b>{{ l.name }}</b><small>{{ l.desc }}</small></span></a>
+    {%- endfor %}
+  </div>
+</nav>
+<style>
+  .next-steps { --line: rgba(15,22,48,.14); --fill: #f6f7fb; --ink: #12182f; --soft: #576080; --hot: #4f5fe8; margin: 2.5em 0 1em; }
+  [data-theme="dark"] .next-steps { --line: rgba(255,255,255,.12); --fill: #131a33; --ink: #e6e9f5; --soft: #99a1be; --hot: #7c8cff; }
+  .next-steps h2 { margin: 0 0 .7em; padding: 0; border: 0; font-size: 1.25em; }
+  .next-steps__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .next-steps__grid a, [data-theme="dark"] .next-steps__grid a { display: flex; gap: 10px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--fill); color: var(--ink); text-decoration: none; line-height: 1.4; }
+  .next-steps__grid a:hover, .next-steps__grid a:focus-visible { border-color: var(--hot); }
+  .next-steps b { display: block; font-size: .85em; } .next-steps small { display: block; margin-top: 3px; font-size: .75em; color: var(--soft); }
+</style>
+{%- endif -%}

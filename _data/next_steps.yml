@@ -1,0 +1,22 @@
+# "Explore next" box at the end of every automated digest (_includes/next-steps.html).
+# To change a box, edit the list under its post category; to add a link, define it under `links` first.
+links:
+  hub: {name: "AI/CyberSec Hub", url: "/ai-sec-hub/", icon: "📰", desc: "Today's AI and security news, papers and trending projects in one place."}
+  threat: {name: "Threat Intelligence Dashboard", url: "/threat-intel/", icon: "📡", desc: "Search exploited vulnerabilities, critical CVEs and advisories."}
+  incidents: {name: "Incident Insights", url: "/incident-insights/", icon: "🗺️", desc: "Breaches and outages by sector, country and impact, with a world map."}
+  ai_security_lab: {name: "AI Security Lab", url: "/labs/ai-security/", icon: "🛡️", desc: "Practice securing a company's AI agents, tools and MCP servers."}
+  kev_lab: {name: "KEV Triage Lab", url: "/labs/kev-triage/", icon: "🚨", desc: "Decide what to patch first using this week's real CISA KEV additions."}
+  career_lab: {name: "AI Security Career Lab", url: "/labs/ai-security-career/", icon: "🧭", desc: "Map your skills and get a roadmap toward an AI security role."}
+  agentic_lab: {name: "Agentic System Design Lab", url: "/labs/agentic-system-design/", icon: "🤖", desc: "Design LLM agents with RAG, guardrails, evals and cost limits."}
+  cheatsheets: {name: "Cheat sheets", url: "/resources/cheatsheets/", icon: "📚", desc: "Visual guides to GenAI, AI security, cloud, crypto and networking."}
+  interview: {name: "Interview Questions", url: "/resources/interview/", icon: "🎯", desc: "Q&A for AI security and cybersecurity roles, with a practice mode."}
+  certprep: {name: "CertPrep", url: "/resources/certprep/", icon: "🎓", desc: "Practice questions for Security+, CEH, AWS, Google Cloud and more."}
+# One lab, one dashboard and one resource each, most relevant first.
+digests:
+  AI-Security-Digest: [ai_security_lab, incidents, interview]
+  AI-Digest: [agentic_lab, hub, cheatsheets]
+  Cybersecurity-Digest: [kev_lab, incidents, certprep]
+  Threat-Intel-Digest: [kev_lab, threat, cheatsheets]
+  Incident-Insights: [ai_security_lab, incidents, cheatsheets]
+  # Daily and weekly reports under /threat-intel/reports/
+  report: [kev_lab, incidents, cheatsheets]
