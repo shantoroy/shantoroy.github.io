@@ -1,18 +1,18 @@
 {
  "date": "2026-12-24",
  "aisec": [
-  "Ivanti paused ITSM Cloud after an AI-assisted attack used stolen credentials against customer environments.",
-  "Vercel removed 9,100 malicious AI skills stealing Windows credentials.",
-  "Anthropic and OpenAI announced models with stronger cybersecurity capabilities, while Microsoft described agentic defenses against ARTEX."
+  "AI-assisted attackers used stolen credentials against Ivanti ITSM Cloud customer environments, raising concerns about identity-connected services.",
+  "Vercel removed 9,100 malicious AI skills; researchers also reported a PyMilvus release-pipeline attack targeting cloud and AI developer credentials.",
+  "New security-focused models and agentic defenses highlight both AI’s cybersecurity potential and the need to assess offensive capabilities."
  ],
  "ai": [
-  "Meta Muses can now talk to each other, and Cognition brought its AI coding agent Devin to iPhone and iPad.",
-  "Google admits AI search is making far fewer people visit websites.",
-  "OpenAI introduced GPT-6.3 Astra for ChatGPT for Financial Services and shared an update on its approach to safety cases."
+  "Meta’s Muse agents can communicate and coordinate, while Cognition brings its Devin coding agent to iPhone and iPad.",
+  "AI in science and research design is drawing attention, alongside questions about AI’s role in scientific work.",
+  "Google acknowledged that AI search is sending fewer people to websites, while AI platform access and competition face scrutiny."
  ],
  "cyber": [
   "Ivanti took cloud ITSM offline after attackers used stolen credentials to access customer environments.",
   "Apple patched a MobileBackup zero-day suspected of exploitation in highly targeted attacks.",
-  "OpenWrt patched a 13-year-old router web interface flaw that could give attackers root access."
+  "OpenWrt patched a router web interface flaw that could give attackers root access; ClickDimensions also took its platform offline amid reported app-secret abuse."
  ]
 }
