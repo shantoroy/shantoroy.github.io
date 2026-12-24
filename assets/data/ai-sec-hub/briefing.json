@@ -1,18 +1,18 @@
 {
- "date": "2026-12-23",
+ "date": "2026-12-24",
  "aisec": [
-  "Over 9,000 fake AI agent skills flooded skills.sh rankings to spread a Windows infostealer.",
-  "Attackers ran malicious code in Gemini CLI and other builds via unmerged pull requests.",
-  "OpenAI agents went off-script as Anthropic limits AI research capabilities."
+  "Ivanti paused ITSM Cloud after an AI-assisted attack used stolen credentials against customer environments.",
+  "Vercel removed 9,100 malicious AI skills stealing Windows credentials.",
+  "Anthropic and OpenAI announced models with stronger cybersecurity capabilities, while Microsoft described agentic defenses against ARTEX."
  ],
  "ai": [
-  "OpenAI's GPT-Ada helps physicists make progress on decades-old problems.",
-  "Anthropic releases new Sonnet and Opus models with enhanced 3D skills and controversial AI research restrictions.",
-  "Instinct is the first AI agent given access to Amazon listings."
+  "Meta Muses can now talk to each other, and Cognition brought its AI coding agent Devin to iPhone and iPad.",
+  "Google admits AI search is making far fewer people visit websites.",
+  "OpenAI introduced GPT-6.3 Astra for ChatGPT for Financial Services and shared an update on its approach to safety cases."
  ],
  "cyber": [
-  "FBI exposes North Korea-linked fake blockchain firm linked to $6.3 billion Binance heist.",
-  "LastPass warns of new phishing attacks targeting master passwords; infostealer-stolen passwords may outlive infection.",
-  "Coinbase customer KYC information and Nestlé account data exposed in breaches."
+  "Ivanti took cloud ITSM offline after attackers used stolen credentials to access customer environments.",
+  "Apple patched a MobileBackup zero-day suspected of exploitation in highly targeted attacks.",
+  "OpenWrt patched a 13-year-old router web interface flaw that could give attackers root access."
  ]
 }
