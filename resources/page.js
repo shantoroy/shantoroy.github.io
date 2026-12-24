@@ -39,6 +39,14 @@
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
   spy();
 
+  // label cells so wide tables can stack on phones (cheat.css)
+  [].forEach.call(content.querySelectorAll('table.t'), function (t) {
+    var heads = [].map.call(t.rows[0].cells, function (c) { return c.tagName === 'TH' ? c.textContent.trim() : ''; });
+    if (heads.length < 3 || !heads[1]) return;
+    t.classList.add('stack');
+    [].forEach.call(t.rows, function (r) { [].forEach.call(r.cells, function (c, i) { c.setAttribute('data-h', heads[i] || ''); }); });
+  });
+
   // mobile contents drawer
   var toc = document.getElementById('toc'), btn = document.getElementById('tocbtn');
   btn.onclick = function () { var o = toc.classList.toggle('open'); btn.setAttribute('aria-expanded', o); };

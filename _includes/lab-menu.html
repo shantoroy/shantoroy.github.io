@@ -32,6 +32,9 @@
   .labm-menu .labm-all { justify-content: center; font-size: .82rem; color: var(--accent2) !important; border-top: 1px solid var(--border); border-radius: 0 0 10px 10px; margin-top: 4px; }
   .labm-menu .labm-res { border-top: 0; margin-top: 0; border-radius: 10px; }
   @media (max-width: 1100px) { .links.open .labm-menu { position: static; width: auto; box-shadow: none; margin-top: 6px; } }
+  /* keep the menu on one line: only the main links on tablets, only the dropdowns and theme button on phones */
+  @media (max-width: 860px) { .links:not(.open):has(.labm) { flex-wrap: nowrap; } .links:not(.open):has(.labm) > a:not(.keep) { display: none; } }
+  @media (max-width: 480px) { .links:not(.open):has(.labm) > a { display: none; } }
   @media (max-width: 640px) { .links:has(.labm) > a.keep[href="/"] { display: none; } .labm > summary { padding: 6px 8px; } }
   @media (max-width: 480px) { .links:has(.labm) > a.keep[href="/blog/"] { display: none; } }
   @media (max-width: 760px) { .labm-menu { position: fixed; left: 12px; right: 12px; width: auto; top: 64px; max-height: calc(100vh - 80px); overflow: auto; } .links.open .labm-menu { position: static; } }

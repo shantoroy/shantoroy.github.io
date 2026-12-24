@@ -27,7 +27,7 @@
 .iq-topic h2 { display: flex; align-items: center; gap: 10px; font-size: 1.35rem; letter-spacing: -.01em; margin: 4px 0 4px; }
 .iq-topic h2 .tag { font-style: normal; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 3px 8px; border-radius: 99px; background: color-mix(in srgb, var(--accent2) 18%, transparent); color: var(--accent2); }
 .iq-topic h2 .tag.also { background: var(--card2); color: var(--muted); }
-.iq-topic .cdesc a { color: var(--accent2); white-space: nowrap; margin-left: 6px; }
+.iq-topic .cdesc a { color: var(--accent2); display: inline-block; margin-left: 6px; }
 
 .qa { border: 1px solid var(--border); background: var(--card); border-radius: 12px; margin: 8px 0; scroll-margin-top: 130px; }
 .qa[open] { border-color: color-mix(in srgb, var(--accent) 50%, var(--border)); }

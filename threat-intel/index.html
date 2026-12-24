@@ -267,7 +267,7 @@ description: "Free threat intelligence dashboard for actively exploited vulnerab
     .b-ransom { background: var(--crit); color: #fff; }
     .b-src { background: var(--card); border: 1px solid var(--border); color: var(--muted); }
     .item .who { color: var(--muted); font-size: .88rem; }
-    .item p { font-size: .93rem; color: var(--text); margin: 4px 0 8px; opacity: .92; }
+    .item p { overflow-wrap: anywhere; font-size: .93rem; color: var(--text); margin: 4px 0 8px; opacity: .92; }
     .item .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .78rem; color: var(--muted); align-items: center; }
     .item .meta a { color: var(--accent2); font-weight: 600; }
     .tag { font-size: .74rem; padding: 2px 9px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
@@ -280,7 +280,7 @@ description: "Free threat intelligence dashboard for actively exploited vulnerab
     .note { font-size: .8rem; color: var(--muted); margin-top: 8px; }
     @media (max-width: 860px) {
       .stats { grid-template-columns: repeat(2, 1fr); } .two { grid-template-columns: 1fr; }
-      .tools { grid-template-columns: 1fr 1fr; } .tools input { grid-column: 1 / -1; }
+      .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tools input { grid-column: 1 / -1; }
       .links a:not(.keep) { display: none; }
     }
 

@@ -35,6 +35,8 @@
 .concept .tl { color: var(--accent2); font-size: .95rem; margin-top: 2px; }
 .cgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
 .cgrid.solo { grid-template-columns: minmax(0, 1fr); }
+/* Tables with 3+ columns need the full card width, so the diagram goes below them. */
+.cgrid:has(table.t th:nth-child(3)) { grid-template-columns: minmax(0, 1fr); }
 .facts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .facts dt { font-size: .74rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; color: var(--accent); }
 .facts dd { font-size: .95rem; margin-top: 2px; }
@@ -47,7 +49,7 @@
 table.t { width: 100%; border-collapse: collapse; font-size: .88rem; margin-top: 4px; }
 table.t th, table.t td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
 table.t th { font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
-table.t td:first-child { font-weight: 600; white-space: nowrap; }
+table.t td:first-child { font-weight: 600; min-width: 84px; }
 .tscroll { overflow-x: auto; }
 pre.code { font-family: var(--mono); font-size: .8rem; background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; overflow-x: auto; line-height: 1.5; margin-top: 6px; white-space: pre; }
 
@@ -124,7 +126,15 @@ dl.gloss dt a { color: var(--accent2); font-size: .78rem; font-weight: 500; marg
   .toc-btn { display: inline-flex; position: fixed; right: 16px; bottom: 16px; z-index: 61; height: 42px; padding: 0 16px; border-radius: 99px; align-items: center; gap: 6px; background: var(--accent); color: #fff; border: 0; font: inherit; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,.35); cursor: pointer; }
   .cgrid { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 640px) { .concept { padding: 18px 16px; } .glance { padding: 18px; } .bar { grid-template-columns: min(var(--lw, 86px), 96px) 1fr minmax(46px, auto); } table.t td:first-child { white-space: normal; } }
+@media (max-width: 640px) { .concept { padding: 18px 16px; } .glance { padding: 18px; } .bar { grid-template-columns: min(var(--lw, 86px), 96px) 1fr minmax(46px, auto); } }
+/* On phones, 3+ column tables become one labelled block per row (page.js adds .stack and data-h). */
+@media (max-width: 720px) {
+  table.t.stack, table.t.stack tbody, table.t.stack tr, table.t.stack td { display: block; }
+  table.t.stack tr:has(th) { display: none; }
+  table.t.stack tr { padding: 12px 0; border-bottom: 1px solid var(--border); } table.t.stack tr:last-child { border-bottom: 0; }
+  table.t.stack td { padding: 3px 0; border: 0; } table.t.stack td:first-child { font-size: .95rem; }
+  table.t.stack td + td::before { content: attr(data-h); display: block; margin-top: 5px; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+}
 @media (prefers-reduced-motion: reduce) { .s-flow { animation: none; } .tok, .log div { animation-duration: .01s; } html { scroll-behavior: auto; } }
 
 /* shared cheatsheet engine (cviz.js) */

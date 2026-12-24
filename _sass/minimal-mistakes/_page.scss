@@ -576,3 +576,12 @@ body {
     }
   }
 }
+
+/* Keep embeds, long links and long inline code inside the text column on narrow screens. */
+.page__content {
+  overflow-wrap: break-word;
+
+  iframe {
+    max-width: 100%;
+  }
+}
