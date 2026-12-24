@@ -1,18 +1,18 @@
 {
  "date": "2026-12-24",
  "aisec": [
-  "AI-assisted attackers used stolen credentials against Ivanti ITSM Cloud customer environments, raising concerns about identity-connected services.",
-  "Vercel removed 9,100 malicious AI skills; researchers also reported a PyMilvus release-pipeline attack targeting cloud and AI developer credentials.",
-  "New security-focused models and agentic defenses highlight both AI’s cybersecurity potential and the need to assess offensive capabilities."
+  "AI-assisted attacks hit Ivanti’s ITSM cloud, while Microsoft links credential abuse to Storm-3429.",
+  "Vercel removed 9,100 malicious AI skills stealing Windows credentials.",
+  "Anthropic and OpenAI launched models with stronger offensive cyber capabilities as Microsoft described agentic defenses against ARTEX."
  ],
  "ai": [
-  "Meta’s Muse agents can communicate and coordinate, while Cognition brings its Devin coding agent to iPhone and iPad.",
-  "AI in science and research design is drawing attention, alongside questions about AI’s role in scientific work.",
-  "Google acknowledged that AI search is sending fewer people to websites, while AI platform access and competition face scrutiny."
+  "Meta’s Muse agents can communicate and coordinate on shared goals.",
+  "OpenAI’s ChatGPT for Financial Services adds capabilities with GPT-6.3 Astra.",
+  "Google acknowledges AI search is making far fewer people visit websites."
  ],
  "cyber": [
-  "Ivanti took cloud ITSM offline after attackers used stolen credentials to access customer environments.",
-  "Apple patched a MobileBackup zero-day suspected of exploitation in highly targeted attacks.",
-  "OpenWrt patched a router web interface flaw that could give attackers root access; ClickDimensions also took its platform offline amid reported app-secret abuse."
+  "Ivanti took cloud ITSM offline after attackers used stolen credentials against customer environments.",
+  "Apple patched a MobileBackup zero-day suspected in highly targeted attacks.",
+  "OpenWrt fixed a 13-year-old router web-interface flaw that could give attackers root access."
  ]
 }
