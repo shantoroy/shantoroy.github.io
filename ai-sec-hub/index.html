@@ -158,6 +158,9 @@ description: "AI security and cybersecurity news updated through the day: LLM se
  ]
 }
   </script>
+  {% if site.data.daily_video.id %}{% assign v = site.data.daily_video %}<script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "VideoObject", "name": {{ v.title | jsonify }}, "description": {{ v.date | prepend: "Daily AI and cybersecurity brief for " | append: ": " | append: v.title | jsonify }}, "thumbnailUrl": "https://i.ytimg.com/vi/{{ v.id }}/hqdefault.jpg", "uploadDate": "{{ v.uploaded }}", "embedUrl": "https://www.youtube.com/embed/{{ v.id }}"}
+  </script>{% endif %}
   <style>
     :root {
       --bg: #0b1020; --bg2: #0f1630; --card: rgba(255,255,255,.04); --border: rgba(255,255,255,.09);
@@ -260,6 +263,14 @@ description: "AI security and cybersecurity news updated through the day: LLM se
     .brief h2 { font-size: 1.05rem; margin-bottom: 10px; }
     .brief li { position: relative; padding: 5px 0 5px 20px; font-size: .95rem; }
     .brief li::before { content: "▸"; position: absolute; left: 0; color: var(--accent2); }
+    .today { display: flex; gap: 16px; } .today[hidden] { display: none; }
+    .today .brief { flex: 1; min-width: 0; }
+    .watch { flex: 0 0 430px; margin-left: auto; min-width: 0; }
+    .watch h2 { font-size: 1.05rem; margin-bottom: 10px; } .watch h2 span { white-space: nowrap; font-weight: 400; color: var(--muted); }
+    .watch .frame { aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000 center / cover; }
+    .watch iframe { display: block; width: 100%; height: 100%; border: 0; }
+    .watch p { font-size: .9rem; margin-top: 10px; } .watch .disclaimer { font-size: .78rem; margin-top: 6px; } .watch a { color: var(--accent2); }
+    @media (max-width: 860px) { .today { flex-direction: column; align-items: stretch; } .today .brief, .watch { flex: none; } .watch { margin-left: 0; } }
     .panels { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .panel { padding: 18px 18px 8px; min-width: 0; }
     .panel h3 { font-size: .85rem; text-transform: uppercase; letter-spacing: .09em; color: var(--accent2); margin-bottom: 6px; display: flex; justify-content: space-between; }
@@ -328,7 +339,17 @@ description: "AI security and cybersecurity news updated through the day: LLM se
   </div>
 
   <section><div class="wrap">
-    <div class="card brief" id="brief" hidden></div>
+    <div class="today" id="today">
+      <div class="card brief" id="brief" hidden></div>
+      {% assign v = site.data.daily_video %}{% if v.id %}
+      <div class="card watch">
+        <h2>▶ Daily brief video · <span class="mono">{{ v.date }}</span></h2>
+        <div class="frame" style="background-image:url(https://i.ytimg.com/vi/{{ v.id }}/maxresdefault.jpg)"><iframe src="https://www.youtube-nocookie.com/embed/{{ v.id }}?rel=0" title="{{ v.title | escape }}" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <p>{{ v.title | escape }}</p>
+        <p class="disclaimer"><a href="https://www.youtube.com/@theaithreatindex" target="_blank" rel="noopener">More daily briefs on YouTube</a></p>
+      </div>
+      {% endif %}
+    </div>
     <div class="search"><input id="q" type="search" placeholder="Search everything on this tab (e.g. prompt injection, MCP, ransomware, agents)…" aria-label="Search" style="width:100%"></div>
   </div></section>
 
@@ -463,7 +484,8 @@ description: "AI security and cybersecurity news updated through the day: LLM se
     Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (b) { b.classList.toggle('on', b.dataset.t === state.tab); });
     $('tabdesc').textContent = tab[2];
     var b = brief[state.tab];
-    $('brief').hidden = !(b && b.length) || !!state.q;
+    $('today').hidden = !!state.q;
+    $('brief').hidden = !(b && b.length);
     if (b && b.length) $('brief').innerHTML = '<h2>✦ Today’s briefing · <span class="mono" style="font-weight:400;color:var(--muted)">' + esc(brief.date || '') + '</span></h2><ul>' + b.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul><p class="disclaimer">AI-generated overview of the headlines below.</p>';
 
     var base = items.filter(function (i) { return i.tabs.indexOf(state.tab) >= 0 && (!state.q || i._h.indexOf(state.q) >= 0); });
