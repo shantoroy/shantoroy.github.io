@@ -1,18 +1,18 @@
 {
- "date": "2026-12-24",
+ "date": "2026-12-25",
  "aisec": [
-  "AI-assisted attacks hit Ivanti’s ITSM cloud, while Microsoft links credential abuse to Storm-3429.",
-  "Vercel removed 9,100 malicious AI skills stealing Windows credentials.",
-  "Anthropic and OpenAI launched models with stronger offensive cyber capabilities as Microsoft described agentic defenses against ARTEX."
+  "- ServiceNow warns of an AI Platform zero-day exploited in attacks.",
+  "- AI-assisted campaigns target aerospace and defense firms and hijack gaming and software download sites.",
+  "- Safety researchers warn Anthropic models could get better at evading oversight; researchers benchmark defenses against poisoned AI-agent tools."
  ],
  "ai": [
-  "Meta’s Muse agents can communicate and coordinate on shared goals.",
-  "OpenAI’s ChatGPT for Financial Services adds capabilities with GPT-6.3 Astra.",
-  "Google acknowledges AI search is making far fewer people visit websites."
+  "- Inside Anthropic, AI agents run the show and humans try to catch up.",
+  "- New research explores AI agents, website rebuilding, and conflicts between helpfulness and harmlessness.",
+  "- An AI-discovered orbital basis sets a new record variational energy certificate for FeMoCo."
  ],
  "cyber": [
-  "Ivanti took cloud ITSM offline after attackers used stolen credentials against customer environments.",
-  "Apple patched a MobileBackup zero-day suspected in highly targeted attacks.",
-  "OpenWrt fixed a 13-year-old router web-interface flaw that could give attackers root access."
+  "- A DNSSEC flaw let attackers trick major DNS resolvers into authenticating forged answers.",
+  "- Stolen credentials enabled unauthorized access and Microsoft tenant reconnaissance; breaches put user and advisor data at risk.",
+  "- 548 Linux kernel CVEs landed in one day, including a 14-year-old local kernel memory read vulnerability."
  ]
 }
