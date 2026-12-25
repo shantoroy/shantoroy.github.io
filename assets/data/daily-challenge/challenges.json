@@ -1,0 +1,31 @@
+[
+ {
+  "date": "2026-12-24",
+  "story": "A flaw in DNSSEC validation allowed widely used resolvers to return forged addresses for nonexistent names and mark the answers as authenticated.",
+  "question": "When a DNSSEC (Domain Name System Security Extensions) resolver cannot validate proof that a name does not exist, what should it do?",
+  "why": "DNSSEC protects answers only when the resolver validates the complete proof, including proof that a name does not exist. Use a patched validating resolver and reject responses that fail validation rather than treating them as trustworthy.",
+  "options": [
+   "Retry with another resolver and accept its first response.",
+   "Accept the address if the domain's signature is otherwise valid.",
+   "Return the address but mark it as unverified.",
+   "Reject the response as bogus and do not return its address."
+  ],
+  "notes": [
+   "A second resolver may have the same flaw or provide an answer that is also unvalidated.",
+   "A valid signature does not replace checking the proof that the name does not exist.",
+   "Returning an answer despite failed validation can still direct users to an attacker-controlled address.",
+   ""
+  ],
+  "answer": 3,
+  "source": {
+   "title": "DNSSEC Flaw Let Attackers Trick Major DNS Resolvers Into Authenticating Forged Answers",
+   "source": "The Hacker News",
+   "url": "https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html"
+  },
+  "sheet": {
+   "name": "Networking",
+   "url": "/resources/cheatsheets/networking/"
+  },
+  "lab": null
+ }
+]

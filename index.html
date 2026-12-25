@@ -258,6 +258,8 @@ description: "Shanto Roy is an AI Security Engineer (PhD, Cybersecurity) securin
     .brief li { position: relative; padding: 5px 0 5px 20px; color: var(--text); } .brief li::before { content: "▸"; position: absolute; left: 0; color: var(--accent2); }
     .fresh a { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-bottom: 1px dashed var(--border); color: var(--text); font-size: .94rem; } .fresh li:last-child a { border: 0; }
     .fresh a:hover { color: var(--accent2); } .fresh small { color: var(--muted); white-space: nowrap; }
+    a.challenge { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; margin-bottom: 20px; } a.challenge .ico, a.challenge .more { margin: 0; } .challenge h3 { margin-bottom: 4px; } .challenge .more { white-space: nowrap; }
+    @media (max-width: 640px) { a.challenge { grid-template-columns: 1fr; gap: 10px; } }
     @media (max-width: 900px) { .today-top { grid-template-columns: 1fr; } }
 
     /* about */
@@ -416,6 +418,11 @@ description: "Shanto Roy is an AI Security Engineer (PhD, Cybersecurity) securin
       <div class="eyebrow">Updated daily</div>
       <h2>Learn something <span class="grad">new every day</span></h2>
       <p class="labs-sub">I also run live AI security and cybersecurity dashboards, daily news digests and hands-on labs here. Come back tomorrow and there will be more.</p>
+      <a class="card challenge" href="/challenge/">
+        <span class="ico">🧩</span>
+        <span><h3>Daily Challenge</h3><p id="challenge">One security question a day, based on a real news story. Pick an answer and see why it's right.</p></span>
+        <span class="more">Answer it →</span>
+      </a>
       <div class="grid today-top">
         <a class="card brief" href="/ai-sec-hub/">
           <h3 id="brief-title">Today in AI security</h3>
@@ -826,6 +833,7 @@ description: "Shanto Roy is an AI Security Engineer (PhD, Cybersecurity) securin
     document.getElementById('brief-title').textContent = 'AI security briefing · ' + new Date(b.date + 'T00:00Z').toLocaleDateString('en', { month: 'long', day: 'numeric', timeZone: 'UTC' });
     document.getElementById('brief-list').replaceChildren.apply(document.getElementById('brief-list'), b.aisec.map(function (t) { var li = document.createElement('li'); li.textContent = t; return li; }));
   });
+  load('daily-challenge/challenges.json', function (c) { if (c[0]) document.getElementById('challenge').textContent = c[0].question; });
   load('threat-intel/meta.json', function (m) { if (m.kev) document.getElementById('kev').textContent = m.kev.toLocaleString('en') + ' known exploited'; });
 
   // active nav link

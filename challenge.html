@@ -1,0 +1,141 @@
+---
+layout: null
+title: "Daily Challenge"
+permalink: /challenge/
+description: "One AI security or cybersecurity question a day, based on a real news story. Pick an answer, see why, and learn the concept behind it."
+---
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Challenge: a security question every day | Shanto Roy</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ '/challenge/' | absolute_url }}">
+  <meta property="og:title" content="Daily Challenge: a security question every day">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ '/challenge/' | absolute_url }}">
+  <meta property="og:image" content="https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Same tokens and header as the Resources page. */
+    :root { color-scheme: dark; --bg: #0b1020; --bg2: #0f1630; --card: rgba(255,255,255,.04); --border: rgba(255,255,255,.09); --line: rgba(255,255,255,.2); --text: #e6e9f5; --muted: #99a1be; --accent: #7c8cff; --accent2: #22d3ee; --accent3: #a78bfa; --ok: #34d399; --no: #fb7185; --grad: linear-gradient(120deg, var(--accent2), var(--accent) 50%, var(--accent3)); }
+    [data-theme="light"] { color-scheme: light; --bg: #f6f7fb; --bg2: #ffffff; --card: #ffffff; --border: rgba(15,22,48,.12); --line: rgba(15,22,48,.25); --text: #12182f; --muted: #576080; --accent: #4f5fe8; --accent2: #0e7490; --accent3: #7c3aed; --ok: #047857; --no: #be123c; }
+    * { box-sizing: border-box; margin: 0; padding: 0; } [hidden] { display: none !important; }
+    body { font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; } :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; } main.wrap { max-width: 860px; }
+    .glow { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(600px 400px at 85% 0%, rgba(124,140,255,.16), transparent 60%), radial-gradient(500px 400px at 0% 40%, rgba(34,211,238,.09), transparent 60%); }
+    header.nav { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: color-mix(in srgb, var(--bg) 80%, transparent); border-bottom: 1px solid var(--border); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 12px; }
+    .logo { font-weight: 800; letter-spacing: -.02em; } .logo span { color: var(--accent2); }
+    .links { display: flex; gap: 4px; align-items: center; }
+    .links a { padding: 6px 12px; border-radius: 8px; font-size: .9rem; color: var(--muted); } .links a:hover { color: var(--text); background: var(--card); }
+    .icon-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); height: 34px; padding: 0 12px; border-radius: 10px; cursor: pointer; font: inherit; font-size: .85rem; }
+    .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .crumbs { margin-top: 26px; font-size: .85rem; color: var(--muted); } .crumbs a, .meta a { color: var(--accent2); }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.03em; line-height: 1.1; margin: 14px 0 10px; }
+    .lede { color: var(--muted); font-size: 1.05rem; } .meta { color: var(--muted); font-size: .88rem; }
+    .box { margin: 28px 0; padding: 28px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); overflow-wrap: break-word; }
+    .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: .85rem; color: var(--muted); } .top b { color: var(--accent2); }
+    .story { margin: 14px 0; padding-left: 14px; border-left: 3px solid var(--accent2); color: var(--muted); }
+    .box h2 { font-size: 1.3rem; line-height: 1.4; letter-spacing: -.01em; margin-bottom: 18px; }
+    .opts { display: grid; gap: 10px; }
+    .opt { display: flex; gap: 12px; width: 100%; padding: 14px 16px; text-align: left; font: inherit; color: var(--text); background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; cursor: pointer; transition: border-color .2s; }
+    .opt:not([aria-disabled]):hover { border-color: var(--accent); } .opt[aria-disabled] { cursor: default; }
+    .opt i { flex: none; font-style: normal; font-weight: 700; color: var(--muted); width: 1.2em; } .opt small { display: block; margin-top: 4px; color: var(--muted); font-size: .88rem; } .opt em { font-style: normal; font-weight: 600; font-size: .82rem; }
+    .opt.right { border: 2px solid var(--ok); padding: 13px 15px; } .opt.right i, .opt.right em { color: var(--ok); }
+    .opt.wrong { border: 2px solid var(--no); padding: 13px 15px; } .opt.wrong i, .opt.wrong em { color: var(--no); }
+    .result { margin-top: 22px; } .result h3 { font-size: 1.1rem; margin-bottom: 4px; }
+    .next { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 18px 0; }
+    .next a { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; font-weight: 600; } .next a:hover { border-color: var(--accent); } .next small { display: block; font-weight: 400; color: var(--muted); }
+    .past { margin-bottom: 48px; } .past h2 { font-size: 1.15rem; margin-bottom: 6px; } .past ul { list-style: none; }
+    .past a { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--border); } .past a:hover { color: var(--accent2); } .past small { color: var(--muted); font-size: .85rem; line-height: 1.8; white-space: nowrap; }
+    footer { padding: 30px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: .88rem; } footer a { color: var(--accent2); }
+    @media (max-width: 640px) { .links a:not(.keep) { display: none; } .box { padding: 20px; } .past a { grid-template-columns: 1fr auto; gap: 2px 14px; } .past a span { grid-row: 2; grid-column: 1 / -1; } }
+  </style>
+  {% include favicon.html %}
+  {% include analytics.html %}
+</head>
+<body>
+<div class="glow"></div>
+<header class="nav"><div class="wrap">
+  <a href="/" class="logo">shanto<span>.</span>roy</a>
+  <nav class="links" aria-label="Main navigation">
+    <a href="/" class="keep">Portfolio</a>
+    <a href="/threat-intel/">Threat Intel</a>
+    <a href="/incident-insights/">Incident Insights</a>
+    <a href="/ai-sec-hub/">AI/CyberSec Hub</a>
+    {% include lab-menu.html %}
+    <a href="/blog/" class="keep">Blog</a>
+    <button class="icon-btn" id="theme" type="button" aria-label="Toggle light/dark theme">☀ Light</button>
+  </nav>
+</div></header>
+<main class="wrap">
+  <p class="crumbs"><a href="/">Home</a> › <a href="/resources/">Resources</a> › Daily Challenge</p>
+  <h1>Daily <span class="grad">Challenge</span></h1>
+  <p class="lede">One AI security or cybersecurity question a day, based on a real news story.</p>
+  <section class="box" id="box" aria-label="Question"><p class="meta">Loading the question…</p></section>
+  <section class="past" id="past" hidden><h2>Previous questions</h2><ul id="list"></ul></section>
+</main>
+<footer><div class="wrap"><p>Built by <a href="/">Shanto Roy</a> · <a href="/resources/">Resources</a> · <a href="/labs/">Labs</a> · <a href="/ai-sec-hub/">AI/CyberSec Hub</a> · <a href="/blog/">Blog</a></p>
+  <p>Questions are AI-generated from news summaries and checked by a second AI pass. They can still be wrong, so check the linked story. Your answers stay in this browser.</p></div></footer>
+<script>
+(function () {
+  const $ = id => document.getElementById(id), root = document.documentElement;
+  const el = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; };
+  const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+  root.dataset.theme = store.get('theme') || 'dark';
+  const paint = () => { $('theme').textContent = root.dataset.theme === 'dark' ? '☀ Light' : '☾ Dark'; }; paint();
+  $('theme').onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; store.set('theme', root.dataset.theme); paint(); };
+
+  let all = [], saved = {};
+  try { saved = JSON.parse(store.get('challenge')) || {}; } catch (e) {}
+  const picked = c => c.options[saved[c.date]] === undefined ? null : saved[c.date];
+  const day = (c, month) => new Date(c.date + 'T00:00Z').toLocaleDateString('en', { month, day: 'numeric', timeZone: 'UTC' });
+  const link = (text, href) => { const a = el('a', text); a.href = href; if (!href.startsWith('/')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } return a; };
+
+  function score() {
+    const done = all.filter(c => picked(c) !== null); if (!done.length) return '';
+    const start = picked(all[0]) === null ? 1 : 0; let run = 0; while (all[start + run] && picked(all[start + run]) !== null) run++;
+    return `${done.filter(c => picked(c) === c.answer).length} of ${done.length} correct` + (run > 1 ? ` · ${run} answered in a row` : '');
+  }
+  function show(focus) {
+    const c = all.find(c => '#' + c.date === location.hash) || all[0], pick = picked(c), done = pick !== null;
+    const top = el('div', null, 'top'), opts = el('div', null, 'opts');
+    top.append(el('b', (c === all[0] ? 'Latest question · ' : '') + day(c, 'long')), el('span', score()));
+    c.options.forEach((text, n) => {
+      const b = el('button', null, 'opt'), body = el('span', text); b.type = 'button'; b.append(el('i', 'ABCD'[n]), body);
+      if (done) {
+        b.setAttribute('aria-disabled', 'true');
+        const right = n === c.answer, label = right ? (n === pick ? '✓ Your answer, correct' : '✓ Correct answer') : n === pick ? '✗ Your answer' : '';
+        if (label) { b.classList.add(right ? 'right' : 'wrong'); body.prepend(el('em', label), document.createElement('br')); }
+        if (c.notes[n]) body.append(el('small', c.notes[n]));
+      } else b.onclick = () => { saved[c.date] = n; store.set('challenge', JSON.stringify(saved)); show(true); };
+      opts.append(b);
+    });
+    $('box').replaceChildren(top, el('p', c.story, 'story'), el('h2', c.question), opts);
+    if (done) {
+      const r = el('div', null, 'result'), next = el('div', null, 'next'), src = el('p', 'Based on: ', 'meta'), h = el('h3', pick === c.answer ? 'Correct' : 'Not quite'); h.tabIndex = -1;
+      [[c.sheet, 'Learn the concept', ' cheat sheet'], [c.lab, 'Practice it', '']].forEach(([to, label, suffix]) => { if (!to) return; const a = link(null, to.url); a.append(el('small', label), to.name + suffix + ' →'); next.append(a); });
+      if (/^https:/.test(c.source.url)) src.append(link(c.source.title, c.source.url), ` (${c.source.source})`);
+      r.append(h, el('p', c.why), next, src);
+      if (c === all[0]) r.append(el('p', 'A new question arrives tomorrow.', 'meta'));
+      $('box').append(r); if (focus) h.focus({ preventScroll: true });
+    }
+    const rest = all.filter(o => o !== c); $('past').hidden = !rest.length;
+    $('past').querySelector('h2').textContent = c === all[0] ? 'Previous questions' : 'Other questions';
+    $('list').replaceChildren(...rest.map(o => { const li = el('li'), a = link(null, '#' + o.date), p = picked(o); a.removeAttribute('target'); a.append(el('small', day(o, 'short')), el('span', o.question), el('small', p === null ? 'Not answered' : p === o.answer ? '✓ Correct' : '✗ Missed')); li.append(a); return li; }));
+  }
+  fetch('/assets/data/daily-challenge/challenges.json').then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }).then(data => {
+    if (!data.length) throw new Error('no questions yet');
+    all = data; show(); addEventListener('hashchange', () => { show(); scrollTo(0, 0); });
+  }).catch(error => { $('box').replaceChildren(el('p', `The question could not be loaded (${error.message}). Please try again later.`, 'meta')); });
+})();
+</script>
+</body>
+</html>
