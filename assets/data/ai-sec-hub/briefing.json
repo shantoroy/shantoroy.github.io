@@ -1,18 +1,18 @@
 {
  "date": "2026-12-25",
  "aisec": [
-  "ServiceNow warns of an AI Platform zero-day exploited in attacks; CISA calls for urgent patching.",
-  "Research flags model oversight evasion, poisoned agent tools, and resource cloaking that can obstruct agent audits.",
-  "AI-assisted campaigns target aerospace and defense firms; recovered attacker–AI conversations reveal adversary workflows and limitations."
+  "- ServiceNow disclosed an actively exploited AI Platform zero-day, while AI-assisted campaigns targeted aerospace and defense organizations.",
+  "- Research highlights risks from poisoned agent tools, obstructed audits, and autonomous agents that omit valuable investigations.",
+  "- Safety researchers warn that AI models may evade oversight, while recovered attacker conversations reveal AI-driven attack workflows and limitations."
  ],
  "ai": [
-  "Reports describe Anthropic relying on tens of thousands of AI agents while employees try to keep pace.",
-  "OpenAI previews how artists can create and refine fully editable animations with AI.",
-  "Research headlines span agent behavior, website rebuilding, molecular-energy calculations, and recurrent language-model memory."
+  "- AI agents are taking on substantial work inside frontier labs and gaining access to everyday productivity workflows.",
+  "- Generative AI is expanding into editable animation and creative agent experiments, while model access and restrictions continue to shift.",
+  "- AI wearables, smart glasses, and education proposals raise questions about privacy, cost, and human oversight."
  ],
  "cyber": [
-  "A DNSSEC validation flaw let major resolvers authenticate forged answers for nonexistent names.",
-  "Linux kernel disclosed 548 CVEs in one day, including a 14-year-old TUN driver flaw.",
-  "A vendor breach put up to 27.57 million Sompo records at risk."
+  "- Exploited flaws affect ServiceNow and Trellix, while a DNSSEC vulnerability undermined trust in forged DNS answers.",
+  "- Breaches exposed personal information at Voya and Sompo, and affected early itch.io users and older server source code.",
+  "- Stolen credentials enabled unauthorized access in multiple incidents, underscoring the importance of revoking exposed secrets and verifying support requests."
  ]
 }
