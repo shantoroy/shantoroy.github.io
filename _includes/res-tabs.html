@@ -1,2 +1,9 @@
-{%- comment -%} Switch between the two Resources sections. {%- endcomment -%}
-<nav class="res-tabs" aria-label="Resources sections"><a href="/resources/cheatsheets/"{% if include.on == "cheats" %} aria-current="page"{% endif %}>📚 Cheat sheets</a><a href="/resources/interview/"{% if include.on == "interview" %} aria-current="page"{% endif %}>🎯 Interview questions</a><a href="/resources/certprep/"{% if include.on == "certprep" %} aria-current="page"{% endif %}>🎓 CertPrep</a></nav>
+{%- comment -%} Switch between the Resources sections. {%- endcomment -%}
+<nav class="res-tabs" aria-label="Resources sections"><a href="/resources/challenge/"{% if include.on == "challenge" %} aria-current="page"{% endif %}>🧩 Daily Challenge</a><a href="/resources/cheatsheets/"{% if include.on == "cheats" %} aria-current="page"{% endif %}>📚 Cheat sheets</a><a href="/resources/interview/"{% if include.on == "interview" %} aria-current="page"{% endif %}>🎯 Interview questions</a><a href="/resources/certprep/"{% if include.on == "certprep" %} aria-current="page"{% endif %}>🎓 CertPrep</a></nav>
+<style>
+.res-tabs { display: inline-flex; gap: 4px; padding: 4px; margin: 18px 0 0; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+.res-tabs a { display: inline-flex; gap: 7px; align-items: center; padding: 7px 14px; border-radius: 9px; font-size: .88rem; font-weight: 600; color: var(--muted); }
+.res-tabs a:hover { color: var(--text); }
+.res-tabs a[aria-current] { background: var(--accent); color: #fff; }
+@media (max-width: 640px) { .res-tabs { display: grid; grid-template-columns: auto auto; } .res-tabs a { padding: 7px 10px; font-size: .84rem; } }
+</style>
