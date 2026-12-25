@@ -1,6 +1,6 @@
 # Daily Challenge
 
-`/challenge/` shows one multiple-choice question a day. `scripts/daily_challenge.py` runs as a step of the
+`/resources/challenge/` shows one multiple-choice question a day. `scripts/daily_challenge.py` runs as a step of the
 AI & Cybersecurity Hub workflow, right after the hub data is refreshed, and does nothing once the day's question exists.
 
 1. It takes up to 20 AI security and cybersecurity stories from the last two days, skipping stories already used.
