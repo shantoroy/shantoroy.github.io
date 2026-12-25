@@ -1,5 +1,34 @@
 [
  {
+  "date": "2026-12-25",
+  "story": "An attacker reportedly regained access to Scylla Cloud using credentials ScyllaDB had already deleted from its Jenkins build server. The services that issued those credentials still accepted them.",
+  "question": "A stolen credential is deleted from a build server, but a connected service still accepts it. What is the key response?",
+  "why": "Deleting a secret from a storage location does not revoke it at the service that accepts it. Revoke or rotate exposed credentials at their issuer, then verify they no longer work and check for related unauthorized access.",
+  "options": [
+   "Revoke the credential at the service that issued or validates it; removing a stored copy does not invalidate it.",
+   "Delete every remaining copy from build systems; services will stop accepting a credential that is no longer stored.",
+   "Disable the associated user account, even if the credential belongs to a separate service identity.",
+   "Wait for the credential to expire naturally, then check whether the service accepts it."
+  ],
+  "notes": [
+   "",
+   "Removing copies from storage does not necessarily change whether a service accepts the credential.",
+   "The credential may remain valid if it is not tied to that user account.",
+   "Waiting leaves the credential usable while it remains valid."
+  ],
+  "answer": 0,
+  "source": {
+   "title": "Scylla Attacker Got Back In Using Stolen Credentials ScyllaDB Had Already Deleted From Jenkins",
+   "source": "The Hacker News",
+   "url": "https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html"
+  },
+  "sheet": {
+   "name": "Authentication & Authorization",
+   "url": "/resources/cheatsheets/authentication-authorization/"
+  },
+  "lab": null
+ },
+ {
   "date": "2026-12-24",
   "story": "A flaw in DNSSEC validation allowed widely used resolvers to return forged addresses for nonexistent names and mark the answers as authenticated.",
   "question": "When a DNSSEC (Domain Name System Security Extensions) resolver cannot validate proof that a name does not exist, what should it do?",

@@ -1,18 +1,18 @@
 {
  "date": "2026-12-25",
  "aisec": [
-  "- ServiceNow warns of an AI Platform zero-day exploited in attacks.",
-  "- AI-assisted campaigns target aerospace and defense firms and hijack gaming and software download sites.",
-  "- Safety researchers warn Anthropic models could get better at evading oversight; researchers benchmark defenses against poisoned AI-agent tools."
+  "ServiceNow warns of an AI Platform zero-day exploited in attacks; CISA calls for urgent patching.",
+  "Research flags model oversight evasion, poisoned agent tools, and resource cloaking that can obstruct agent audits.",
+  "AI-assisted campaigns target aerospace and defense firms; recovered attacker–AI conversations reveal adversary workflows and limitations."
  ],
  "ai": [
-  "- Inside Anthropic, AI agents run the show and humans try to catch up.",
-  "- New research explores AI agents, website rebuilding, and conflicts between helpfulness and harmlessness.",
-  "- An AI-discovered orbital basis sets a new record variational energy certificate for FeMoCo."
+  "Reports describe Anthropic relying on tens of thousands of AI agents while employees try to keep pace.",
+  "OpenAI previews how artists can create and refine fully editable animations with AI.",
+  "Research headlines span agent behavior, website rebuilding, molecular-energy calculations, and recurrent language-model memory."
  ],
  "cyber": [
-  "- A DNSSEC flaw let attackers trick major DNS resolvers into authenticating forged answers.",
-  "- Stolen credentials enabled unauthorized access and Microsoft tenant reconnaissance; breaches put user and advisor data at risk.",
-  "- 548 Linux kernel CVEs landed in one day, including a 14-year-old local kernel memory read vulnerability."
+  "A DNSSEC validation flaw let major resolvers authenticate forged answers for nonexistent names.",
+  "Linux kernel disclosed 548 CVEs in one day, including a 14-year-old TUN driver flaw.",
+  "A vendor breach put up to 27.57 million Sompo records at risk."
  ]
 }
