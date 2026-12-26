@@ -1,0 +1,17 @@
+{%- comment -%} Module and video list. on = key of the current video, open = module number to show open. {%- endcomment -%}
+{%- for m in site.data.course.modules %}
+{%- if m.videos.size > 0 %}
+<details class="co-m" style="--mc:{{ m.color }}"{% if include.open == m.no or include.open == "all" %} open{% endif %}>
+  <summary><span class="co-n">{{ m.no }}</span><span><b>{{ m.title }}</b><small><span data-done="{{ m.no }}"></span>{{ m.videos.size }} videos</small></span></summary>
+  <ol>
+    {%- for v in m.videos %}
+    <li><a href="{{ v.url }}" data-key="{{ v.key }}"{% if include.on == v.key %} aria-current="page"{% endif %}><span class="co-k">{{ v.key }}</span><span class="co-t">{{ v.title }}</span><span class="co-l">{{ v.length }}</span></a></li>
+    {%- endfor %}
+  </ol>
+</details>
+{%- endif %}
+{%- endfor %}
+<details class="co-m co-soon">
+  <summary><span class="co-n">+</span><span><b>Coming next</b><small>{% assign nl = 0 %}{% for m in site.data.course.modules %}{% if m.videos.size == 0 %}{% assign nl = nl | plus: 1 %}{% endif %}{% endfor %}{{ nl }} more modules</small></span></summary>
+  <ul>{% for m in site.data.course.modules %}{% if m.videos.size == 0 %}<li><span class="co-k">{{ m.no }}</span><span class="co-t">{{ m.title }}</span></li>{% endif %}{% endfor %}</ul>
+</details>

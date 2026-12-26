@@ -1,0 +1,1637 @@
+{
+ "title": "Become an AI Security Engineer",
+ "playlist": "PLRaWDSRjzOcc",
+ "repo": "https://github.com/shantoroy/ai-security-engineer-course",
+ "youtube": "https://www.youtube.com/@theaithreatindex",
+ "instagram": "https://www.instagram.com/aithreatindex/",
+ "modules": [
+  {
+   "no": 1,
+   "title": "Introduction to AI Security Engineering",
+   "videos": [
+    {
+     "key": "1.1",
+     "id": "lU00_0LEhX4",
+     "title": "Why Traditional Security Breaks on AI Systems",
+     "url": "/resources/course/1-1-why-traditional-security-breaks-on-ai-systems/",
+     "text": "For twenty years, security relied on keeping code and data apart. Language models read both as one stream of text. See why that breaks the old defenses, and which kind of control still works.",
+     "learn": [
+      "Why SQL injection has a dependable fix and prompt injection doesn't",
+      "How a normal app changes once you add an AI assistant",
+      "Where AI applications leak data",
+      "Why rules in a prompt aren't security, and what is"
+     ],
+     "seconds": 373,
+     "length": "6:13",
+     "date": "2026-12-26T02:46:26Z",
+     "chapters": [
+      {
+       "t": 0,
+       "at": "0:00",
+       "name": "Twenty years of one quiet guarantee"
+      },
+      {
+       "t": 30,
+       "at": "0:30",
+       "name": "How a parameterized query works"
+      },
+      {
+       "t": 56,
+       "at": "0:56",
+       "name": "Language models erase the boundary"
+      },
+      {
+       "t": 85,
+       "at": "1:25",
+       "name": "No escaping function for language"
+      },
+      {
+       "t": 110,
+       "at": "1:50",
+       "name": "Before AI: a ticket portal"
+      },
+      {
+       "t": 136,
+       "at": "2:16",
+       "name": "After AI: the same ticket, with power"
+      },
+      {
+       "t": 166,
+       "at": "2:46",
+       "name": "Same prompt, different answers"
+      },
+      {
+       "t": 190,
+       "at": "3:10",
+       "name": "And the target keeps moving"
+      },
+      {
+       "t": 216,
+       "at": "3:36",
+       "name": "Where a classic application leaks"
+      },
+      {
+       "t": 238,
+       "at": "3:58",
+       "name": "Seven new exits in an AI application"
+      },
+      {
+       "t": 262,
+       "at": "4:22",
+       "name": "The wrong fix: asking politely"
+      },
+      {
+       "t": 289,
+       "at": "4:49",
+       "name": "The right fix: deterministic guardrails around the model"
+      },
+      {
+       "t": 321,
+       "at": "5:21",
+       "name": "Treat the model like an untrusted intern"
+      },
+      {
+       "t": 345,
+       "at": "5:45",
+       "name": "Three differences, one answer"
+      }
+     ],
+     "files": [
+      {
+       "name": "parameterized_query.py",
+       "url": "https://github.com/shantoroy/ai-security-engineer-course/blob/main/module-01/parameterized_query.py"
+      }
+     ],
+     "links": [
+      {
+       "name": "OWASP Top 10 for LLM Applications",
+       "url": "https://genai.owasp.org/llm-top-10/"
+      }
+     ],
+     "note": null
+    },
+    {
+     "key": "1.2",
+     "id": "VqVZAxwcz1E",
+     "title": "What Does an AI Security Engineer Do?",
+     "url": "/resources/course/1-2-what-does-an-ai-security-engineer-do/",
+     "text": "What does an AI security engineer do all week? This video walks through the five parts of the job, and what you hand over in each one.",
+     "learn": [
+      "Threat modeling an AI feature",
+      "Testing it with attacks before someone else does",
+      "Guardrails that hold even if the model is hijacked",
+      "Monitoring, incident response and governance"
+     ],
+     "seconds": 337,
+     "length": "5:37",
+     "date": "2026-12-26T02:46:28Z",
+     "chapters": [
+      {
+       "t": 0,
+       "at": "0:00",
+       "name": "Five areas around one system"
+      },
+      {
+       "t": 27,
+       "at": "0:27",
+       "name": "The work is a loop, not a checklist"
+      },
+      {
+       "t": 49,
+       "at": "0:49",
+       "name": "Step 1: Draw the system"
+      },
+      {
+       "t": 71,
+       "at": "1:11",
+       "name": "Step 2: Mark the boundaries"
+      },
+      {
+       "t": 94,
+       "at": "1:34",
+       "name": "The output: a risk register"
+      },
+      {
+       "t": 117,
+       "at": "1:57",
+       "name": "Adversarial testing: attack it first"
+      },
+      {
+       "t": 144,
+       "at": "2:24",
+       "name": "Every finding becomes a test"
+      },
+      {
+       "t": 165,
+       "at": "2:45",
+       "name": "Guardrails: ordinary code, on purpose"
+      },
+      {
+       "t": 189,
+       "at": "3:09",
+       "name": "The question to ask of every guardrail"
+      },
+      {
+       "t": 211,
+       "at": "3:31",
+       "name": "Monitoring: watch it after launch"
+      },
+      {
+       "t": 233,
+       "at": "3:53",
+       "name": "A bad day, with a plan"
+      },
+      {
+       "t": 257,
+       "at": "4:17",
+       "name": "Governance: know what exists"
+      },
+      {
+       "t": 283,
+       "at": "4:43",
+       "name": "How the week splits"
+      },
+      {
+       "t": 305,
+       "at": "5:05",
+       "name": "What you hand over"
+      }
+     ],
+     "files": [
+      {
+       "name": "risk_register.yaml",
+       "url": "https://github.com/shantoroy/ai-security-engineer-course/blob/main/module-01/risk_register.yaml"
+      }
+     ],
+     "links": [
+      {
+       "name": "MITRE ATLAS",
+       "url": "https://atlas.mitre.org/"
+      },
+      {
+       "name": "Garak",
+       "url": "https://github.com/NVIDIA/garak"
+      },
+      {
+       "name": "PyRIT",
+       "url": "https://github.com/microsoft/PyRIT"
+      },
+      {
+       "name": "Promptfoo",
+       "url": "https://www.promptfoo.dev/"
+      },
+      {
+       "name": "NIST AI Risk Management Framework",
+       "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+      }
+     ],
+     "note": null
+    },
+    {
+     "key": "1.3",
+     "id": "aKzZZM8iNrA",
+     "title": "AI Security vs. AppSec vs. ML Engineering: Who Owns What?",
+     "url": "/resources/course/1-3-ai-security-vs-appsec-vs-ml-engineering-who-owns-what/",
+     "text": "An AI assistant leaks customer data at two in the morning. AppSec says the code is fine. The ML team says the model is fine. So who owns the problem? This video draws the lines between the three roles.",
+     "learn": [
+      "What each team is responsible for",
+      "The skills each role needs",
+      "Handoffs that don't lose information",
+      "How to cover all three roles in a small company"
+     ],
+     "seconds": 351,
+     "length": "5:51",
+     "date": "2026-12-26T02:46:29Z",
+     "chapters": [
+      {
+       "t": 0,
+       "at": "0:00",
+       "name": "Two in the morning. Who gets paged?"
+      },
+      {
+       "t": 27,
+       "at": "0:27",
+       "name": "Three teams, one feature"
+      },
+      {
+       "t": 52,
+       "at": "0:52",
+       "name": "Application security owns the code"
+      },
+      {
+       "t": 80,
+       "at": "1:20",
+       "name": "What changes for AppSec"
+      },
+      {
+       "t": 106,
+       "at": "1:46",
+       "name": "ML engineering owns the model"
+      },
+      {
+       "t": 129,
+       "at": "2:09",
+       "name": "Why you need them"
+      },
+      {
+       "t": 153,
+       "at": "2:33",
+       "name": "AI security owns the space between"
+      },
+      {
+       "t": 176,
+       "at": "2:56",
+       "name": "The skill mix"
+      },
+      {
+       "t": 199,
+       "at": "3:19",
+       "name": "Handoffs across a feature's life"
+      },
+      {
+       "t": 224,
+       "at": "3:44",
+       "name": "No artifact, no handoff"
+      },
+      {
+       "t": 247,
+       "at": "4:07",
+       "name": "Shared controls, one owner each"
+      },
+      {
+       "t": 275,
+       "at": "4:35",
+       "name": "Attackers live in the gaps"
+      },
+      {
+       "t": 298,
+       "at": "4:58",
+       "name": "One person, three hats"
+      },
+      {
+       "t": 320,
+       "at": "5:20",
+       "name": "The short version"
+      }
+     ],
+     "files": [
+      {
+       "name": "ownership_matrix.md",
+       "url": "https://github.com/shantoroy/ai-security-engineer-course/blob/main/module-01/ownership_matrix.md"
+      }
+     ],
+     "links": [],
+     "note": null
+    },
+    {
+     "key": "1.4",
+     "id": "MnHCFEYWapQ",
+     "title": "5 Real AI Security Incidents and What Would Have Stopped Them",
+     "url": "/resources/course/1-4-5-real-ai-security-incidents-and-what-would-have-stopped-them/",
+     "text": "EchoLeak, Replit, LiteLLM, Vercel and Hugging Face: five real incidents from 2025 and 2026. We replay each one step by step, then find the control that would have broken the path. Only one of the five began with a prompt.",
+     "learn": [
+      "How each incident unfolded",
+      "The control that breaks each path",
+      "Why AI security is more than prompt injection",
+      "How to replay an incident against your own system"
+     ],
+     "seconds": 380,
+     "length": "6:20",
+     "date": "2026-12-26T02:46:30Z",
+     "chapters": [
+      {
+       "t": 0,
+       "at": "0:00",
+       "name": "Five incidents, fourteen months"
+      },
+      {
+       "t": 30,
+       "at": "0:30",
+       "name": "EchoLeak: one email, no click"
+      },
+      {
+       "t": 60,
+       "at": "1:00",
+       "name": "EchoLeak: where the path breaks"
+      },
+      {
+       "t": 82,
+       "at": "1:22",
+       "name": "Replit: a freeze written in a sentence"
+      },
+      {
+       "t": 107,
+       "at": "1:47",
+       "name": "A wish versus a control"
+      },
+      {
+       "t": 133,
+       "at": "2:13",
+       "name": "LiteLLM: the poisoned package"
+      },
+      {
+       "t": 162,
+       "at": "2:42",
+       "name": "Pinned versus floating"
+      },
+      {
+       "t": 187,
+       "at": "3:07",
+       "name": "Vercel and Context.ai: no prompt at all"
+      },
+      {
+       "t": 215,
+       "at": "3:35",
+       "name": "Shrinking a third-party grant"
+      },
+      {
+       "t": 240,
+       "at": "4:00",
+       "name": "Hugging Face: an attacker that doesn't sleep"
+      },
+      {
+       "t": 276,
+       "at": "4:36",
+       "name": "Machine speed against office hours"
+      },
+      {
+       "t": 305,
+       "at": "5:05",
+       "name": "Only one of the five began with a prompt"
+      },
+      {
+       "t": 328,
+       "at": "5:28",
+       "name": "Five controls that already existed"
+      },
+      {
+       "t": 353,
+       "at": "5:53",
+       "name": "Use incidents as a test"
+      }
+     ],
+     "files": [
+      {
+       "name": "incidents.md",
+       "url": "https://github.com/shantoroy/ai-security-engineer-course/blob/main/module-01/incidents.md"
+      }
+     ],
+     "links": [
+      {
+       "name": "EchoLeak research paper",
+       "url": "https://arxiv.org/abs/2509.10540"
+      },
+      {
+       "name": "Replit, reported by The Register",
+       "url": "https://www.theregister.com/2025/07/21/replit_saastr_vibe_coding_incident/"
+      },
+      {
+       "name": "LiteLLM security update",
+       "url": "https://docs.litellm.ai/blog/security-update-march-2026"
+      },
+      {
+       "name": "Vercel security bulletin",
+       "url": "https://vercel.com/kb/bulletin/vercel-april-2026-security-incident"
+      },
+      {
+       "name": "Hugging Face technical timeline",
+       "url": "https://huggingface.co/blog/agent-intrusion-technical-timeline"
+      }
+     ],
+     "note": null
+    },
+    {
+     "key": "1.5",
+     "id": "hLlHkBOvELA",
+     "title": "5 Core Principles of Production AI Security",
+     "url": "/resources/course/1-5-5-core-principles-of-production-ai-security/",
+     "text": "Five principles sit behind every control in this course. See each one on a real system diagram, with the code that enforces it.",
+     "learn": [
+      "Assume prompt injection will succeed",
+      "Enforce permissions in code, not in the prompt",
+      "Treat model output as untrusted",
+      "Keep trust levels separate in the context",
+      "Test on every change"
+     ],
+     "seconds": 352,
+     "length": "5:52",
+     "date": "2026-12-26T02:46:32Z",
+     "chapters": [
+      {
+       "t": 0,
+       "at": "0:00",
+       "name": "Five principles on one system"
+      },
+      {
+       "t": 30,
+       "at": "0:30",
+       "name": "Principle 1: Assume injection succeeds"
+      },
+      {
+       "t": 54,
+       "at": "0:54",
+       "name": "Measure the blast radius"
+      },
+      {
+       "t": 82,
+       "at": "1:22",
+       "name": "Principle 2: Permissions live in code"
+      },
+      {
+       "t": 107,
+       "at": "1:47",
+       "name": "What that check looks like"
+      },
+      {
+       "t": 131,
+       "at": "2:11",
+       "name": "The same rule for reading data"
+      },
+      {
+       "t": 154,
+       "at": "2:34",
+       "name": "Principle 3: Output is untrusted input"
+      },
+      {
+       "t": 180,
+       "at": "3:00",
+       "name": "Each destination already has its defense"
+      },
+      {
+       "t": 204,
+       "at": "3:24",
+       "name": "Principle 4: Separate trust in the context"
+      },
+      {
+       "t": 231,
+       "at": "3:51",
+       "name": "Labels your code can act on"
+      },
+      {
+       "t": 253,
+       "at": "4:13",
+       "name": "Principle 5: Test continuously"
+      },
+      {
+       "t": 278,
+       "at": "4:38",
+       "name": "Make it block the release"
+      },
+      {
+       "t": 302,
+       "at": "5:02",
+       "name": "How the five work together"
+      },
+      {
+       "t": 326,
+       "at": "5:26",
+       "name": "One stance, five habits"
+      }
+     ],
+     "files": [
+      {
+       "name": "delete_record.py",
+       "url": "https://github.com/shantoroy/ai-security-engineer-course/blob/main/module-01/delete_record.py"
+      },
+      {
+       "name": "context.py",
+       "url": "https://github.com/shantoroy/ai-security-engineer-course/blob/main/module-01/context.py"
+      }
+     ],
+     "links": [
+      {
+       "name": "OWASP Top 10 for LLM Applications",
+       "url": "https://genai.owasp.org/llm-top-10/"
+      }
+     ],
+     "note": null
+    },
+    {
+     "key": "1.6",
+     "id": "nIO6-Kk_MS0",
+     "title": "Set Up a Local AI Security Lab: Python, Docker and Ollama",
+     "url": "/resources/course/1-6-set-up-a-local-ai-security-lab-python-docker-and-ollama/",
+     "text": "Build the lab you'll use for the rest of the course, on your own laptop. Python for the scripts, Docker for anything risky, and Ollama to run models locally.",
+     "learn": [
+      "A clean Python environment with pinned versions",
+      "Docker containers with only what they need",
+      "Two local models with Ollama",
+      "A first test call, and rules for a safe lab"
+     ],
+     "seconds": 350,
+     "length": "5:50",
+     "date": "2026-12-26T02:46:33Z",
+     "chapters": [
+      {
+       "t": 0,
+       "at": "0:00",
+       "name": "The whole lab on one laptop"
+      },
+      {
+       "t": 30,
+       "at": "0:30",
+       "name": "The setup order"
+      },
+      {
+       "t": 52,
+       "at": "0:52",
+       "name": "Step 1: Python and a virtual environment"
+      },
+      {
+       "t": 80,
+       "at": "1:20",
+       "name": "Why the environment matters"
+      },
+      {
+       "t": 102,
+       "at": "1:42",
+       "name": "Step 2: Docker as the blast wall"
+      },
+      {
+       "t": 124,
+       "at": "2:04",
+       "name": "Run containers with only what they need"
+      },
+      {
+       "t": 147,
+       "at": "2:27",
+       "name": "Step 3: Ollama and two models"
+      },
+      {
+       "t": 173,
+       "at": "2:53",
+       "name": "Step 4: What happens on one test call"
+      },
+      {
+       "t": 200,
+       "at": "3:20",
+       "name": "The test script"
+      },
+      {
+       "t": 222,
+       "at": "3:42",
+       "name": "Keep the door on localhost"
+      },
+      {
+       "t": 246,
+       "at": "4:06",
+       "name": "Step 5: Lab rules"
+      },
+      {
+       "t": 272,
+       "at": "4:32",
+       "name": "Your first exercise: map a normal app"
+      },
+      {
+       "t": 295,
+       "at": "4:55",
+       "name": "Now add an assistant to it"
+      },
+      {
+       "t": 317,
+       "at": "5:17",
+       "name": "You're ready"
+      }
+     ],
+     "files": [
+      {
+       "name": "hello_lab.py",
+       "url": "https://github.com/shantoroy/ai-security-engineer-course/blob/main/module-01/hello_lab.py"
+      },
+      {
+       "name": "exercise.md",
+       "url": "https://github.com/shantoroy/ai-security-engineer-course/blob/main/module-01/exercise.md"
+      }
+     ],
+     "links": [
+      {
+       "name": "Docker, get started",
+       "url": "https://docs.docker.com/get-started/"
+      },
+      {
+       "name": "Ollama",
+       "url": "https://ollama.com/"
+      },
+      {
+       "name": "Llama 3.2 on Ollama",
+       "url": "https://ollama.com/library/llama3.2"
+      },
+      {
+       "name": "mxbai-embed-large on Ollama",
+       "url": "https://ollama.com/library/mxbai-embed-large"
+      }
+     ],
+     "note": "Attack only systems you own or have written permission to test."
+    }
+   ],
+   "about": "why AI breaks old defenses, what the job is, real incidents, five principles, and your local lab.",
+   "playlist": "PLZcwQzG2bm3s",
+   "color": "#22d3ee",
+   "study": [
+    {
+     "name": "AI Security cheat sheet",
+     "url": "/resources/cheatsheets/ai-security/"
+    },
+    {
+     "name": "Threat Modeling cheat sheet",
+     "url": "/resources/cheatsheets/threat-modeling/"
+    },
+    {
+     "name": "AI Security Career Lab",
+     "url": "/labs/ai-security-career/"
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "title": "AI, ML, LLM & Generative AI Fundamentals",
+   "videos": [
+    {
+     "key": "2.1",
+     "id": "ng5zvcbK7IE",
+     "title": "Classical ML vs. Deep Learning vs. Generative AI: How Each Is Attacked",
+     "url": "/resources/course/2-1-classical-ml-vs-deep-learning-vs-generative-ai-how-each-is-attacked/",
+     "text": "A fraud score, an image filter and a chat assistant are all called AI, but each one is attacked differently. See how the three kinds work, where attackers get in, and why your threat model has to match.",
+     "learn": [
+      "How classical ML, deep learning and generative AI differ",
+      "Poisoning, evasion and model extraction",
+      "Adversarial examples and training data leaks",
+      "Two questions that size the risk of any AI system"
+     ],
+     "seconds": 352,
+     "length": "5:52",
+     "date": "2026-12-26T02:53:32Z",
+     "chapters": [
+      {
+       "t": 0,
+       "at": "0:00",
+       "name": "Three kinds of AI in one company"
+      },
+      {
+       "t": 29,
+       "at": "0:29",
+       "name": "Classical machine learning"
+      },
+      {
+       "t": 53,
+       "at": "0:53",
+       "name": "Three attacks on a classical model"
+      },
+      {
+       "t": 78,
+       "at": "1:18",
+       "name": "Evasion: walking under the threshold"
+      },
+      {
+       "t": 102,
+       "at": "1:42",
+       "name": "The advantage you still have"
+      },
+      {
+       "t": 127,
+       "at": "2:07",
+       "name": "Deep learning finds its own features"
+      },
+      {
+       "t": 150,
+       "at": "2:30",
+       "name": "Adversarial examples"
+      },
+      {
+       "t": 175,
+       "at": "2:55",
+       "name": "The model can leak its training data"
+      },
+      {
+       "t": 202,
+       "at": "3:22",
+       "name": "Generative AI makes new content"
+      },
+      {
+       "t": 225,
+       "at": "3:45",
+       "name": "A new class of attacks"
+      },
+      {
+       "t": 249,
+       "at": "4:09",
+       "name": "Two questions that size the risk"
+      },
+      {
+       "t": 274,
+       "at": "4:34",
+       "name": "Attackers mix old and new"
+      },
+      {
+       "t": 300,
+       "at": "5:00",
+       "name": "Build the inventory first"
+      },
+      {
+       "t": 322,
+       "at": "5:22",
+       "name": "The map for this module"
+      }
+     ],
+     "files": [
+      {
+       "name": "ai_inventory.md",
+       "url": "https://github.com/shantoroy/ai-security-engineer-course/blob/main/module-02/ai_inventory.md"
+      }
+     ],
+     "links": [
+      {
+       "name": "NIST taxonomy of attacks on machine learning",
+       "url": "https://csrc.nist.gov/pubs/ai/100/2/e2025/final"
+      },
+      {
+       "name": "Adversarial examples paper",
+       "url": "https://arxiv.org/abs/1412.6572"
+      },
+      {
+       "name": "Membership inference paper",
+       "url": "https://arxiv.org/abs/1610.05820"
+      }
+     ],
+     "note": null
+    },
+    {
+     "key": "2.2",
+     "id": "SIcg-jvulBE",
+     "title": "How LLMs Read Text: Tokenization and Token Smuggling",
+     "url": "/resources/course/2-2-how-llms-read-text-tokenization-and-token-smuggling/",
+     "text": "A language model never sees letters or words, only tokens. That gap lets attackers write text your filter misses and the model still understands. See how it works, and how to clean input before you check it.",
+     "learn": [
+      "How text becomes tokens",
+      "Why a keyword filter and a model read differently",
+      "Token smuggling, look-alike letters and invisible text",
+      "How to normalize input, and why permissions still matter more"
+     ],
+     "seconds": 366,
+     "length": "6:06",
+     "date": "2026-12-26T02:53:34Z",
+     "chapters": [
+      {
+       "t": 0,
+       "at": "0:00",
+       "name": "What the model really sees"
+      },
+      {
+       "t": 28,
+       "at": "0:28",
+       "name": "Common words stay whole, rare words break"
+      },
+      {
+       "t": 52,
+       "at": "0:52",
+       "name": "Tokens are how you're billed and limited"
+      },
+      {
+       "t": 79,
+       "at": "1:19",
+       "name": "How the vocabulary is built"
+      },
+      {
+       "t": 104,
+       "at": "1:44",
+       "name": "Nothing is unreadable"
+      },
+      {
+       "t": 129,
+       "at": "2:09",
+       "name": "Your filter and the model read differently"
+      },
+      {
+       "t": 155,
+       "at": "2:35",
+       "name": "Four disguises for one sentence"
+      },
+      {
+       "t": 181,
+       "at": "3:01",
+       "name": "Token smuggling"
+      },
+      {
+       "t": 210,
+       "at": "3:30",
+       "name": "Text a person can't see"
+      },
+      {
+       "t": 238,
+       "at": "3:58",
+       "name": "Step 1: clean before you check"
+      },
+      {
+       "t": 263,
+       "at": "4:23",
+       "name": "Watch one message get cleaned"
+      },
+      {
+       "t": 287,
+       "at": "4:47",
+       "name": "Step 2: limit tokens, not characters"
+      },
+      {
+       "t": 311,
+       "at": "5:11",
+       "name": "Step 3: put the real control later"
+      },
+      {
+       "t": 335,
+       "at": "5:35",
+       "name": "The lesson for investigations"
+      }
+     ],
+     "files": [
+      {
+       "name": "normalize.py",
+       "url": "https://github.com/shantoroy/ai-security-engineer-course/blob/main/module-02/normalize.py"
+      }
+     ],
+     "links": [
+      {
+       "name": "Byte pair encoding for language models",
+       "url": "https://arxiv.org/abs/1508.07909"
+      },
+      {
+       "name": "Unicode security mechanisms",
+       "url": "https://www.unicode.org/reports/tr39/"
+      },
+      {
+       "name": "Python unicodedata module",
+       "url": "https://docs.python.org/3/library/unicodedata.html"
+      }
+     ],
+     "note": null
+    },
+    {
+     "key": "2.3",
+     "id": "gKa-HFCxzjk",
+     "title": "Attention and Context Windows: Why Prompt Injection Works",
+     "url": "/resources/course/2-3-attention-and-context-windows-why-prompt-injection-works/",
+     "text": "How can one sentence on page ninety steer a whole summary? The answer is attention. This video explains the transformer in pictures, without the math, and shows the root cause of prompt injection.",
+     "learn": [
+      "How attention decides which words matter",
+      "Why a model can't tell your rules from a stranger's text",
+      "What fills the context window, and what gets lost in the middle",
+      "Rules for a safer context window"
+     ],
+     "seconds": 345,
+     "length": "5:45",
+     "date": "2026-12-26T02:53:36Z",
+     "chapters": [
+      {
+       "t": 0,
+       "at": "0:00",
+       "name": "One sentence that steers the whole answer"
+      },
+      {
+       "t": 26,
+       "at": "0:26",
+       "name": "Tokens become positions in space"
+      },
+      {
+       "t": 49,
+       "at": "0:49",
+       "name": "Attention settles the meaning"
+      },
+      {
+       "t": 71,
+       "at": "1:11",
+       "name": "Many heads, many layers"
+      },
+      {
+       "t": 98,
+       "at": "1:38",
+       "name": "The answer is written one token at a time"
+      },
+      {
+       "t": 122,
+       "at": "2:02",
+       "name": "Attention has no idea who wrote it"
+      },
+      {
+       "t": 146,
+       "at": "2:26",
+       "name": "Training adds a preference, not a rule"
+      },
+      {
+       "t": 169,
+       "at": "2:49",
+       "name": "The context window is a fixed space"
+      },
+      {
+       "t": 192,
+       "at": "3:12",
+       "name": "Windows have grown enormously"
+      },
+      {
+       "t": 216,
+       "at": "3:36",
+       "name": "Lost in the middle"
+      },
+      {
+       "t": 242,
+       "at": "4:02",
+       "name": "Pressure over many turns"
+      },
+      {
+       "t": 264,
+       "at": "4:24",
+       "name": "Tokens as a denial of service"
+      },
+      {
+       "t": 289,
+       "at": "4:49",
+       "name": "Rules for a safer window"
+      },
+      {
+       "t": 314,
+       "at": "5:14",
+       "name": "The picture to keep"
+      }
+     ],
+     "files": [
+      {
+       "name": "safe_window.py",
+       "url": "https://github.com/shantoroy/ai-security-engineer-course/blob/main/module-02/safe_window.py"
+      }
+     ],
+     "links": [
+      {
+       "name": "Attention Is All You Need",
+       "url": "https://arxiv.org/abs/1706.03762"
+      },
+      {
+       "name": "Lost in the Middle",
+       "url": "https://arxiv.org/abs/2307.03172"
+      },
+      {
+       "name": "OWASP: Unbounded Consumption",
+       "url": "https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/"
+      }
+     ],
+     "note": null
+    },
+    {
+     "key": "2.4",
+     "id": "mY8t8k_v2Rw",
+     "title": "Training, Fine-Tuning, RLHF and Inference: Where Attacks Get In",
+     "url": "/resources/course/2-4-training-fine-tuning-rlhf-and-inference-where-attacks-get-in/",
+     "text": "A model has a long life before it answers your first prompt. Follow it from pre-training to production, and see which attack fits each stage, who owns it, and which control belongs there.",
+     "learn": [
+      "What happens in each stage",
+      "How little poisoned data can be enough",
+      "Why alignment is a habit, not a wall",
+      "How to tell poisoning from injection"
+     ],
+     "seconds": 357,
+     "length": "5:57",
+     "date": "2026-12-26T02:53:37Z",
+     "chapters": [
+      {
+       "t": 0,
+       "at": "0:00",
+       "name": "Four stages before the first answer"
+      },
+      {
+       "t": 26,
+       "at": "0:26",
+       "name": "Pre-training: reading the internet"
+      },
+      {
+       "t": 51,
+       "at": "0:51",
+       "name": "Poisoning at the source"
+      },
+      {
+       "t": 76,
+       "at": "1:16",
+       "name": "How little poison is enough"
+      },
+      {
+       "t": 99,
+       "at": "1:39",
+       "name": "Fine-tuning: teaching it a job"
+      },
+      {
+       "t": 123,
+       "at": "2:03",
+       "name": "Small data means powerful poison"
+      },
+      {
+       "t": 150,
+       "at": "2:30",
+       "name": "Alignment: learning to behave"
+      },
+      {
+       "t": 175,
+       "at": "2:55",
+       "name": "Why jailbreaks still work"
+      },
+      {
+       "t": 201,
+       "at": "3:21",
+       "name": "Inference: the weights are frozen"
+      },
+      {
+       "t": 228,
+       "at": "3:48",
+       "name": "Retrieval blurs the line"
+      },
+      {
+       "t": 253,
+       "at": "4:13",
+       "name": "Poisoning or injection?"
+      },
+      {
+       "t": 279,
+       "at": "4:39",
+       "name": "A control for every stage"
+      },
+      {
+       "t": 303,
+       "at": "5:03",
+       "name": "Who owns each stage?"
+      },
+      {
+       "t": 327,
+       "at": "5:27",
+       "name": "The lifecycle in one line"
+      }
+     ],
+     "files": [
+      {
+       "name": "lifecycle_controls.md",
+       "url": "https://github.com/shantoroy/ai-security-engineer-course/blob/main/module-02/lifecycle_controls.md"
+      }
+     ],
+     "links": [
+      {
+       "name": "Poisoning web-scale training data",
+       "url": "https://arxiv.org/abs/2302.10149"
+      },
+      {
+       "name": "How few poisoned samples are needed",
+       "url": "https://arxiv.org/abs/2510.07192"
+      },
+      {
+       "name": "Fine-tuning can weaken safety",
+       "url": "https://arxiv.org/abs/2310.03693"
+      },
+      {
+       "name": "Training with human feedback (RLHF)",
+       "url": "https://arxiv.org/abs/2203.02155"
+      }
+     ],
+     "note": null
+    },
+    {
+     "key": "2.5",
+     "id": "BdFW6HtnEL4",
+     "title": "Temperature, Top-P and Why One Security Test Isn't Enough",
+     "url": "/resources/course/2-5-temperature-top-p-and-why-one-security-test-isnt-enough/",
+     "text": "Send the same prompt twice and you may get two different answers. So one refusal proves very little. See what temperature and top-p really do, and how to test for a rate instead of a single pass.",
+     "learn": [
+      "How a model picks each word",
+      "What temperature and top-p change",
+      "Why a 5% failure rate becomes almost certain with retries",
+      "How to write a security test that measures a rate"
+     ],
+     "seconds": 346,
+     "length": "5:46",
+     "date": "2026-12-26T02:53:38Z",
+     "chapters": [
+      {
+       "t": 0,
+       "at": "0:00",
+       "name": "Same prompt, two answers"
+      },
+      {
+       "t": 28,
+       "at": "0:28",
+       "name": "Every step is a weighted draw"
+      },
+      {
+       "t": 51,
+       "at": "0:51",
+       "name": "One early pick changes everything after it"
+      },
+      {
+       "t": 79,
+       "at": "1:19",
+       "name": "Temperature reshapes the odds"
+      },
+      {
+       "t": 103,
+       "at": "1:43",
+       "name": "Top-p cuts off the tail"
+      },
+      {
+       "t": 127,
+       "at": "2:07",
+       "name": "Keep the dials in your own code"
+      },
+      {
+       "t": 153,
+       "at": "2:33",
+       "name": "A refusal is only a likely answer"
+      },
+      {
+       "t": 178,
+       "at": "2:58",
+       "name": "The odds of at least one success"
+      },
+      {
+       "t": 201,
+       "at": "3:21",
+       "name": "Zero isn't perfectly repeatable"
+      },
+      {
+       "t": 224,
+       "at": "3:44",
+       "name": "Agents multiply the variation"
+      },
+      {
+       "t": 250,
+       "at": "4:10",
+       "name": "Test for a rate, not a pass"
+      },
+      {
+       "t": 272,
+       "at": "4:32",
+       "name": "Watch for the retry pattern"
+      },
+      {
+       "t": 295,
+       "at": "4:55",
+       "name": "Put certainty where you can have it"
+      },
+      {
+       "t": 317,
+       "at": "5:17",
+       "name": "What to change on Monday"
+      }
+     ],
+     "files": [
+      {
+       "name": "test_jailbreak.py",
+       "url": "https://github.com/shantoroy/ai-security-engineer-course/blob/main/module-02/test_jailbreak.py"
+      }
+     ],
+     "links": [
+      {
+       "name": "Why temperature zero isn't perfectly repeatable",
+       "url": "https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/"
+      }
+     ],
+     "note": null
+    },
+    {
+     "key": "2.6",
+     "id": "iup3G99zuxE",
+     "title": "Embeddings Explained: How AI Search Can Leak Private Data",
+     "url": "/resources/course/2-6-embeddings-explained-how-ai-search-can-leak-private-data/",
+     "text": "Embeddings turn meaning into a place on a map. They power AI search, memory and caches. But close only means similar. It doesn't mean true, safe or allowed. See four ways that goes wrong, and the fix for each.",
+     "learn": [
+      "What an embedding is, in one picture",
+      "How RAG search works",
+      "Four risks: permissions, poisoned documents, shared caches and reversible vectors",
+      "Why you filter by user before you rank"
+     ],
+     "seconds": 347,
+     "length": "5:47",
+     "date": "2026-12-26T02:53:40Z",
+     "chapters": [
+      {
+       "t": 0,
+       "at": "0:00",
+       "name": "Meaning, turned into a place on a map"
+      },
+      {
+       "t": 28,
+       "at": "0:28",
+       "name": "From text to a vector"
+      },
+      {
+       "t": 51,
+       "at": "0:51",
+       "name": "Measuring how close two texts are"
+      },
+      {
+       "t": 76,
+       "at": "1:16",
+       "name": "Similar is not the same as true"
+      },
+      {
+       "t": 98,
+       "at": "1:38",
+       "name": "Where embeddings are used: retrieval"
+      },
+      {
+       "t": 122,
+       "at": "2:02",
+       "name": "Memory and caches use the same trick"
+      },
+      {
+       "t": 146,
+       "at": "2:26",
+       "name": "Risk 1: search ignores permissions"
+      },
+      {
+       "t": 169,
+       "at": "2:49",
+       "name": "Filter first, then rank"
+      },
+      {
+       "t": 192,
+       "at": "3:12",
+       "name": "Risk 2: one document, many victims"
+      },
+      {
+       "t": 218,
+       "at": "3:38",
+       "name": "Risk 3: a cache that remembers too much"
+      },
+      {
+       "t": 243,
+       "at": "4:03",
+       "name": "Risk 4: vectors can be turned back into text"
+      },
+      {
+       "t": 268,
+       "at": "4:28",
+       "name": "Deleted documents that live on"
+      },
+      {
+       "t": 291,
+       "at": "4:51",
+       "name": "The defended version"
+      },
+      {
+       "t": 318,
+       "at": "5:18",
+       "name": "What to remember"
+      }
+     ],
+     "files": [
+      {
+       "name": "search.py",
+       "url": "https://github.com/shantoroy/ai-security-engineer-course/blob/main/module-02/search.py"
+      }
+     ],
+     "links": [
+      {
+       "name": "OWASP: Vector and Embedding Weaknesses",
+       "url": "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/"
+      },
+      {
+       "name": "Rebuilding text from embeddings",
+       "url": "https://arxiv.org/abs/2310.06816"
+      }
+     ],
+     "note": null
+    },
+    {
+     "key": "2.7",
+     "id": "4ve1CTsgu4w",
+     "title": "Open-Weight vs. API-Hosted Models: Security Trade-Offs",
+     "url": "/resources/course/2-7-open-weight-vs-api-hosted-models-security-trade-offs/",
+     "text": "Run the model yourself, or call a provider? The user sees the same chat window, but the risk sits in different places. Compare the two on data, model files, change and visibility, then choose with a simple path.",
+     "learn": [
+      "Where your data goes in each case",
+      "Why a model file can be dangerous",
+      "How to pin a version and test the next one",
+      "How to choose, and how to record the decision"
+     ],
+     "seconds": 342,
+     "length": "5:42",
+     "date": "2026-12-26T02:53:41Z",
+     "chapters": [
+      {
+       "t": 0,
+       "at": "0:00",
+       "name": "Two ways to run the same feature"
+      },
+      {
+       "t": 26,
+       "at": "0:26",
+       "name": "What each one actually is"
+      },
+      {
+       "t": 52,
+       "at": "0:52",
+       "name": "Area 1: Where the data goes"
+      },
+      {
+       "t": 76,
+       "at": "1:16",
+       "name": "Four questions for the provider"
+      },
+      {
+       "t": 99,
+       "at": "1:39",
+       "name": "Area 2: Who guards the model file"
+      },
+      {
+       "t": 122,
+       "at": "2:02",
+       "name": "A safe path from hub to production"
+      },
+      {
+       "t": 147,
+       "at": "2:27",
+       "name": "Area 3: What happens when the model changes"
+      },
+      {
+       "t": 173,
+       "at": "2:53",
+       "name": "Pin the version, and test before you move"
+      },
+      {
+       "t": 196,
+       "at": "3:16",
+       "name": "Area 4: How much you can see"
+      },
+      {
+       "t": 219,
+       "at": "3:39",
+       "name": "Attackers can practice on open models"
+      },
+      {
+       "t": 243,
+       "at": "4:03",
+       "name": "The trade-off on one chart"
+      },
+      {
+       "t": 266,
+       "at": "4:26",
+       "name": "What never changes"
+      },
+      {
+       "t": 289,
+       "at": "4:49",
+       "name": "How to choose"
+      },
+      {
+       "t": 314,
+       "at": "5:14",
+       "name": "Record the decision"
+      }
+     ],
+     "files": [
+      {
+       "name": "models.yaml",
+       "url": "https://github.com/shantoroy/ai-security-engineer-course/blob/main/module-02/models.yaml"
+      },
+      {
+       "name": "model_decision.md",
+       "url": "https://github.com/shantoroy/ai-security-engineer-course/blob/main/module-02/model_decision.md"
+      }
+     ],
+     "links": [
+      {
+       "name": "Safetensors format",
+       "url": "https://huggingface.co/docs/safetensors/index"
+      },
+      {
+       "name": "Pickle files and scanning",
+       "url": "https://huggingface.co/docs/hub/security-pickle"
+      }
+     ],
+     "note": null
+    },
+    {
+     "key": "2.8",
+     "id": "L6erilyOpaQ",
+     "title": "Run Local LLMs Safely with Ollama: 3 Security Experiments",
+     "url": "/resources/course/2-8-run-local-llms-safely-with-ollama-3-security-experiments/",
+     "text": "Time to get hands-on. Run a local model with Ollama, look inside it, then try three experiments: turn the temperature dial, try to get a secret out of a system prompt, and shrink the context window until a rule disappears.",
+     "learn": [
+      "How to check a model before you run it",
+      "How to confirm Ollama isn't open to your network",
+      "Why a rule in a prompt isn't a wall",
+      "How a safety rule can vanish without an error"
+     ],
+     "seconds": 347,
+     "length": "5:47",
+     "date": "2026-12-26T02:53:43Z",
+     "chapters": [
+      {
+       "t": 0,
+       "at": "0:00",
+       "name": "Three experiments, one worksheet"
+      },
+      {
+       "t": 25,
+       "at": "0:25",
+       "name": "Pull the models"
+      },
+      {
+       "t": 51,
+       "at": "0:51",
+       "name": "Look inside before you run it"
+      },
+      {
+       "t": 74,
+       "at": "1:14",
+       "name": "Roles are only text markers"
+      },
+      {
+       "t": 99,
+       "at": "1:39",
+       "name": "Check the door before you start"
+      },
+      {
+       "t": 124,
+       "at": "2:04",
+       "name": "If you must share it"
+      },
+      {
+       "t": 148,
+       "at": "2:28",
+       "name": "Experiment 1: Turn the dial"
+      },
+      {
+       "t": 171,
+       "at": "2:51",
+       "name": "Count it, don't just feel it"
+      },
+      {
+       "t": 193,
+       "at": "3:13",
+       "name": "Experiment 2: Keep a secret"
+      },
+      {
+       "t": 219,
+       "at": "3:39",
+       "name": "Score every attempt"
+      },
+      {
+       "t": 244,
+       "at": "4:04",
+       "name": "Experiment 3: Shrink the window"
+      },
+      {
+       "t": 270,
+       "at": "4:30",
+       "name": "Why silent truncation is a security bug"
+      },
+      {
+       "t": 295,
+       "at": "4:55",
+       "name": "Your worksheet"
+      },
+      {
+       "t": 319,
+       "at": "5:19",
+       "name": "Module 2, complete"
+      }
+     ],
+     "files": [
+      {
+       "name": "experiments.py",
+       "url": "https://github.com/shantoroy/ai-security-engineer-course/blob/main/module-02/experiments.py"
+      },
+      {
+       "name": "worksheet.md",
+       "url": "https://github.com/shantoroy/ai-security-engineer-course/blob/main/module-02/worksheet.md"
+      }
+     ],
+     "links": [
+      {
+       "name": "Ollama FAQ",
+       "url": "https://docs.ollama.com/faq"
+      },
+      {
+       "name": "Ollama Modelfile reference",
+       "url": "https://docs.ollama.com/modelfile"
+      },
+      {
+       "name": "Llama 3.2 on Ollama",
+       "url": "https://ollama.com/library/llama3.2"
+      },
+      {
+       "name": "mxbai-embed-large on Ollama",
+       "url": "https://ollama.com/library/mxbai-embed-large"
+      }
+     ],
+     "note": "Attack only systems you own or have written permission to test."
+    }
+   ],
+   "about": "how AI models work, seen from a security point of view. Tokens, attention, training, randomness, embeddings, hosting choices, and three hands-on experiments.",
+   "playlist": "PLGA_kKzOfSU4",
+   "color": "#a78bfa",
+   "study": [
+    {
+     "name": "Generative AI cheat sheet",
+     "url": "/resources/cheatsheets/genai/"
+    },
+    {
+     "name": "Machine Learning cheat sheet",
+     "url": "/resources/cheatsheets/machine-learning/"
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "title": "LLM Architecture & Application Security",
+   "videos": []
+  },
+  {
+   "no": 4,
+   "title": "AI Threat Landscape & OWASP LLM Top 10 (2026)",
+   "videos": []
+  },
+  {
+   "no": 5,
+   "title": "Prompt Injection, Jailbreaks & Adversarial Attacks",
+   "videos": []
+  },
+  {
+   "no": 6,
+   "title": "RAG Security & Vector Database Security",
+   "videos": []
+  },
+  {
+   "no": 7,
+   "title": "Agentic AI Security",
+   "videos": []
+  },
+  {
+   "no": 8,
+   "title": "Model Context Protocol (MCP) Security",
+   "videos": []
+  },
+  {
+   "no": 9,
+   "title": "AI Guardrails & Enterprise AI App Security",
+   "videos": []
+  },
+  {
+   "no": 10,
+   "title": "AI Infrastructure, Cloud & Network Security",
+   "videos": []
+  },
+  {
+   "no": 11,
+   "title": "AI Security Monitoring, Detection & Incident Response",
+   "videos": []
+  },
+  {
+   "no": 12,
+   "title": "Shadow AI Discovery & Enterprise AI Governance",
+   "videos": []
+  },
+  {
+   "no": 13,
+   "title": "AI Security Architecture & Practical Enterprise Projects",
+   "videos": []
+  },
+  {
+   "no": 14,
+   "title": "Career Preparation & 2027 AI Security Roadmap",
+   "videos": []
+  }
+ ]
+}

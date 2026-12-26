@@ -1,0 +1,48 @@
+---
+layout: null
+title: "Become an AI Security Engineer: Video Course"
+permalink: /resources/course/
+description: "A step-by-step video course on securing AI systems: how attacks work, how to build defenses, and hands-on projects. Watch here or on YouTube, with code and exercises on GitHub."
+---
+{%- assign C = site.data.course -%}{%- assign first = C.modules[0].videos[0] -%}
+{%- assign n = 0 -%}{%- assign secs = 0 -%}{%- assign live = 0 -%}
+{%- for m in C.modules -%}{%- if m.videos.size > 0 -%}{%- assign live = live | plus: 1 -%}{%- endif -%}{%- for v in m.videos -%}{%- assign n = n | plus: 1 -%}{%- assign secs = secs | plus: v.seconds -%}{%- endfor -%}{%- endfor -%}
+{%- assign src = "https://www.youtube-nocookie.com/embed/" | append: first.id | append: "?rel=0" -%}
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <title>{{ page.title }} | Shanto Roy</title>
+  {% include course-head.html id=first.id %}
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "Course", "name": {{ C.title | jsonify }}, "description": {{ page.description | jsonify }}, "url": "{{ page.url | absolute_url }}", "inLanguage": "en",
+   "provider": {"@type": "Person", "name": "Shanto Roy", "url": "https://shantoroy.com/"}, "sameAs": "https://www.youtube.com/playlist?list={{ C.playlist }}",
+   "hasPart": [{% assign sep = "" %}{% for m in C.modules %}{% for v in m.videos %}{{ sep }}{"@type": "VideoObject", "name": {{ v.title | jsonify }}, "url": "{{ v.url | absolute_url }}", "thumbnailUrl": "https://i.ytimg.com/vi/{{ v.id }}/maxresdefault.jpg", "uploadDate": "{{ v.date }}", "duration": "PT{{ v.seconds }}S"}{% assign sep = ", " %}{% endfor %}{% endfor %}]}
+  </script>
+</head>
+<body>
+{% include course-nav.html %}
+<main class="wrap">
+  <p class="crumbs"><a href="/">Home</a> › <a href="/resources/">Resources</a> › Course</p>
+  {% include res-tabs.html on="course" %}
+  <div class="hero">
+    <div>
+      <h1>Become an <span class="grad">AI Security Engineer</span></h1>
+      <p class="lede">Short, visual lessons on how AI systems are attacked and how to defend them. Each video has code or a worksheet to try yourself.</p>
+      <p class="facts"><span><b>{{ n }}</b> videos so far</span><span><b>{{ live }}</b> of {{ C.modules.size }} modules out</span><span>about <b>{{ secs | divided_by: 60 }}</b> minutes</span></p>
+      <div class="acts">
+        <a class="btn main" id="go" href="{{ first.url }}">Start with {{ first.key }} →</a>
+        <a class="btn" href="https://www.youtube.com/playlist?list={{ C.playlist }}" target="_blank" rel="noopener">Playlist on YouTube ↗</a>
+        <a class="btn" href="{{ C.repo }}" target="_blank" rel="noopener">Code on GitHub ↗</a>
+      </div>
+    </div>
+    <div class="frame" style="background-image:url(https://i.ytimg.com/vi/{{ first.id }}/maxresdefault.jpg)"><iframe id="player" data-src="{{ src }}" src="{{ src }}" title="{{ first.title | escape }}" loading="lazy" allow="encrypted-media; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  </div>
+  <h2 class="hh">Modules</h2>
+  <div class="list">{% include course-outline.html open="all" %}</div>
+  {% include follow-us.html %}
+</main>
+<div class="wrap" style="padding:0 20px 32px">{% include support.html %}</div>
+<footer><div class="wrap">Built by <a href="/">Shanto Roy</a> · <a href="/resources/">Resources</a> · <a href="/labs/">Labs</a> · <a href="/ai-sec-hub/">AI/CyberSec Hub</a> · <a href="/blog/">Blog</a><br>The videos use an AI-generated voice.</div></footer>
+<script src="/resources/course/course.js?v=1"></script>
+</body>
+</html>

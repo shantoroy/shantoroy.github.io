@@ -1,0 +1,64 @@
+{%- comment -%} One course video: outline on the left, player on the right. Content comes from _data/course.json. {%- endcomment -%}
+{%- assign C = site.data.course -%}
+{%- for mm in C.modules -%}{%- for vv in mm.videos -%}
+  {%- if found and next == nil -%}{%- assign next = vv -%}{%- endif -%}
+  {%- if vv.key == page.video -%}{%- assign m = mm -%}{%- assign v = vv -%}{%- assign found = true -%}{%- endif -%}
+  {%- unless found -%}{%- assign prev = vv -%}{%- endunless -%}
+{%- endfor -%}{%- endfor -%}
+{%- assign src = "https://www.youtube-nocookie.com/embed/" | append: v.id | append: "?rel=0" -%}
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <title>{{ v.title | escape }} | AI Security Course {{ v.key }}</title>
+  {% include course-head.html id=v.id %}
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "VideoObject", "name": {{ v.title | jsonify }}, "description": {{ v.text | jsonify }}, "thumbnailUrl": "https://i.ytimg.com/vi/{{ v.id }}/maxresdefault.jpg", "uploadDate": "{{ v.date }}", "duration": "PT{{ v.seconds }}S", "embedUrl": "https://www.youtube.com/embed/{{ v.id }}", "url": "{{ v.url | absolute_url }}",
+   "author": {"@type": "Person", "name": "Shanto Roy", "url": "https://shantoroy.com/"}, "isPartOf": {"@type": "Course", "name": {{ C.title | jsonify }}, "url": "{{ '/resources/course/' | absolute_url }}"},
+   "hasPart": [{% for c in v.chapters %}{% assign e = v.chapters[forloop.index].t | default: v.seconds %}{"@type": "Clip", "name": {{ c.name | jsonify }}, "startOffset": {{ c.t }}, "endOffset": {{ e }}, "url": "{{ v.url | absolute_url }}?t={{ c.t }}"}{% unless forloop.last %}, {% endunless %}{% endfor %}]}
+  </script>
+</head>
+<body data-video="{{ v.key }}">
+{% include course-nav.html %}
+<div class="wrap cw">
+  <p class="crumbs"><a href="/">Home</a> › <a href="/resources/">Resources</a> › <a href="/resources/course/">Course</a> › {{ v.key }}</p>
+  <div class="watch">
+    <nav class="co" aria-label="Course outline">
+      <div class="co-h"><a href="/resources/course/">{{ C.title }}</a><div class="co-bar" aria-hidden="true"><i></i></div></div>
+      {% include course-outline.html on=v.key open=m.no %}
+    </nav>
+    <main>
+      <div class="frame" style="background-image:url(https://i.ytimg.com/vi/{{ v.id }}/maxresdefault.jpg)"><iframe id="player" data-src="{{ src }}" src="{{ src }}" title="{{ v.title | escape }}" allow="autoplay; encrypted-media; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <p class="vk">Module {{ m.no }} · Video {{ v.key }} · {{ v.length }}</p>
+      <h1 class="vh">{{ v.title }}</h1>
+      <div class="acts">
+        <button class="btn" id="mark" type="button" aria-pressed="false">Mark as watched</button>
+        <a class="btn" href="https://www.youtube.com/watch?v={{ v.id }}&amp;list={{ C.playlist }}" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+        {% if prev %}<a class="btn next" href="{{ prev.url }}">← {{ prev.key }}</a>{% endif %}
+        {% if next %}<a class="btn main{% unless prev %} next{% endunless %}" href="{{ next.url }}">Next: {{ next.key }} →</a>{% endif %}
+      </div>
+      <p class="vt">{{ v.text }}</p>
+      <div class="vg">
+        <section class="box">
+          <h2>What you'll learn</h2>
+          <ul>{% for x in v.learn %}<li>{{ x }}</li>{% endfor %}</ul>
+          <h2>Files on GitHub</h2>
+          <ul>{% for f in v.files %}<li><a href="{{ f.url }}" target="_blank" rel="noopener">{{ f.name }}</a></li>{% endfor %}</ul>
+          {% if m.study.size > 0 %}<h2>Study next on this site</h2>
+          <ul>{% for s in m.study %}<li><a href="{{ s.url }}">{{ s.name }}</a></li>{% endfor %}</ul>{% endif %}
+          {% if v.links.size > 0 %}<h2>Sources and links</h2>
+          <ul>{% for l in v.links %}<li><a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.name }}</a></li>{% endfor %}</ul>{% endif %}
+        </section>
+        <section class="box">
+          <h2>Chapters</h2>
+          <ol class="chs">{% for c in v.chapters %}<li style="padding:0"><a href="https://youtu.be/{{ v.id }}?t={{ c.t }}" data-t="{{ c.t }}"><span>{{ c.at }}</span>{{ c.name }}</a></li>{% endfor %}</ol>
+        </section>
+      </div>
+      {% if v.note %}<p class="vt">{{ v.note }}</p>{% endif %}
+      {% include follow-us.html %}
+    </main>
+  </div>
+</div>
+<footer><div class="wrap">Built by <a href="/">Shanto Roy</a> · <a href="/resources/">Resources</a> · <a href="/labs/">Labs</a> · <a href="/ai-sec-hub/">AI/CyberSec Hub</a> · <a href="/blog/">Blog</a><br>The videos use an AI-generated voice.</div></footer>
+<script src="/resources/course/course.js?v=1"></script>
+</body>
+</html>

@@ -31,7 +31,8 @@ description: "Study resources for AI security and cybersecurity: visual concept 
    "mainEntity": {"@type": "ItemList", "itemListElement": [
      {"@type": "ListItem", "position": 1, "name": "Concept cheat sheets", "url": "{{ '/resources/cheatsheets/' | absolute_url }}"},
      {"@type": "ListItem", "position": 2, "name": "Interview questions by role", "url": "{{ '/resources/interview/' | absolute_url }}"},
-     {"@type": "ListItem", "position": 3, "name": "CertPrep: certification practice questions", "url": "{{ '/resources/certprep/' | absolute_url }}"}]}}
+     {"@type": "ListItem", "position": 3, "name": "CertPrep: certification practice questions", "url": "{{ '/resources/certprep/' | absolute_url }}"},
+     {"@type": "ListItem", "position": 4, "name": "Become an AI Security Engineer: video course", "url": "{{ '/resources/course/' | absolute_url }}"}]}}
   </script>
   <style>
     :root { --bg: #0b1020; --bg2: #0f1630; --card: rgba(255,255,255,.04); --border: rgba(255,255,255,.09); --text: #e6e9f5; --muted: #99a1be; --accent: #7c8cff; --accent2: #22d3ee; --accent3: #a78bfa; --grad: linear-gradient(120deg, var(--accent2), var(--accent) 50%, var(--accent3)); }
@@ -79,8 +80,10 @@ description: "Study resources for AI security and cybersecurity: visual concept 
 <main class="wrap">
   <p class="crumbs"><a href="/">Home</a> › Resources</p>
   <h1><span class="grad">Resources</span></h1>
-  <p class="lede">Study material for AI security and cybersecurity: visual cheat sheets to learn the concepts, interview questions to practice explaining them, and certification practice exams. For hands-on practice, try the <a href="/labs/" style="color:var(--accent2)">labs</a>.</p>
+  <p class="lede">Study material for AI security and cybersecurity: a video course, visual cheat sheets to learn the concepts, interview questions to practice explaining them, and certification practice exams. For hands-on practice, try the <a href="/labs/" style="color:var(--accent2)">labs</a>.</p>
   <div class="grid">
+    {%- assign nvid = 0 -%}{%- for m in site.data.course.modules -%}{%- assign nvid = nvid | plus: m.videos.size -%}{%- endfor %}
+    <a class="card" href="/resources/course/"><span class="i">🎬</span><h2>Video course</h2><span class="n">{{ nvid }} videos · new modules coming</span><p>Become an AI Security Engineer: short visual lessons on how AI systems are attacked and defended, with code and exercises.</p><span class="go">Start the course →</span></a>
     <a class="card" href="/resources/challenge/"><span class="i">🧩</span><h2>Daily Challenge</h2><span class="n">New question every day</span><p>One multiple-choice security question a day, based on a real news story, with an explanation and a cheat sheet to learn more.</p><span class="go">Take today's challenge →</span></a>
     <a class="card" href="/resources/cheatsheets/"><span class="i">📚</span><h2>Cheat sheets</h2><span class="n">{{ nlive }} topics · {{ ncon }} concepts</span><p>Visual one-page guides, A to Z: generative AI, AI security, agentic AI, cloud platforms, cryptography, networking, zero trust and more, with animated diagrams.</p><span class="go">Browse cheat sheets →</span></a>
     <a class="card" href="/resources/interview/"><span class="i">🎯</span><h2>Interview questions</h2><span class="n">{{ site.data.interview.meta.roles.size }} roles · {{ nq }} questions</span><p>Questions with model answers for AI security and cybersecurity roles, organized by role and topic, with a practice mode and progress you can track.</p><span class="go">Practice interviews →</span></a>
