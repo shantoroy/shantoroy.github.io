@@ -1,18 +1,18 @@
 {
  "date": "2026-12-26",
  "aisec": [
-  "Anthropic’s AI scanner findings prompted open-source maintainers to patch 21,337 flaws.",
-  "Researchers uncovered 40+ Hugging Face repositories used to test attacks on AI infrastructure.",
-  "Headlines flag AI-assisted PaperCut zero-day attacks and security risks in agent harnesses, ephemeral software, and agent memory."
+  "Researchers uncover 40+ Hugging Face repositories used to test attacks on AI infrastructure.",
+  "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks.",
+  "Cross-carrier composition attacks expose a novel attack surface in pluggable LLM agent harnesses."
  ],
  "ai": [
-  "ChatGPT and Claude are gaining productivity workflows, while Rabbit R1 receives an OS3 software overhaul.",
-  "Research explores agent harnesses, robot-use agents, multi-agent research, and long algorithmic reasoning.",
-  "AI pace, safety, publisher traffic, and company governance are under scrutiny."
+  "Meta employees knew AI answers might “drive traffic away from publishers.”",
+  "SpaceX plans data centers in orbit to meet demand for computing capacity.",
+  "Research explores whether AI agents can improve their own harnesses."
  ],
  "cyber": [
-  "Headlines report active exploitation of critical Trellix and Quantum CatDV flaws, alongside an unpatched Windows SMB weakness.",
-  "Payment-page skimming and breaches at KFC Japan and Singapore healthcare affected customers and patients.",
-  "Coverage highlights the reach of botnets, third-party incidents, and the continued importance of cybersecurity basics."
+  "Attackers exploit three critical Trellix HX flaws, including a CVSS 10.0 command-execution flaw.",
+  "Microsoft warns of an unpatched SMB flaw that defeats signing in Windows 11 and Windows Server.",
+  "Hackers plant card-skimming loaders on 300+ payment pages, including tax and Social Security portals."
  ]
 }
