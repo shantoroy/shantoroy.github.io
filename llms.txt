@@ -17,7 +17,7 @@ sitemap: false
 - [CertPrep]({{ '/resources/certprep/' | absolute_url }}): Certification exam practice questions (AWS, Google Cloud, GitHub, CompTIA Security+, CEH, Scrum, Python).
 - [Labs]({{ '/labs/' | absolute_url }}): Index of all interactive labs.
 - [Resources]({{ '/resources/' | absolute_url }}): Index of study resources: cheat sheets, interview questions and CertPrep.
-- [Video course: Become an AI Security Engineer]({{ '/resources/course/' | absolute_url }}): Short video lessons on attacking and defending AI systems, with chapters, code and exercises.
+- [AI security engineering tutorial: Become an AI Security Engineer]({{ '/resources/course/' | absolute_url }}): Video course on attacking and defending AI systems, with full transcripts, chapters, code and exercises.
 - [Cheat sheets]({{ '/resources/cheatsheets/' | absolute_url }}): Visual concept cheat sheets A to Z for AI, security, cloud and SRE topics.
 - [Interview questions]({{ '/resources/interview/' | absolute_url }}): Interview questions with model answers for 13 AI security and cybersecurity roles.
 - [Blog]({{ '/blog/' | absolute_url }}): Tutorials and articles on cybersecurity, AI security, Python and DevOps.
