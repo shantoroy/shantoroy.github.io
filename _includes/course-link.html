@@ -1,0 +1,4 @@
+{%- comment -%} "Watch" link on study pages that a course module points to (the "study" lists in _data/course.json). {%- endcomment -%}
+{%- for m in site.data.course.modules -%}{%- for s in m.study -%}{%- if s.url == page.url and m.videos.size > 0 -%}
+<p style="margin:14px 0">🎬 <a href="{{ m.videos[0].url }}" style="color:var(--accent2,#22d3ee)">Watch the video tutorial: {{ m.title }}</a></p>
+{%- endif -%}{%- endfor -%}{%- endfor -%}

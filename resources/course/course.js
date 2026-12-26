@@ -25,11 +25,14 @@
 
   var player = document.getElementById('player');
   function seek(t) { player.src = player.dataset.src + '&autoplay=1&start=' + t; }
-  document.querySelectorAll('.chs a').forEach(function (a) {
+  document.querySelectorAll('a[data-t]').forEach(function (a) {
     a.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); seek(a.dataset.t); player.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
   });
   var t = parseInt(new URLSearchParams(location.search).get('t'), 10);
   if (key && t > 0) player.src = player.dataset.src + '&start=' + t;
+
+  var tr = document.querySelector('.tr');
+  if (tr && innerWidth <= 1000) tr.open = false; // one column: keep the video list within reach
 
   var cur = document.querySelector('.co a[aria-current]'), box = document.querySelector('.co');
   if (cur && box && box.scrollHeight > box.clientHeight) box.scrollTop = cur.offsetTop - box.clientHeight / 2;

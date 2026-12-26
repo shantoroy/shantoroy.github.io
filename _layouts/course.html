@@ -9,7 +9,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-  <title>{{ v.title | escape }} | AI Security Course {{ v.key }}</title>
+  <title>{{ v.title | escape }} | AI Security Tutorial</title>
   {% include course-head.html id=v.id %}
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "VideoObject", "name": {{ v.title | jsonify }}, "description": {{ v.text | jsonify }}, "thumbnailUrl": "https://i.ytimg.com/vi/{{ v.id }}/maxresdefault.jpg", "uploadDate": "{{ v.date }}", "duration": "PT{{ v.seconds }}S", "embedUrl": "https://www.youtube.com/embed/{{ v.id }}", "url": "{{ v.url | absolute_url }}",
@@ -28,7 +28,7 @@
     </nav>
     <main>
       <div class="frame" style="background-image:url(https://i.ytimg.com/vi/{{ v.id }}/maxresdefault.jpg)"><iframe id="player" data-src="{{ src }}" src="{{ src }}" title="{{ v.title | escape }}" allow="autoplay; encrypted-media; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-      <p class="vk">Module {{ m.no }} · Video {{ v.key }} · {{ v.length }}</p>
+      <p class="vk">Tutorial · Module {{ m.no }} · Video {{ v.key }} · {{ v.length }}</p>
       <h1 class="vh">{{ v.title }}</h1>
       <div class="acts">
         <button class="btn" id="mark" type="button" aria-pressed="false">Mark as watched</button>
@@ -55,10 +55,16 @@
       </div>
       {% if v.note %}<p class="vt">{{ v.note }}</p>{% endif %}
       {% include follow-us.html %}
+      <details class="box tr" open>
+        <summary><h2>Transcript</h2></summary>
+        {% for c in v.chapters %}<h3><a href="https://youtu.be/{{ v.id }}?t={{ c.t }}" data-t="{{ c.t }}"><span>{{ c.at }}</span> {{ c.name }}</a></h3>
+        <p>{{ c.text | escape }}</p>
+        {% endfor %}
+      </details>
     </main>
   </div>
 </div>
 <footer><div class="wrap">Built by <a href="/">Shanto Roy</a> · <a href="/resources/">Resources</a> · <a href="/labs/">Labs</a> · <a href="/ai-sec-hub/">AI/CyberSec Hub</a> · <a href="/blog/">Blog</a><br>The videos use an AI-generated voice.</div></footer>
-<script src="/resources/course/course.js?v=1"></script>
+<script src="/resources/course/course.js?v=2"></script>
 </body>
 </html>

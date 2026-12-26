@@ -59,6 +59,7 @@ tb ({h: [headers], r: [[cells]]}), tip (html), viz ({type, cap, ...spec for reso
   <p class="crumbs"><a href="/">Home</a> › <a href="/resources/">Resources</a> › <a href="/resources/cheatsheets/">Cheat sheets</a> › {{ d.name }}</p>
   <h1><span class="grad">{{ d.name }}</span> cheatsheet</h1>
   <p class="lede">{{ d.lede }}</p>
+  {% include course-link.html %}
   <div class="hero-stats"><span><b>{{ d.chapters.size }}</b> chapters</span><span><b>{{ nc }}</b> concepts</span><span><b>{{ nv }}</b> animated diagrams</span><span><b>A–Z</b> glossary</span></div>
   <div class="find"><input id="find" type="search" placeholder="Filter concepts: try {{ d.hint }}" aria-label="Filter concepts"><small id="findn"></small></div>
 

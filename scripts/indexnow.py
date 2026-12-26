@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Notify IndexNow (Bing, Yandex, etc.) about the main pages and content changed in the last commit."""
+"""Notify IndexNow (Bing, Yandex, etc.) about the main pages and content changed in the last commit.
+Extra paths can be passed as arguments."""
 import json
 import re
 import subprocess
+import sys
 import urllib.request
 
 HOST = "shantoroy.com"
@@ -33,7 +35,7 @@ def _exists(f):
 
 
 def main():
-    urls = [f"https://{HOST}{p}" for p in dict.fromkeys(MAIN + changed_urls())][:200]
+    urls = [f"https://{HOST}{p}" for p in dict.fromkeys(MAIN + changed_urls() + sys.argv[1:])][:200]
     body = json.dumps({"host": HOST, "key": KEY, "keyLocation": f"https://{HOST}/{KEY}.txt", "urlList": urls}).encode()
     req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
                                  headers={"Content-Type": "application/json; charset=utf-8"})

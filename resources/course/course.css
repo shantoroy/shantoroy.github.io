@@ -36,6 +36,10 @@
 .box li a { color: var(--accent2); overflow-wrap: anywhere; } .box li a:hover { text-decoration: underline; }
 .chs { list-style: none; } .box .chs li::before { content: none; } .chs a { display: flex; gap: 12px; padding: 5px 8px; margin: 0 -8px; border-radius: 8px; font-size: .92rem; } .chs a:hover { background: var(--card2); } .chs span { flex: none; min-width: 38px; color: var(--accent2); font-variant-numeric: tabular-nums; }
 
+.tr { padding: 18px 24px; } .tr summary { cursor: pointer; } .tr summary h2 { display: inline; margin: 0; }
+.tr h3 { font-size: .98rem; margin: 22px 0 4px; } .tr h3 a:hover { color: var(--accent2); } .tr h3 span { margin-right: 8px; color: var(--accent2); font-variant-numeric: tabular-nums; }
+.tr p, .qa p { max-width: 720px; color: var(--muted); line-height: 1.7; } .qa { margin-bottom: 32px; } .qa h3 { font-size: 1.02rem; margin: 18px 0 4px; } .qa a { color: var(--accent2); } .qa a:hover { text-decoration: underline; }
+
 .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 36px; align-items: center; margin: 18px 0 40px; }
 .facts { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 16px 0 0; color: var(--muted); font-size: .9rem; } .facts b { color: var(--text); }
 .hh { font-size: 1.5rem; letter-spacing: -.02em; margin: 8px 0 14px; }
@@ -46,7 +50,7 @@
 .fol > div:first-child { flex: 1 1 300px; } .fol b { display: block; } .fol span { color: var(--muted); font-size: .9rem; }
 .fol-b { display: flex; flex-wrap: wrap; gap: 8px; } .fol-b a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 10px; font-size: .88rem; font-weight: 600; color: #fff; }
 .fol-y { background: #cc0000; } .fol-i { background: linear-gradient(45deg, #b5482a, #c13584 55%, #833ab4); } .fol-b a:hover { filter: brightness(1.12); }
-:is(.co, .list, .acts, .box, .fol) :is(a, button, summary):focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+:is(.co, .list, .acts, .box, .qa, .fol) :is(a, button, summary):focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
 
 @media (max-width: 1000px) { .watch { display: flex; flex-direction: column; align-items: stretch; } .watch > main { order: -1; } .co { position: static; max-height: none; } .hero { grid-template-columns: 1fr; gap: 24px; } }
 @media (max-width: 700px) { .vg { grid-template-columns: 1fr; } .acts { display: grid; grid-template-columns: 1fr 1fr; } .acts .btn { justify-content: center; text-align: center; padding: 10px 8px; } .acts .next { margin-left: 0; } .hero .btn.main { grid-column: 1 / -1; } .fol-b { width: 100%; } .fol-b a { flex: 1; justify-content: center; white-space: nowrap; } }

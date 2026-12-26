@@ -1,8 +1,8 @@
 ---
 layout: null
-title: "Become an AI Security Engineer: Video Course"
+title: "AI Security Engineering Tutorial: Full Video Course"
 permalink: /resources/course/
-description: "A step-by-step video course on securing AI systems: how attacks work, how to build defenses, and hands-on projects. Watch here or on YouTube, with code and exercises on GitHub."
+description: "AI security engineering tutorial in short videos: how AI systems are attacked, how to defend them, and labs to run yourself. With transcripts and code."
 ---
 {%- assign C = site.data.course -%}{%- assign first = C.modules[0].videos[0] -%}
 {%- assign n = 0 -%}{%- assign secs = 0 -%}{%- assign live = 0 -%}
@@ -27,7 +27,7 @@ description: "A step-by-step video course on securing AI systems: how attacks wo
   <div class="hero">
     <div>
       <h1>Become an <span class="grad">AI Security Engineer</span></h1>
-      <p class="lede">Short, visual lessons on how AI systems are attacked and how to defend them. Each video has code or a worksheet to try yourself.</p>
+      <p class="lede">An AI security engineering tutorial in short, visual lessons on how AI systems are attacked and how to defend them. Each video has a transcript, and code or a worksheet to try yourself.</p>
       <p class="facts"><span><b>{{ n }}</b> videos so far</span><span><b>{{ live }}</b> of {{ C.modules.size }} modules out</span><span>about <b>{{ secs | divided_by: 60 }}</b> minutes</span></p>
       <div class="acts">
         <a class="btn main" id="go" href="{{ first.url }}">Start with {{ first.key }} →</a>
@@ -39,10 +39,21 @@ description: "A step-by-step video course on securing AI systems: how attacks wo
   </div>
   <h2 class="hh">Modules</h2>
   <div class="list">{% include course-outline.html open="all" %}</div>
+  <section class="qa" aria-labelledby="qa">
+    <h2 class="hh" id="qa">Common questions</h2>
+    <h3>What does an AI security engineer do?</h3>
+    <p>An AI security engineer finds and fixes the ways AI systems can be attacked. The work covers five areas: threat modeling, adversarial testing, guardrails, monitoring and governance. <a href="/resources/course/1-2-what-does-an-ai-security-engineer-do/">Watch 1.2: What does an AI security engineer do?</a></p>
+    <h3>How do I learn AI security engineering?</h3>
+    <p>Start with how language models work and why they can't reliably separate instructions from data. Then practice attacking and defending small systems you run yourself. This tutorial follows that order, one module at a time. <a href="/resources/course/1-1-why-traditional-security-breaks-on-ai-systems/">Start with 1.1</a>.</p>
+    <h3>How is AI security different from application security?</h3>
+    <p>Application security protects the code, logins and packages around an AI feature. AI security covers what happens when untrusted text reaches a model that has real permissions, such as reading documents or running tools. <a href="/resources/course/1-3-ai-security-vs-appsec-vs-ml-engineering-who-owns-what/">Watch 1.3</a>.</p>
+    <h3>What do I need for the hands-on labs?</h3>
+    <p>A computer with at least 8 GB of memory, Python 3.11 or newer, Docker and Ollama. Everything runs on your own machine, with no cloud account or paid API key. <a href="/resources/course/1-6-set-up-a-local-ai-security-lab-python-docker-and-ollama/">Watch 1.6: Set up the lab</a>.</p>
+  </section>
   {% include follow-us.html %}
 </main>
 <div class="wrap" style="padding:0 20px 32px">{% include support.html %}</div>
 <footer><div class="wrap">Built by <a href="/">Shanto Roy</a> · <a href="/resources/">Resources</a> · <a href="/labs/">Labs</a> · <a href="/ai-sec-hub/">AI/CyberSec Hub</a> · <a href="/blog/">Blog</a><br>The videos use an AI-generated voice.</div></footer>
-<script src="/resources/course/course.js?v=1"></script>
+<script src="/resources/course/course.js?v=2"></script>
 </body>
 </html>
