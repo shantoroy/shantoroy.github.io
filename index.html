@@ -75,8 +75,15 @@ description: "Learn AI security with a video course, hands-on labs, cheat sheets
     .video img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; margin-bottom: 12px; } .video b { display: block; font-size: .92rem; line-height: 1.4; }
     .digests li a { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: .92rem; } .digests li a:hover { color: var(--accent2); } .digests small { color: var(--muted); white-space: nowrap; }
 
+    /* course */
+    #course, #who { background: var(--soft); }
+    .course { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; } .course .sub { margin-bottom: 14px; }
+    .thumb { position: relative; display: block; } .thumb img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; }
+    .thumb i { position: absolute; right: 18px; bottom: 18px; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: #0c1440; font-style: normal; font-size: 1.3rem; padding-left: 4px; box-shadow: 0 8px 24px rgba(6,14,70,.35); transition: transform .2s; } .thumb:hover i { transform: scale(1.08); }
+    .course li a { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--border); } .course li a:hover b { color: var(--accent2); } .course li b { font-size: .96rem; } .course small, .note { color: var(--muted); font-size: .86rem; white-space: nowrap; }
+    .course .btns { margin: 22px 0 12px; } .note { white-space: normal; }
+
     /* goals */
-    #start { background: var(--soft); }
     .goals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: start; }
     .goal h3 { font-size: 1.22rem; letter-spacing: -.015em; line-height: 1.3; } .goal > p { color: var(--muted); font-size: .92rem; margin: 6px 0 12px; }
     .goal li a { display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding: 13px 0; border-top: 1px solid var(--border); } .goal li a:hover b { color: var(--accent2); }
@@ -95,7 +102,7 @@ description: "Learn AI security with a video course, hands-on labs, cheat sheets
     [data-look="cobalt"] .hero .btn { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.4); } [data-look="cobalt"] .hero .btn:hover { border-color: var(--lime); } [data-look="cobalt"] .hero .btn:focus-visible { outline-color: var(--lime); }
 
     @media (max-width: 960px) { .goals { grid-template-columns: 1fr; } .today { grid-template-columns: 1fr 1fr; } .brief { grid-column: 1 / -1; } }
-    @media (max-width: 860px) { .hero { padding: 96px 0 40px; } .hero .wrap { grid-template-columns: 1fr; gap: 36px; } section { padding: 52px 0; } }
+    @media (max-width: 860px) { .course { grid-template-columns: 1fr; gap: 28px; } .hero { padding: 96px 0 40px; } .hero .wrap { grid-template-columns: 1fr; gap: 36px; } section { padding: 52px 0; } }
     @media (max-width: 640px) { .today { grid-template-columns: 1fr; } .who { grid-template-columns: 1fr; gap: 16px; } .who img { width: 96px; height: 96px; } .quiz, .panel { padding: 20px; } }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
@@ -111,7 +118,7 @@ description: "Learn AI security with a video course, hands-on labs, cheat sheets
       <div>
         <h1>Learn AI security. <span>Keep up with it daily.</span></h1>
         <p class="lede">A video course, hands-on labs, cheat sheets and interview practice, next to dashboards that follow new threats, breaches and research every day.</p>
-        <div class="btns"><a class="btn" href="#start">Start learning</a><a class="btn" href="#today">See today's news</a></div>
+        <div class="btns"><a class="btn" href="#course">Start learning</a><a class="btn" href="#today">See today's news</a></div>
         <p class="fresh-note" id="fresh">New AI security news every day</p>
       </div>
       <div class="quiz" id="quiz">
@@ -155,13 +162,31 @@ description: "Learn AI security with a video course, hands-on labs, cheat sheets
     </div>
   </section>
 
+  <section id="course">
+    <div class="wrap course">
+      {%- assign first = site.data.course.modules[0].videos[0] %}
+      <a class="thumb" href="{{ first.url }}"><img src="https://i.ytimg.com/vi/{{ first.id }}/maxresdefault.jpg" alt="Watch video {{ first.key }}: {{ first.title | escape }}" width="1280" height="720" loading="lazy"><i aria-hidden="true">▶</i></a>
+      <div>
+        <h2>Video course: {{ site.data.course.title }}</h2>
+        <p class="sub">How AI systems get attacked and how to defend them, in short visual lessons. Each one has a transcript, plus code or a worksheet to try.</p>
+        <ul>
+          {%- for m in site.data.course.modules %}{% if m.videos.size > 0 %}
+          <li><a href="{{ m.videos[0].url }}"><b>{{ m.no }}. {{ m.title }}</b><small>{{ m.videos.size }} videos</small></a></li>
+          {%- endif %}{% endfor %}
+        </ul>
+        <div class="btns"><a class="btn" href="{{ first.url }}">Start with {{ first.key }}</a><a class="btn" href="/resources/course/">See all {{ site.data.course.modules.size }} modules</a></div>
+        <p class="note">The first modules are out, and the rest are on the way.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="start">
     <div class="wrap">
       <h2>What do you want to do?</h2>
       <p class="sub">Pick a goal and follow it from the top, or jump to the part you need.</p>
       <div class="goals">
         <div class="panel goal">
-          <h3>Become an AI security engineer</h3>
+          <h3>Work in AI security</h3>
           <p>For engineers and security people moving into AI.</p>
           <ol>
             <li><a href="/labs/ai-security-career/"><i>1</i><span><b>Find your gaps</b><small>Rate your skills in the Career Lab and get a roadmap.</small></span></a></li>
@@ -195,7 +220,7 @@ description: "Learn AI security with a video course, hands-on labs, cheat sheets
     </div>
   </section>
 
-  <section>
+  <section id="who">
     <div class="wrap who">
       <img src="/resume/img/shanto-roy.png" alt="Portrait of Shanto Roy" width="132" height="132" loading="lazy">
       <div>
