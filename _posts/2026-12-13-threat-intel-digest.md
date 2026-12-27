@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Vulnerability Digest \u2013 December 13, 2026"
-excerpt: "0 KEV additions, 15 critical CVEs and 6 advisories."
+excerpt: "Ten critical CVEs are listed, all with CVSS scores of 9.3 or higher; none is marked as a KEV addition. The reported flaws include authentication and authorization bypasses, remote command execution, and exposure of service credentials or data across infrastructure, plugins, and devices. Advisories also highlight account takeover, denial of service, and local code execution risks."
 permalink: "/threat-intel-digest/2026-12-13/"
 canonical_url: "https://shantoroy.com/threat-intel/reports/daily/2026-12-13/"
 header:

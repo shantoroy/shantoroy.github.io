@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "#100DaysOfSRE (Day 35): Kubernetes CI/CD Pipeline with GitHub Actions & ArgoCD"
-excerpt: "Learn how to set up a CI/CD pipeline for Kubernetes using GitHub Actions and ArgoCD to automate deployments."
+excerpt: "Combining GitHub Actions and Argo CD for CI/CD on Kubernetes is a powerful and modern approach that leverages the strengths of both tools. Here's why this combination is a proper choice."
 seo_title: "Kubernetes CI/CD with GitHub Actions & ArgoCD"
 seo_description: "Step-by-step guide to setting up a Kubernetes CI/CD pipeline using GitHub Actions and ArgoCD, automating deployments with GitOps."
 header:

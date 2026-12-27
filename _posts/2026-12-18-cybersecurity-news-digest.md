@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Cybersecurity News Digest \u2013 December 18, 2026"
-excerpt: "Daily summary of general cybersecurity news from BleepingComputer, Dark Reading, MIT Technology Review, SANS ISC, Schneier on Security, SecurityWeek and more."
+excerpt: "Today’s stories center on actively exploited software flaws and attacks that can expose systems or sensitive data, alongside emerging risks from AI agents and AI-enabled services. The reports also underscore how quickly defenders may need to respond when vulnerabilities affect widely used platforms or critical infrastructure."
 permalink: "/cybersecurity-digest/2026-12-18/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

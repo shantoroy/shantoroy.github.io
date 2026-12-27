@@ -17,7 +17,7 @@ tags:
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "heart"
-excerpt: "This post provides all the links of posts related to data science in python."
+excerpt: "I have been writing on data science in python and have already included several posts at different times. In this post, I am providing links for all related posts."
 ---
 
 I have been writing on `data science in python` and have already included several posts at different times. In this post, I am providing links for all related posts:

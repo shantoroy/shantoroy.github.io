@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "AI News Digest \u2013 November 28, 2026"
-excerpt: "Daily summary of the AI industry and research landscape news from Dark Reading, Hugging Face, Schneier on Security, The Hacker News, The Verge and more."
+excerpt: "Today's stories center on AI-accelerated offense: Swiss authorities confirmed agentic attacks hit critical infrastructure, and broader threat roundups show extension and server hijacking trends. Defensive themes include keeping security metrics operational and funding AI data-risk tooling."
 permalink: "/ai-news-digest/2026-11-28/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

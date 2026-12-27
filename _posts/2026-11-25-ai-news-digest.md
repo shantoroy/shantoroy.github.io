@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "AI News Digest \u2013 November 25, 2026"
-excerpt: "Daily summary of the AI industry and research landscape news from BleepingComputer, Cisco Talos, Dark Reading, MIT Technology Review, Schneier on Security, SecurityWeek and more."
+excerpt: "Today's stories center on AI as an offensive force: AI-assisted intrusions hit core security infrastructure, and agentic attack campaigns are now being documented in detail. Government and insurer commentary stresses that basics still matter. Meanwhile, research on agent safety and abuse continues to grow."
 permalink: "/ai-news-digest/2026-11-25/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

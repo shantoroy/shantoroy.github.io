@@ -17,7 +17,7 @@ tags:
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "heart"
-excerpt: "This post presents the summary of a few concept papers of Natural Language Processing"
+excerpt: "In this post, I have added summary of a few basic concept papers of Natural Language processing. I have also included the pdf links of each paper. You can read the whole paper if you are interested. Otherwise you can just read the summaries in this post and undestand which papers worth reading."
 ---
 
 In this post, I have added summary of a few basic concept papers of Natural Language processing. I have also included the pdf links of each paper. 

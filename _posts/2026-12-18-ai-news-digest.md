@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "AI News Digest \u2013 December 18, 2026"
-excerpt: "Daily summary of the AI industry and research landscape news from Hugging Face, OpenAI, Simon Willison, TechCrunch, The Verge and more."
+excerpt: "Today’s news centers on AI systems gaining more real-time, multimodal, and agentic capabilities, alongside questions about privacy, accountability, and oversight. Policy concerns also sharpened around AI chip smuggling and the infrastructure required to power large-scale AI."
 permalink: "/ai-news-digest/2026-12-18/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

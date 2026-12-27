@@ -19,7 +19,7 @@ tags:
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "heart"
-excerpt: "This post includes code snippets for drawing bar, pie, box, scatter plots, and histograms."
+excerpt: "In the previous post, we have learnt the basics of using the matplotlib module for data visualization. Also, we have only learnt how to draw a line plot."
 ---
 
 In the [previous post](https://shantoroy.com/python/intro-to-data-science-matplotlib-module/), we have learnt the basics of using the `matplotlib` module for data visualization. Also, we have only learnt how to draw a line plot. 

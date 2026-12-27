@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Cybersecurity News Digest \u2013 December 10, 2026"
-excerpt: "Daily summary of general cybersecurity news from BleepingComputer, Cisco Talos, Dark Reading, Schneier on Security, SecurityWeek, The Hacker News and more."
+excerpt: "Today’s headlines highlight fast-moving exploitation of newly disclosed enterprise vulnerabilities, alongside widespread patch activity across Microsoft and other vendors. AI security also remains a dual-use concern, from attacks on AI agents to capable hacking models, while supply-chain and ransomware activity threaten organizations through less conventional routes."
 permalink: "/cybersecurity-digest/2026-12-10/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Incident Insights Weekly: 2026-11-23 to 2026-11-29"
-excerpt: "Reported security incidents and vendor outages for 2026-11-23 to 2026-11-29."
+excerpt: "4 breach and outage reports made the news this week. Among them: New Balance Japan suffers breach exposing 3.7 million customer records; Hackers Got Into the Air Force Cloud Computing System but Critical Parts Not Impacted; Availability issues affecting Workers AI Deepgram models."
 permalink: "/incident-insights/weekly/2026-11-29/"
 categories:
   - "Incident-Insights"

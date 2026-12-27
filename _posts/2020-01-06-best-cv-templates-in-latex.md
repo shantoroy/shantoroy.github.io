@@ -15,6 +15,7 @@ tags:
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "heart"
+excerpt: "Nowadays, graduate students are focusing on preparing better CV/Resume templates in Latex rather than preparing one in other word processing tools. So, what's the difference between a CV and a Resume? A CV has no page limit and people in academia prefer it to use. On the other hand, the industry prefers one or maximum two page resumes."
 ---
 
 Nowadays, graduate students are focusing on preparing better CV/Resume templates in Latex rather than preparing one in other word processing tools. 

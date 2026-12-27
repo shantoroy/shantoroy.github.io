@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Cybersecurity News Digest \u2013 December 2, 2026"
-excerpt: "Daily summary of general cybersecurity news from BleepingComputer, Cisco Talos, Dark Reading, MIT Technology Review, Microsoft Security, OpenAI and more."
+excerpt: "The day's dominant theme was AI on both sides of security: government networks in Canada and the UK are reportedly being hit by AI-assisted intrusions, while AI models are also finding deep bugs in firmware and cryptography. Developer tooling and trusted platforms continued to be abused for credential theft and malware delivery."
 permalink: "/cybersecurity-digest/2026-12-02/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

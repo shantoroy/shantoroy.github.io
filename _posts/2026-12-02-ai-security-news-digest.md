@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "AI Security News Digest – December 2, 2026"
-excerpt: "Daily summary of AI and cybersecurity news from BleepingComputer, Dark Reading, SecurityWeek, The Hacker News."
+excerpt: "The day's coverage centers on AI-enabled intrusions, with Canada, the UK and US federal agencies all reporting suspected AI-assisted attacks. AI tooling itself is also under scrutiny, with flaws in agent sandboxes and in an attacker-side pen-testing tool. Frontier models continue to show growing offensive and research capability."
 permalink: /ai-security-digest/2026-12-02/
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

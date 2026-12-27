@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "AI News Digest \u2013 December 16, 2026"
-excerpt: "Daily summary of the AI industry and research landscape news from Hugging Face, MIT Technology Review, NVIDIA Technical Blog, OpenAI, TechCrunch, The Verge and more."
+excerpt: "AI coverage today centers on agentic systems moving from demos into everyday products, alongside questions about oversight, usefulness, and access. Infrastructure costs and constraints also remain in focus, from data-center capacity to chip shipments and the resources needed to serve the web."
 permalink: "/ai-news-digest/2026-12-16/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

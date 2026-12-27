@@ -14,6 +14,7 @@ tags:
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "heart"
+excerpt: "In the following, I list some useful GitHub repositories related to the security certification exam Certified Ethical Hacker (CEH). Many people consider CEH as the first certification they want to have while being a security professional. This blog post intends to list all the GitHub repositories related to CEH and provide some study/preparation materials."
 ---
 
 In the following, I list some useful GitHub repositories related to the security certification exam `Certified Ethical Hacker (CEH)`.

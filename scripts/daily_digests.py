@@ -12,7 +12,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from threat_intel import ask_ai, fm, log, md_safe  # noqa: E402
+from threat_intel import ask_ai, fm, intro, log, md_safe  # noqa: E402
 
 TODAY = dt.datetime.now(dt.timezone.utc).date()
 HEADER_IMG = "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"
@@ -77,7 +77,7 @@ def hub_digest(tab, cfg):
         return
     sources = ", ".join(sorted({e["source"] for e in entries})[:6])
     front = fm(layout="single", title=f"{cfg['name']} – {TODAY.strftime('%B %-d, %Y')}",
-               excerpt=f"Daily summary of {cfg['scope'].split(' (')[0]} news from {sources} and more.",
+               excerpt=intro(md_safe(body), f"Daily summary of {cfg['scope'].split(' (')[0]} news from {sources} and more."),
                permalink=f"/{cfg['path']}/{TODAY}/", header={"image": HEADER_IMG, "teaser": HEADER_IMG},
                categories=[cfg["category"]], tags=cfg["tags"], toc=True, toc_label="Table of Contents", toc_icon="package")
     write_post(path, front, "*Auto-generated daily digest from the [AI/CyberSec Hub](/ai-sec-hub/). Summaries are AI-assisted; "
@@ -99,7 +99,7 @@ def threat_digest():
     body = re.sub(r"\A---.*?---\n", "", text, count=1, flags=re.S)
     m = re.search(r'^excerpt:\s*"(.*)"', text, re.M)
     front = fm(layout="single", title=f"Vulnerability Digest – {TODAY.strftime('%B %-d, %Y')}",
-               excerpt=(m.group(1) if m else "Daily CISA KEV, critical CVE and advisory summary."),
+               excerpt=intro(md_safe(body), m.group(1) if m else "Daily CISA KEV, critical CVE and advisory summary."),
                permalink=f"/threat-intel-digest/{TODAY}/", canonical_url=f"https://shantoroy.com/threat-intel/reports/daily/{TODAY}/",
                header={"image": HEADER_IMG, "teaser": HEADER_IMG}, categories=["Threat-Intel-Digest"],
                tags=["Threat Intelligence", "CVE", "CISA KEV", "Digest"], toc=True, toc_label="Table of Contents", toc_icon="package")

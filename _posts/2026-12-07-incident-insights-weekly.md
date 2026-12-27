@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Incident Insights Weekly: 2026-11-30 to 2026-12-06"
-excerpt: "Reported security incidents and vendor outages for 2026-11-30 to 2026-12-06."
+excerpt: "91 breach and outage reports made the news this week. Among them: Osaic Wealth Data Breach Affects 3.3 Million Individuals; Proliance Surgeons, Omni Insurance Data Breaches Each Affect Over 1 Million; Woolworths discloses data breach affecting up to 14 million Australians."
 permalink: "/incident-insights/weekly/2026-12-06/"
 categories:
   - "Incident-Insights"

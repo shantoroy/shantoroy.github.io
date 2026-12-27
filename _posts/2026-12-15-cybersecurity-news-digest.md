@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Cybersecurity News Digest \u2013 December 15, 2026"
-excerpt: "Daily summary of general cybersecurity news from BleepingComputer, Dark Reading, Microsoft Security, SANS ISC, Schneier on Security, SecurityWeek and more."
+excerpt: "Today’s stories center on supply-chain compromises and active exploitation, with attackers abusing trusted software, developer tools, and email infrastructure. AI-related attacks and integrations add another layer of risk, while a major ransomware takedown offers a rare disruption of criminal infrastructure."
 permalink: "/cybersecurity-digest/2026-12-15/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

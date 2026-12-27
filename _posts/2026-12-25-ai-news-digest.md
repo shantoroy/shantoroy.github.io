@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "AI News Digest \u2013 December 25, 2026"
-excerpt: "Daily summary of the AI industry and research landscape news from MIT Technology Review, Simon Willison, TechCrunch, The Verge, arXiv and more."
+excerpt: "Today’s stories highlight AI agents moving into real-world workflows while questions about permissions, sourcing, and oversight remain unresolved. Research is also probing how agents can improve their tooling, work across environments, and sustain longer projects."
 permalink: "/ai-news-digest/2026-12-25/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

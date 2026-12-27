@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Cybersecurity News Digest \u2013 December 1, 2026"
-excerpt: "Daily summary of general cybersecurity news from BleepingComputer, Dark Reading, MIT Technology Review, OpenAI, SANS ISC, SecurityWeek and more."
+excerpt: "This digest covers AI as both attacker tool and attack surface, with several breaches tied to AI-assisted intrusions and a wave of attacks on developer tooling. Critical flaws in widely deployed infrastructure software are also being exploited or need urgent patching."
 permalink: "/cybersecurity-digest/2026-12-01/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

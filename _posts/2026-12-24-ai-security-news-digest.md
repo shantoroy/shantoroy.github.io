@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "AI Security News Digest – December 24, 2026"
-excerpt: "Daily summary of AI and cybersecurity news from BleepingComputer, Dark Reading, SecurityWeek, The Hacker News."
+excerpt: "Today’s stories show AI appearing on both sides of security: attackers are using AI tools and agents in intrusion campaigns, while defenders are applying AI to vulnerability discovery and developing controls for AI agents. Reports also highlight growing attention to protecting model infrastructure and preparing organizations for AI-related threats."
 permalink: /ai-security-digest/2026-12-24/
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

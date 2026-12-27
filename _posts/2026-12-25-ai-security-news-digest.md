@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "AI Security News Digest – December 25, 2026"
-excerpt: "Daily summary of AI and cybersecurity news from BleepingComputer, Dark Reading, The Hacker News."
+excerpt: "AI’s role in security is showing up in both reported attacks and vulnerability discovery. The reports also underscore uncertainty: AI-assisted activity does not by itself establish how much breach risk has changed."
 permalink: /ai-security-digest/2026-12-25/
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

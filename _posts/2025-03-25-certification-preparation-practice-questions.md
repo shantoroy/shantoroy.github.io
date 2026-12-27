@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "Certification Preparation Question Bank – Practice & Contribute"
-excerpt: "Introducing our certification preparation question bank, currently in beta! Practice for your exams and contribute to the project."
+excerpt: "The Certification Preparation Question Bank is an open-source question bank project designed to help learners practice for various certification exams. Currently, it is in beta mode, and I'll try to actively expand the question sets."
 seo_title: "Certification Preparation Question Bank – Practice & Contribute"
 seo_description: "A growing collection of certification practice questions. Learn, contribute, and support this open-source initiative."
 header:

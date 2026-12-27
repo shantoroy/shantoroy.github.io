@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Vulnerability Digest \u2013 December 1, 2026"
-excerpt: "2 KEV additions, 15 critical CVEs and 12 advisories."
+excerpt: "The day's CISA KEV additions are CVE-2026-125160 (TYPO3 CMS, CVSS 6.3), where error messages leak upload storage paths and public URLs of attacker-uploaded files, and CVE-2026-61500 (Rejetto HFS, CVSS 9.3), where a weak PRNG lets an unauthenticated attacker recover the session-cookie signing key."
 permalink: "/threat-intel-digest/2026-12-01/"
 canonical_url: "https://shantoroy.com/threat-intel/reports/daily/2026-12-01/"
 header:

@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Vulnerability Digest \u2013 December 17, 2026"
-excerpt: "24 KEV additions, 15 critical CVEs and 12 advisories."
+excerpt: "Today’s updates highlight known-exploited vulnerabilities across gateways, web platforms, browsers, and server software, including authentication bypass, command injection, and information disclosure. The critical-CVE list includes several 9.9–10.0-rated issues involving remote denial of service, unsafe uploads, authorization failures, and tenant or operator privilege boundaries."
 permalink: "/threat-intel-digest/2026-12-17/"
 canonical_url: "https://shantoroy.com/threat-intel/reports/daily/2026-12-17/"
 header:

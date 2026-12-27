@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Vulnerability Digest \u2013 December 19, 2026"
-excerpt: "10 KEV additions, 15 critical CVEs and 5 advisories."
+excerpt: "Today’s vulnerabilities are concentrated in Mitel MiCollab and MiVoice, with listed exploited issues spanning unauthenticated command execution, authenticated flaws, and local privilege escalation; Acronis Backup for cPanel & WHM also has two local privilege-escalation flaws."
 permalink: "/threat-intel-digest/2026-12-19/"
 canonical_url: "https://shantoroy.com/threat-intel/reports/daily/2026-12-19/"
 header:

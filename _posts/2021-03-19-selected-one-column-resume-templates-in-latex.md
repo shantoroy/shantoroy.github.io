@@ -13,6 +13,7 @@ tags:
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "heart"
+excerpt: "Recently, I was looking for a few one-page resume templates in Latex. Obviously, the best resource collection to start looking for is the Overleaf Template Gallery."
 ---
 
 Recently, I was looking for a few one-page resume templates in Latex. Obviously, the best resource collection to start looking for is the [Overleaf Template Gallery](https://www.overleaf.com/latex/templates/tagged/cv). 

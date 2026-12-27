@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Cybersecurity News Digest \u2013 December 16, 2026"
-excerpt: "Daily summary of general cybersecurity news from BleepingComputer, Dark Reading, Krebs on Security, Microsoft Security, OpenAI, SANS ISC and more."
+excerpt: "The day’s stories highlight how quickly compromises can spread through exposed systems, software updates, and automated account attacks. AI also featured as both an attack accelerant and a challenge for securing agent environments, while several incidents showed the potential for disruption and sensitive-data exposure."
 permalink: "/cybersecurity-digest/2026-12-16/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

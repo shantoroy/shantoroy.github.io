@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Cybersecurity News Digest \u2013 December 11, 2026"
-excerpt: "Daily summary of general cybersecurity news from BleepingComputer, Cisco Talos, Dark Reading, OpenAI, Project Zero, SANS ISC and more."
+excerpt: "Today’s headlines are dominated by actively exploited vulnerabilities in widely deployed infrastructure, from firewalls and email gateways to IIS and Linux systems. Other notable risks include flaws in a heavily used Python library and AI-linked attacks disrupting state unemployment services."
 permalink: "/cybersecurity-digest/2026-12-11/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

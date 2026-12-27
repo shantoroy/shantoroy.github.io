@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "AI Security News Digest – December 3, 2026"
-excerpt: "Daily summary of AI and cybersecurity news from BleepingComputer, Dark Reading, SecurityWeek, The Hacker News."
+excerpt: "Today's digest is dominated by AI-driven offense: an autonomous agent probed Perplexity, AI tooling was used against an ISP, and prompt injection hit both enterprise assistants and AI pentest tools. Separately, the NSA is pushing a faster post-quantum migration after frontier AI labs privately disclosed cryptography findings."
 permalink: /ai-security-digest/2026-12-03/
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

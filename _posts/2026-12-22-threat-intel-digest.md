@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Vulnerability Digest \u2013 December 22, 2026"
-excerpt: "2 KEV additions, 15 critical CVEs and 12 advisories."
+excerpt: "Today’s disclosures include two KEV additions: an unauthenticated code-execution flaw in ServiceNow AI Platform and a code-execution flaw in Apple iOS and iPadOS triggered by a crafted backup database."
 permalink: "/threat-intel-digest/2026-12-22/"
 canonical_url: "https://shantoroy.com/threat-intel/reports/daily/2026-12-22/"
 header:

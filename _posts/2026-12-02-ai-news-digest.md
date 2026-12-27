@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "AI News Digest \u2013 December 2, 2026"
-excerpt: "Daily summary of the AI industry and research landscape news from Google DeepMind, Hugging Face, MIT Technology Review, NVIDIA Technical Blog, SecurityWeek, Simon Willison and more."
+excerpt: "The day's news mixed AI-assisted offense with AI-driven security research. It also brought model-safety signals, agent reliability testing, and fresh questions about data privacy."
 permalink: "/ai-news-digest/2026-12-02/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

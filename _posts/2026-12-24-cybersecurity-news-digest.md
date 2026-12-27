@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Cybersecurity News Digest \u2013 December 24, 2026"
-excerpt: "Daily summary of general cybersecurity news from BleepingComputer, Dark Reading, Microsoft Security, Schneier on Security, SecurityWeek, TechCrunch and more."
+excerpt: "AI-enabled activity is prominent across both offensive operations and defensive research, from campaigns targeting exposed systems to large-scale vulnerability discovery. The day also brought high-impact disclosures affecting DNS validation, Linux kernels, enterprise platforms, and network appliances."
 permalink: "/cybersecurity-digest/2026-12-24/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

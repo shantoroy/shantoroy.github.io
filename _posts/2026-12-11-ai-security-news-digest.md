@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "AI Security News Digest – December 11, 2026"
-excerpt: "Daily summary of AI and cybersecurity news from BleepingComputer, Dark Reading, SecurityWeek, The Hacker News."
+excerpt: "Today’s stories highlight two sides of AI in cybersecurity: attackers are using coding agents and LLM-assisted techniques, while defenders are testing ways to redirect offensive agents and secure AI-related services. Reports also point to pressure on public services and actively exploited flaws in products that include AI security features."
 permalink: /ai-security-digest/2026-12-11/
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

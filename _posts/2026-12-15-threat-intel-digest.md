@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Vulnerability Digest \u2013 December 15, 2026"
-excerpt: "0 KEV additions, 15 critical CVEs and 7 advisories."
+excerpt: "Critical vulnerabilities span management consoles, network-connected devices, enterprise software, macOS, and WordPress plugins, with CVSS scores up to 10.0. Several describe unauthenticated access or paths to code execution, account compromise, or privilege escalation; others affect enrolled clients or require local-network access."
 permalink: "/threat-intel-digest/2026-12-15/"
 canonical_url: "https://shantoroy.com/threat-intel/reports/daily/2026-12-15/"
 header:

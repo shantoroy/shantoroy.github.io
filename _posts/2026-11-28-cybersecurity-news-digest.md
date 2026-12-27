@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Cybersecurity News Digest \u2013 November 28, 2026"
-excerpt: "Daily summary of general cybersecurity news from BleepingComputer, Dark Reading, Schneier on Security, SecurityWeek, The Hacker News, The Record and more."
+excerpt: "Today's digest centers on software supply-chain compromises (SAP, Hex, trojanized installers), a wave of government and public-sector breaches, and fresh evidence that AI-driven attacks are succeeding against real targets. Several unpatched or actively exploited flaws in widely deployed infrastructure software also demand attention."
 permalink: "/cybersecurity-digest/2026-11-28/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

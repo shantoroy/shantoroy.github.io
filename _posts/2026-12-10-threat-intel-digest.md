@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Vulnerability Digest \u2013 December 10, 2026"
-excerpt: "6 KEV additions, 15 critical CVEs and 12 advisories."
+excerpt: "Six vulnerabilities were added to CISA’s Known Exploited Vulnerabilities catalog, spanning .NET, F5 products, WhatsApp, the Linux kernel, and Cisco Secure Email Gateway. Several describe unauthenticated remote code execution, while others involve local privilege escalation, information exposure, or email handling."
 permalink: "/threat-intel-digest/2026-12-10/"
 canonical_url: "https://shantoroy.com/threat-intel/reports/daily/2026-12-10/"
 header:

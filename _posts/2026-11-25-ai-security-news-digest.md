@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "AI Security News Digest – November 25, 2026"
-excerpt: "Daily summary of AI and cybersecurity news from BleepingComputer, Dark Reading, SecurityWeek, The Hacker News."
+excerpt: "Today's news centers on AI as both defensive tool and attack enabler. OpenAI and Cisco released an AI-driven Linux shielding tool, while several incidents involved AI-assisted attackers. Vendors are also consolidating and adding safeguards around AI misuse and data handling."
 permalink: /ai-security-digest/2026-11-25/
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

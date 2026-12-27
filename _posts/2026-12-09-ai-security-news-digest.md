@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "AI Security News Digest – December 9, 2026"
-excerpt: "Daily summary of AI and cybersecurity news from BleepingComputer, Dark Reading, SecurityWeek, The Hacker News."
+excerpt: "Today’s stories highlight risks from AI agents handling sensitive developer data, insecure AI integrations, and LLM-assisted intrusions. They also show a growing focus on restricting potentially dangerous AI capabilities and responding to incidents described as AI-driven."
 permalink: /ai-security-digest/2026-12-09/
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

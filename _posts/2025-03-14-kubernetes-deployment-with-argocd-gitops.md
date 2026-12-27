@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "#100DaysOfSRE (Day 34): Automating Kubernetes Deployments with ArgoCD & GitOps"
-excerpt: "Learn how to automate Kubernetes deployments using ArgoCD and GitOps principles for continuous delivery."
+excerpt: "Argo CD is a popular GitOps tool for managing Kubernetes applications. It provides a declarative way to deploy and manage applications using Git as the single source of truth. Here are the key reasons why Argo CD is widely used."
 seo_title: "ArgoCD & GitOps: Automating Kubernetes Deployments"
 seo_description: "A step-by-step guide to using ArgoCD for Kubernetes deployments with GitOps, ensuring consistency, automation, and version control."
 header:

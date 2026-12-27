@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "AI Security News Digest – December 19, 2026"
-excerpt: "Daily summary of AI and cybersecurity news from BleepingComputer, Dark Reading, SecurityWeek, The Hacker News."
+excerpt: "Today’s notable AI-security stories center on protecting model infrastructure, governing chatbot behavior, and securing AI agents. Attackers are also using AI coding-tool communities to spread malware through fake fixes."
 permalink: /ai-security-digest/2026-12-19/
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

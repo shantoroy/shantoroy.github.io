@@ -18,7 +18,7 @@ tags:
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "heart"
-excerpt: "This post includes code snippets for drawing different stylish plots using the `Seaborn` Module"
+excerpt: "In the previous post, we learnt how to draw different types of plots using the matplotlib module. In this post, we will see basic plotting using the seaborn module. Seaborn is widely used for more stylish less code-oriented plots. Seaborn actually uses matplotlib for its underlying functionalities."
 ---
 
 In the [previous post](https://shantoroy.com/python/intro-to-data-science-data-visualization-matplotlib-part-2/), we learnt how to draw different types of plots using the `matplotlib` module.

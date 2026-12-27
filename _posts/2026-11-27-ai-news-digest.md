@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "AI News Digest \u2013 November 27, 2026"
-excerpt: "Daily summary of the AI industry and research landscape news from BleepingComputer, Hugging Face, SecurityWeek, Simon Willison, TechCrunch, The Hacker News and more."
+excerpt: "Today's AI news mixes security and policy: attackers may be using AI to speed up exploitation, and AI-related governance and supply-chain pressures are growing. Meanwhile, vendors are adjusting usage economics, and data-privacy fights are heating up."
 permalink: "/ai-news-digest/2026-11-27/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

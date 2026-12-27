@@ -13,6 +13,7 @@ tags:
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "heart"
+excerpt: "I got admitted as a Ph.D. student at the University of Houston, leaving for the USA this August. Here, I list the items to take to the USA as an international student."
 ---
 
 I got admitted as a Ph.D. student at the University of Houston, leaving for the USA this August. Here, I list the items to take to the USA as an international student.

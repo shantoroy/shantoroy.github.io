@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "AI Security News Digest – December 22, 2026"
-excerpt: "Daily summary of AI and cybersecurity news from BleepingComputer, Dark Reading, SecurityWeek, The Hacker News."
+excerpt: "AI-security coverage today centered on AI as both an attack enabler and a defensive capability, from malicious agent extensions and credential theft to models that can identify and patch vulnerabilities. Several reports also highlighted the risks of AI-assisted campaigns and the dual-use nature of security-focused models."
 permalink: /ai-security-digest/2026-12-22/
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

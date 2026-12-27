@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Vulnerability Digest \u2013 December 20, 2026"
-excerpt: "0 KEV additions, 1 critical CVEs and 0 advisories."
+excerpt: "The main reported issue is CVE-2026-152009 in Budibase, rated CVSS 9.4. An authenticated builder who can install a datasource plugin can cause its code to run in the main server process with that process’s privileges. The CVE is not listed as KEV, and no KEV additions or separate advisories were reported."
 permalink: "/threat-intel-digest/2026-12-20/"
 canonical_url: "https://shantoroy.com/threat-intel/reports/daily/2026-12-20/"
 header:

@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Cybersecurity News Digest \u2013 December 14, 2026"
-excerpt: "Daily summary of general cybersecurity news from BleepingComputer, SANS ISC, TechCrunch, The Hacker News and more."
+excerpt: "Today’s reports highlight AI’s growing role in cyber operations and research into ways to hinder AI-powered attacks. Phishing and espionage campaigns also feature, alongside a court-ordered change to public DNS availability in Belgium."
 permalink: "/cybersecurity-digest/2026-12-14/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

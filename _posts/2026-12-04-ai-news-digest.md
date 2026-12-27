@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "AI News Digest \u2013 December 4, 2026"
-excerpt: "Daily summary of the AI industry and research landscape news from Hugging Face, MIT Technology Review, NVIDIA Technical Blog, OpenAI, Simon Willison, TechCrunch and more."
+excerpt: "The day’s stories centered on scrutiny of Nvidia and the risks surrounding AI’s rapid growth, from chip oversight to data-center emissions. On the product side, new on-device vision models and AI-powered creative tools point to continued expansion of AI into local and consumer applications."
 permalink: "/ai-news-digest/2026-12-04/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

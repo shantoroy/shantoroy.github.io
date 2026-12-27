@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Vulnerability Digest \u2013 December 12, 2026"
-excerpt: "1 KEV additions, 15 critical CVEs and 12 advisories."
+excerpt: "Today’s findings include a Vite code-injection flaw added to the KEV list, with unauthenticated remote code execution possible. Several critical-severity CVEs affect HestiaCP and PostgreSQL Anonymizer, alongside issues in identity, device-management, and booking software."
 permalink: "/threat-intel-digest/2026-12-12/"
 canonical_url: "https://shantoroy.com/threat-intel/reports/daily/2026-12-12/"
 header:

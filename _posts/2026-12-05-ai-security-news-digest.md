@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "AI Security News Digest – December 5, 2026"
-excerpt: "Daily summary of AI and cybersecurity news from BleepingComputer, SecurityWeek, The Hacker News."
+excerpt: "Today’s items highlight AI’s dual role in cybersecurity: model testing surfaced weaknesses in existing internet cryptography, while the FBI says attackers are using autonomous AI frameworks to automate parts of intrusions. A separate warning emphasizes the potential for AI-driven cyber disruption and the importance of human oversight."
 permalink: /ai-security-digest/2026-12-05/
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

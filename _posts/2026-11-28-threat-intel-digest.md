@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Vulnerability Digest \u2013 November 28, 2026"
-excerpt: "3 KEV additions, 15 critical CVEs and 1 advisories."
+excerpt: "Three CVEs were added to CISA's Known Exploited Vulnerabilities catalog: two affecting OSGeo GeoServer (CVE-2026-120705, an XML injection flaw, and CVE-2026-129243, an authorization bypass) and one in Drupal Core's installer (CVE-2026-136716, CVSS 9.8). All three can be exploited by unauthenticated remote attackers."
 permalink: "/threat-intel-digest/2026-11-28/"
 canonical_url: "https://shantoroy.com/threat-intel/reports/daily/2026-11-28/"
 header:

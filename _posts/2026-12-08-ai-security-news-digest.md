@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "AI Security News Digest – December 8, 2026"
-excerpt: "Daily summary of AI and cybersecurity news from BleepingComputer, SecurityWeek, The Hacker News."
+excerpt: "AI-related security stories today span both offensive use and defensive governance: one reported intrusion used an LLM-assisted workflow, while researchers and vendors highlighted risks in detection, machine-learning platforms, and AI tools. Organizations are also responding with stronger safeguards, and AI models are being credited with identifying cryptographic flaws."
 permalink: /ai-security-digest/2026-12-08/
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

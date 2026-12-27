@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Vulnerability Digest \u2013 December 16, 2026"
-excerpt: "2 KEV additions, 15 critical CVEs and 12 advisories."
+excerpt: "Two CVEs added to CISA’s Known Exploited Vulnerabilities catalog affect VMware vCenter Server and ONLYOFFICE Workspace. The critical-CVE list includes maximum-severity issues across network-accessible services, management interfaces, and operator or client permissions. The advisories also prominently feature Siemens and Schneider Electric products."
 permalink: "/threat-intel-digest/2026-12-16/"
 canonical_url: "https://shantoroy.com/threat-intel/reports/daily/2026-12-16/"
 header:

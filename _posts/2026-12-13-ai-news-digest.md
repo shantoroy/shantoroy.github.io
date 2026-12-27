@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "AI News Digest \u2013 December 13, 2026"
-excerpt: "Daily summary of the AI industry and research landscape news from Simon Willison, TechCrunch, The Verge and more."
+excerpt: "Today’s stories highlight scrutiny of AI’s environmental footprint and commercial momentum, alongside developments in data-labeling relationships and identity tooling. The selection also includes a new sign-in option for Datasette using Bluesky or other AT Protocol identities."
 permalink: "/ai-news-digest/2026-12-13/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

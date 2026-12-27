@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "AI Security News Digest – December 6, 2026"
-excerpt: "Daily summary of AI and cybersecurity news from BleepingComputer, SecurityWeek, The Hacker News."
+excerpt: "AI-security coverage today focused on two developments: AI-model testing surfaced weaknesses in internet cryptography, and the FBI warned that attackers are using autonomous AI frameworks to speed up intrusions. A separate warning from Britain’s spy chief highlighted concern about AI-driven cyber disruption and the need for testing and human oversight."
 permalink: /ai-security-digest/2026-12-06/
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

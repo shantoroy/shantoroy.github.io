@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Cybersecurity News Digest \u2013 December 20, 2026"
-excerpt: "Daily summary of general cybersecurity news from BleepingComputer, SecurityWeek, The Hacker News and more."
+excerpt: "The day’s stories highlight actively exploited software flaws, from enterprise backup tools to Linux networking, alongside attackers targeting developers through seemingly helpful troubleshooting advice. A major breach and a criminal case tied to attacks on industrial systems underscore the breadth of risks across consumer accounts and critical infrastructure."
 permalink: "/cybersecurity-digest/2026-12-20/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

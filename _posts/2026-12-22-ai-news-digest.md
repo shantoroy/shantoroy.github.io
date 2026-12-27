@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "AI News Digest \u2013 December 22, 2026"
-excerpt: "Daily summary of the AI industry and research landscape news from Hugging Face, MIT Technology Review, OpenAI, Simon Willison, TechCrunch, The Verge and more."
+excerpt: "AI coverage focused on frontier-model capabilities and the questions they raise about oversight, research limits, and safety. Companies are also putting AI to work in science and building agent-based products, from open-source operating systems to shopping integrations."
 permalink: "/ai-news-digest/2026-12-22/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Cybersecurity News Digest \u2013 December 23, 2026"
-excerpt: "Daily summary of general cybersecurity news from BleepingComputer, Google DeepMind, Microsoft Security, Schneier on Security, SecurityWeek, The Hacker News and more."
+excerpt: "Today’s reports center on actively exploited vulnerabilities and exposed credentials, with risks spanning enterprise platforms, mobile devices, routers, and cloud services. AI also featured in campaigns targeting defense organizations and in threats to developer and agent ecosystems, while defenders are developing tools to inventory cryptography and assess AI-enabled attacks."
 permalink: "/cybersecurity-digest/2026-12-23/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

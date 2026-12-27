@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "AI News Digest \u2013 December 5, 2026"
-excerpt: "Daily summary of the AI industry and research landscape news from Hugging Face, NVIDIA Technical Blog, OpenAI, Simon Willison, TechCrunch, The Verge and more."
+excerpt: "AI coverage today centers on pressures around AI’s infrastructure and governance: Nvidia faces scrutiny over chip-smuggling allegations, while TSMC plans a major expansion in Arizona. Meanwhile, questions about independent model evaluation and the growing realism of AI video highlight challenges beyond simply building more capable systems."
 permalink: "/ai-news-digest/2026-12-05/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

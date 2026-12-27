@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Cybersecurity News Digest \u2013 December 8, 2026"
-excerpt: "Daily summary of general cybersecurity news from BleepingComputer, SANS ISC, SecurityWeek, Simon Willison, TechCrunch, The Hacker News and more."
+excerpt: "Today’s stories center on actively exploited vulnerabilities and incidents affecting enterprise infrastructure, software supply chains, and production operations. Several reports also highlight evolving intrusion methods, including AI-assisted targeting and malware distribution through fake software repositories."
 permalink: "/cybersecurity-digest/2026-12-08/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

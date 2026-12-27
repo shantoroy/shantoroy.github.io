@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Cybersecurity News Digest \u2013 December 13, 2026"
-excerpt: "Daily summary of general cybersecurity news from BleepingComputer, Microsoft Security, SecurityWeek, TechCrunch, The Hacker News, The Verge and more."
+excerpt: "Today’s stories highlight AI’s expanding role in both offensive activity and vulnerability research, alongside experiments that may help defenders disrupt automated attacks. Major risks also include exposed infrastructure, compromised credentials, and flaws that could put cryptocurrency or personal identities at risk."
 permalink: "/cybersecurity-digest/2026-12-13/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

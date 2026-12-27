@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Incident Insights Weekly: 2026-12-07 to 2026-12-13"
-excerpt: "Reported security incidents and vendor outages for 2026-12-07 to 2026-12-13."
+excerpt: "90 breach and outage reports made the news this week. Among them: Avant Data Breach Impacts Close to 11 Million People; Battery giant LG Energy Solution restarts some factories after cyberattack halts production; DoorDash hack allegedly exposed 274 million email addresses."
 permalink: "/incident-insights/weekly/2026-12-13/"
 categories:
   - "Incident-Insights"

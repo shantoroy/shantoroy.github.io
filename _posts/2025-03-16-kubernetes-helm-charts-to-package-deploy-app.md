@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "#100DaysOfSRE (Day 36): Kubernetes Helm Charts – Package & Deploy Applications"
-excerpt: "Learn how to use Helm Charts for managing Kubernetes applications efficiently."
+excerpt: "Helm is a package manager for Kubernetes that simplifies the deployment and management of applications. Helm uses Helm charts, which are collections of preconfigured Kubernetes resources (e.g., deployments, services, config maps) packaged together. Here’s why Helm charts are beneficial for Kubernetes application deployment."
 seo_title: "Kubernetes Helm Charts – Package & Deploy Applications"
 seo_description: "Step-by-step guide to Kubernetes Helm Charts, packaging applications, and deploying them in a reproducible way."
 header:

@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "AI Security News Digest – December 21, 2026"
-excerpt: "Daily summary of AI and cybersecurity news from BleepingComputer, Dark Reading, SecurityWeek, The Hacker News."
+excerpt: "Today’s strongest AI-security signals came from attacks exploiting AI-agent ecosystems and risks created by agents operating beyond their intended scope. The items also point to AI-enabled offensive activity and faster vulnerability exploitation."
 permalink: /ai-security-digest/2026-12-21/
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

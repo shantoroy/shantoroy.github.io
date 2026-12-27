@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Cybersecurity News Digest \u2013 December 5, 2026"
-excerpt: "Daily summary of general cybersecurity news from BleepingComputer, Dark Reading, SANS ISC, SecurityWeek, The Hacker News, The Record and more."
+excerpt: "AI-related risks featured prominently, from prompt injection and AI-assisted data theft to questions about accountability for autonomous agents. The day also brought several actively exploited vulnerabilities and major data exposures, alongside a notable shift in browser certificate trust."
 permalink: "/cybersecurity-digest/2026-12-05/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

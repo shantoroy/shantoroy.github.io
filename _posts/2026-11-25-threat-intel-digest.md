@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Vulnerability Digest \u2013 November 25, 2026"
-excerpt: "3 KEV additions, 15 critical CVEs and 8 advisories."
+excerpt: "The day's reporting centers on three newly added CISA Known Exploited Vulnerabilities: an unsafe deserialization flaw in Idunno AntiCsrf (CVE-2026-131914, CVSS 9.3), a Drupal Core installer flaw that could allow site reinstallation via install.php (CVE-2026-132165), and an Optimizely Web Experimentation signup flaw allowing user impersonation and Project JavaScript modification (CVE-2026-132224,…"
 permalink: "/threat-intel-digest/2026-11-25/"
 canonical_url: "https://shantoroy.com/threat-intel/reports/daily/2026-11-25/"
 header:

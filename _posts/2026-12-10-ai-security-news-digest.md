@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "AI Security News Digest – December 10, 2026"
-excerpt: "Daily summary of AI and cybersecurity news from BleepingComputer, Dark Reading, SecurityWeek, The Hacker News."
+excerpt: "Today’s stories highlight AI in both attack execution and exposure: threat actors are using LLMs and AI agents in intrusions, while prompt injection and a sandbox-escape bug raise risks from agents themselves. Anthropic also updated its policy to restrict Claude-assisted cryptanalysis."
 permalink: /ai-security-digest/2026-12-10/
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

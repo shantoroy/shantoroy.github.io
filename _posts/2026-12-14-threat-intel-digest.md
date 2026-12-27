@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Vulnerability Digest \u2013 December 14, 2026"
-excerpt: "0 KEV additions, 8 critical CVEs and 0 advisories."
+excerpt: "Today’s critical vulnerabilities affect NASA Core Flight System and SBN-Client, BlackVue, D-Link, FusionPBX, Question2Answer, and YurunHttp. Several describe remotely reachable flaws, including command execution and buffer overflows; others risk account takeover or interception of HTTPS traffic. No KEV additions or advisories are reported."
 permalink: "/threat-intel-digest/2026-12-14/"
 canonical_url: "https://shantoroy.com/threat-intel/reports/daily/2026-12-14/"
 header:

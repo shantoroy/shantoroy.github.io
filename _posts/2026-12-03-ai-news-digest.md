@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "AI News Digest \u2013 December 3, 2026"
-excerpt: "Daily summary of the AI industry and research landscape news from Hugging Face, NVIDIA Technical Blog, OpenAI, TechCrunch, The Verge and more."
+excerpt: "The day's AI news centered on agents moving into mainstream products and enterprise infrastructure, with Washington scrutinizing Nvidia and AI policy. Platforms also tightened rules on synthetic media, and the industry lined up behind post-quantum cryptography."
 permalink: "/ai-news-digest/2026-12-03/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

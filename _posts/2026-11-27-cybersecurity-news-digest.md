@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Cybersecurity News Digest \u2013 November 27, 2026"
-excerpt: "Daily summary of general cybersecurity news from BleepingComputer, Dark Reading, SecurityWeek, Simon Willison, The Hacker News, The Record and more."
+excerpt: "The day's themes: actively exploited flaws in edge and enterprise software (Mitel, Juniper, Drupal), supply-chain and developer-targeted attacks, and browser-extension abuse for stealing email and credentials."
 permalink: "/cybersecurity-digest/2026-11-27/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

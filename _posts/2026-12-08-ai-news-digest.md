@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "AI News Digest \u2013 December 8, 2026"
-excerpt: "Daily summary of the AI industry and research landscape news from Hugging Face, MIT Technology Review, Simon Willison, TechCrunch, The Verge, arXiv and more."
+excerpt: "Today’s stories center on the push to make AI agents more capable and connected, alongside questions about the risks and accountability that come with deployment. New transcription tools and research on agent memory and code reduction also point to continued work on making AI systems more practical and efficient."
 permalink: "/ai-news-digest/2026-12-08/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

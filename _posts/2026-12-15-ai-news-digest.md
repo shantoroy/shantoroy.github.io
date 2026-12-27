@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "AI News Digest \u2013 December 15, 2026"
-excerpt: "Daily summary of the AI industry and research landscape news from Hugging Face, MIT Technology Review, NVIDIA Technical Blog, OpenAI, Simon Willison, TechCrunch and more."
+excerpt: "The day’s stories highlight AI agents moving into everyday computer use, alongside a widening focus on the infrastructure and financing needed to support AI growth. At the same time, companies are navigating deployment delays, questions about training data, and efforts to keep human judgment involved in high-stakes AI development."
 permalink: "/ai-news-digest/2026-12-15/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

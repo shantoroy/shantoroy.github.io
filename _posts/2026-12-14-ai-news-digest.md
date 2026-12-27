@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "AI News Digest \u2013 December 14, 2026"
-excerpt: "Daily summary of the AI industry and research landscape news from Simon Willison, TechCrunch and more."
+excerpt: "Today’s items highlight AI’s growing presence in creative work and the tools agents use to document it. They also point to how AI-generated imagery can carry political associations beyond its surface aesthetics."
 permalink: "/ai-news-digest/2026-12-14/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

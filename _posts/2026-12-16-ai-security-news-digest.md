@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "AI Security News Digest – December 16, 2026"
-excerpt: "Daily summary of AI and cybersecurity news from BleepingComputer, Dark Reading, Krebs on Security, SecurityWeek, The Hacker News."
+excerpt: "Today’s items highlight AI agents and attack frameworks accelerating credential theft and supply-chain compromise, alongside concerns that AI-assisted development can spread exposed credentials. They also point to attackers using these tools to exploit existing security weaknesses rather than relying solely on novel vulnerabilities."
 permalink: /ai-security-digest/2026-12-16/
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

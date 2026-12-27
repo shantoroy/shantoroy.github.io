@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "AI Security News Digest – December 23, 2026"
-excerpt: "Daily summary of AI and cybersecurity news from BleepingComputer, Dark Reading, SecurityWeek, The Hacker News."
+excerpt: "AI appeared both as an attack enabler and as part of the software and platforms defenders must secure. Reports also highlighted malicious agent skills, AI-assisted targeting, and a new model positioned for vulnerability research and remediation."
 permalink: /ai-security-digest/2026-12-23/
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

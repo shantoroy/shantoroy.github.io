@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Cybersecurity News Digest \u2013 November 25, 2026"
-excerpt: "Daily summary of general cybersecurity news from BleepingComputer, Cisco Talos, Dark Reading, SANS ISC, Schneier on Security, SecurityWeek and more."
+excerpt: "Today's digest is dominated by AI-assisted offensive activity hitting core security infrastructure, alongside critical virtualization patches and a wave of vendor and government breaches. Vishing-driven extortion and exposed admin interfaces also featured heavily."
 permalink: "/cybersecurity-digest/2026-11-25/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

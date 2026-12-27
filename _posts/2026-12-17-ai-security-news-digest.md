@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "AI Security News Digest – December 17, 2026"
-excerpt: "Daily summary of AI and cybersecurity news from BleepingComputer, Dark Reading, SecurityWeek, The Hacker News."
+excerpt: "AI-related security stories today span agent supply-chain exposure, AI-assisted attacks on government systems, and privacy risks surrounding Gemini. Other reports focus on AI-generated cryptographic research and the prospect of AI-enabled attackers exploiting software flaws and targeting sensitive industries."
 permalink: /ai-security-digest/2026-12-17/
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "AI News Digest \u2013 December 11, 2026"
-excerpt: "Daily summary of the AI industry and research landscape news from Hugging Face, NVIDIA Technical Blog, OpenAI, Simon Willison, TechCrunch, The Verge and more."
+excerpt: "AI industry news centered on deployment: Google is adding transcription models and reusable AI skills to its products, while OpenAI reported results from a molecular-structure benchmark. Infrastructure, governance, and risk were also prominent, from Nvidia’s proposed chip-diversion controls to concerns about AI development pace and Anthropic’s corporate oversight."
 permalink: "/ai-news-digest/2026-12-11/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

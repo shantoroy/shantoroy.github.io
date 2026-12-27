@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "AI News Digest \u2013 November 29, 2026"
-excerpt: "Daily summary of the AI industry and research landscape news from Simon Willison, TechCrunch, The Verge and more."
+excerpt: "This week's items span AI-startup fragility, sovereign-model strategy, trust in deployed assistants, and legal friction between major players. Smaller notes cover on-device image editing and data tooling."
 permalink: "/ai-news-digest/2026-11-29/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

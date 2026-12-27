@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Cybersecurity News Digest \u2013 November 29, 2026"
-excerpt: "Daily summary of general cybersecurity news from BleepingComputer, SANS ISC, SecurityWeek, TechCrunch, The Hacker News and more."
+excerpt: "This week's digest is dominated by supply-chain and third-party exposure, with account-takeover incidents at consumer and education platforms. Government cloud intrusion reporting and a trojanized-utility campaign add to the pressure on defenders. On the tooling side, several analyst staples shipped updates worth applying."
 permalink: "/cybersecurity-digest/2026-11-29/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

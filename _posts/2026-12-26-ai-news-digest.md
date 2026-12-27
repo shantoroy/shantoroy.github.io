@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "AI News Digest \u2013 December 26, 2026"
-excerpt: "Daily summary of the AI industry and research landscape news from Simon Willison, TechCrunch, The Verge and more."
+excerpt: "AI coverage today spans governance and safety debates alongside practical uses of generative tools in creative work and software development. A recurring theme is how AI’s effects are showing up both inside research communities and in everyday developer workflows."
 permalink: "/ai-news-digest/2026-12-26/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

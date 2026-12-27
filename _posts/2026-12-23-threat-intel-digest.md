@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Vulnerability Digest \u2013 December 23, 2026"
-excerpt: "6 KEV additions, 15 critical CVEs and 12 advisories."
+excerpt: "Today’s findings center on severe remote vulnerabilities: KEV additions include unauthenticated command execution, account creation, and sensitive-information exposure across Movable Type, Quantum CatDV, and ServiceNow AI Platform. The critical CVE list includes multiple 10.0-rated issues affecting Pheditor, NPMplus, and Mitel MiCollab, alongside 9.9-rated Adobe and OpenShift AI vulnerabilities."
 permalink: "/threat-intel-digest/2026-12-23/"
 canonical_url: "https://shantoroy.com/threat-intel/reports/daily/2026-12-23/"
 header:

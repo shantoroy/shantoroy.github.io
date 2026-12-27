@@ -8,7 +8,6 @@
   .nav .links a { padding: 6px 12px; border-radius: 8px; font-size: .92rem; color: var(--muted); text-decoration: none; transition: .2s; }
   .nav .links > a.cta { color: #fff; background: var(--grad); font-weight: 600; white-space: nowrap; }
   .nav .links > a[aria-current], .nav .labm > summary[aria-current] { box-shadow: inset 0 -3px 0 #fff; }
-  .nav .links .labm-menu a.active { background: var(--card) !important; }
   .nav .icon-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); width: 36px; height: 36px; border-radius: 10px; cursor: pointer; font: inherit; font-size: 1rem; }
   .nav #theme { width: auto; padding: 0 12px; font-size: .85rem; white-space: nowrap; }
   .nav .burger { display: none; }
@@ -29,16 +28,7 @@
       <a href="/incident-insights/" class="cta"{% if page.url == "/incident-insights/" %} aria-current="page"{% endif %}>Incident Insights</a>
       <a href="/ai-sec-hub/" class="cta"{% if page.url == "/ai-sec-hub/" %} aria-current="page"{% endif %}>AI/CyberSec Hub</a>
       {% include lab-menu.html %}
-      <details class="labm labm-cta">
-        <summary{% if page.url == "/portfolio/" %} aria-current="page"{% endif %}>Portfolio <span aria-hidden="true">▾</span></summary>
-        <div class="labm-menu" role="menu">
-          <a role="menuitem" href="/portfolio/#about"><span class="labm-i">👤</span><span><b>About</b><small>Who I am and what I work on.</small></span></a>
-          <a role="menuitem" href="/portfolio/#experience"><span class="labm-i">💼</span><span><b>Experience</b><small>Roles and impact so far.</small></span></a>
-          <a role="menuitem" href="/portfolio/#projects"><span class="labm-i">🛠️</span><span><b>Projects</b><small>Things I have built.</small></span></a>
-          <a role="menuitem" href="/portfolio/#skills"><span class="labm-i">🧠</span><span><b>Skills</b><small>Tools and areas I work in.</small></span></a>
-          <a role="menuitem" href="/portfolio/#research"><span class="labm-i">🔬</span><span><b>Research</b><small>Publications and academic work.</small></span></a>
-        </div>
-      </details>
+      <a href="/portfolio/" class="cta"{% if page.url == "/portfolio/" %} aria-current="page"{% endif %}>Portfolio</a>
     </nav>
     <div style="display:flex;gap:8px">
       {% include theme-select.html %}

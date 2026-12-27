@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "AI Security News Digest – November 27, 2026"
-excerpt: "Daily summary of AI and cybersecurity news from BleepingComputer, Dark Reading, The Hacker News."
+excerpt: "This week's AI-security news centers on AI-assisted intrusions reaching real critical infrastructure, plus a wave of AI-themed threats and defensive tooling. Several items are only loosely tied to AI security, so I've kept only the stories with a clear connection."
 permalink: /ai-security-digest/2026-11-27/
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

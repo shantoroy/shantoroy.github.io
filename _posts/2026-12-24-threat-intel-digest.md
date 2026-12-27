@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Vulnerability Digest \u2013 December 24, 2026"
-excerpt: "4 KEV additions, 15 critical CVEs and 2 advisories."
+excerpt: "Today’s advisories highlight unauthenticated command injection and access-control flaws across Movable Type, Quantum CatDV, Mitel MiCollab, facileManager, and other products. Four Movable Type and Quantum CatDV issues were added to the Known Exploited Vulnerabilities catalog; additional critical disclosures include several CVSS 10.0 flaws."
 permalink: "/threat-intel-digest/2026-12-24/"
 canonical_url: "https://shantoroy.com/threat-intel/reports/daily/2026-12-24/"
 header:

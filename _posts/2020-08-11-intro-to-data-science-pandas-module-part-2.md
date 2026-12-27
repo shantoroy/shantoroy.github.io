@@ -16,6 +16,7 @@ tags:
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "heart"
+excerpt: "In the previous post, we have seen some basic usages of the pandas module. In this post, we will take a look at some more useful functionalities of the module."
 ---
 
 In the [previous post](https://shantoroy.com/python/intro-to-data-science-pandas-module/), we have seen some basic usages of the `pandas` module. In this post, we will take a look at some more useful functionalities of the module.

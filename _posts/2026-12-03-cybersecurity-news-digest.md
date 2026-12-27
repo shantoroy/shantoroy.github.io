@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Cybersecurity News Digest \u2013 December 3, 2026"
-excerpt: "Daily summary of general cybersecurity news from BleepingComputer, Dark Reading, OpenAI, SANS ISC, SecurityWeek, Simon Willison and more."
+excerpt: "The day's coverage centered on AI as both attacker and attack surface: autonomous agents and AI pentest tools were used against real targets, while agencies and vendors pushed faster post-quantum cryptography migration. Alongside this, critical vulnerabilities and state-linked ICS activity kept up the usual pressure."
 permalink: "/cybersecurity-digest/2026-12-03/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

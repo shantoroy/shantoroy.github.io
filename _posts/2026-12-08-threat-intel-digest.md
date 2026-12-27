@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Vulnerability Digest \u2013 December 8, 2026"
-excerpt: "1 KEV additions, 15 critical CVEs and 12 advisories."
+excerpt: "The report includes one newly listed known-exploited vulnerability: an unauthenticated email could trigger script execution in Outlook on the web and allow mail access or sending as the affected user."
 permalink: "/threat-intel-digest/2026-12-08/"
 canonical_url: "https://shantoroy.com/threat-intel/reports/daily/2026-12-08/"
 header:

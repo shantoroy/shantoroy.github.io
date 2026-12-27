@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Cybersecurity News Digest \u2013 December 25, 2026"
-excerpt: "Daily summary of general cybersecurity news from BleepingComputer, Dark Reading, Schneier on Security, SecurityWeek, The Hacker News, The Record and more."
+excerpt: "The day’s most urgent stories center on active exploitation of serious flaws in exposed enterprise software, alongside warnings about weaknesses in Windows file sharing. Major data breaches and payment-page compromises underscore risks across both service providers and customer-facing systems, while AI’s role in vulnerability discovery and attacks remains a recurring theme."
 permalink: "/cybersecurity-digest/2026-12-25/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

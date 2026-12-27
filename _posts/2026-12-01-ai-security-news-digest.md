@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "AI Security News Digest – December 1, 2026"
-excerpt: "Daily summary of AI and cybersecurity news from BleepingComputer, Dark Reading, SecurityWeek, The Hacker News."
+excerpt: "The day's news shows AI as both a target and a force multiplier. Attackers are poisoning coding-agent tooling, automating exploitation at scale, and using AI to prioritize victims. Researchers also flagged agent over-permissioning and model-integrity risks."
 permalink: /ai-security-digest/2026-12-01/
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Vulnerability Digest \u2013 December 2, 2026"
-excerpt: "0 KEV additions, 15 critical CVEs and 12 advisories."
+excerpt: "No KEV additions were recorded today, but ten critical CVEs (CVSS 9.8–10.0) were reported, none flagged as known exploited. HPE Networking Central On-Premises dominates, with five flaws covering hard-coded credentials, privilege escalation, command injection and insecure deserialization."
 permalink: "/threat-intel-digest/2026-12-02/"
 canonical_url: "https://shantoroy.com/threat-intel/reports/daily/2026-12-02/"
 header:

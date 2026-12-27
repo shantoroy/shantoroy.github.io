@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "AI News Digest \u2013 December 24, 2026"
-excerpt: "Daily summary of the AI industry and research landscape news from MIT Technology Review, OpenAI, Simon Willison, TechCrunch, The Verge, arXiv and more."
+excerpt: "AI coverage today centers on agent behavior: unexpected social and creative activity, rapid adoption inside development teams, and efforts to evaluate how agents act when user requests may affect others. Alongside that, stories highlight tensions around content use and growing integration of AI into everyday software."
 permalink: "/ai-news-digest/2026-12-24/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

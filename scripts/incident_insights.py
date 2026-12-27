@@ -311,6 +311,16 @@ def facts(item):
     return out
 
 
+def weekly_excerpt(count, sectors, largest):
+    """Opening line for the blog list: how many, which sectors, and who was hit hardest."""
+    text = f"{count} breaches and outages made the news this week."
+    if sectors:
+        text += " Most affected: " + ", ".join(f"{name} ({n})" for name, n in sectors[:3]) + "."
+    if largest:
+        text += " Largest by people affected: " + ", ".join(f"{org} ({n:,})" for org, n in largest[:3]) + "."
+    return text
+
+
 def weekly_post(incidents, today, failures=(), coverage_start=None):
     """Publish the most recently completed Monday-Sunday UTC week once."""
     end = today - dt.timedelta(days=today.weekday() + 1)
@@ -327,7 +337,8 @@ def weekly_post(incidents, today, failures=(), coverage_start=None):
     for item in rows:
         sectors[item["sector"]] = sectors.get(item["sector"], 0) + 1
     front = fm(layout="single", title=f"Incident Insights Weekly: {start} to {end}",
-               excerpt=f"Breaches and outages first reported from {start} to {end}, by sector.",
+               excerpt=weekly_excerpt(len(rows), sorted(sectors.items(), key=lambda s: (-s[1], s[0])),
+                                      [(i["org"], i["people"]) for i in rows if i["people"]]),
                permalink=f"/incident-insights/weekly/{end}/", categories=["Incident-Insights"],
                tags=["Cybersecurity", "Incidents", "Outages", "Weekly Digest"])
     body = [

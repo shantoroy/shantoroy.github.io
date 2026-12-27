@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "AI Security News Digest – December 18, 2026"
-excerpt: "Daily summary of AI and cybersecurity news from BleepingComputer, Dark Reading, SecurityWeek, The Hacker News."
+excerpt: "AI-security coverage today focuses on weaknesses in AI infrastructure and agents, from exposed gateway secrets to unsafe package acquisition. Several stories also underline the need to test chatbot controls and prepare for AI-assisted attacks, while one AI-generated cryptography attack remains impractical."
 permalink: /ai-security-digest/2026-12-18/
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

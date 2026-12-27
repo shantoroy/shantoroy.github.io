@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "AI News Digest \u2013 December 6, 2026"
-excerpt: "Daily summary of the AI industry and research landscape news from Simon Willison, TechCrunch, The Verge and more."
+excerpt: "Today’s items span AI business performance, corporate accountability, and practical research on world models for robotics. They also raise a question about authorship norms as more people rely on others to prepare writing and speech."
 permalink: "/ai-news-digest/2026-12-06/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

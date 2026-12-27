@@ -15,6 +15,7 @@ tags:
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "heart"
+excerpt: "Overleaf has been the mostly used cloud-based Latex editor that features collaboration and provides numerous templates across different criteria. Today I found a new alternative and in this post I will share my thought on this new platform."
 ---
 
 

@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Vulnerability Digest \u2013 December 3, 2026"
-excerpt: "0 KEV additions, 15 critical CVEs and 12 advisories."
+excerpt: "The day's data shows no new CISA KEV additions, and none of the ten critical CVEs listed are flagged as known exploited. Four CVSS 10.0 flaws stand out: two stack-based buffer overflows in WatchGuard Endpoint Security's POP3 handling, an unauthenticated remote Python command execution issue in NASA's Trick Simulation Environment variable server, and an incorrect authorization flaw in Synology…"
 permalink: "/threat-intel-digest/2026-12-03/"
 canonical_url: "https://shantoroy.com/threat-intel/reports/daily/2026-12-03/"
 header:

@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Cybersecurity News Digest \u2013 December 26, 2026"
-excerpt: "Daily summary of general cybersecurity news from BleepingComputer, Dark Reading, SANS ISC, Schneier on Security, SecurityWeek, Simon Willison and more."
+excerpt: "Today’s stories highlight risks across software trust and system integrity, from a Linux backdoor and a leaked signing key to a vulnerable container image. Payment data and credentials were also in focus, alongside attacks exploiting weaknesses in online checkout, certificate handling, and deposit processing."
 permalink: "/cybersecurity-digest/2026-12-26/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

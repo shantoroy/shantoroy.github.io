@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Vulnerability Digest \u2013 December 5, 2026"
-excerpt: "3 KEV additions, 15 critical CVEs and 12 advisories."
+excerpt: "Three newly listed KEVs affect Azure API Management and PingIDM, with authorization and permission flaws that can enable privilege escalation or script execution. The critical-CVE list spans authorization, deserialization, SQL construction, path traversal, remote command execution, and device backdoors or hard-coded credentials."
 permalink: "/threat-intel-digest/2026-12-05/"
 canonical_url: "https://shantoroy.com/threat-intel/reports/daily/2026-12-05/"
 header:

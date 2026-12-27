@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Vulnerability Digest \u2013 December 21, 2026"
-excerpt: "0 KEV additions, 15 critical CVEs and 1 advisories."
+excerpt: "Today’s data lists critical vulnerabilities rated 9.8–10.0 across network-facing products, WordPress plugins, MIT krb5, and Kubernetes Cluster API Provider Azure. Several describe unauthenticated or remotely exploitable paths, including arbitrary file deletion, command injection, authentication weaknesses, and code execution."
 permalink: "/threat-intel-digest/2026-12-21/"
 canonical_url: "https://shantoroy.com/threat-intel/reports/daily/2026-12-21/"
 header:

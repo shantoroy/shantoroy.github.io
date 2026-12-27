@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Cybersecurity News Digest \u2013 December 6, 2026"
-excerpt: "Daily summary of general cybersecurity news from BleepingComputer, The Hacker News and more."
+excerpt: "Today’s items highlight active exploitation of enterprise software flaws and the risks of responding to a breach through customer devices. They also point to concerns around app-store vetting, browser certificate trust, and expanding attack surfaces as AI and connected services grow."
 permalink: "/cybersecurity-digest/2026-12-06/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

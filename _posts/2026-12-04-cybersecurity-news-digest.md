@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Cybersecurity News Digest \u2013 December 4, 2026"
-excerpt: "Daily summary of general cybersecurity news from BleepingComputer, Cisco Talos, Dark Reading, OpenAI, SecurityWeek, Simon Willison and more."
+excerpt: "The day’s main themes were renewed urgency around post-quantum cryptography and a widening set of AI-related security concerns, from attacks on organizations to risks in coding tools. Active exploitation and significant data exposure also featured prominently."
 permalink: "/cybersecurity-digest/2026-12-04/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

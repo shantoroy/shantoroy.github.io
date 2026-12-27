@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Vulnerability Digest \u2013 December 25, 2026"
-excerpt: "0 KEV additions, 15 critical CVEs and 0 advisories."
+excerpt: "Critical vulnerabilities affect infrastructure and developer tooling, with facileManager flaws potentially exposing SSH credentials and enabling unauthorized server activation. Forgejo and Argo CD issues put repository secrets or repository contents at risk, while other reported flaws include remote code execution and SQL or command injection. No KEV additions or advisories are listed."
 permalink: "/threat-intel-digest/2026-12-25/"
 canonical_url: "https://shantoroy.com/threat-intel/reports/daily/2026-12-25/"
 header:

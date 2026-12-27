@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Vulnerability Digest \u2013 December 11, 2026"
-excerpt: "4 KEV additions, 15 critical CVEs and 12 advisories."
+excerpt: "Today’s data highlights four newly listed known-exploited vulnerabilities affecting PAN-OS, TeamCity, Fortinet FortiAnalyzer/FortiManager, and Windows IIS. The critical-CVE list spans authentication and authorization flaws, remote code execution, unsafe file handling, and configuration or tenant-isolation weaknesses."
 permalink: "/threat-intel-digest/2026-12-11/"
 canonical_url: "https://shantoroy.com/threat-intel/reports/daily/2026-12-11/"
 header:

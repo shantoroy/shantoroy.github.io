@@ -10,7 +10,7 @@ import sys
 import urllib.request
 import xml.etree.ElementTree as ET
 
-from threat_intel import md_safe, run_copilot
+from threat_intel import intro, md_safe, run_copilot
 
 FEEDS = {
     "The Hacker News": "https://feeds.feedburner.com/TheHackersNews",
@@ -111,7 +111,7 @@ def main():
     front = f"""---
 layout: single
 title: "AI Security News Digest – {dt.date.today().strftime('%B %-d, %Y')}"
-excerpt: "Daily summary of AI and cybersecurity news from {sources}."
+excerpt: {json.dumps(intro(md_safe(body), f"Daily summary of AI and cybersecurity news from {sources}."))}
 permalink: /ai-security-digest/{today}/
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

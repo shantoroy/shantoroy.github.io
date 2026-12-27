@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "#100daysofSRE (Day 18): 25 Intermediate-level Linux Commands useful for SysAdmin, DevOps, and SRE"
-excerpt: "Your blog post excerpt"
+excerpt: "It's the 18th day of the #100dayschallenge, and today I will list 25 useful Linux commands that are handy for SysAdmins, DevOps, and SRE. So, I have planned the contents for next 100 days, and I will be posting one blog post each and everyday under the hashtag #100daysofSRE. ✌️"
 seo_title: "Your meta title"
 seo_description: "Your meta description"
 header:

@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Cybersecurity News Digest \u2013 December 9, 2026"
-excerpt: "Daily summary of general cybersecurity news from BleepingComputer, SANS ISC, Schneier on Security, SecurityWeek, Simon Willison, TechCrunch and more."
+excerpt: "The day’s major themes were active exploitation and an unusually large Microsoft patch cycle, alongside several significant incidents affecting customer data and infrastructure providers. AI also featured in security discussions, from attacks on coding agents to Fortra’s response to an event it described as AI-driven."
 permalink: "/cybersecurity-digest/2026-12-09/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

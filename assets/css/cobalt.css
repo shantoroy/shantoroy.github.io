@@ -65,3 +65,5 @@ html[data-look="cobalt"] a:is(.card, .topic, .rcard, .tcard):hover { border-colo
 
 /* page title above the blog's list pages, every look */
 .page-band .page__title { max-width: 1280px; margin: 0 auto; padding: 1em 1em 0; }
+/* list pages have no right sidebar, so use its space */
+@media (min-width: 1024px) { .sidebar + .archive { padding-right: 0; } .sidebar + .archive .archive__item-excerpt { max-width: 80ch; } }

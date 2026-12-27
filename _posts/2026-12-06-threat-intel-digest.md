@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Vulnerability Digest \u2013 December 6, 2026"
-excerpt: "0 KEV additions, 15 critical CVEs and 1 advisories."
+excerpt: "Today’s findings include critical vulnerabilities in pnpm and Enterprise-licensed LiteLLM proxies, alongside high-severity issues in Nextcloud SSO and several WordPress plugins. Reported risks include file writes or disclosure, privilege escalation, local file inclusion, and object injection. A separate node-tar advisory describes denial of service through unbounded memory allocation."
 permalink: "/threat-intel-digest/2026-12-06/"
 canonical_url: "https://shantoroy.com/threat-intel/reports/daily/2026-12-06/"
 header:

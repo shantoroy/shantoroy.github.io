@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Vulnerability Digest \u2013 December 26, 2026"
-excerpt: "0 KEV additions, 15 critical CVEs and 0 advisories."
+excerpt: "The feed lists ten critical vulnerabilities across messaging, identity, API gateway, deployment, and enterprise management products. Several involve unauthenticated access or remote code execution, while others enable authentication bypass or command injection. No KEV additions or separate advisories are listed."
 permalink: "/threat-intel-digest/2026-12-26/"
 canonical_url: "https://shantoroy.com/threat-intel/reports/daily/2026-12-26/"
 header:

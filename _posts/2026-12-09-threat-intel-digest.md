@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Vulnerability Digest \u2013 December 9, 2026"
-excerpt: "0 KEV additions, 15 critical CVEs and 12 advisories."
+excerpt: "Today’s data highlights ten critical CVEs, all scored 10.0 and none marked as KEV additions. Reported issues include unauthenticated access or code execution, buffer overflows, SQL injection, path control, and sandbox boundary weaknesses. Advisories span enterprise and industrial products, django CMS, and the MongoDB Node.js driver. No KEV additions were reported."
 permalink: "/threat-intel-digest/2026-12-09/"
 canonical_url: "https://shantoroy.com/threat-intel/reports/daily/2026-12-09/"
 header:

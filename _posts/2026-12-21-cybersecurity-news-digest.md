@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Cybersecurity News Digest \u2013 December 21, 2026"
-excerpt: "Daily summary of general cybersecurity news from BleepingComputer, Dark Reading, Schneier on Security, SecurityWeek, TechCrunch, The Hacker News and more."
+excerpt: "Today’s stories highlight attacks on software and developer workflows, alongside persistent credential theft and several large-scale data exposures. Unpatched vulnerabilities and the long tail of stolen credentials remain practical risks even as organizations face newer supply-chain and mobile threats."
 permalink: "/cybersecurity-digest/2026-12-21/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

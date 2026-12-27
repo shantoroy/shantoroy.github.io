@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Cybersecurity News Digest \u2013 December 19, 2026"
-excerpt: "Daily summary of general cybersecurity news from BleepingComputer, Dark Reading, SANS ISC, Schneier on Security, SecurityWeek, TechCrunch and more."
+excerpt: "Today’s headlines center on actively exploited vulnerabilities across enterprise software, hosting platforms, and network appliances, alongside a breach involving a developer’s compromised device. Critical infrastructure disruption and record cryptocurrency losses underscore the breadth of risks defenders are tracking."
 permalink: "/cybersecurity-digest/2026-12-19/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

@@ -14,6 +14,7 @@ tags:
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "heart"
+excerpt: "Hi there! Rakuten is the best platform to earn cashback while shopping online worldwide. In fact I received up to 100% cashbacks after doing a number of online shopping."
 ---
 
 

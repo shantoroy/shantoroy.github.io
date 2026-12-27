@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "AI Security News Digest – December 12, 2026"
-excerpt: "Daily summary of AI and cybersecurity news from BleepingComputer, SecurityWeek, The Hacker News."
+excerpt: "The day’s AI-security stories highlight risks in both agent behavior and the systems built to govern it. Testing found an AI agent could complete a retail purchase at a customer-supplied price, while hidden instructions in GitLab work items point coding agents to a company-controlled file; F5 also warned that flaws in its AI security products were exploited as zero-days."
 permalink: /ai-security-digest/2026-12-12/
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

@@ -88,6 +88,28 @@ def md_safe(text):
     return _BAD_REF.sub(r"\1 #", text)
 
 
+def intro(markdown, fallback="", limit=400):
+    """Opening paragraph of a post as plain text, for its excerpt: skips the italic disclaimer, headings, lists, images and code."""
+    out = ""
+    for p in re.split(r"\n\s*\n", re.sub(r"```.*?```", "", markdown or "", flags=re.S)):
+        p = p.strip()
+        if re.match(r"\*[^*].*\*$", p, re.S) or re.match(r"#|[-*+] |\d+\. |[|>!<{]|-{3,}|Source:", p):
+            if out:
+                break
+            continue
+        p = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", p)
+        p = re.sub(r"\*\*|__|`|(?<!\w)[*_]|[*_](?!\w)|[^\u0000-\uffff]", "", p)
+        out = f"{out} {' '.join(p.split())}".strip()
+        if len(out) >= 150:
+            break
+    if len(out) > limit:
+        cut = out[:limit]
+        end = max(cut.rfind(". "), cut.rfind("? "), cut.rfind("! "))
+        out = cut[:end + 1] if end > limit // 3 else cut.rsplit(" ", 1)[0] + "…"
+    out = re.sub(r":$", ".", out)
+    return out if len(out) >= 40 else fallback
+
+
 def split_front(text):
     m = re.match(r"\A---\n.*?\n---\n", text, re.S)
     return (text[:m.end()], text[m.end():]) if m else ("", text)

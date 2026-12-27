@@ -15,6 +15,7 @@ tags:
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "heart"
+excerpt: "I prefer installing both in a virtual machine. For that, first, we need to install Virtualbox or VMWare Workstation. Then we can download a Ubuntu Server and install it in virtualbox."
 ---
 
 ## Installation of Ryu Controller and Mininet

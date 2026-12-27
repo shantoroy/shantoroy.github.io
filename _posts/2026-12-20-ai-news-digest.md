@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "AI News Digest \u2013 December 20, 2026"
-excerpt: "Daily summary of the AI industry and research landscape news from Simon Willison, TechCrunch, The Verge and more."
+excerpt: "AI’s year-end picture is mixed: models are described as more capable and moving from chatbots toward agents, while public backlash and questions about deployment and research restrictions persist. The items also highlight AI’s uneven impact—from a high-profile mathematical claim to everyday coding workflows."
 permalink: "/ai-news-digest/2026-12-20/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

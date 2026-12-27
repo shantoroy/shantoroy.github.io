@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "AI Security News Digest – December 13, 2026"
-excerpt: "Daily summary of AI and cybersecurity news from BleepingComputer, SecurityWeek, The Hacker News."
+excerpt: "AI-security coverage today spans both attackers using AI to speed up post-compromise searches and defenders testing how AI agents behave during security work. Other reports point to AI-enabled mobile-app analysis for fraud and AI-assisted vulnerability hunting."
 permalink: /ai-security-digest/2026-12-13/
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

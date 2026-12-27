@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Incident Insights Weekly: 2026-12-14 to 2026-12-20"
-excerpt: "Breaches and outages first reported from 2026-12-14 to 2026-12-20, by sector."
+excerpt: "29 breaches and outages made the news this week. Most affected: Technology (5), Government (4), Healthcare (4). Largest by people affected: Abbott (14,500,000), HM Revenue & Customs (8,500,000), Government of Alberta (5,000,000)."
 permalink: "/incident-insights/weekly/2026-12-20/"
 categories:
   - "Incident-Insights"

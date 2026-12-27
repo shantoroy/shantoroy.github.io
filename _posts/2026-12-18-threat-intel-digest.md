@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Vulnerability Digest \u2013 December 18, 2026"
-excerpt: "3 KEV additions, 15 critical CVEs and 12 advisories."
+excerpt: "Today’s additions include three known exploited vulnerabilities affecting PingAM, Barracuda Email Security Gateway, and Drupal Core, with risks including unintended elevated access, remote command injection, and unauthorized data disclosure."
 permalink: "/threat-intel-digest/2026-12-18/"
 canonical_url: "https://shantoroy.com/threat-intel/reports/daily/2026-12-18/"
 header:

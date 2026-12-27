@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Cybersecurity News Digest \u2013 December 17, 2026"
-excerpt: "Daily summary of general cybersecurity news from BleepingComputer, Dark Reading, Krebs on Security, MIT Technology Review, NVIDIA Technical Blog, OpenAI and more."
+excerpt: "Today’s reports center on active exploitation of critical software flaws, alongside compromises of developer infrastructure and attacks disrupting or destroying systems. Several incidents also highlight the risk to organizations that operate essential services or hold sensitive data."
 permalink: "/cybersecurity-digest/2026-12-17/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

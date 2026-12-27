@@ -729,14 +729,6 @@ description: "Shanto Roy is an AI Security Engineer (PhD, Cybersecurity) securin
   document.querySelectorAll('.stat b').forEach(function (n) {
     new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { count(n); o.disconnect(); } }).observe(n);
   });
-
-  // active nav link
-  var secs = document.querySelectorAll('section[id]'), as = document.querySelectorAll('.links a[href*="#"]');
-  secs.forEach(function (s) {
-    new IntersectionObserver(function (es) {
-      if (es[0].isIntersecting) as.forEach(function (a) { a.classList.toggle('active', a.hash === '#' + s.id); });
-    }, { rootMargin: '-45% 0px -50% 0px' }).observe(s);
-  });
 })();
 </script>
 </body>

@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Cybersecurity News Digest \u2013 December 22, 2026"
-excerpt: "Daily summary of general cybersecurity news from BleepingComputer, Dark Reading, Microsoft Security, OpenAI, Schneier on Security, SecurityWeek and more."
+excerpt: "Today’s stories highlight expanding exposure across software supply chains, cloud services, and cryptocurrency platforms, alongside AI-enabled threats and increasingly autonomous offensive tools. Post-quantum migration is also moving onto near-term planning timelines."
 permalink: "/cybersecurity-digest/2026-12-22/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

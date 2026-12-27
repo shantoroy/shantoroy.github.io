@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "AI News Digest \u2013 December 1, 2026"
-excerpt: "Daily summary of the AI industry and research landscape news from BleepingComputer, Dark Reading, MIT Technology Review, OpenAI, Schneier on Security, SecurityWeek and more."
+excerpt: "Today's AI news centered on cryptography worries and AI-assisted intrusions. Anthropic's quantum-attack finding and the new review group set off crypto speculation, while attackers used AI to breach organizations and poison developer tooling."
 permalink: "/ai-news-digest/2026-12-01/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

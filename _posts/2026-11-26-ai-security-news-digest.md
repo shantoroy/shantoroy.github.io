@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "AI Security News Digest – November 26, 2026"
-excerpt: "Daily summary of AI and cybersecurity news from BleepingComputer, SecurityWeek, The Hacker News."
+excerpt: "The day's news centers on AI-enabled offense: national agencies are warning about autonomous, agent-driven attacks on critical infrastructure, and a vendor zero-day campaign is suspected of using AI assistance. Elsewhere, a weekly roundup touches on AI server hijacking among other threats."
 permalink: /ai-security-digest/2026-11-26/
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

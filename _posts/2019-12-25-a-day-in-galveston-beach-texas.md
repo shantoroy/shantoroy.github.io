@@ -12,6 +12,7 @@ tags:
   - Houston
   - Texas
   - USA
+excerpt: "It is the semester break and a few from our community wanted to have fresh airs. So, we chose Galveston beach as it is just an hour's drive from Harris County. We spent a few hours there until sunset and it was enjoyable. This is also the first time I went outside Houston's main city after arriving in the USA."
 ---
 
 It is the semester break and a few from our community wanted to have fresh airs. So, we chose Galveston beach as it is just an hour's drive from Harris County. We spent a few hours there until sunset and it was enjoyable. This is also the first time I went outside Houston's main city after arriving in the USA. 

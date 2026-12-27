@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Vulnerability Digest \u2013 November 29, 2026"
-excerpt: "0 KEV additions, 15 critical CVEs and 0 advisories."
+excerpt: "Today's critical CVEs are dominated by remotely exploitable flaws in consumer and SOHO networking gear. TRENDnet, Tenda, and D-Link routers are affected by OS command injection or missing authentication (CVSS 9.3), and public exploits are available for all of them."
 permalink: "/threat-intel-digest/2026-11-29/"
 canonical_url: "https://shantoroy.com/threat-intel/reports/daily/2026-11-29/"
 header:

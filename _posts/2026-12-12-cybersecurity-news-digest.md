@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Cybersecurity News Digest \u2013 December 12, 2026"
-excerpt: "Daily summary of general cybersecurity news from BleepingComputer, Cisco Talos, OpenAI, SANS ISC, SecurityWeek, Simon Willison and more."
+excerpt: "Today’s stories are dominated by actively exploited vulnerabilities in enterprise infrastructure and developer-facing software, alongside fresh reports of customer and personal-data exposure. Several incidents also highlight risks from trusted suppliers, browser extensions, and AI-agent instructions."
 permalink: "/cybersecurity-digest/2026-12-12/"
 header:
   image: "https://live.staticflickr.com/65535/55672381423_3128d9aaf7_b.jpg"

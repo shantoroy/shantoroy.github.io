@@ -1,7 +1,7 @@
 ---
 layout: "single"
 title: "Vulnerability Digest \u2013 December 4, 2026"
-excerpt: "1 KEV additions, 15 critical CVEs and 12 advisories."
+excerpt: "A newly added known-exploited vulnerability affects Acronis Backup integrations with cPanel & WHM and Plesk. The critical CVEs span Synology, Azure Center for SAP Solutions, IBM Langflow OSS, and IBM AIX/VIOS, with reported risks including unauthorized file access, code or command execution, and denial of service."
 permalink: "/threat-intel-digest/2026-12-04/"
 canonical_url: "https://shantoroy.com/threat-intel/reports/daily/2026-12-04/"
 header:
