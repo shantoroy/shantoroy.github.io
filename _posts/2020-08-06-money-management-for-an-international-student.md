@@ -73,8 +73,7 @@ As you can see, I am a content creator and run this blog. I also have started a 
 4. Buy wholesale amount from [Costco](https://www.costco.com/)
 5. Find the nearby Dollar shop, for example, Dollar Tree
 6. Buy Used Items from [Good Will](https://www.goodwill.org/)
-7. Buy Amazon products for free (e.g., [Cashbackbase](https://www.cashbackbase.com/i/mps607blz6))
-8. Get deals (e.g., [Rakuten](https://www.rakuten.com/r/STONEH425?eeid=28187), [SlickDeals](https://slickdeals.net/))
+7. Get deals (e.g., [Rakuten](https://www.rakuten.com/r/STONEH425?eeid=28187), [SlickDeals](https://slickdeals.net/))
 
 ---
 ## Promotions and Referrals (US Residents Only)

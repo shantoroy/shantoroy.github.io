@@ -29,7 +29,6 @@ Here, in this post, I provide the list of `Latex CV/Resume template` collection 
 Obviosly, `Overleaf` has the best collection CV/resume. You can even publish your own one here. Other collections are not bad either.
 * [Overleaf CV Templates](https://www.overleaf.com/gallery/tagged/cv)
 * [LatexTemplate CV Collection](https://www.latextemplates.com/cat/curricula-vitae)
-* [10+ LaTeX Resume & CV Templates [Academic & Tech Jobs]](https://zety.com/blog/latex-resume-template)
 
 
 ## Popular One-page Resume Templates

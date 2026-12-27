@@ -34,9 +34,7 @@ In the following, I list a few collection of Python Cheatsheets:
 
 3. [https://gto76.github.io/python-cheatsheet/](https://gto76.github.io/python-cheatsheet/)
 
-5. [https://cheatography.com/tag/python/](https://cheatography.com/tag/python/)
-
-I find [Cheatography](https://cheatography.com/) as the primary resource of cheatsheets for any language or topic out there. It includes cheatsheets of programming languages, databases, tools, DevOps, Markup, Frameworks, and different useful topics.
+I find Cheatography as the primary resource of cheatsheets for any language or topic out there. It includes cheatsheets of programming languages, databases, tools, DevOps, Markup, Frameworks, and different useful topics.
 
 That's all for today! Have a great day!!!
 Cheers!!! :sunglasses:

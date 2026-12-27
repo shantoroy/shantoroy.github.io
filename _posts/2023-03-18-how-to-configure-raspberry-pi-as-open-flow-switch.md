@@ -276,7 +276,6 @@ You can also read my other posts related to `Raspberry Pi`:
 1. [Configuring Raspberry PI as an OpenFlow switch](https://praveennotes.com/2019/02/01/Configuring-Raspberry-PI-as-an-OpenFlow-switch.html)
 2. [Converting a Raspberry Pi to a OpenFlow Switch](https://sumitrokgp.wordpress.com/2017/05/18/converting-a-raspberry-pi-to-a-openflow-switch/)
 3. [Install OVS (Openvswitch) in Raspberry-Pi](https://techflow360.com/install-ovs-openvswitch-in-raspberry-pi/)
-4. [PiOVS: Raspberry Pi Open vSwitch](https://www.telematika.org/post/piovs-raspberry-pi-open-vswitch/)
 5. [Open vSwitch database connection failure after rebooting](https://stackoverflow.com/questions/28506053/open-vswitch-database-connection-failure-after-rebooting)
 6. [[Official] Open vSwitch Releases](https://docs.openvswitch.org/en/latest/faq/releases/)
 <!--stackedit_data:
