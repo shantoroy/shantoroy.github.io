@@ -250,6 +250,7 @@ description: "Learn AI security with a video course, hands-on labs, cheat sheets
 </main>
 <footer><div class="wrap">© {{ site.time | date: "%Y" }} Shanto Roy · <a href="/portfolio/">Portfolio</a> · <a href="/resources/">Resources</a> · <a href="/labs/">Labs</a> · <a href="/blog/">Blog</a> · <a href="/portfolio/#contact">Contact</a></div></footer>
 <script src="/assets/js/progress.js?v=1"></script>
+<script src="/assets/js/local-day.js?v=1"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -294,7 +295,7 @@ description: "Learn AI security with a video course, hands-on labs, cheat sheets
   });
   load('ai-sec-hub/briefing.json', function (b) {
     if (!b.aisec || !b.aisec.length) return;
-    $('brief-title').textContent = 'AI security briefing · ' + day(b.date);
+    load('ai-sec-hub/meta.json', function (m) { $('brief-title').textContent = 'AI security briefing · ' + localDay(b.date, m.updated).text; });
     var ul = $('brief-list'); ul.replaceChildren(); b.aisec.forEach(function (t) { ul.append(el('li', t)); });
   });
   load('threat-intel/meta.json', function (m) { if (m.kev) $('kev').textContent = m.kev.toLocaleString('en') + ' known exploited'; });

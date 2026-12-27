@@ -370,6 +370,7 @@ description: "AI security and cybersecurity news updated through the day: LLM se
   </div>
 </footer>
 
+<script src="/assets/js/local-day.js?v=1"></script>
 <script>
 (function () {
   var BASE = "{{ '/assets/data/ai-sec-hub/' | relative_url }}";
@@ -462,7 +463,8 @@ description: "AI security and cybersecurity news updated through the day: LLM se
     var b = brief[state.tab];
     $('today').hidden = !!state.q;
     $('brief').hidden = !(b && b.length);
-    if (b && b.length) $('brief').innerHTML = '<h2>✦ Today’s briefing · <span class="mono" style="font-weight:400;color:var(--muted)">' + esc(brief.date || '') + '</span></h2><ul>' + b.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul><p class="disclaimer">AI-generated overview of the headlines below.</p>';
+    var when = localDay(brief.date, meta.updated);
+    if (b && b.length) $('brief').innerHTML = '<h2>✦ ' + (when.today ? 'Today’s' : 'Latest') + ' briefing · <span class="mono" style="font-weight:400;color:var(--muted)">' + esc(when.text) + '</span></h2><ul>' + b.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul><p class="disclaimer">AI-generated overview of the headlines below.</p>';
 
     var base = items.filter(function (i) { return i.tabs.indexOf(state.tab) >= 0 && (!state.q || i._h.indexOf(state.q) >= 0); });
     $('panels').innerHTML = PANELS.map(function (p) {
