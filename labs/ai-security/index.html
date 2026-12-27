@@ -51,12 +51,6 @@ redirect_from:
     button { font: inherit; color: inherit; }
     .wrap { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
     .glow { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(700px 420px at 90% -5%, rgba(244,63,94,.10), transparent 60%), radial-gradient(600px 420px at 0% 30%, rgba(124,140,255,.12), transparent 60%); }
-    header.nav { position: sticky; top: 0; z-index: 60; backdrop-filter: blur(14px); background: color-mix(in srgb, var(--bg) 82%, transparent); border-bottom: 1px solid var(--border); }
-    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 12px; }
-    .logo { font-weight: 800; letter-spacing: -.02em; } .logo span { color: var(--accent2); }
-    .links { display: flex; gap: 4px; align-items: center; }
-    .links a { padding: 6px 12px; border-radius: 8px; font-size: .9rem; color: var(--muted); } .links a:hover { color: var(--text); background: var(--card); }
-    .icon-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); height: 34px; padding: 0 12px; border-radius: 10px; cursor: pointer; font-size: .85rem; }
     .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .hero { padding: 22px 0 8px; display: flex; gap: 20px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; }
     .hero h1 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); letter-spacing: -.03em; line-height: 1.1; }
@@ -198,12 +192,12 @@ redirect_from:
 
     @media (max-width: 1100px) { .rowbar { grid-template-columns: 120px minmax(0, 1fr) 56px; } .g6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .strip { grid-template-columns: 1fr 1fr; } .nextm { grid-column: 1 / -1; } .fwgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 860px) {
-      .shell { grid-template-columns: 1fr; } .tabs { flex-direction: row; overflow-x: auto; position: sticky; top: 58px; z-index: 20; background: var(--bg); padding: 6px 0; }
+      .shell { grid-template-columns: 1fr; } .tabs { flex-direction: row; overflow-x: auto; position: sticky; top: 64px; z-index: 20; background: var(--bg); padding: 6px 0; }
       .tabs button { white-space: nowrap; padding: 8px 10px; } .tabs .reset { margin: 0 0 0 auto; }
       .g2, .g3 { grid-template-columns: 1fr; } .split { grid-template-columns: 1fr; } .alist { max-height: 300px; }
       .rowbar { grid-template-columns: 120px 1fr 56px; } .hide-sm { display: none; }
     }
-    @media (max-width: 640px) { .links a:not(.keep) { display: none; } .g6 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .strip { grid-template-columns: 1fr 1fr; gap: 8px; } .meter { min-width: 0; padding: 8px 10px; gap: 8px; } .meter b { font-size: 1.25rem; } .meter small { font-size: .7rem; } .ring { width: 34px; height: 34px; } .meter.tri { display: none; } .ev { grid-template-columns: 58px 1fr; } .ev .k { display: none; } }
+    @media (max-width: 640px) { .g6 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .strip { grid-template-columns: 1fr 1fr; gap: 8px; } .meter { min-width: 0; padding: 8px 10px; gap: 8px; } .meter b { font-size: 1.25rem; } .meter small { font-size: .7rem; } .ring { width: 34px; height: 34px; } .meter.tri { display: none; } .ev { grid-template-columns: 58px 1fr; } .ev .k { display: none; } }
   </style>
   {% include favicon.html %}
   {% include theme.html %}
@@ -211,18 +205,7 @@ redirect_from:
 </head>
 <body>
 <div class="glow"></div>
-<header class="nav"><div class="wrap">
-  <a href="/" class="logo">shanto<span>.</span>roy</a>
-  <nav class="links" aria-label="Site">
-    <a href="/portfolio/" class="keep">Portfolio</a>
-    <a href="#learn">Learn</a>
-    <a href="/incident-insights/">Incident Insights</a>
-    <a href="/ai-sec-hub/">AI/CyberSec Hub</a>
-    {% include lab-menu.html %}
-    <a href="/blog/" class="keep">Blog</a>
-    {% include theme-select.html %}
-  </nav>
-</div></header>
+{% include site-nav.html %}
 
 <main class="wrap">
   <div class="hero">

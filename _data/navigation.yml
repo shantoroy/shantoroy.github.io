@@ -10,10 +10,10 @@ main:
     url: /incident-insights/
   - title: "AI/CyberSec Hub"
     url: /ai-sec-hub/
-  - title: "Labs"
-    url: /labs/
   - title: "Resources"
     url: /resources/
+  - title: "Labs"
+    url: /labs/
   - title: "Portfolio"
     url: /portfolio/
   - title: "About"

@@ -10,12 +10,6 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; }
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
 .glow { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(600px 400px at 85% 0%, rgba(124,140,255,.16), transparent 60%), radial-gradient(500px 400px at 0% 40%, rgba(34,211,238,.09), transparent 60%); }
-header.nav { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px); background: color-mix(in srgb, var(--bg) 80%, transparent); border-bottom: 1px solid var(--border); }
-.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 12px; }
-.logo { font-weight: 800; letter-spacing: -.02em; } .logo span { color: var(--accent2); }
-.links { display: flex; gap: 4px; align-items: center; }
-.links a { padding: 6px 12px; border-radius: 8px; font-size: .9rem; color: var(--muted); } .links a:hover { color: var(--text); background: var(--card); }
-.icon-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); height: 34px; padding: 0 12px; border-radius: 10px; cursor: pointer; font-size: .85rem; }
 .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .eyebrow { font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent2); font-weight: 600; }
 .hero { padding: 40px 0 22px; }
@@ -116,7 +110,7 @@ footer p + p { margin-top: 6px; font-size: .8rem; }
   .question-nav { flex-basis: 100%; }
   #question-list { max-height: 220px; }
 }
-@media (max-width: 640px) { .links a:not(.keep) { display: none; } .question-container { padding: 18px; } .nav-buttons .btn { flex: 1; padding: 9px 10px; font-size: .84rem; } }
+@media (max-width: 640px) { .question-container { padding: 18px; } .nav-buttons .btn { flex: 1; padding: 9px 10px; font-size: .84rem; } }
 .ack .col { display: flex; } .ack .col > .card { flex: 1; }
 .ack > .card { margin-top: 24px; }
 .ack .card-header.bg-primary { background: color-mix(in srgb, var(--accent) 16%, var(--card2)); }

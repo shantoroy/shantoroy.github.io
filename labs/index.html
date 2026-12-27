@@ -36,12 +36,6 @@ redirect_from:
     a { color: inherit; text-decoration: none; }
     .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
     .glow { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(600px 400px at 85% 0%, rgba(124,140,255,.16), transparent 60%), radial-gradient(500px 400px at 0% 40%, rgba(34,211,238,.09), transparent 60%); }
-    header.nav { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px); background: color-mix(in srgb, var(--bg) 80%, transparent); border-bottom: 1px solid var(--border); }
-    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 12px; }
-    .logo { font-weight: 800; letter-spacing: -.02em; } .logo span { color: var(--accent2); }
-    .links { display: flex; gap: 4px; align-items: center; }
-    .links a { padding: 6px 12px; border-radius: 8px; font-size: .9rem; color: var(--muted); } .links a:hover { color: var(--text); background: var(--card); }
-    .icon-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); height: 34px; padding: 0 12px; border-radius: 10px; cursor: pointer; font: inherit; font-size: .85rem; }
     .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
     h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.03em; line-height: 1.1; margin: 56px 0 10px; }
     .lede { color: var(--muted); max-width: 680px; font-size: 1.05rem; }
@@ -50,7 +44,6 @@ redirect_from:
     .card:hover { border-color: var(--accent); transform: translateY(-3px); }
     .card .i { font-size: 2rem; } .card h2 { font-size: 1.15rem; } .card p { color: var(--muted); font-size: .92rem; flex: 1; } .card .go { color: var(--accent2); font-weight: 600; font-size: .9rem; }
     footer { padding: 30px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: .88rem; } footer a { color: var(--accent2); }
-    @media (max-width: 640px) { .links a:not(.keep) { display: none; } }
   </style>
   {% include favicon.html %}
   {% include theme.html %}
@@ -58,18 +51,7 @@ redirect_from:
 </head>
 <body>
 <div class="glow"></div>
-<header class="nav"><div class="wrap">
-  <a href="/" class="logo">shanto<span>.</span>roy</a>
-  <nav class="links">
-    <a href="/portfolio/" class="keep">Portfolio</a>
-    <a href="/threat-intel/">Threat Intel</a>
-    <a href="/incident-insights/">Incident Insights</a>
-    <a href="/ai-sec-hub/">AI/CyberSec Hub</a>
-    {% include lab-menu.html %}
-    <a href="/blog/" class="keep">Blog</a>
-    {% include theme-select.html %}
-  </nav>
-</div></header>
+{% include site-nav.html %}
 <main class="wrap">
   <h1><span class="grad">Interactive labs</span></h1>
   <p class="lede">Browser-based tools for learning by doing. Nothing to install and no sign-up; your progress stays in your browser.</p>

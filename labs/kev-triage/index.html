@@ -23,7 +23,7 @@ redirect_from:
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/resources/res.css?v=2">
+  <link rel="stylesheet" href="/resources/res.css?v=3">
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@graph": [
     {"@type": "WebApplication", "@id": "{{ page.url | absolute_url }}#app", "name": "KEV Triage Lab", "url": "{{ page.url | absolute_url }}",
@@ -67,7 +67,7 @@ redirect_from:
     .x.endpoint { background: color-mix(in srgb, var(--warn) 20%, transparent); color: var(--warn); }
     .x.internal { background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent); }
 
-    .score { position: sticky; top: 58px; z-index: 30; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; padding: 10px 14px; margin-bottom: 12px; border-radius: 12px; border: 1px solid var(--border); background: color-mix(in srgb, var(--bg2) 92%, transparent); backdrop-filter: blur(10px); font-size: .86rem; color: var(--muted); }
+    .score { position: sticky; top: 64px; z-index: 30; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; padding: 10px 14px; margin-bottom: 12px; border-radius: 12px; border: 1px solid var(--border); background: color-mix(in srgb, var(--bg2) 92%, transparent); backdrop-filter: blur(10px); font-size: .86rem; color: var(--muted); }
     .score b { color: var(--text); font-size: 1.05rem; }
     .score .bar { flex: 1 1 140px; height: 6px; border-radius: 6px; background: var(--card2); overflow: hidden; } .score .bar i { display: block; height: 100%; width: 0; background: var(--grad); transition: width .3s; }
     .kev { border: 1px solid var(--border); background: var(--card); border-radius: 16px; padding: 16px 18px; margin-bottom: 14px; }
@@ -116,18 +116,7 @@ redirect_from:
 </head>
 <body>
 <div class="glow"></div>
-<header class="nav"><div class="wrap">
-  <a href="/" class="logo">shanto<span>.</span>roy</a>
-  <nav class="links">
-    <a href="/portfolio/" class="keep">Portfolio</a>
-    <a href="/threat-intel/">Threat Intel</a>
-    <a href="/incident-insights/">Incident Insights</a>
-    <a href="/ai-sec-hub/">AI/CyberSec Hub</a>
-    {% include lab-menu.html %}
-    <a href="/blog/" class="keep">Blog</a>
-    {% include theme-select.html %}
-  </nav>
-</div></header>
+{% include site-nav.html %}
 
 <main class="wrap">
   <p class="crumbs"><a href="/">Home</a> › <a href="/labs/">Labs</a> › KEV Triage Lab</p>

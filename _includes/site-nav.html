@@ -1,15 +1,36 @@
-{%- comment -%} Header of the homepage and the portfolio, with a menu button on small screens. {%- endcomment -%}
+{%- comment -%} The one header for every page outside the blog theme: change the menu here only. Pass sub= for a second row under it. {%- endcomment -%}
+<style>
+  header.nav { position: {% if page.url == "/" or page.url == "/portfolio/" %}fixed{% else %}sticky{% endif %}; top: 0; left: 0; right: 0; z-index: 70; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: color-mix(in srgb, var(--bg) 78%, transparent); border-bottom: 1px solid var(--border); }
+  .nav > .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 64px; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .nav .logo { font-weight: 800; letter-spacing: -.02em; font-size: 1.1rem; color: var(--text); text-decoration: none; }
+  .nav .logo span { color: var(--accent2); }
+  .nav .links { display: flex; gap: 6px; align-items: center; }
+  .nav .links a { padding: 6px 12px; border-radius: 8px; font-size: .92rem; color: var(--muted); text-decoration: none; transition: .2s; }
+  .nav .links > a.cta { color: #fff; background: var(--grad); font-weight: 600; white-space: nowrap; }
+  .nav .links > a[aria-current], .nav .labm > summary[aria-current] { box-shadow: inset 0 -3px 0 #fff; }
+  .nav .links .labm-menu a.active { background: var(--card) !important; }
+  .nav .icon-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); width: 36px; height: 36px; border-radius: 10px; cursor: pointer; font: inherit; font-size: 1rem; }
+  .nav #theme { width: auto; padding: 0 12px; font-size: .85rem; white-space: nowrap; }
+  .nav .burger { display: none; }
+  @media (max-width: 1100px) {
+    .nav .burger { display: inline-block; }
+    .nav .links .labm-menu { position: static; width: auto; box-shadow: none; margin-top: 6px; }
+    .nav .links { position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; align-items: stretch; background: var(--bg2); padding: 12px 24px 20px; border-bottom: 1px solid var(--border); display: none; max-height: calc(100vh - 64px); max-height: calc(100dvh - 64px); overflow-y: auto; }
+    .nav .links.open { display: flex; }
+  }
+</style>
 <header class="nav">
   <div class="wrap">
     <a href="/" class="logo">shanto<span>.</span>roy</a>
     <nav class="links" id="links">
-      <a href="/blog/" class="cta">Blog</a>
-      <a href="/threat-intel/" class="cta">Threat Intel</a>
-      <a href="/incident-insights/" class="cta">Incident Insights</a>
-      <a href="/ai-sec-hub/" class="cta">AI/CyberSec Hub</a>
-      {% include lab-menu.html cta=true %}
+      <a href="/" class="cta"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a>
+      <a href="/blog/" class="cta"{% if page.url == "/blog/" %} aria-current="page"{% endif %}>Blog</a>
+      <a href="/threat-intel/" class="cta"{% if page.url == "/threat-intel/" %} aria-current="page"{% endif %}>Threat Intel</a>
+      <a href="/incident-insights/" class="cta"{% if page.url == "/incident-insights/" %} aria-current="page"{% endif %}>Incident Insights</a>
+      <a href="/ai-sec-hub/" class="cta"{% if page.url == "/ai-sec-hub/" %} aria-current="page"{% endif %}>AI/CyberSec Hub</a>
+      {% include lab-menu.html %}
       <details class="labm labm-cta">
-        <summary>Portfolio <span aria-hidden="true">▾</span></summary>
+        <summary{% if page.url == "/portfolio/" %} aria-current="page"{% endif %}>Portfolio <span aria-hidden="true">▾</span></summary>
         <div class="labm-menu" role="menu">
           <a role="menuitem" href="/portfolio/#about"><span class="labm-i">👤</span><span><b>About</b><small>Who I am and what I work on.</small></span></a>
           <a role="menuitem" href="/portfolio/#experience"><span class="labm-i">💼</span><span><b>Experience</b><small>Roles and impact so far.</small></span></a>
@@ -24,28 +45,8 @@
       <button class="icon-btn burger" id="burger" aria-label="Menu">☰</button>
     </div>
   </div>
+  {{ include.sub }}
 </header>
-<style>
-  header.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: color-mix(in srgb, var(--bg) 70%, transparent); border-bottom: 1px solid var(--border); }
-  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .logo { font-weight: 800; letter-spacing: -.02em; font-size: 1.1rem; }
-  .logo span { color: var(--accent2); }
-  .links { display: flex; gap: 6px; align-items: center; }
-  .links a { padding: 6px 12px; border-radius: 8px; font-size: .92rem; color: var(--muted); transition: .2s; }
-  .links a:hover, .links a.active { color: var(--text); background: var(--card); }
-  .links a.cta { color: #fff; background: var(--grad); font-weight: 600; }
-  #theme { width: auto; padding: 0 12px; font-size: .85rem; white-space: nowrap; }
-  .icon-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); width: 36px; height: 36px; border-radius: 10px; cursor: pointer; font-size: 1rem; }
-  .burger { display: none; }
-  .links > a, .links .labm > summary { white-space: nowrap; }
-  .links .labm-menu a.active { background: var(--card) !important; }
-  @media (max-width: 1020px) {
-    .burger { display: inline-block; }
-    .links .labm-menu { position: static; width: auto; box-shadow: none; margin-top: 6px; }
-    .links { position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; align-items: stretch; background: var(--bg2); padding: 12px 24px 20px; border-bottom: 1px solid var(--border); display: none; max-height: calc(100vh - 64px); max-height: calc(100dvh - 64px); overflow-y: auto; }
-    .links.open { display: flex; }
-  }
-</style>
 <script>
 (function () {
   var links = document.getElementById('links');

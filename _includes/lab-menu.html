@@ -1,5 +1,5 @@
-{%- comment -%} "Resources ▾" and "Labs ▾" dropdowns. Pass cta=true to style it like the highlighted nav buttons. {%- endcomment -%}
-<details class="labm{% if include.cta %} labm-cta{% endif %}">
+{%- comment -%} "Resources ▾" and "Labs ▾" dropdowns. Used by site-nav.html. {%- endcomment -%}
+<details class="labm labm-cta">
   <summary{% if page.url contains '/resources/' %} aria-current="page"{% endif %}>Resources <span aria-hidden="true">▾</span></summary>
   <div class="labm-menu" role="menu">
     <a role="menuitem" href="/resources/course/"{% if page.url contains '/resources/course/' %} aria-current="page"{% endif %}><span class="labm-i">🎬</span><span><b>Video Course</b><small>Become an AI Security Engineer: short lessons with code and exercises.</small></span></a>
@@ -10,18 +10,17 @@
     <a role="menuitem" class="labm-all" href="/resources/">All resources →</a>
   </div>
 </details>
-<details class="labm{% if include.cta %} labm-cta{% endif %}">
-  <summary>Labs <span aria-hidden="true">▾</span></summary>
+<details class="labm labm-cta">
+  <summary{% if page.url contains '/labs/' %} aria-current="page"{% endif %}>Labs <span aria-hidden="true">▾</span></summary>
   <div class="labm-menu" role="menu">
     {%- for l in site.data.labs.labs %}
     <a role="menuitem" href="{{ l.url }}"{% if l.url == page.url %} aria-current="page"{% endif %}><span class="labm-i">{{ l.icon }}</span><span><b>{{ l.name }}</b><small>{{ l.desc }}</small></span></a>
     {%- endfor %}
     <a role="menuitem" class="labm-all" href="/labs/">All labs →</a>
-      </div>
+  </div>
 </details>
 <style>
   .labm { position: relative; }
-  .links .icon-btn { white-space: nowrap; }
   .labm > summary { list-style: none; cursor: pointer; padding: 6px 12px; border-radius: 8px; font-size: .9rem; color: var(--muted); user-select: none; white-space: nowrap; }
   .labm > summary::-webkit-details-marker { display: none; }
   .labm > summary:hover, .labm[open] > summary, .labm > summary[aria-current] { color: var(--text); background: var(--card); }
@@ -33,13 +32,6 @@
   .labm-i { font-size: 1.2rem; line-height: 1.3; }
   .labm-menu .labm-all { justify-content: center; font-size: .82rem; color: var(--accent2) !important; border-top: 1px solid var(--border); border-radius: 0 0 10px 10px; margin-top: 4px; }
   .labm-menu .labm-res { border-top: 0; margin-top: 0; border-radius: 10px; }
-  @media (max-width: 1100px) { .links.open .labm-menu { position: static; width: auto; box-shadow: none; margin-top: 6px; } }
-  /* keep the menu on one line: only the main links on tablets, only the dropdowns and theme button on phones */
-  @media (max-width: 860px) { .links:not(.open):has(.labm) { flex-wrap: nowrap; } .links:not(.open):has(.labm) > a:not(.keep) { display: none; } }
-  @media (max-width: 480px) { .links:not(.open):has(.labm) > a { display: none; } }
-  @media (max-width: 640px) { .links:has(.labm) > a.keep[href="/portfolio/"] { display: none; } .labm > summary { padding: 6px 8px; } }
-  @media (max-width: 480px) { .links:has(.labm) > a.keep[href="/blog/"] { display: none; } }
-  @media (max-width: 760px) { .labm-menu { position: fixed; left: 12px; right: 12px; width: auto; top: 64px; max-height: calc(100vh - 80px); overflow: auto; } .links.open .labm-menu { position: static; } }
 </style>
 <script>
 (function (nav) { document.addEventListener('DOMContentLoaded', function () {

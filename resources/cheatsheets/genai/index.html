@@ -25,7 +25,7 @@ redirect_from:
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/resources/res.css?v=2">
+  <link rel="stylesheet" href="/resources/res.css?v=3">
   <link rel="stylesheet" href="/resources/cheat.css?v=6">
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@graph": [
@@ -41,18 +41,7 @@ redirect_from:
 </head>
 <body>
 <div class="glow"></div>
-<header class="nav"><div class="wrap">
-  <a href="/" class="logo">shanto<span>.</span>roy</a>
-  <nav class="links">
-    <a href="/portfolio/" class="keep">Portfolio</a>
-    <a href="/threat-intel/">Threat Intel</a>
-    <a href="/incident-insights/">Incident Insights</a>
-    <a href="/ai-sec-hub/">AI/CyberSec Hub</a>
-    {% include lab-menu.html %}
-    <a href="/blog/" class="keep">Blog</a>
-    {% include theme-select.html %}
-  </nav>
-</div></header>
+{% include site-nav.html %}
 
 <main class="wrap">
   <p class="crumbs"><a href="/">Home</a> › <a href="/resources/">Resources</a> › <a href="/resources/cheatsheets/">Cheat sheets</a> › Generative AI</p>

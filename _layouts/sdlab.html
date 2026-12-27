@@ -72,13 +72,6 @@
     .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .glow { position: fixed; inset: 0; z-index: -1; pointer-events: none;
       background: radial-gradient(600px 400px at 85% 0%, rgba(124,140,255,.14), transparent 60%), radial-gradient(500px 400px at 0% 40%, rgba(34,211,238,.08), transparent 60%); }
-    header.nav { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: color-mix(in srgb, var(--bg) 80%, transparent); border-bottom: 1px solid var(--border); }
-    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 12px; }
-    .logo { font-weight: 800; letter-spacing: -.02em; } .logo span { color: var(--accent2); }
-    .links { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
-    .links a { padding: 6px 12px; border-radius: 8px; font-size: .9rem; color: var(--muted); }
-    .links a:hover { color: var(--text); background: var(--card); }
-    .icon-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); height: 34px; padding: 0 12px; border-radius: 10px; cursor: pointer; font: inherit; font-size: .85rem; white-space: nowrap; }
     .eyebrow { font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent2); font-weight: 600; }
     h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -.03em; line-height: 1.1; font-weight: 800; margin: 6px 0 8px; }
     h2 { font-size: 1.5rem; letter-spacing: -.02em; margin-bottom: 6px; }
@@ -248,7 +241,6 @@
       .zt { display: none; }
       .zoom { bottom: 64px; }
       .how { grid-template-columns: 1fr 1fr; }
-      .links a:not(.keep) { display: none; }
     }
     @media (prefers-reduced-motion: reduce) { .blk.hl { animation: none; } }
   </style>
@@ -258,20 +250,7 @@
 </head>
 <body>
 <div class="glow"></div>
-<header class="nav">
-  <div class="wrap">
-    <a href="/" class="logo">shanto<span>.</span>roy</a>
-    <nav class="links">
-      <a href="/portfolio/" class="keep">Portfolio</a>
-      <a href="#learn">Learn</a>
-      <a href="/incident-insights/">Incident Insights</a>
-      <a href="/ai-sec-hub/">AI/CyberSec Hub</a>
-      {% include lab-menu.html %}
-      <a href="/blog/" class="keep">Blog</a>
-      {% include theme-select.html %}
-    </nav>
-  </div>
-</header>
+{% include site-nav.html %}
 
 <main>
 <div class="wrap">

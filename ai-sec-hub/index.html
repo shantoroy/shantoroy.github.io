@@ -184,15 +184,6 @@ description: "AI security and cybersecurity news updated through the day: LLM se
     .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .glow { position: fixed; inset: 0; z-index: -1; pointer-events: none;
       background: radial-gradient(600px 400px at 85% 0%, rgba(124,140,255,.16), transparent 60%), radial-gradient(500px 400px at 0% 40%, rgba(34,211,238,.09), transparent 60%); }
-    header.nav { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: color-mix(in srgb, var(--bg) 72%, transparent); border-bottom: 1px solid var(--border); }
-    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
-    .logo { font-weight: 800; letter-spacing: -.02em; }
-    .logo span { color: var(--accent2); }
-    .links { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
-    .links a { padding: 6px 12px; border-radius: 8px; font-size: .9rem; color: var(--muted); transition: .2s; }
-    .links a:hover { color: var(--text); background: var(--card); }
-    .icon-btn#theme { width: auto; padding: 0 12px; font-size: .85rem; white-space: nowrap; }
-    .icon-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); width: 36px; height: 36px; border-radius: 10px; cursor: pointer; }
     .eyebrow { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent2); font-weight: 600; }
     h1 { font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -.03em; line-height: 1.1; font-weight: 800; margin: 10px 0 12px; }
     h2 { font-size: 1.5rem; letter-spacing: -.02em; margin-bottom: 18px; }
@@ -250,7 +241,6 @@ description: "AI security and cybersecurity news updated through the day: LLM se
     @media (max-width: 860px) {
       .stats { grid-template-columns: repeat(2, 1fr); } .two { grid-template-columns: 1fr; }
       .tools { grid-template-columns: 1fr 1fr; } .tools input { grid-column: 1 / -1; }
-      .links a:not(.keep) { display: none; }
     }
   
     .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin: 6px 0 4px; }
@@ -312,19 +302,7 @@ description: "AI security and cybersecurity news updated through the day: LLM se
 </head>
 <body>
 <div class="glow"></div>
-<header class="nav">
-  <div class="wrap">
-    <a href="/" class="logo">shanto<span>.</span>roy</a>
-    <nav class="links">
-      <a href="/portfolio/" class="keep">Portfolio</a>
-      <a href="/threat-intel/">Threat Intel</a>
-      <a href="/incident-insights/">Incident Insights</a>
-      {% include lab-menu.html %}
-      <a href="/blog/" class="keep">Blog</a>
-      {% include theme-select.html %}
-    </nav>
-  </div>
-</header>
+{% include site-nav.html %}
 
 <main>
   <div class="wrap hero">
