@@ -1,5 +1,34 @@
 [
  {
+  "date": "2026-12-26",
+  "story": "A leaked Adoptium key was used to sign a Temurin marketplace listing after its Linux download URL was changed to an outside host.",
+  "question": "A software listing has a valid signature, but there is evidence its signing key may have leaked. What should a consumer infer?",
+  "why": "A digital signature confirms that a particular key signed data; it does not prove the key was still under the publisher's control or that the download is safe. If a key may be compromised, pause use and verify the release and key status through an independent trusted channel before installing.",
+  "options": [
+   "The key leak matters only for new versions; previously published files remain safe by default.",
+   "Trust the listing if the marketplace account is verified, since platform identity confirms the file's publisher.",
+   "Trust the download if the signature verifies, because signatures prevent anyone without the original publisher from changing it.",
+   "The signature proves that key signed the listing, not that the key or download remains trustworthy."
+  ],
+  "notes": [
+   "A leak can undermine trust in files signed with that key, depending on when they were signed.",
+   "A verified account does not show that the signing key is still controlled by its owner.",
+   "A leaked key may let someone create signatures that verify.",
+   ""
+  ],
+  "answer": 3,
+  "source": {
+   "title": "Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL",
+   "source": "The Hacker News",
+   "url": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html"
+  },
+  "sheet": {
+   "name": "Cryptography",
+   "url": "/resources/cheatsheets/cryptography/"
+  },
+  "lab": null
+ },
+ {
   "date": "2026-12-25",
   "story": "An attacker reportedly regained access to Scylla Cloud using credentials ScyllaDB had already deleted from its Jenkins build server. The services that issued those credentials still accepted them.",
   "question": "A stolen credential is deleted from a build server, but a connected service still accepts it. What is the key response?",

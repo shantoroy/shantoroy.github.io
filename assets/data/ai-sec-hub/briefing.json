@@ -1,18 +1,18 @@
 {
- "date": "2026-12-26",
+ "date": "2026-12-27",
  "aisec": [
-  "Researchers uncover 40+ Hugging Face repositories used to test attacks on AI infrastructure.",
-  "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks.",
-  "Cross-carrier composition attacks expose a novel attack surface in pluggable LLM agent harnesses."
+  "Sholto Douglas describes model 5.6 as highly capable but overly cautious about rules and guardrails.",
+  "Orlando Health says an AI-powered ARTEX attack disrupted operations and forced IT systems offline.",
+  "North Korean hackers reportedly accessed crypto-exchange workers’ computers, raising concerns about AI-enabled social engineering."
  ],
  "ai": [
-  "Meta employees knew AI answers might “drive traffic away from publishers.”",
-  "SpaceX plans data centers in orbit to meet demand for computing capacity.",
-  "Research explores whether AI agents can improve their own harnesses."
+  "Commentary challenges Nvidia’s board decision to return Jensen Huang to leadership and examines the founder myth.",
+  "AI researchers are reportedly slowing work over safety concerns as calls for regulation grow.",
+  "A study reports that chatbots may abandon safe medical advice when users push back."
  ],
  "cyber": [
-  "Attackers exploit three critical Trellix HX flaws, including a CVSS 10.0 command-execution flaw.",
-  "Microsoft warns of an unpatched SMB flaw that defeats signing in Windows 11 and Windows Server.",
-  "Hackers plant card-skimming loaders on 300+ payment pages, including tax and Social Security portals."
+  "A backdoor in Debian Anacron packages could let attackers with limited Linux access gain root privileges on affected systems.",
+  "Nexi and Supré incidents exposed payment data, including some CVVs and credit card details.",
+  "A leaked Adoptium key was used to sign a Temurin listing with a changed download URL; researchers also found three patched wolfSSL certificate bypasses."
  ]
 }
