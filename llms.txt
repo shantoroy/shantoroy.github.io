@@ -7,7 +7,8 @@ sitemap: false
 > Shanto Roy is an AI Platform Security Engineer at Charles Schwab (PhD in Cybersecurity, University of Houston). He works on AI guardrails, AI traffic monitoring, policy enforcement and incident response for enterprise AI platforms, and writes about AI security, cybersecurity, and cyber deception. This site contains his portfolio, a technical blog, and two automated intelligence dashboards.
 
 ## Main pages
-- [Portfolio]({{ '/' | absolute_url }}): Background, experience, projects, research and contact details.
+- [Home]({{ '/' | absolute_url }}): Learning paths, today's AI security news and the daily challenge.
+- [Portfolio]({{ '/portfolio/' | absolute_url }}): Background, experience, projects, research and contact details.
 - [Threat Intelligence Dashboard]({{ '/threat-intel/' | absolute_url }}): Daily-updated, searchable CVEs, CISA KEV entries, NVD data and security advisories with AI summaries; daily and weekly reports.
 - [AI/CyberSec Hub]({{ '/ai-sec-hub/' | absolute_url }}): Daily-updated AI, cybersecurity and AI-security news, blogs, arXiv papers, community discussions, GitHub projects and a curated resource directory.
 - [AI Security Career Lab]({{ '/labs/ai-security-career/' | absolute_url }}): Interactive AI security career tool: skills self-assessment across 50 topics, readiness for six AI security roles, transition roadmaps from SRE/DevOps, security, software, ML and GRC backgrounds, project ideas and a time-to-target calculator.
