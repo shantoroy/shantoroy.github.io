@@ -117,9 +117,6 @@ SOAR is a orchestrated management system for incident response. An example workf
 ## SIEM vs EDR vs SOAR
 `SIEM` primarily focus on correlating data received from different types of sources, and creating an alert system. `EDR` on the other hand helps investigating attacks by utilizing end-point data and providing automated response. `SOAR` focuses on improving security function visibility by ensuring proper collaboration between sec-ops teams. SOAR is more people-oriented and can use third-party sources for threat intelligence. Also, SOAR is capable of integrating with cross-platform security and networking products.
 
-## References
-1. [Security Information and Event Management (SIEM) Solution & it’s importance](https://layots.com/security-information-and-event-management-siem-solution-its-importance/)
-2. [A Beginner's Guide to EDR Security](https://www.fool.com/the-blueprint/edr/)
 <!--stackedit_data:
 eyJoaXN0b3J5IjpbLTc3NDIwNDM5Miw2MjQ4MTI5MThdfQ==
 -->

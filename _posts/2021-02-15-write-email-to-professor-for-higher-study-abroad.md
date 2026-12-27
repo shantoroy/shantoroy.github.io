@@ -74,7 +74,7 @@ TOEFL:  [Write yours] ( R-  [Write yours], L -  [Write yours], S -  [Write yours
 I used the following format. You can use similar type of endings.
 > Sorry for the lengthy email and thanks in advance. I will feel highly privileged if you write me back a few words.
 
->Please find my CV here - [Curriculum Vitae](https://sites.google.com/site/shantoroyiit/curriculum-vitae_1)
+>Please find my CV here - Curriculum Vitae
 Other personal details -  [shantoroy.me](https://shantoroy.me/)
 
 > Thanking you,

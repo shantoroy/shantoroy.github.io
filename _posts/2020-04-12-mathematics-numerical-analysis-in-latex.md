@@ -78,10 +78,6 @@ You can find all necessary Latex commands in the following link-
 
 [http://cs.brown.edu/about/system/managed/latex/doc/symbols.pdf](http://cs.brown.edu/about/system/managed/latex/doc/symbols.pdf)
 
-As this is a public document, I embed here for your convenience.
-
-<iframe src="https://drive.google.com/file/d/1mZ9nyAn1PN1vd4Ls7--0-ox8ns-FNwin/preview" width="100%" height="650"></iframe>
-
 
 ## Example Equations
 Please check this [Overleaf Document](https://www.overleaf.com/read/kyqrmhfcnrwx) to find real different examples related to general equations, matrix, and calculus.

@@ -96,7 +96,6 @@ Performance testing is another important aspect of SRE that ensures a system doe
 ## References
 * [Load Testing vs Stress Testing vs Performance Testing](https://www.guru99.com/performance-vs-load-vs-stress-testing.html)
 * [Testing for Reliability](https://sre.google/sre-book/testing-reliability/)
-* [Performance Testing, Load Testing & Stress Testing Explained](https://www.bmc.com/blogs/load-testing-performance-testing-and-stress-testing-explained/)
 * [Performance Testing vs. Load Testing vs. Stress Testing](https://www.blazemeter.com/blog/performance-testing-vs-load-testing-vs-stress-testing)
 * [Performance Testing Vs Load Testing Vs Stress Testing (Difference)](https://www.softwaretestinghelp.com/what-is-performance-testing-load-testing-stress-testing/)
 * [OpenAI ChatGPT](https://chat.openai.com/)

@@ -64,7 +64,6 @@ I'm also adding an example mapping of some popular services here:
 While writing the post, I found some free materials posted by `Linuxopsys` on twitter:
 
 * Linux → [https://www.netacad.com/courses/os-it/ndg-linux-essentials](https://www.netacad.com/courses/os-it/ndg-linux-essentials) 
-* Bash → [https://linuxopsys.com/?s=bash](https://linuxopsys.com/?s=bash) 
 * AWS → [https://explore.skillbuilder.aws](https://explore.skillbuilder.aws) 
 * Azure → [https://learn.microsoft.com](https://learn.microsoft.com) 
 * DevOps → [https://edx.org/learn/devops](https://edx.org/learn/devops) 

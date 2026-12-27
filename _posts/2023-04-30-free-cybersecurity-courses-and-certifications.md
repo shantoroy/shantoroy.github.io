@@ -55,10 +55,6 @@ Alright, here's the list:
 🔐28. Maryland Software Security: [https://lnkd.in/e3z4zFmJ](https://lnkd.in/e3z4zFmJ)  
 🔐29. Stanford Cyber Resiliency: [https://lnkd.in/eg9BM5Bv](https://lnkd.in/eg9BM5Bv)
 
-There is another related post. Check out the following:
-
-<iframe src="https://www.linkedin.com/embed/feed/update/urn:li:share:7058330857211662336" height="820" width="504" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
-
 It is good to see people sharing free contents online so that we can save thousands of dollars.
 
 Feel free to share the content.

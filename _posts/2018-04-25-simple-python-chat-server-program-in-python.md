@@ -168,7 +168,7 @@ Save the server side code in a file and name it as `server.py` or anything as yo
 
 [^1]: An Overview of Socket Programming for Computer Networking- [lifewire](https://www.lifewire.com/socket-programming-for-computer-networking-4056385)
 
-[^2]: Network Socket definition - [techtarget](https://whatis.techtarget.com/definition/sockets)
+[^2]: Network Socket definition - techtarget
 
 <!--stackedit_data:
 eyJoaXN0b3J5IjpbLTE4MTI5NzkyOTQsMjk0MzIzMDQsLTY5OT

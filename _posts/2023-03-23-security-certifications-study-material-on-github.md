@@ -23,7 +23,6 @@ Many people consider CEH as the first certification they want to have while bein
 ### Necessary Information
 * [All About CEH (Practical) | Certified Ethical Hacker | CEH scholarship](https://github.com/sampritdas8/Ec-Council-CEH-Practical--Guide-For-Exam/blob/main/CEH(Practical).md)
 ### Notes
-* [CEH-v11-summarized: # Certified ethical hacker in bullet points](https://github.com/t3rabyt3/CEH-v11-Summarized)
 * [CEH Notes](https://github.com/Brute-f0rce/CEH)
 * [CEH v10 Study Guide](https://github.com/Samsar4/CEH-v10-Study-Guide)
 * [Notes & Useful Resources](https://github.com/g0rbe/CEH)

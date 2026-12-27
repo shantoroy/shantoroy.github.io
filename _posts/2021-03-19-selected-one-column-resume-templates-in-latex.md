@@ -28,7 +28,6 @@ I liked a few ones and here are my top five choices:
 
 * [Software Engineer Resume](https://www.overleaf.com/latex/templates/software-engineer-resume/gqxmqsvsbdjf)
 
-* [Juan D Cardozos Resume](https://www.overleaf.com/articles/juan-d-cardozos-resume/ybgpjdqmvhkc)
 
 My last resume was created using the `deedy-resume` class, which had a two-column style. You can find the modified version in this [overleaf project](https://www.overleaf.com/read/zyhnvchgkscq). 
 

@@ -54,7 +54,7 @@ However, it did not work. Therefore, I found a new thread in Stack Overflow thre
 ```
 
 ### Admin Setup
-Go to [https://developers.facebook.com/tools/comments/466840033890778](https://developers.facebook.com/tools/comments/466840033890778) and this is your dashboard. From settings add as many admins as you want who will be able to moderate the comments if logged in their facebook account. Do not forget to **replace my App ID with yours**.
+Go to `https://developers.facebook.com/tools/comments/466840033890778` and this is your dashboard. From settings add as many admins as you want who will be able to moderate the comments if logged in their facebook account. Do not forget to **replace my App ID with yours**.
 
 ## Configure the YAML front matter
 Enable the facebook comments plugin in `_config.yml` file by following instructions provided in the file. In `Minimal Mistakes` theme, it looks like the following:

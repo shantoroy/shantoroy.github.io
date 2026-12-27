@@ -101,9 +101,7 @@ Here is a list of a few open-source chaos engineering tools:
 6.  PowerfulSeal ([https://github.com/bloomberg/powerfulseal](https://github.com/bloomberg/powerfulseal))
 7.  Chaos Mesh ([https://chaos-mesh.org/](https://chaos-mesh.org/))
 8.  Toxiproxy ([https://github.com/Shopify/toxiproxy](https://github.com/Shopify/toxiproxy))
-9.  Muxy ([https://github.com/itaysk/muxy](https://github.com/itaysk/muxy))
 10.  ChaosBlade ([https://chaosblade.io/](https://chaosblade.io/))
-11.  Goofer ([https://github.com/alexdai186/Goofer](https://github.com/alexdai186/Goofer))
 
 
 ## Concluding Remarks
@@ -123,7 +121,6 @@ Btw, you can navigate to the best resource out there: [Awesome Chaos Engineering
 
 ## References
 * [Why SREs Need to Embrace Chaos Engineering](https://www.xmatters.com/blog/why-sres-need-to-embrace-chaos-engineering/)
-* [Site Reliability Engineering (SRE) and the Chaos testing methodology](https://devopsartisan.ro.digital/blog/site-reliability-engineering-and-the-chaos-testing-methodology)
 * [SRE and Chaos Engineering](https://chethansp.medium.com/sre-and-chaos-engineering-50b381d1679c)
 * [Understanding chaos engineering and resilience](https://learn.microsoft.com/en-us/azure/chaos-studio/chaos-studio-chaos-engineering-overview)
 * [Chaos Engineering: the history, principles, and practice](https://www.gremlin.com/community/tutorials/chaos-engineering-the-history-principles-and-practice/)

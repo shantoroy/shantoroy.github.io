@@ -34,7 +34,7 @@ Here, in this post, I will list the most popular parks in Houston for different 
 
 
 ### Buffalo Bayou Park
-[Buffalo Bayou Park](https://buffalobayou.org/visit/destination/buffalo-bayou-park/) is just situated just beside the Houston Downtown. It is a 2.3 mile long municipal park and has a total area of 160 acres. It connects the Allen parkway and Memorial drive. Checkout my video where I tried to cover some trails while biking.
+Buffalo Bayou Park is just situated just beside the Houston Downtown. It is a 2.3 mile long municipal park and has a total area of 160 acres. It connects the Allen parkway and Memorial drive. Checkout my video where I tried to cover some trails while biking.
 
 <iframe src="https://www.youtube.com/embed/B1aiDLCUrkY" width="560" height="315" frameborder="0"> </iframe>
 <br/>

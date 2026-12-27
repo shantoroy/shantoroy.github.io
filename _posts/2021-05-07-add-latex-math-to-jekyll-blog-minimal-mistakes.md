@@ -81,7 +81,6 @@ That's it! Have a good day.
 
 **References**
 - [How to render math equations on your Minimal Mistakes](https://www.cross-validated.com/How-to-render-math-on-Minimal-Mistakes/)
-- [Building a Personal Site with Jekyll & Minimal Mistakes](http://www.pwills.com/posts/2017/12/20/website.html)
 - [Add Latex Support for Minimal Mistakes](https://sort-care.github.io/Latex-on-Blog/)
 <!--stackedit_data:
 eyJoaXN0b3J5IjpbLTE4MDk0Nzk0MDksLTkzMjE1Mjg2MV19

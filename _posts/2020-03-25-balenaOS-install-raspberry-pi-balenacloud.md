@@ -99,8 +99,6 @@ You can also read my other posts related to `Raspberry Pi`:
 
 -   [How to Configure a Raspberry Pi as an OpenFlow Switch: Steps, Issues, and Solutions](https://shantoroy.com/openflow/how-to-configure-raspberry-pi-as-open-flow-switch/)
 
-## Reference:
-1. [Get started with Raspberry Pi 4 and Python](https://www.balena.io/docs/learn/getting-started/raspberrypi4-64/python/)
 <!--stackedit_data:
 eyJoaXN0b3J5IjpbMTYxNTQwNzUxNywtMTYzNTQwMjExNywzOT
 QzMjEzNjEsMzk0MzIxMzYxLDY4NTUyNTE0NF19

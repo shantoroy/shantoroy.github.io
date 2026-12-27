@@ -39,7 +39,6 @@ The first part is primarily listing the renowned "Awesome Collections" available
 
 ## Books
 * [Hacking-Security-Ebooks](https://github.com/yeahhub/Hacking-Security-Ebooks)
-* [CyberSec-Books](https://github.com/ad0x99/CyberSec-Books)
 * [Python-Books-for-Security](https://github.com/ManhNho/Python-Books-for-Security)
 
 ## Codes from Different Books

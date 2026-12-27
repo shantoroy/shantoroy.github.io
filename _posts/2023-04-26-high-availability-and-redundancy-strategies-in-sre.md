@@ -155,7 +155,6 @@ High availability and redundancy strategies are essential components of any SRE 
 
 ## References
 * [High availability strategies](https://www.ibm.com/docs/en/db2/11.5?topic=availability-high-strategies)
-* [High Availability: What It Is and How You Can Achieve It](https://www.kaseya.com/blog/2021/08/10/high-availability/)
 * [Embracing Risk](https://sre.google/sre-book/embracing-risk/)
 * [OpenAI ChatGPT](https://chat.openai.com/)
 * [Google Bard](https://bard.google.com/)
