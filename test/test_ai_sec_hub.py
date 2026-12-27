@@ -10,6 +10,20 @@ import ai_sec_hub as hub
 import daily_digests
 
 
+class HubDateTests(unittest.TestCase):
+    def test_dates_are_central_and_never_in_the_future(self):
+        with patch.object(hub, "TODAY", hub.dt.date(2026, 12, 26)):
+            for stamp, expected in [
+                ("2026-12-27T02:30:00Z", "2026-12-26"),        # 8:30 pm in Texas
+                ("2026-12-26T00:00:00Z", "2026-12-26"),        # date only
+                ("2026-12-27T00:00:00Z", "2026-12-26"),        # dated ahead
+                ("2026-12-25T23:00:00-05:00", "2026-12-25"),
+                ("", "2026-12-26"),
+            ]:
+                with self.subTest(stamp=stamp):
+                    self.assertEqual(hub.day(hub.parse_date(stamp)), expected)
+
+
 class HubClassificationTests(unittest.TestCase):
     def test_new_items_keep_general_ai_separate(self):
         examples = [

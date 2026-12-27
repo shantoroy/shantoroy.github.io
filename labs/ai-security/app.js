@@ -390,7 +390,7 @@
 
   // ---------- render & navigation ----------
   const VIEWS = { overview: vOverview, inventory: vInventory, runtime: vRuntime, alerts: vAlerts, policies: vPolicies, missions: vMissions, frameworks: vFrameworks };
-  function render() { compute(); renderStrip(); renderTabs(); $('view').innerHTML = VIEWS[st.tab](); renderDrawer(); }
+  function render() { compute(); try { localStorage.setItem('aiseclab-pct', G.pct); } catch (e) { /* the homepage reads this */ } renderStrip(); renderTabs(); $('view').innerHTML = VIEWS[st.tab](); renderDrawer(); }
   function go(tab) { st.tab = tab; ui.drawer = null; save(); render(); const top = $('strip').getBoundingClientRect().top + window.scrollY - 70; if (window.scrollY > top) window.scrollTo({ top, behavior: 'instant' }); }
   const MGO = { m_shadow: () => { ui.inv = { q: '', cat: '', src: '', dec: 'review', sort: 'risk' }; }, m_poison: () => { ui.inv = { q: '', cat: 'mcp', src: '', dec: '', sort: 'risk' }; },
     m_supply: () => { ui.inv = { q: '', cat: '', src: '', dec: '', sort: 'risk' }; }, m_map: () => { ui.inv = { q: '', cat: '', src: '', dec: '', sort: 'risk' }; }, m_sessions: () => { ui.session = null; }, m_triage: () => { ui.afilter = 'open'; ui.alert = null; }, m_mapfw: () => { ui.afilter = 'all'; } };

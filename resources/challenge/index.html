@@ -48,6 +48,8 @@ description: "One AI security or cybersecurity question a day, based on a real n
     .result { margin-top: 22px; } .result h3 { font-size: 1.1rem; margin-bottom: 4px; }
     .next { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 18px 0; }
     .next a { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; font-weight: 600; } .next a:hover { border-color: var(--accent); } .next small { display: block; font-weight: 400; color: var(--muted); }
+    .share { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--border); }
+    .share pre { flex: 1 1 100%; min-width: 0; overflow-wrap: anywhere; font: inherit; font-size: .9rem; white-space: pre-wrap; } .share button { padding: 10px 18px; font: inherit; font-weight: 600; font-size: .92rem; color: var(--text); background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; cursor: pointer; } .share button:hover { border-color: var(--accent); }
     .past { margin-bottom: 48px; } .past h2 { font-size: 1.15rem; margin-bottom: 6px; } .past ul { list-style: none; }
     .past a { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--border); } .past a:hover { color: var(--accent2); } .past small { color: var(--muted); font-size: .85rem; line-height: 1.8; white-space: nowrap; }
     footer { padding: 30px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: .88rem; } footer a { color: var(--accent2); }
@@ -72,6 +74,7 @@ description: "One AI security or cybersecurity question a day, based on a real n
 </main>
 <footer><div class="wrap"><p>Built by <a href="/">Shanto Roy</a> · <a href="/resources/">Resources</a> · <a href="/labs/">Labs</a> · <a href="/ai-sec-hub/">AI/CyberSec Hub</a> · <a href="/blog/">Blog</a></p>
   <p>Questions are AI-generated from news summaries and checked by a second AI pass. They can still be wrong, so check the linked story. Your answers stay in this browser.</p></div></footer>
+<script src="/assets/js/progress.js?v=1"></script>
 <script>
 (function () {
   const $ = id => document.getElementById(id);
@@ -80,14 +83,14 @@ description: "One AI security or cybersecurity question a day, based on a real n
 
   let all = [], saved = {};
   try { saved = JSON.parse(store.get('challenge')) || {}; } catch (e) {}
-  const picked = c => c.options[saved[c.date]] === undefined ? null : saved[c.date];
+  const picked = c => Progress.picked(c, saved);
   const day = (c, month) => new Date(c.date + 'T00:00Z').toLocaleDateString('en', { month, day: 'numeric', timeZone: 'UTC' });
   const link = (text, href) => { const a = el('a', text); a.href = href; if (!href.startsWith('/')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } return a; };
 
   function score() {
     const done = all.filter(c => picked(c) !== null); if (!done.length) return '';
-    const start = picked(all[0]) === null ? 1 : 0; let run = 0; while (all[start + run] && picked(all[start + run]) !== null) run++;
-    return `${done.filter(c => picked(c) === c.answer).length} of ${done.length} correct` + (run > 1 ? ` · ${run} answered in a row` : '');
+    const run = Progress.streak(all, saved);
+    return `${done.filter(c => picked(c) === c.answer).length} of ${done.length} correct` + (run > 1 ? ` · 🔥 ${run}-day streak` : '');
   }
   function show(focus) {
     const c = all.find(c => '#' + c.date === location.hash) || all[0], pick = picked(c), done = pick !== null;
@@ -109,7 +112,15 @@ description: "One AI security or cybersecurity question a day, based on a real n
       [[c.sheet, 'Learn the concept', ' cheat sheet'], [c.lab, 'Practice it', '']].forEach(([to, label, suffix]) => { if (!to) return; const a = link(null, to.url); a.append(el('small', label), to.name + suffix + ' →'); next.append(a); });
       if (/^https:/.test(c.source.url)) src.append(link(c.source.title, c.source.url), ` (${c.source.source})`);
       r.append(h, el('p', c.why), next, src);
-      if (c === all[0]) r.append(el('p', 'A new question arrives tomorrow.', 'meta'));
+      const run = Progress.streak(all, saved), card = el('div', null, 'share'), text = Progress.shareText(all, saved, c), b = el('button', 'Share result'), note = el('span', null, 'meta');
+      if (c === all[0]) r.append(el('p', run > 1 ? `You're on a ${run}-day streak. A new question arrives tomorrow.` : 'A new question arrives tomorrow. Answer it to start a streak.', 'meta'));
+      b.type = 'button'; note.setAttribute('role', 'status');
+      b.onclick = () => {
+        Progress.track('share', { method: 'challenge', content_type: 'daily_challenge', item_id: c.date });
+        const copy = () => navigator.clipboard.writeText(text).then(() => { note.textContent = 'Copied. Paste it anywhere.'; }).catch(() => { note.textContent = 'Copying is blocked here. Select the text above instead.'; });
+        if (navigator.share && matchMedia('(pointer: coarse)').matches) navigator.share({ text }).catch(e => { if (e.name !== 'AbortError') copy(); }); else copy();
+      };
+      card.append(el('pre', text), b, note); r.append(card);
       $('box').append(r); if (focus) h.focus({ preventScroll: true });
     }
     const rest = all.filter(o => o !== c); $('past').hidden = !rest.length;

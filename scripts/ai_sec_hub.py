@@ -15,12 +15,15 @@ import sys
 import time
 import urllib.parse
 import xml.etree.ElementTree as ET
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(__file__))
 from threat_intel import ask_ai, http, log, parse_json_array  # noqa: E402
 
 DATA = "assets/data/ai-sec-hub"
 NOW = dt.datetime.now(dt.timezone.utc)
+CENTRAL = ZoneInfo("America/Chicago")  # dates shown on the site: evening runs must not carry tomorrow's date
+TODAY = NOW.astimezone(CENTRAL).date()
 AI_MAX = int(os.environ.get("AI_MAX", "30"))
 AI_BATCH = 8
 GH_HEADERS = {"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"} if os.environ.get("GITHUB_TOKEN") else {}
@@ -96,6 +99,14 @@ def parse_date(s):
     return d if d.tzinfo else d.replace(tzinfo=dt.timezone.utc)
 
 
+def day(d):
+    """The Central date of a timestamp, never later than today. Midnight UTC means the feed gave only a date, so keep it."""
+    if not d:
+        return TODAY.isoformat()
+    date_only = d.utcoffset() == dt.timedelta(0) and d.time() == dt.time(0)
+    return min(d.date() if date_only else d.astimezone(CENTRAL).date(), TODAY).isoformat()
+
+
 def merge_tabs(*groups):
     tabs = set().union(*groups)
     if "aisec" in tabs or {"ai", "cyber"} <= tabs:
@@ -122,7 +133,7 @@ def mk(title, url, source, kind, date, desc, hint, **extra):
     if not tabs or not url or not title:
         return None
     return {"id": url, "title": title[:220], "url": url, "source": source, "kind": kind,
-            "date": date.date().isoformat() if date else NOW.date().isoformat(),
+            "date": day(date),
             "desc": desc[:320], "tabs": tabs, **extra}
 
 
@@ -212,7 +223,7 @@ def collect_arxiv():
 
 
 def date_ago(days):
-    return (NOW - dt.timedelta(days=days)).date().isoformat()
+    return (TODAY - dt.timedelta(days=days)).isoformat()
 
 
 REPO_QUERIES = [
@@ -278,7 +289,7 @@ def collect_repos():
             for r in data.get("items", []):
                 o = repos.setdefault(r["html_url"], {
                     "id": r["html_url"], "title": r["full_name"], "url": r["html_url"], "source": "GitHub",
-                    "kind": "repo", "date": (r.get("pushed_at") or "")[:10] or NOW.date().isoformat(),
+                    "kind": "repo", "date": day(parse_date(r.get("pushed_at"))),
                     "desc": clean(r.get("description"))[:240], "tabs": [], "stars": r["stargazers_count"],
                     "lang": r.get("language") or "", "created": (r.get("created_at") or "")[:10],
                     "forks": r.get("forks_count") or 0})
@@ -347,7 +358,7 @@ def briefing(store, old):
         data = json.loads(out[a:b + 1])
         clean_data = {k: [str(x)[:260] for x in data[k]][:4] for k in ("aisec", "ai", "cyber") if isinstance(data.get(k), list)}
         if clean_data:
-            return {"date": NOW.date().isoformat(), **clean_data}
+            return {"date": TODAY.isoformat(), **clean_data}
     except Exception as exc:
         log(f"briefing failed: {exc}")
     return old
@@ -368,7 +379,7 @@ def add_growth(repos, history, today=None):
     rate: stars gained per day, used for ranking. gain/gain_days: the measured change behind it;
     left out when a repo has no earlier count, where rate is its average since it was created.
     """
-    today = today or NOW.date()
+    today = today or TODAY
     for r in repos:
         stars, seen = r.get("stars", 0), history.setdefault(r["id"], {})
         age = max(1, (today - dt.date.fromisoformat(r["created"])).days) if r.get("created") else None

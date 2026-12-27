@@ -3,7 +3,7 @@ layout: null
 title: "Learn AI security and cybersecurity"
 description: "Learn AI security with a video course, hands-on labs, cheat sheets and interview questions, and follow AI security news, exploited vulnerabilities and breaches every day."
 ---
-{%- assign nvid = 0 -%}{%- for m in site.data.course.modules -%}{%- assign nvid = nvid | plus: m.videos.size -%}{%- endfor -%}
+{%- assign nvid = 0 -%}{%- assign nmod = 0 -%}{%- for m in site.data.course.modules -%}{%- assign nvid = nvid | plus: m.videos.size -%}{%- if m.videos.size > 0 -%}{%- assign nmod = nmod | plus: 1 -%}{%- endif -%}{%- endfor -%}
 <!DOCTYPE html>
 <html lang="en" data-theme="light" data-look="cobalt">
 <head>
@@ -59,11 +59,16 @@ description: "Learn AI security with a video course, hands-on labs, cheat sheets
     .btn { padding: 12px 22px; border-radius: 12px; font-weight: 600; font-size: .95rem; border: 1px solid var(--line); background: var(--card); transition: border-color .2s; } .btn:hover { border-color: var(--accent); }
     .fresh-note { margin-top: 24px; font-size: .88rem; color: var(--muted); }
     .quiz { background: var(--bg2); color: var(--text); border: 1px solid var(--border); border-radius: 18px; padding: 24px; box-shadow: 0 18px 44px rgba(6,14,70,.22); }
-    .quiz .top { display: flex; justify-content: space-between; gap: 12px; font-size: .85rem; color: var(--muted); } .quiz .top b { color: var(--accent2); }
+    .quiz .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; font-size: .85rem; color: var(--muted); } .quiz .top b { color: var(--accent2); }
     .quiz h2 { font-size: 1.12rem; line-height: 1.4; letter-spacing: -.01em; font-weight: 700; margin: 10px 0 14px; }
     .quiz li a { display: flex; gap: 10px; padding: 10px 12px; margin-bottom: 8px; border: 1px solid var(--line); border-radius: 10px; font-size: .88rem; line-height: 1.45; transition: border-color .2s; } .quiz li a:hover { border-color: var(--accent); background: var(--soft); }
     .quiz li i { font-style: normal; font-weight: 700; color: var(--muted); }
     .quiz p { font-size: .88rem; color: var(--muted); }
+
+    /* next step: Career Lab for new visitors, otherwise where they left off */
+    #next { padding: 32px 0 0; } #next .panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; }
+    #next h2 { font-size: 1.2rem; letter-spacing: -.01em; line-height: 1.35; margin: 2px 0; } #next p { color: var(--muted); font-size: .94rem; } #next p b { color: var(--accent2); font-size: .85rem; } #next .panel > div:first-child { flex: 1 1 340px; }
+    #next .btns { align-items: center; gap: 12px 18px; } #next + #today { padding-top: 40px; }
 
     /* today */
     #today { padding: 56px 0; }
@@ -129,6 +134,19 @@ description: "Learn AI security with a video course, hands-on labs, cheat sheets
     </div>
   </section>
 
+  <section id="next" aria-labelledby="next-title">
+    <div class="wrap">
+      <div class="panel">
+        <div>
+          <p><b id="next-label">Start here</b></p>
+          <h2 id="next-title">Find out what to learn first</h2>
+          <p id="next-text">Rate your skills in the Career Lab and get a roadmap for the AI security role you want.</p>
+        </div>
+        <div class="btns"><a class="btn" id="next-go" href="/labs/ai-security-career/" data-step="career">Find my path</a><a class="go" href="#start">See other goals</a></div>
+      </div>
+    </div>
+  </section>
+
   <section id="today">
     <div class="wrap">
       <h2>Today</h2>
@@ -174,7 +192,7 @@ description: "Learn AI security with a video course, hands-on labs, cheat sheets
           {%- endif %}{% endfor %}
         </ul>
         <div class="btns"><a class="btn" href="{{ first.url }}">Start with {{ first.key }}</a><a class="btn" href="/resources/course/">See all {{ site.data.course.modules.size }} modules</a></div>
-        <p class="note">The first modules are out, and the rest are on the way.</p>
+        <p class="note">{{ nmod }} of {{ site.data.course.modules.size }} modules are out so far, and the rest are on the way.</p>
       </div>
     </div>
   </section>
@@ -231,6 +249,7 @@ description: "Learn AI security with a video course, hands-on labs, cheat sheets
   </section>
 </main>
 <footer><div class="wrap">© {{ site.time | date: "%Y" }} Shanto Roy · <a href="/portfolio/">Portfolio</a> · <a href="/resources/">Resources</a> · <a href="/labs/">Labs</a> · <a href="/blog/">Blog</a> · <a href="/portfolio/#contact">Contact</a></div></footer>
+<script src="/assets/js/progress.js?v=1"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -239,15 +258,27 @@ description: "Learn AI security with a video course, hands-on labs, cheat sheets
   // the built-in text stays if a file is missing or old
   function load(path, use) { fetch('/assets/data/' + path).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(use).catch(function () {}); }
 
+  {%- comment -%} career roles without their own question set go to the closest one {%- endcomment %}
+  var step = Progress.nextStep({
+    videos: [{% for m in site.data.course.modules %}{% for v in m.videos %}{ key: {{ v.key | jsonify }}, url: {{ v.url | jsonify }}, title: {{ v.title | jsonify }} },{% endfor %}{% endfor %}],
+    roles: { {% assign iq = "ase:ai-security-engineer,redteam:ai-red-teamer,research:ai-red-teamer,mlsec:ai-security-engineer,dr:detection-engineer,grc:ai-governance-analyst" | split: "," %}{% for x in iq %}{% assign kv = x | split: ":" %}{% assign role = site.data.ai_sec_career.roles | where: "id", kv[0] | first %}{{ kv[0] }}: { name: {{ role.name | jsonify }}, url: '/resources/interview/{{ kv[1] }}/' }, {% endfor %}},
+    watched: Progress.read('course-done'), career: Progress.read('aisec-career-v1'), lab: +Progress.read('aiseclab-pct') || 0
+  });
+  if (step) {
+    $('next-label').textContent = 'Your next step'; $('next-title').textContent = step.title; $('next-text').textContent = step.text;
+    $('next-go').textContent = step.go; $('next-go').href = step.url; $('next-go').dataset.step = step.id;
+  }
+  $('next-go').onclick = function () { Progress.track('next_step_click', { step: this.dataset.step }); };
+
   load('daily-challenge/challenges.json', function (all) {
     var c = all[0]; if (!c) return;
     var saved = {}, page = '/resources/challenge/#' + c.date;
     try { saved = JSON.parse(localStorage.getItem('challenge')) || {}; } catch (e) {}
-    var top = $('quiz').querySelector('.top'), list = el('ul'), done = c.options[saved[c.date]] !== undefined;
-    $('quiz-day').textContent = day(c.date);
+    var top = $('quiz').querySelector('.top'), list = el('ul'), done = c.options[saved[c.date]] !== undefined, run = Progress.streak(all, saved);
+    $('quiz-day').textContent = day(c.date) + (run > 1 ? ' · 🔥 ' + run + '-day streak' : '');
     if (done) {
       var a = el('a', 'See the answer and why →', 'go'); a.href = page;
-      $('quiz').replaceChildren(top, el('h2', c.question), el('p', 'You answered this one. A new question arrives every day.'), a); return;
+      $('quiz').replaceChildren(top, el('h2', c.question), el('p', run > 1 ? 'You answered this one. Come back tomorrow to keep your streak.' : 'You answered this one. Come back tomorrow to start a streak.'), a); return;
     }
     // picking an option saves it, and the challenge page shows the result
     c.options.forEach(function (text, n) {
@@ -255,7 +286,7 @@ description: "Learn AI security with a video course, hands-on labs, cheat sheets
       a.onclick = function () { saved[c.date] = n; try { localStorage.setItem('challenge', JSON.stringify(saved)); } catch (e) {} };
       li.append(a); list.append(li);
     });
-    $('quiz').replaceChildren(top, el('h2', c.question), list, el('p', 'Pick one to see the answer and why.'));
+    $('quiz').replaceChildren(top, el('h2', c.question), list, el('p', run > 1 ? 'Answer today to keep your streak.' : 'Pick one to see the answer and why.'));
   });
   load('ai-sec-hub/meta.json', function (m) {
     var h = Math.floor((Date.now() - Date.parse(m.updated.replace(' UTC', 'Z').replace(' ', 'T'))) / 36e5);
