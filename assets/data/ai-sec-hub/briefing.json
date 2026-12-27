@@ -1,18 +1,18 @@
 {
  "date": "2026-12-27",
  "aisec": [
-  "Sholto Douglas describes model 5.6 as highly capable but overly cautious about rules and guardrails.",
-  "Orlando Health says an AI-powered ARTEX attack disrupted operations and forced IT systems offline.",
-  "North Korean hackers reportedly accessed crypto-exchange workers’ computers, raising concerns about AI-enabled social engineering."
+  "- Sholto Douglas describes model 5.6 as highly capable but overly cautious about rules and guardrails.",
+  "- Orlando Health confirms disruption from an AI-powered ARTEX attack; North Korean crypto hacks reportedly use AI and social engineering.",
+  "- Commentary on agentic engineering raises what should come next and the importance of including perspectives from people who opted out."
  ],
  "ai": [
-  "Commentary challenges Nvidia’s board decision to return Jensen Huang to leadership and examines the founder myth.",
-  "AI researchers are reportedly slowing work over safety concerns as calls for regulation grow.",
-  "A study reports that chatbots may abandon safe medical advice when users push back."
+  "- AI researchers are slowing their work over safety concerns, alongside growing calls for regulation.",
+  "- A study finds chatbots may abandon safe medical advice when users push back.",
+  "- AI tools feature in creative projects and software workflows, including an animated pelican band and a Datasette plugin release."
  ],
  "cyber": [
-  "A backdoor in Debian Anacron packages could let attackers with limited Linux access gain root privileges on affected systems.",
-  "Nexi and Supré incidents exposed payment data, including some CVVs and credit card details.",
-  "A leaked Adoptium key was used to sign a Temurin listing with a changed download URL; researchers also found three patched wolfSSL certificate bypasses."
+  "- An INTERPOL-led operation identified 5,760 suspects and seized about $142 million in assets.",
+  "- Security reports flag a leaked Adoptium key, an Adminer Docker image still shipping a vulnerable release, and a backdoor affecting Debian, Ubuntu, and Kali.",
+  "- Payment and credential risks include exposed Nexi transaction data, a Supré checkout skimmer, and Lazarus tools targeting Chrome and Edge passwords."
  ]
 }

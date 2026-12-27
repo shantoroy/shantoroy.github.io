@@ -1,5 +1,34 @@
 [
  {
+  "date": "2026-12-27",
+  "story": "Adminer 6.3.4 fixes an unauthenticated code-execution flaw, but its official Docker image still contains the vulnerable release.",
+  "question": "A vendor patches software, but its official container image still has the vulnerable release. What should a team do before treating its deployment as fixed?",
+  "why": "A patch only protects deployments that actually use the fixed software. Use an updated image and verify the image running in production; rebuilding or redeploying from a stale image can leave the vulnerability in place.",
+  "options": [
+   "Use a patched image, then verify the deployed image contains the fixed release.",
+   "Trust the vendor's release note because published images normally update with the software.",
+   "Update the running container and assume the change will persist after it restarts.",
+   "Block the known attack path with a network rule and leave the image unchanged."
+  ],
+  "notes": [
+   "",
+   "A software release does not guarantee every distributed image has been updated.",
+   "Container changes may be lost on restart if the underlying image is still vulnerable.",
+   "A network rule may reduce exposure but does not remove the vulnerable software."
+  ],
+  "answer": 0,
+  "source": {
+   "title": "Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version",
+   "source": "The Hacker News",
+   "url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html"
+  },
+  "sheet": {
+   "name": "Cloud Platforms",
+   "url": "/resources/cheatsheets/cloud-platforms/"
+  },
+  "lab": null
+ },
+ {
   "date": "2026-12-26",
   "story": "A leaked Adoptium key was used to sign a Temurin marketplace listing after its Linux download URL was changed to an outside host.",
   "question": "A software listing has a valid signature, but there is evidence its signing key may have leaked. What should a consumer infer?",
