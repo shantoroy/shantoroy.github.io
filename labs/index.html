@@ -53,8 +53,10 @@ redirect_from:
 <div class="glow"></div>
 {% include site-nav.html %}
 <main class="wrap">
+  <div class="band">
   <h1><span class="grad">Interactive labs</span></h1>
   <p class="lede">Browser-based tools for learning by doing. Nothing to install and no sign-up; your progress stays in your browser.</p>
+  </div>
   <div class="grid">
     {%- for l in site.data.labs.labs %}
     <a class="card" href="{{ l.url }}"><span class="i">{{ l.icon }}</span><h2>{{ l.name }}</h2><p>{{ l.desc }}</p><span class="go">Open →</span></a>

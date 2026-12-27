@@ -35,12 +35,14 @@ permalink: /resources/cheatsheets/
 <div class="glow"></div>
 {% include site-nav.html %}
 <main class="wrap">
+  <div class="band">
   <p class="crumbs"><a href="/">Home</a> › <a href="/resources/">Resources</a> › Cheat sheets</p>
   {% include res-tabs.html on="cheats" %}
   <h1><span class="grad">Concept cheatsheets</span>, A to Z</h1>
   <p class="lede">Visual one-page guides to the ideas behind AI, security and engineering. Each concept gets a definition, how it works, the main types, rules of thumb and an animated diagram.</p>
   {%- assign letters = "A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z" | split: "," %}
   {%- assign used = site.data.resources.topics | map: "letter" %}
+  </div>
   <nav class="az" aria-label="Topics by letter">
     {%- for l in letters %}{% if used contains l %}<a href="#{{ l }}">{{ l }}</a>{% else %}<span>{{ l }}</span>{% endif %}{% endfor %}
   </nav>

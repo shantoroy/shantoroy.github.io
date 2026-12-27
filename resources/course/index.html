@@ -22,6 +22,7 @@ description: "AI security engineering tutorial in short videos: how AI systems a
 <body>
 {% include course-nav.html %}
 <main class="wrap">
+  <div class="band">
   <p class="crumbs"><a href="/">Home</a> › <a href="/resources/">Resources</a> › Course</p>
   {% include res-tabs.html on="course" %}
   <div class="hero">
@@ -36,6 +37,7 @@ description: "AI security engineering tutorial in short videos: how AI systems a
       </div>
     </div>
     <div class="frame" style="background-image:url(https://i.ytimg.com/vi/{{ first.id }}/maxresdefault.jpg)"><iframe id="player" data-src="{{ src }}" src="{{ src }}" title="{{ first.title | escape }}" loading="lazy" allow="encrypted-media; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  </div>
   </div>
   <h2 class="hh">Modules</h2>
   <div class="list">{% include course-outline.html open="all" %}</div>

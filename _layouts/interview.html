@@ -63,6 +63,7 @@ Questions come from _data/interview/q/<topic>.yml; see the header of meta.yml fo
 {% include site-nav.html %}
 
 <main class="wrap">
+  <div class="band">
   <p class="crumbs"><a href="/">Home</a> › <a href="/resources/">Resources</a> › <a href="/resources/interview/">Interview Questions</a> › {% if page.role %}Roles{% else %}Topics{% endif %} › {{ name }}</p>
   <h1><span class="iq-ic">{{ icon }}</span><span class="grad">{{ name }}</span> interview questions</h1>
   <p class="lede">{{ lede }}</p>
@@ -70,7 +71,7 @@ Questions come from _data/interview/q/<topic>.yml; see the header of meta.yml fo
   <ul class="focus">{% for f in R.focus %}<li>{{ f }}</li>{% endfor %}</ul>
   {%- endif %}
   <div class="hero-stats"><span><b>{{ nq }}</b> questions</span><span><b>{{ tl.size }}</b> topic{% if tl.size > 1 %}s{% endif %}</span><span><b>{{ n3 }}</b> advanced</span><span id="readyst"><b id="readyn">0</b> marked ready</span></div>
-
+  </div>
   <div class="iq-bar" id="bar">
     <input id="find" type="search" placeholder="Search questions and answers" aria-label="Search questions and answers">
     <div class="seg" role="group" aria-label="Level">

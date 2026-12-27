@@ -1,7 +1,7 @@
-/* Cobalt: the default look. A blue header with lime accents on a white page. See _includes/theme.html. */
+/* Cobalt: the default look. Blue header and opening section with lime accents, then white boxes on a pale blue page. See _includes/theme.html. */
 html[data-look="cobalt"] {
   color-scheme: light;
-  --bg: #ffffff; --border: #d9e0f5; --text: #0c1440; --muted: #4b5478; --card2: #f1f4ff; --bg3: #f1f4ff; --hover: #f1f4ff;
+  --bg: #f1f4ff; --border: #c3cef8; --text: #0c1440; --muted: #4b5478; --card2: #eaefff; --bg3: #eaefff; --hover: #eaefff; --soft: #dfe7ff;
   --accent: #1f3df0; --accent2: #1f3df0; --accent3: #08656e; --lime: #b8f34a;
   --ok: #047857; --med: #8a5a00; --warn: #8a4207; --high: #b93a08; --crit: #b80f3a; --bad: #b01c1c; --no: #b80f3a;
   --grad: linear-gradient(100deg, #1f3df0, #0a7c86); --shadow: 0 14px 34px rgba(20, 36, 130, .14);
@@ -25,7 +25,29 @@ html[data-look="cobalt"] header.nav .links.open { background: #1f3df0; }
 html[data-look="cobalt"] header.nav .labm-menu a:is(:hover, [aria-current]) { background: #f1f4ff !important; }
 html[data-look="cobalt"] header.nav :is(a, summary, select, button):focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
 html[data-look="cobalt"] header.nav .labm-menu a:focus-visible { outline-color: #1f3df0; }
-html[data-look="cobalt"] header.nav .subnav { background: #fff; border-bottom: 1px solid var(--border); }
+html[data-look="cobalt"] header.nav .subnav { background: #1834d3; border-color: rgba(255, 255, 255, .25); }
+html[data-look="cobalt"] header.nav .subnav a { color: #e6eaff; } html[data-look="cobalt"] header.nav .subnav a b { color: var(--lime); }
+html[data-look="cobalt"] header.nav .subnav a:is(.on, :hover) { color: #fff; background: rgba(255, 255, 255, .15); border-color: rgba(255, 255, 255, .35); }
+
+/* blue opening section: everything inside takes its colors from here */
+html[data-look="cobalt"] .band {
+  --text: #fff; --muted: #e6eaff; --accent: var(--lime); --accent2: var(--lime); --grad: linear-gradient(var(--lime), var(--lime));
+  --card: rgba(255, 255, 255, .12); --card2: rgba(255, 255, 255, .12); --border: rgba(255, 255, 255, .35);
+  position: relative; isolation: isolate; color: #fff; padding-bottom: 36px; margin-bottom: 32px;
+}
+html[data-look="cobalt"] div.band:not(.hero) { display: flow-root; }
+html[data-look="cobalt"] .band::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); background: radial-gradient(rgba(255, 255, 255, .16) 1px, transparent 1.4px) 0 0 / 16px 16px, #1f3df0; }
+html[data-look="cobalt"] body:has(.band) { overflow-x: clip; }
+html[data-look="cobalt"] .band :is(.btn.main, .res-tabs a[aria-current], .track a.on) { color: #0c1440; background: var(--lime); }
+html[data-look="cobalt"] .band a:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+
+html[data-look="cobalt"] :is(.band, .hero) .pill > i { background: var(--lime); }
+html[data-look="cobalt"] .band > .hero { margin-bottom: 0; } html[data-look="cobalt"] .band > .res-tabs + style + .hero, html[data-look="cobalt"] .band > .res-tabs + .hero { padding: 18px 0 0; }
+
+/* boxes: a firm blue edge and a soft shadow */
+html[data-look="cobalt"] :is(.card, .panel, .box, .topic, .rcard, .tcard, .cert-card, .concept, .glance, .co, .list, .win, .org, .strip > *):not(.band *) { border-color: #a9b9f7; box-shadow: 0 1px 2px rgba(20, 36, 130, .08), 0 6px 18px rgba(20, 36, 130, .08); }
+html[data-look="cobalt"] :is(.find, .iq-bar) input[type="search"] { background: #fff; }
+html[data-look="cobalt"] a:is(.card, .topic, .rcard, .tcard):hover { border-color: #1f3df0; }
 
 /* blog pages */
 [data-look="cobalt"] :is(.masthead, .masthead .greedy-nav) { background: #1f3df0; border-color: #1f3df0; }
@@ -37,3 +59,9 @@ html[data-look="cobalt"] header.nav .subnav { background: #fff; border-bottom: 1
 [data-look="cobalt"] .toc .nav__title { background: #1f3df0; color: #fff; }
 [data-look="cobalt"] .next-steps { --fill: #f1f4ff; --line: #d9e0f5; --ink: #0c1440; --soft: #4b5478; --hot: #1f3df0; }
 [data-look="cobalt"] .next-steps .next-steps__grid a { color: var(--ink); }
+[data-look="cobalt"] .archive .list__item { border-bottom: 1px solid #c3cef8; padding-bottom: 1.2em; }
+[data-look="cobalt"] .page-band { margin-bottom: 1.5em; background: radial-gradient(rgba(255, 255, 255, .16) 1px, transparent 1.4px) 0 0 / 16px 16px, #1f3df0; }
+[data-look="cobalt"] .page-band .page__title { color: #fff; padding-top: 1.1em; padding-bottom: 1.1em; }
+
+/* page title above the blog's list pages, every look */
+.page-band .page__title { max-width: 1280px; margin: 0 auto; padding: 1em 1em 0; }

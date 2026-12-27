@@ -119,11 +119,12 @@ redirect_from:
 {% include site-nav.html %}
 
 <main class="wrap">
+  <div class="band">
   <p class="crumbs"><a href="/">Home</a> › <a href="/labs/">Labs</a> › KEV Triage Lab</p>
   <h1><span class="grad">KEV Triage</span> Lab</h1>
   <p class="lede">CISA adds vulnerabilities to its Known Exploited Vulnerabilities (KEV) catalog when attackers are already using them. Here are the real additions from the <a href="/threat-intel/" style="color:var(--accent2)">Threat Intel dashboard</a>. You are on call for one company this week: check its asset inventory, then decide for each one whether to <b>patch now</b>, <b>monitor</b> or <b>ignore</b>.</p>
   <div class="hero-row"><span class="chip" id="dataupd">Loading KEV data…</span><span class="chip"><b>3</b> companies</span><span class="chip">Scored on exposure, due dates, CVSS and ransomware use</span></div>
-
+  </div>
   <h2 class="step"><span>01</span>Pick the company you protect</h2>
   <div class="orgs" id="orgs"></div>
   <h2 class="step"><span>02</span>Pick the week</h2>

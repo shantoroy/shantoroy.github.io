@@ -61,9 +61,11 @@ description: "Study resources for AI security and cybersecurity: visual concept 
 <div class="glow"></div>
 {% include site-nav.html %}
 <main class="wrap">
+  <div class="band">
   <p class="crumbs"><a href="/">Home</a> › Resources</p>
   <h1><span class="grad">Resources</span></h1>
   <p class="lede">Study material for AI security and cybersecurity: a video course, visual cheat sheets to learn the concepts, interview questions to practice explaining them, and certification practice exams. For hands-on practice, try the <a href="/labs/" style="color:var(--accent2)">labs</a>.</p>
+  </div>
   <div class="grid">
     {%- assign nvid = 0 -%}{%- for m in site.data.course.modules -%}{%- assign nvid = nvid | plus: m.videos.size -%}{%- endfor %}
     <a class="card" href="/resources/course/"><span class="i">🎬</span><h2>Video course</h2><span class="n">{{ nvid }} videos · new modules coming</span><p>Become an AI Security Engineer: short visual lessons on how AI systems are attacked and defended, with code and exercises.</p><span class="go">Start the course →</span></a>
