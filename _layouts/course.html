@@ -7,7 +7,7 @@
 {%- endfor -%}{%- endfor -%}
 {%- assign src = "https://www.youtube-nocookie.com/embed/" | append: v.id | append: "?rel=0" -%}
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light" data-look="cobalt">
 <head>
   <title>{{ v.title | escape }} | AI Security Tutorial</title>
   {% include course-head.html id=v.id %}
@@ -65,6 +65,6 @@
   </div>
 </div>
 <footer><div class="wrap">Built by <a href="/">Shanto Roy</a> · <a href="/resources/">Resources</a> · <a href="/labs/">Labs</a> · <a href="/ai-sec-hub/">AI/CyberSec Hub</a> · <a href="/blog/">Blog</a><br>The videos use an AI-generated voice.</div></footer>
-<script src="/resources/course/course.js?v=2"></script>
+<script src="/resources/course/course.js?v=3"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 {%- assign C = site.data[page.data] -%}
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light" data-look="cobalt">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -253,6 +253,7 @@
     @media (prefers-reduced-motion: reduce) { .blk.hl { animation: none; } }
   </style>
   {% include favicon.html %}
+  {% include theme.html %}
   {% include analytics.html %}
 </head>
 <body>
@@ -267,7 +268,7 @@
       <a href="/ai-sec-hub/">AI/CyberSec Hub</a>
       {% include lab-menu.html %}
       <a href="/blog/" class="keep">Blog</a>
-      <button class="icon-btn" id="theme" aria-label="Toggle light/dark theme">☀ Light</button>
+      {% include theme-select.html %}
     </nav>
   </div>
 </header>
@@ -435,10 +436,7 @@
 <script>
 (function () {
   'use strict';
-  var root = document.documentElement, tbtn = document.getElementById('theme');
-  var saved = localStorage.getItem('theme'); if (saved) root.dataset.theme = saved;
-  function paint() { tbtn.textContent = root.dataset.theme === 'dark' ? '☀ Light' : '☾ Dark'; } paint();
-  tbtn.onclick = function () { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('theme', root.dataset.theme); paint(); };
+  var root = document.documentElement;
 
   var D = {{ C | jsonify }};
   var E = window.SDEngine, B = D.blocks, KEY = {{ page.store_key | jsonify }}, NS = 'http://www.w3.org/2000/svg';

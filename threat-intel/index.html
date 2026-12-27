@@ -7,7 +7,7 @@ description: "Free threat intelligence dashboard for actively exploited vulnerab
 {%- assign daily = site.pages | where_exp: "p", "p.report_type == 'daily'" | sort: "report_date" | reverse -%}
 {%- assign weekly = site.pages | where_exp: "p", "p.report_type == 'weekly'" | sort: "report_date" | reverse -%}
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light" data-look="cobalt">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -292,6 +292,7 @@ description: "Free threat intelligence dashboard for actively exploited vulnerab
     #static-feed li { margin: 6px 0; font-size: .9rem; color: var(--muted); } #static-feed a { color: var(--text); text-decoration: underline; text-decoration-color: var(--border); }
   </style>
   {% include favicon.html %}
+  {% include theme.html %}
   {% include analytics.html %}
 </head>
 <body>
@@ -306,7 +307,7 @@ description: "Free threat intelligence dashboard for actively exploited vulnerab
       <a href="/ai-sec-hub/">AI/CyberSec Hub</a>
       {% include lab-menu.html %}
       <a href="/blog/" class="keep">Blog</a>
-      <button class="icon-btn" id="theme" aria-label="Toggle light/dark theme">☀ Light</button>
+      {% include theme-select.html %}
     </nav>
   </div>
 </header>
@@ -370,10 +371,7 @@ description: "Free threat intelligence dashboard for actively exploited vulnerab
 <script>
 (function () {
   var BASE = "{{ '/assets/data/threat-intel/' | relative_url }}";
-  var root = document.documentElement, tbtn = document.getElementById('theme');
-  var saved = localStorage.getItem('theme'); if (saved) root.dataset.theme = saved;
-  function paint() { tbtn.textContent = root.dataset.theme === 'dark' ? '☀ Light' : '☾ Dark'; } paint();
-  tbtn.onclick = function () { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('theme', root.dataset.theme); paint(); };
+  var root = document.documentElement;
 
   var $ = function (id) { return document.getElementById(id); };
   var FILTERS = [['all', 'All'], ['kev', 'CISA KEV'], ['ransom', 'Ransomware-linked'], ['critical', 'Critical'], ['high', 'High'], ['advisory', 'Advisories']];

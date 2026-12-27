@@ -9,7 +9,7 @@ description: "Study resources for AI security and cybersecurity: visual concept 
 {%- assign nq = 0 -%}{%- for t in site.data.interview.meta.topics -%}{%- assign nq = nq | plus: site.data.interview.q[t.id].size -%}{%- endfor -%}
 {%- assign nexam = 0 -%}{%- for f in site.static_files -%}{%- if f.path contains '/resources/certprep/data/' and f.extname == '.json' -%}{%- assign nexam = nexam | plus: 1 -%}{%- endif -%}{%- endfor -%}
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light" data-look="cobalt">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -61,6 +61,7 @@ description: "Study resources for AI security and cybersecurity: visual concept 
     @media (max-width: 640px) { .links a:not(.keep) { display: none; } }
   </style>
   {% include favicon.html %}
+  {% include theme.html %}
   {% include analytics.html %}
 </head>
 <body>
@@ -74,7 +75,7 @@ description: "Study resources for AI security and cybersecurity: visual concept 
     <a href="/ai-sec-hub/">AI/CyberSec Hub</a>
     {% include lab-menu.html %}
     <a href="/blog/" class="keep">Blog</a>
-    <button class="icon-btn" id="theme" aria-label="Toggle light/dark theme">☀ Light</button>
+    {% include theme-select.html %}
   </nav>
 </div></header>
 <main class="wrap">
@@ -92,12 +93,5 @@ description: "Study resources for AI security and cybersecurity: visual concept 
 </main>
 <div class="wrap" style="padding:0 20px 32px">{% include support.html %}</div>
 <footer><div class="wrap">Built by <a href="/">Shanto Roy</a> · <a href="/labs/">Labs</a> · <a href="/threat-intel/">Threat Intel</a> · <a href="/ai-sec-hub/">AI/CyberSec Hub</a> · <a href="/blog/">Blog</a></div></footer>
-<script>
-(function () {
-  var root = document.documentElement, b = document.getElementById('theme'), s = localStorage.getItem('theme'); if (s) root.dataset.theme = s;
-  function p() { b.textContent = root.dataset.theme === 'dark' ? '☀ Light' : '☾ Dark'; } p();
-  b.onclick = function () { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('theme', root.dataset.theme); p(); };
-})();
-</script>
 </body>
 </html>

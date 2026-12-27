@@ -461,12 +461,6 @@
   const onCh = e => { const el = e.target.closest('[data-ch]'); if (!el) return; const f = CH[el.dataset.ch]; if (!f) return; const isText = el.type === 'text' || el.type === 'search'; if (isText !== (e.type === 'input')) return; f(el); };
   document.addEventListener('input', onCh); document.addEventListener('change', onCh);
 
-  // theme
-  (function () {
-    const root = document.documentElement, b = $('theme'), s = localStorage.getItem('theme'); if (s) root.dataset.theme = s;
-    const p = () => { b.textContent = root.dataset.theme === 'dark' ? '☀ Light' : '☾ Dark'; }; p();
-    b.onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('theme', root.dataset.theme); p(); };
-  })();
 
   render();
 })();

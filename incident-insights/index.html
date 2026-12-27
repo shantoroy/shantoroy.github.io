@@ -5,7 +5,7 @@ permalink: /incident-insights/
 description: "Breaches and outages in the news, by sector: who was hit, how many people, how long, and what it cost."
 ---
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light" data-look="cobalt">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -78,6 +78,7 @@ description: "Breaches and outages in the news, by sector: who was hit, how many
     @media(max-width:860px) { .links a:not(.keep):not([role]) { display:none; } .hero { padding-top:40px; } .layout { grid-template-columns:minmax(0,1fr); gap:14px; } .side { position:static; flex-direction:row; overflow-x:auto; border-bottom:1px solid var(--border); } .side a[aria-current] { box-shadow:inset 0 -3px var(--accent2); border-radius:8px 8px 0 0; } .two, .mapgrid { grid-template-columns:1fr; } .kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } .wrap { padding-left:14px; padding-right:14px; } .panel { padding:14px; } }
   </style>
   {% include favicon.html %}
+  {% include theme.html %}
   {% include analytics.html %}
 </head>
 <body>
@@ -91,7 +92,7 @@ description: "Breaches and outages in the news, by sector: who was hit, how many
       <a href="/ai-sec-hub/">AI/CyberSec Hub</a>
       {% include lab-menu.html %}
       <a href="/blog/" class="keep">Blog</a>
-      <button class="icon-btn" id="theme" type="button" aria-label="Toggle light/dark theme">☀ Light</button>
+      {% include theme-select.html %}
     </nav>
   </div>
 </header>
@@ -172,10 +173,7 @@ description: "Breaches and outages in the news, by sector: who was hit, how many
 <div id="tip" hidden></div>
 <script>
 (() => {
-  const $ = id => document.getElementById(id), root = document.documentElement;
-  root.dataset.theme = localStorage.getItem('theme') || 'dark';
-  const paint = () => { $('theme').textContent = root.dataset.theme === 'dark' ? '☀ Light' : '☾ Dark'; }; paint();
-  $('theme').onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('theme', root.dataset.theme); paint(); };
+  const $ = id => document.getElementById(id);
   const TYPES = ['Breach','Outage','Ransomware','Other'];
   const SIZES = [[1e7,22,'10M+'],[1e6,16,'1M–10M'],[1e5,11,'100K–1M'],[0,7,'Under 100K']];
   const el = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; };

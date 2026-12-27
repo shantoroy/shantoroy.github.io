@@ -8,7 +8,7 @@ redirect_from:
 ---
 {%- assign C = site.data.ai_sec_career -%}
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light" data-look="cobalt">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -157,6 +157,9 @@ redirect_from:
     .seg button.on[data-v="1"] { background: var(--med); color: #1a1400; }
     .seg button.on[data-v="2"] { background: var(--accent2); color: #001a20; }
     .seg button.on[data-v="3"] { background: var(--ok); color: #00160e; }
+    /* Cobalt: the level buttons and heat map have dark text, so they keep the brighter colors */
+    [data-look="cobalt"] body { --med: #ca8a04; --ok: #059669; --high: #ea580c; }
+    [data-look="cobalt"] .seg button.on[data-v="2"] { color: #fff; } [data-look="cobalt"] .gap .gh em { color: #b93a08; }
 
     /* target */
     .tgt { grid-template-columns: 300px 1fr 1fr; align-items: start; }
@@ -267,6 +270,7 @@ redirect_from:
     }
   </style>
   {% include favicon.html %}
+  {% include theme.html %}
   {% include analytics.html %}
 </head>
 <body>
@@ -281,7 +285,7 @@ redirect_from:
       <a href="/threat-intel/">Threat Intel</a>
       {% include lab-menu.html %}
       <a href="/blog/">Blog</a>
-      <button class="icon-btn" id="theme" aria-label="Toggle light/dark theme">☀ Light</button>
+      {% include theme-select.html %}
     </nav>
   </div>
   <div class="subnav"><div class="wrap" id="subnav">
@@ -466,10 +470,7 @@ redirect_from:
 
 <script>
 (function () {
-  var root = document.documentElement, tbtn = document.getElementById('theme');
-  var saved = localStorage.getItem('theme'); if (saved) root.dataset.theme = saved;
-  function paint() { tbtn.textContent = root.dataset.theme === 'dark' ? '☀ Light' : '☾ Dark'; } paint();
-  tbtn.onclick = function () { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('theme', root.dataset.theme); paint(); };
+  var root = document.documentElement;
 
   var D = {{ C | jsonify }};
   var DOM = D.domains, ROLES = D.roles, PROJ = D.projects;

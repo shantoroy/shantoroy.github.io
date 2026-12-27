@@ -1,16 +1,12 @@
 <!-- start custom head snippets -->
 <meta name='impact-site-verification' value='1e900c55-071e-42e2-b4ba-1b805ce768b6'>
 {% include favicon.html %}
-
-<script>
-  (function () {
-    var t = localStorage.getItem('theme') || 'dark';
-    document.documentElement.setAttribute('data-theme', t);
-  })();
-</script>
+{% include theme.html %}
 <style>
   .theme-toggle { background: none; border: 1px solid currentColor; border-radius: 999px; padding: 2px 12px; margin-left: 10px; font-size: .75em; cursor: pointer; color: inherit; opacity: .85; white-space: nowrap; }
   .theme-toggle:hover { opacity: 1; }
+  /* phones: there is no room for even one link beside the title, and the logo already goes home */
+  @media (max-width: 480px) { .greedy-nav .visible-links { visibility: hidden; } }
   [data-theme="dark"] { color-scheme: dark; }
   [data-theme="dark"] body, [data-theme="dark"] .page__footer, [data-theme="dark"] .masthead,
   [data-theme="dark"] .greedy-nav, [data-theme="dark"] .greedy-nav .hidden-links,

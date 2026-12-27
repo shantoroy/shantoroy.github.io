@@ -9,7 +9,7 @@ description: "AI security engineering tutorial in short videos: how AI systems a
 {%- for m in C.modules -%}{%- if m.videos.size > 0 -%}{%- assign live = live | plus: 1 -%}{%- endif -%}{%- for v in m.videos -%}{%- assign n = n | plus: 1 -%}{%- assign secs = secs | plus: v.seconds -%}{%- endfor -%}{%- endfor -%}
 {%- assign src = "https://www.youtube-nocookie.com/embed/" | append: first.id | append: "?rel=0" -%}
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light" data-look="cobalt">
 <head>
   <title>{{ page.title }} | Shanto Roy</title>
   {% include course-head.html id=first.id %}
@@ -54,6 +54,6 @@ description: "AI security engineering tutorial in short videos: how AI systems a
 </main>
 <div class="wrap" style="padding:0 20px 32px">{% include support.html %}</div>
 <footer><div class="wrap">Built by <a href="/">Shanto Roy</a> · <a href="/resources/">Resources</a> · <a href="/labs/">Labs</a> · <a href="/ai-sec-hub/">AI/CyberSec Hub</a> · <a href="/blog/">Blog</a><br>The videos use an AI-generated voice.</div></footer>
-<script src="/resources/course/course.js?v=2"></script>
+<script src="/resources/course/course.js?v=3"></script>
 </body>
 </html>

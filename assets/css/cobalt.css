@@ -1,0 +1,39 @@
+/* Cobalt: the default look. A blue header with lime accents on a white page. See _includes/theme.html. */
+html[data-look="cobalt"] {
+  color-scheme: light;
+  --bg: #ffffff; --border: #d9e0f5; --text: #0c1440; --muted: #4b5478; --card2: #f1f4ff; --bg3: #f1f4ff; --hover: #f1f4ff;
+  --accent: #1f3df0; --accent2: #1f3df0; --accent3: #08656e; --lime: #b8f34a;
+  --ok: #047857; --med: #8a5a00; --warn: #8a4207; --high: #b93a08; --crit: #b80f3a; --bad: #b01c1c; --no: #b80f3a;
+  --grad: linear-gradient(100deg, #1f3df0, #0a7c86); --shadow: 0 14px 34px rgba(20, 36, 130, .14);
+}
+[data-look="cobalt"] .glow { display: none; }
+
+/* theme picker, every look */
+select#theme { width: auto; padding: 0 10px; cursor: pointer; appearance: none; -webkit-appearance: none; font-family: inherit; }
+select#theme option { color: #12182f; background: #fff; }
+
+select#theme.theme-toggle { align-self: center; flex: none; height: 28px; font-size: .75em; }
+
+/* site header */
+html[data-look="cobalt"] header.nav { background: #1f3df0; border-color: #1f3df0; }
+html[data-look="cobalt"] header.nav :is(.logo, .links > a, .labm > summary, .icon-btn) { color: #fff; }
+html[data-look="cobalt"] header.nav .logo span { color: var(--lime); }
+html[data-look="cobalt"] header.nav .icon-btn { background: transparent; border-color: rgba(255, 255, 255, .45); }
+html[data-look="cobalt"] header.nav :is(.links > a:hover, .links > a.active, .links > a[aria-current], .labm > summary:hover, .labm[open] > summary, .labm > summary[aria-current], .links > a.cta, .labm-cta > summary) { background: rgba(255, 255, 255, .15); }
+html[data-look="cobalt"] header.nav :is(.links > a.cta:hover, .labm-cta > summary:hover) { background: rgba(255, 255, 255, .26); }
+html[data-look="cobalt"] header.nav .links.open { background: #1f3df0; }
+html[data-look="cobalt"] header.nav .labm-menu a:is(:hover, [aria-current]) { background: #f1f4ff !important; }
+html[data-look="cobalt"] header.nav :is(a, summary, select, button):focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+html[data-look="cobalt"] header.nav .labm-menu a:focus-visible { outline-color: #1f3df0; }
+html[data-look="cobalt"] header.nav .subnav { background: #fff; border-bottom: 1px solid var(--border); }
+
+/* blog pages */
+[data-look="cobalt"] :is(.masthead, .masthead .greedy-nav) { background: #1f3df0; border-color: #1f3df0; }
+[data-look="cobalt"] .masthead :is(.site-title, .visible-links a, .theme-toggle, .search__toggle) { color: #fff; }
+[data-look="cobalt"] .greedy-nav .visible-links a:before { background: var(--lime); }
+[data-look="cobalt"] .greedy-nav .navicon, [data-look="cobalt"] .greedy-nav .navicon:before, [data-look="cobalt"] .greedy-nav .navicon:after { background: #fff; }
+[data-look="cobalt"] .greedy-nav .close .navicon { background: transparent; }
+[data-look="cobalt"] :is(.page__content, .archive, .sidebar, .toc__menu, .page__related) a:not(.btn) { color: #1f3df0; }
+[data-look="cobalt"] .toc .nav__title { background: #1f3df0; color: #fff; }
+[data-look="cobalt"] .next-steps { --fill: #f1f4ff; --line: #d9e0f5; --ink: #0c1440; --soft: #4b5478; --hot: #1f3df0; }
+[data-look="cobalt"] .next-steps .next-steps__grid a { color: var(--ink); }

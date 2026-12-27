@@ -8,7 +8,7 @@ redirect_from:
 ---
 {%- assign C = site.data.aisec_lab -%}
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light" data-look="cobalt">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -206,6 +206,7 @@ redirect_from:
     @media (max-width: 640px) { .links a:not(.keep) { display: none; } .g6 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .strip { grid-template-columns: 1fr 1fr; gap: 8px; } .meter { min-width: 0; padding: 8px 10px; gap: 8px; } .meter b { font-size: 1.25rem; } .meter small { font-size: .7rem; } .ring { width: 34px; height: 34px; } .meter.tri { display: none; } .ev { grid-template-columns: 58px 1fr; } .ev .k { display: none; } }
   </style>
   {% include favicon.html %}
+  {% include theme.html %}
   {% include analytics.html %}
 </head>
 <body>
@@ -219,7 +220,7 @@ redirect_from:
     <a href="/ai-sec-hub/">AI/CyberSec Hub</a>
     {% include lab-menu.html %}
     <a href="/blog/" class="keep">Blog</a>
-    <button class="icon-btn" id="theme" aria-label="Toggle light/dark theme">☀ Light</button>
+    {% include theme-select.html %}
   </nav>
 </div></header>
 
@@ -284,6 +285,6 @@ redirect_from:
 
 <script>window.AISEC = {{ C | jsonify }};</script>
 <script src="/labs/ai-security/engine.js?v=2"></script>
-<script src="/labs/ai-security/app.js?v=2"></script>
+<script src="/labs/ai-security/app.js?v=3"></script>
 </body>
 </html>

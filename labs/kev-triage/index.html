@@ -7,7 +7,7 @@ redirect_from:
   - /kev-triage-lab/
 ---
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light" data-look="cobalt">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -37,6 +37,7 @@ redirect_from:
   ]}
   </script>
   {% include favicon.html %}
+  {% include theme.html %}
   {% include analytics.html %}
   <style>
     .hero-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; }
@@ -124,7 +125,7 @@ redirect_from:
     <a href="/ai-sec-hub/">AI/CyberSec Hub</a>
     {% include lab-menu.html %}
     <a href="/blog/" class="keep">Blog</a>
-    <button class="icon-btn" id="theme" aria-label="Toggle light/dark theme">☀ Light</button>
+    {% include theme-select.html %}
   </nav>
 </div></header>
 
@@ -168,13 +169,6 @@ redirect_from:
 <div class="wrap" style="padding:20px 20px 32px">{% include support.html %}</div>
 <footer><div class="wrap">Built by <a href="/">Shanto Roy</a> · Data: <a href="/threat-intel/">Threat Intel dashboard</a> (CISA KEV and NVD) · More labs: {% for l in site.data.labs.labs %}{% unless l.url == page.url %}<a href="{{ l.url }}">{{ l.name }}</a> · {% endunless %}{% endfor %}<a href="/blog/">Blog</a></div></footer>
 
-<script>
-(function () {
-  var root = document.documentElement, b = document.getElementById('theme'), s = localStorage.getItem('theme'); if (s) root.dataset.theme = s;
-  function p() { b.textContent = root.dataset.theme === 'dark' ? '☀ Light' : '☾ Dark'; } p();
-  b.onclick = function () { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('theme', root.dataset.theme); p(); };
-})();
-</script>
 <script>
 (function () {
   // Fictional companies. m is matched against "vendor product title tech" of each KEV entry (lower case).

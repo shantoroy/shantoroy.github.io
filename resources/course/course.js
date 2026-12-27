@@ -1,10 +1,7 @@
-/* Video course: theme button, chapter links, watched marks. Everything works without it except the marks. */
+/* Video course: chapter links, watched marks. Everything works without it except the marks. */
 (function () {
-  var root = document.documentElement, b = document.getElementById('theme');
   function read(k) { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } }
   function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode: marks last for this page only */ } }
-  function paint() { b.textContent = root.dataset.theme === 'dark' ? '☀ Light' : '☾ Dark'; } paint();
-  b.onclick = function () { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {} paint(); };
 
   var done = read('course-done'), page = document.querySelector('[data-video]'), key = page && page.dataset.video;
   var links = [].slice.call(document.querySelectorAll('a[data-key]')), mark = document.getElementById('mark');

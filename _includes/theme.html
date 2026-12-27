@@ -1,0 +1,18 @@
+{%- comment -%} Site colors: Cobalt (default), Light or Dark. Goes in <head>, so the page never flashes the wrong one. Cobalt is the light theme plus /assets/css/cobalt.css. {%- endcomment -%}
+<link rel="stylesheet" href="/assets/css/cobalt.css?v=1">
+<script>
+(function () {
+  var root = document.documentElement, bar = document.querySelector('meta[name="theme-color"]'), saved;
+  function apply(look) {
+    root.dataset.look = look; root.dataset.theme = look === 'dark' ? 'dark' : 'light';
+    if (bar) bar.content = { cobalt: '#1f3df0', light: '#f6f7fb', dark: '#0b1020' }[look];
+  }
+  try { saved = localStorage.getItem('theme'); } catch (e) {}
+  apply(saved === 'light' || saved === 'dark' ? saved : 'cobalt');
+  document.addEventListener('DOMContentLoaded', function () {
+    var pick = document.getElementById('theme'); if (!pick) return;
+    pick.value = root.dataset.look;
+    pick.onchange = function () { apply(pick.value); try { localStorage.setItem('theme', pick.value); } catch (e) {} };
+  });
+})();
+</script>

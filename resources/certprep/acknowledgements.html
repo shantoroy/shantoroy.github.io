@@ -5,7 +5,7 @@ redirect_from:
   - /certprep/acknowledgements.html
 ---
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light" data-look="cobalt">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,6 +17,7 @@ redirect_from:
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link href="/resources/certprep/styles.css?v=2" rel="stylesheet">
   {% include favicon.html %}
+  {% include theme.html %}
   {% include analytics.html %}
 </head>
 <body>
@@ -29,7 +30,7 @@ redirect_from:
     <a href="/ai-sec-hub/">AI/CyberSec Hub</a>
     {% include lab-menu.html %}
     <a href="/blog/" class="keep">Blog</a>
-    <button class="icon-btn" id="theme" aria-label="Toggle light/dark theme">☀ Light</button>
+    {% include theme-select.html %}
   </nav>
 </div></header>
 
@@ -205,12 +206,5 @@ redirect_from:
 
 <div class="wrap" style="padding:0 20px 32px">{% include support.html %}</div>
 <footer><div class="wrap"><p>Built by <a href="/">Shanto Roy</a> · <a href="/resources/certprep/">CertPrep</a> · <a href="/resources/">Resources</a> · <a href="/labs/">Labs</a> · <a href="/blog/">Blog</a></p><p>All questions are used for educational purposes.</p></div></footer>
-<script>
-(function () {
-  var root = document.documentElement, b = document.getElementById('theme'), s = localStorage.getItem('theme'); if (s) root.dataset.theme = s;
-  function p() { b.textContent = root.dataset.theme === 'dark' ? '☀ Light' : '☾ Dark'; } p();
-  b.onclick = function () { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('theme', root.dataset.theme); p(); };
-})();
-</script>
 </body>
 </html>

@@ -4,7 +4,7 @@ title: "Shanto Roy — AI Security Engineer"
 description: "Shanto Roy is an AI Security Engineer (PhD, Cybersecurity) securing enterprise LLM, agentic AI and MCP platforms."
 ---
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light" data-look="cobalt">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -335,6 +335,19 @@ description: "Shanto Roy is an AI Security Engineer (PhD, Cybersecurity) securin
       .links.open { display: flex; }
     }
 
+    /* Cobalt look: blue opening screen (the rest is in /assets/css/cobalt.css) */
+    [data-look="cobalt"] .hero { color: #fff; background: radial-gradient(rgba(255,255,255,.16) 1px, transparent 1.4px) 0 0 / 16px 16px, #1f3df0; }
+    [data-look="cobalt"] .hero h1 .grad { background: none; color: var(--lime); }
+    [data-look="cobalt"] .hero :is(.role, .role b, .lede) { color: #e6eaff; }
+    [data-look="cobalt"] .hero .caret { background: var(--lime); }
+    [data-look="cobalt"] .hero :is(.pill, .btn, .socials a) { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.35); color: #fff; }
+    [data-look="cobalt"] .hero :is(a.pill, .btn, .socials a):hover { border-color: var(--lime); color: #fff; }
+    [data-look="cobalt"] .hero a:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+    [data-look="cobalt"] .hero .stat { color: var(--text); }
+    [data-look="cobalt"] .photo::before { display: none; }
+    [data-look="cobalt"] .photo img { border: 6px solid var(--lime); }
+    [data-look="cobalt"] .alt { background: #f1f4ff; }
+
     .faq { padding: 28px 0; } .faq h2 { margin-bottom: 14px; }
     .faq details { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
     .faq summary { cursor: pointer; font-weight: 600; } .faq p { color: var(--muted); margin-top: 8px; font-size: .94rem; }
@@ -343,6 +356,7 @@ description: "Shanto Roy is an AI Security Engineer (PhD, Cybersecurity) securin
     #static-feed li { margin: 6px 0; font-size: .9rem; color: var(--muted); } #static-feed a { color: var(--text); text-decoration: underline; text-decoration-color: var(--border); }
   </style>
   {% include favicon.html %}
+  {% include theme.html %}
   {% include analytics.html %}
 </head>
 <body>
@@ -369,7 +383,7 @@ description: "Shanto Roy is an AI Security Engineer (PhD, Cybersecurity) securin
       {% include lab-menu.html cta=true %}
     </nav>
     <div style="display:flex;gap:8px">
-      <button class="icon-btn" id="theme" aria-label="Toggle light/dark theme">☀ Light</button>
+      {% include theme-select.html %}
       <button class="icon-btn burger" id="burger" aria-label="Menu">☰</button>
     </div>
   </div>
@@ -773,16 +787,6 @@ description: "Shanto Roy is an AI Security Engineer (PhD, Cybersecurity) securin
 
 <script>
 (function () {
-  var root = document.documentElement, btn = document.getElementById('theme');
-  var saved = localStorage.getItem('theme');
-  if (saved) root.dataset.theme = saved;
-  function paint() { btn.textContent = root.dataset.theme === 'dark' ? '☀ Light' : '☾ Dark'; }
-  paint();
-  btn.addEventListener('click', function () {
-    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('theme', root.dataset.theme); paint();
-  });
-
   var links = document.getElementById('links');
   document.getElementById('burger').addEventListener('click', function () { links.classList.toggle('open'); });
   links.addEventListener('click', function (e) { if (!e.target.closest('a')) return; links.classList.remove('open'); links.querySelectorAll('details[open]').forEach(function (d) { d.open = false; }); });

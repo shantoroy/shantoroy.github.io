@@ -6,7 +6,7 @@ redirect_from: /challenge/
 description: "One AI security or cybersecurity question a day, based on a real news story. Pick an answer, see why, and learn the concept behind it."
 ---
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light" data-look="cobalt">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -60,6 +60,7 @@ description: "One AI security or cybersecurity question a day, based on a real n
     @media (max-width: 640px) { .links a:not(.keep) { display: none; } .box { padding: 20px; } .past a { grid-template-columns: 1fr auto; gap: 2px 14px; } .past a span { grid-row: 2; grid-column: 1 / -1; } }
   </style>
   {% include favicon.html %}
+  {% include theme.html %}
   {% include analytics.html %}
 </head>
 <body>
@@ -73,7 +74,7 @@ description: "One AI security or cybersecurity question a day, based on a real n
     <a href="/ai-sec-hub/">AI/CyberSec Hub</a>
     {% include lab-menu.html %}
     <a href="/blog/" class="keep">Blog</a>
-    <button class="icon-btn" id="theme" type="button" aria-label="Toggle light/dark theme">☀ Light</button>
+    {% include theme-select.html %}
   </nav>
 </div></header>
 <main class="wrap">
@@ -88,12 +89,9 @@ description: "One AI security or cybersecurity question a day, based on a real n
   <p>Questions are AI-generated from news summaries and checked by a second AI pass. They can still be wrong, so check the linked story. Your answers stay in this browser.</p></div></footer>
 <script>
 (function () {
-  const $ = id => document.getElementById(id), root = document.documentElement;
+  const $ = id => document.getElementById(id);
   const el = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; };
   const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
-  root.dataset.theme = store.get('theme') || 'dark';
-  const paint = () => { $('theme').textContent = root.dataset.theme === 'dark' ? '☀ Light' : '☾ Dark'; }; paint();
-  $('theme').onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; store.set('theme', root.dataset.theme); paint(); };
 
   let all = [], saved = {};
   try { saved = JSON.parse(store.get('challenge')) || {}; } catch (e) {}
