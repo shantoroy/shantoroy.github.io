@@ -16,6 +16,8 @@ tags:
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "heart" 
+redirect_from:
+  - "/education/11-things-to-do-before-graduate/"
 ---
 
 

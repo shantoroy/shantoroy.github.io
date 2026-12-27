@@ -19,6 +19,10 @@ tags:
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "package"
+redirect_from:
+  - "/certification-prep/certification-preparation-practice-questions/"
+  - "/certification-preparation-practice-questions/"
+  - "/certprep/certification-preparation-practice-questions/"
 ---
 
 ## About the Cert Preparation Question Bank

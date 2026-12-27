@@ -18,6 +18,8 @@ tags:
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "heart" 
+redirect_from:
+  - "/cloud/install-openstack-centos/"
 ---
 
 OpenStack is a widely used open-source cloud computing platform that allows users to manage large pools of computing, storage, and networking resources throughout a datacenter. 

@@ -19,6 +19,8 @@ tags:
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "heart"
+redirect_from:
+  - "/travel/places-beaches-to-visit-in-corpus-christi/"
 ---
 
 

@@ -17,6 +17,8 @@ tags:
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "heart"
+redirect_from:
+  - "/digital-nomad-goals-new-travel-blog-for-nomads/"
 ---
 
 🌍 Exciting Announcement: Introducing "Digital Nomad Goals" - Your Gateway to Travel Adventures and Nomadic Lifestyle! 🎒

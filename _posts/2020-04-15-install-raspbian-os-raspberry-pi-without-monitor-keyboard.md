@@ -20,6 +20,7 @@ toc_icon: "heart"
 permalink: /raspberry-pi/install-raspbian-os-raspberry-pi-without-monitor-keyboard/
 redirect_from:
   - "/raspberry pi/install-raspbian-os-raspberry-pi-without-monitor-keyboard/"
+  - "/install-raspbian-os-raspberry-pi-without-monitor-keyboard/"
 ---
 
 Raspberry Pi is widely used to build IoT projects and it is continuously gaining more attention and popularity. After buying a Raspberry Pi, we can install an OS within a few minutes.

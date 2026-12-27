@@ -20,6 +20,8 @@ toc: true
 toc_label: "Table of Contents"
 toc_icon: "heart"
 excerpt: "In the previous post, we have learnt the basics of using the matplotlib module for data visualization. Also, we have only learnt how to draw a line plot."
+redirect_from:
+  - "/intro-to-data-science-data-visualization-matplotlib-part-2/"
 ---
 
 In the [previous post](https://shantoroy.com/python/intro-to-data-science-matplotlib-module/), we have learnt the basics of using the `matplotlib` module for data visualization. Also, we have only learnt how to draw a line plot. 

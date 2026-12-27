@@ -53,7 +53,7 @@ More tutorials to come in the future! Until then, cheers!!! 😎
 You can also read:
 1. [How to Create a Dashboard on Grafana showing IoT Device Status](https://shantoroy.com/monitoring/create-IoT-devices-status-dashboard-on-garfana-based-on-postgresql/)
 2. [How to Create a New Drop-Down Menu/Filter (Query Variable) in Grafana Based on PostgreSQL Table Column](https://shantoroy.com/monitoring/add-a-drop-down-filter-in-Grafana/)
-3. [How to Create a Grafana Dashboard to Present individual Device Analysis using Individual Panels](https://shantoroy.com/latex/grafana-dashboard-to-show-all-iot-device-analysis/)
+3. [How to Create a Grafana Dashboard to Present individual Device Analysis using Individual Panels](https://shantoroy.com/monitoring/grafana-dashboard-to-show-all-iot-device-analysis/)
 <!--stackedit_data:
 eyJoaXN0b3J5IjpbLTE1NDg0NjEzMywxODY3Nzk5NTAsMTgyMz
 czMTc0M119

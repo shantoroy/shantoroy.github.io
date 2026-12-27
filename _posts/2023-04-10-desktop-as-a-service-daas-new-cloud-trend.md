@@ -19,6 +19,8 @@ tags:
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "heart"
+redirect_from:
+  - "/could/desktop-as-a-service-daas-new-cloud-trend/"
 ---
 
 We have our personal desktops or laptops that we use for our day-to-day work. When we need an upgrade, either we buy a new one or upgrade a particular part, for example, CPU, harddisks, or RAM.

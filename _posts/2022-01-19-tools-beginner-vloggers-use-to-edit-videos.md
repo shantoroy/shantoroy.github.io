@@ -2,7 +2,6 @@
 layout: single
 title: "Vlogging Life 01: Tools Beginner Vloggers use to Edit Videos"
 excerpt:  "As a beginner vlogger, video editing can be an overwhelming task, especially when you are not familiar with the available tools. However, with the right tools, editing can be enjoyable and fun. In this blog post, I'll discuss some of the essential tools beginner vloggers use to edit their videos."
-redirect_from: /vlogging/tools-I-use-to-edit-my-videos/
 seo_title:  "Beginner Vloggers: Essential Tools for Video Editing"
 seo_description:  "Are you a beginner vlogger struggling with video editing? Discover the essential tools beginner vloggers use to edit their videos in this blog post. Learn about the tools and start creating engaging content for your vlog."
 header:
@@ -23,6 +22,9 @@ tags:
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "heart"
+redirect_from:
+  - "/vlogging/tools-I-use-to-edit-my-videos/"
+  - "/vlogging/devices-I-use-to-edit-my-videos/"
 ---
 
 

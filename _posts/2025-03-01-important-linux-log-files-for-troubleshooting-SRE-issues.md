@@ -18,6 +18,9 @@ tags:
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "heart"
+redirect_from:
+  - "/important-linux-log-files-for-troubleshooting-SRE-issues.md/"
+  - "/sre/important-linux-log-files-for-troubleshooting-SRE-issues.md/"
 ---
 
 ## Introduction

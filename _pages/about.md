@@ -4,6 +4,14 @@ layout: single
 permalink: /about/
 excerpt: "Shanto Roy's Contact"
 toc: false
+redirect_from:
+  - "/About/"
+  - "/profile/certifications/"
+  - "/profile/experience/"
+  - "/profile/profile/"
+  - "/profile/publications/"
+  - "/profile/seminar-workshops/"
+  - "/profile/trainings/"
 ---
 
 ## About the Blog
@@ -63,7 +71,7 @@ You can also find me in:
 * [Orcid][Orcid]
 * [Instagram][Instagram]
 * [YouTube](https://www.youtube.com/c/ShantoRoy)
-* [Credly](credly.com/users/shantoroy)
+* [Credly](https://www.credly.com/users/shantoroy)
 
 [ResearchGate]: https://www.researchgate.net/profile/Shanto_Roy2
 [Academia]: https://juniv.academia.edu/ShantoRoy

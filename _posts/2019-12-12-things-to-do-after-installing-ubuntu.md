@@ -16,6 +16,8 @@ tags:
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "heart"
+redirect_from:
+  - "/things-to-do-after-installing-ubuntu/"
 ---
 
 As a Computer Science student/researcher, it is wise to install and use `Linux` ([Ubuntu](https://ubuntu.com/download/desktop) Preferable) Operating System. You can install `Ubuntu` as a standalone one (Unless you are a computer gamer) or alongside your `Windows` OS (Dual Boot). You can also have taste of different distributions of Linux in [Virtualbox](https://www.virtualbox.org/) or in [VMware Workstation](https://www.vmware.com/products/workstation-pro.html). However, using Linux as a virtual machine is not efficient. In my own Dell machine, I have dual boot (Ubuntu and Windows). Earlier, I was used to working in Windows platform. However now-a-days, I do not usually use Windows and prefer working in Ubuntu all the time.

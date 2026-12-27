@@ -1,9 +1,6 @@
 ---
 layout: single
 title: "How to add subfigure in Latex: : Step-by-Step Tutorial with Examples"
-redirect_from:
-  - /latex/add-subfig-in-latex/
-  - /latex/how-to-add-subfig-in-latex/
 excerpt:  "Subfigures in LaTeX are a great way to add multiple images to a document while maintaining proper placement and referencing. However, they can be a bit tricky to implement. In this tutorial, I will show you how to add subfigures in LaTeX using the subcaption package, and provide examples to help you get started."
 seo_title:  "How to Add Subfigure in Latex: Step-by-Step Tutorial with Examples"
 seo_description:  "Want to add multiple images in your LaTeX document without causing any formatting issues? Learn how to add subfigure in Latex using the subcaption package. Our step-by-step tutorial with examples will guide you through the process."
@@ -20,6 +17,12 @@ tags:
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "heart" 
+redirect_from:
+  - "/latex/add-subfig-in-latex/"
+  - "/latex/how-to-add-subfig-in-latex/"
+  - "/latex/Add-subfigure-in-latex/"
+  - "/latex/add-subfigure-in-latex/"
+  - "/latex/how-to-add-subfigure-in-latex/"
 ---
 
 In research articles, we need to add subfigures often. To create subfigure in latex, you can use both `\begin{minipage}...\end{minipage}` and `\begin{subfigure}...\end{subfigure}` block to insert subfigures or sub-images. Subfigurs are generally inserted horizontally in one or multiple rows. Here, some example codes with output screenshots are provided in the following.
@@ -187,7 +190,7 @@ Some of those are included here.
 
 ## Promotions and Referrals (US Residents Only)
 * **Chime:** Open a Checking account at Chime using [my referral link](https://chime.com/r/shantoroy) and get $100 after your employer deposit paycheck of minimum $200 within the first 45 days. 
-* **Rakuten:** Get $30 after you spend $30 at Rakuten select stores after you use [my referral link](www.rakuten.com/r/STONEH425?eeid=44971) to open an account. 
+* **Rakuten:** Get $30 after you spend $30 at Rakuten select stores after you use [my referral link](https://www.rakuten.com/r/STONEH425?eeid=44971) to open an account. 
 * **Chase Freedom Credit Card:** Earn $200 cash back with Chase Freedom Unlimited or Chase Freedom Flex credit card. I can be rewarded if you apply using [my referral link](https://www.referyourchasecard.com/18o/E7MB03IG12) and are approved for the card.
 
 * **Chase Checking Account:** Get $200 when you open a checking account using [my referral link](https://accounts.chase.com/raf/share/2564396166) after your first salary is deposited. 

@@ -1,0 +1,47 @@
+name: Redirect moved pages
+
+on:
+  push:
+    branches: [master]
+    paths: ["**.md", "**.html", "**.pdf"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: redirects
+  cancel-in-progress: false
+
+jobs:
+  redirects:
+    if: github.event.before != '0000000000000000000000000000000000000000'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+      # fails, which emails the owner, when a page is gone and nothing replaces it; found redirects are still published
+      - name: Add redirects for moved pages
+        id: find
+        continue-on-error: true
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: python3 scripts/redirects.py "$BEFORE"
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- '*.md' '*.html'
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Redirect old addresses of moved pages"
+          for i in 1 2 3; do
+            if git pull --rebase && git push; then exit 0; fi
+            sleep 5
+          done
+          echo "Failed to push redirects after three attempts" >&2
+          exit 1
+      - name: Report pages with no new home
+        if: steps.find.outcome == 'failure'
+        run: exit 1

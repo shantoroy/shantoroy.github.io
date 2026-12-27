@@ -17,6 +17,8 @@ tags:
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "heart"
+redirect_from:
+  - "/simple-few-lines-interesting-python-codes/"
 ---
 
 Here, in this post, I have added a few necessary code snippets that we might need to use for our Python projects. Most of the codes are self-explanatory with variable names or comments. That's why, I am ignoring adding additional descriptions, for now, will add later.

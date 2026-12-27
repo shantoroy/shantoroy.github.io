@@ -2,6 +2,8 @@
 layout: null
 title: "Learn AI security and cybersecurity"
 description: "Learn AI security with a video course, hands-on labs, cheat sheets and interview questions, and follow AI security news, exploited vulnerabilities and breaches every day."
+redirect_from:
+  - "/home/"
 ---
 {%- assign nvid = 0 -%}{%- assign nmod = 0 -%}{%- for m in site.data.course.modules -%}{%- assign nvid = nvid | plus: m.videos.size -%}{%- if m.videos.size > 0 -%}{%- assign nmod = nmod | plus: 1 -%}{%- endif -%}{%- endfor -%}
 <!DOCTYPE html>

@@ -18,6 +18,8 @@ tags:
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "heart"
+redirect_from:
+  - "/University-of-Houston-NSM-phd-ms-latex-template/"
 ---
 
 

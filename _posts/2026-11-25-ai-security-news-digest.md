@@ -16,6 +16,8 @@ tags:
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "package"
+redirect_from:
+  - "/ai-security-digest/ai-security-news-digest/"
 ---
 
 *Auto-generated daily digest of AI-security headlines. Summaries are AI-assisted; always check the linked sources.*

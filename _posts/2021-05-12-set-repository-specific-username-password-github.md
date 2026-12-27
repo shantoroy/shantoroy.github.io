@@ -16,6 +16,8 @@ tags:
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "heart"
+redirect_from:
+  - "/set-repository-specific-username-password-github/"
 ---
 
 Sometimes, we may have more than one GitHub accounts, for example, one personal and another for a group. 

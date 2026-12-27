@@ -18,6 +18,8 @@ tags:
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "heart"
+redirect_from:
+  - "/web-scrapping/click-button-show-more-on-medium-dot-com-via-selenium/"
 ---
 
 

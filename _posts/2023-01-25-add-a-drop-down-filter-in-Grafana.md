@@ -78,7 +78,7 @@ That's all for today! Cheers!!! 😎
 You can also read my other posts on Grafana
 * [How to Create a Dashboard on Grafana showing IoT Device Status](https://shantoroy.com/monitoring/create-IoT-devices-status-dashboard-on-garfana-based-on-postgresql/)
 * [How to Select Multiple Options from Drop-Down Menu/Filter (Query Variable) in Grafana Based on PostgreSQL Table Column](https://shantoroy.com/monitoring/grafana-dashboard-select-multiple-IoT-device/)
-* [How to Create a Grafana Dashboard to Present individual Device Analysis using Individual Panels](https://shantoroy.com/latex/grafana-dashboard-to-show-all-iot-device-analysis/)
+* [How to Create a Grafana Dashboard to Present individual Device Analysis using Individual Panels](https://shantoroy.com/monitoring/grafana-dashboard-to-show-all-iot-device-analysis/)
 <!--stackedit_data:
 eyJoaXN0b3J5IjpbLTQ0NDI2MjgwLC0xNDAwNDE0NTk4LC05Nz
 A5OTE3MDYsMTcwNDI5MDY4MV19

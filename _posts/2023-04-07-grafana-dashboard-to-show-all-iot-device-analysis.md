@@ -17,6 +17,8 @@ tags:
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "heart"
+redirect_from:
+  - "/latex/grafana-dashboard-to-show-all-iot-device-analysis/"
 ---
 
 Earlier in this [post](https://shantoroy.com/monitoring/add-a-drop-down-filter-in-Grafana/), we have seen how to select a device and see analysis in a dashboard panel.
