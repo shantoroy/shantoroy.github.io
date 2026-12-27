@@ -58,7 +58,9 @@ Written by `scripts/redirects.py`; edit `redirect_from` in the page instead.
 | `/resources/cloud-platforms/` | `/resources/cheatsheets/cloud-platforms/` |
 | `/resources/cloud-security/` | `/resources/cheatsheets/cloud-security/` |
 | `/resources/cryptography/` | `/resources/cheatsheets/cryptography/` |
+| `/resources/daily-challenge/` | `/resources/challenge/` |
 | `/resources/genai/` | `/resources/cheatsheets/genai/` |
+| `/resources/interview-questions/` | `/resources/interview/` |
 | `/resources/kubernetes/` | `/resources/cheatsheets/kubernetes/` |
 | `/resources/machine-learning/` | `/resources/cheatsheets/machine-learning/` |
 | `/resources/networking/` | `/resources/cheatsheets/networking/` |

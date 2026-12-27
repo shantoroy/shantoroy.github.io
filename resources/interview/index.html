@@ -3,6 +3,8 @@ layout: null
 title: "Interview Questions"
 permalink: /resources/interview/
 description: "AI security and cybersecurity interview questions with model answers, organized by role: AI Security Engineer, AI Red Teamer, AppSec, Cloud Security, SOC, Detection, DFIR, Pentest, GRC, Threat Intel and more."
+redirect_from:
+  - "/resources/interview-questions/"
 ---
 {%- assign M = site.data.interview.meta -%}
 {%- assign total = 0 -%}{%- for t in M.topics -%}{%- assign total = total | plus: site.data.interview.q[t.id].size -%}{%- endfor -%}
