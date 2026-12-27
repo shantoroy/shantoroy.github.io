@@ -3,7 +3,6 @@ layout: single
 title: "Line Plotting using Latex PGFPlots"
 redirect_from:
   - /latex/line-graph-pgfplots/
-  - /latex/how-to-draw-line-graph-using-pgfplots-latex/
 excerpt:  "If you are a researcher or a student looking for a way to create high-quality line plots for your scientific documents, then you might want to consider using LaTeX with PGFPlots. In this blog post, I will cover the basics of line plotting using PGFPlots, including how to create simple line plots, add labels, change the axis scale, and customize the style of your plots. This post will also show you how to create more complex plots like multiple lines, error bars, and shaded regions. With the help of this guide, you will be able to create professional-looking line plots that will impress your readers."
 seo_title:  "A Beginner's Guide to Line Plotting using LaTeX PGFPlots" 
 seo_description:  "Learn how to create high-quality line plots using LaTeX with PGFPlots. This guide covers everything from creating simple line plots to more complex plots with multiple lines, error bars, and shaded regions."

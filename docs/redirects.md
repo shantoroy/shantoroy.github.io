@@ -35,10 +35,7 @@ Written by `scripts/redirects.py`; edit `redirect_from` in the page instead.
 | `/latex/add-subfig-in-latex/` | `/latex/how-to-add-subfig-in-latex/` |
 | `/latex/add-subfigure-in-latex/` | `/latex/how-to-add-subfig-in-latex/` |
 | `/latex/grafana-dashboard-to-show-all-iot-device-analysis/` | `/monitoring/grafana-dashboard-to-show-all-iot-device-analysis/` |
-| `/latex/how-to-add-subfig-in-latex/` | `/latex/how-to-add-subfig-in-latex/` |
 | `/latex/how-to-add-subfigure-in-latex/` | `/latex/how-to-add-subfig-in-latex/` |
-| `/latex/how-to-create-tables-in-latex/` | `/latex/how-to-create-tables-in-latex/` |
-| `/latex/how-to-draw-line-graph-using-pgfplots-latex/` | `/latex/how-to-draw-line-graph-using-pgfplots-latex/` |
 | `/latex/line-graph-pgfplots/` | `/latex/how-to-draw-line-graph-using-pgfplots-latex/` |
 | `/latex/tables-in-latex/` | `/latex/how-to-create-tables-in-latex/` |
 | `/posts/` | `/year-archive/` |

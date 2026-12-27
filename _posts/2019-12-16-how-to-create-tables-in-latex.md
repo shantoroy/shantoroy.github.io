@@ -3,7 +3,6 @@ layout: single
 title: "Preparing  Tables  for  Publication  and  Documentation  in  Latex"
 redirect_from:
   - /latex/tables-in-latex/
-  - /latex/how-to-create-tables-in-latex/
 excerpt:  "Tables are a vital component of scientific documentation and publishing, and it's essential to create them with precision and care. In this post, we'll explore how to prepare tables for publication and documentation in LaTeX, the document preparation system favored by many scientists and researchers. I'll cover everything from basic table creation to advanced formatting techniques, including merging cells, coloring cells, and aligning table columns. Whether you're writing a research paper, thesis, or technical report, this guide will help you produce professional-quality tables that are suitable for publication."
 seo_title:  "Preparing Tables for Publication and Documentation in Latex"
 seo_description:  "Learn how to prepare tables for publication and documentation in LaTeX, the document preparation system favored by many scientists and researchers. Our guide covers everything from basic table creation to advanced formatting techniques, including merging cells, coloring cells, and aligning table columns. Whether you're writing a research paper, thesis, or technical report, this guide will help you produce professional-quality tables that are suitable for publication."

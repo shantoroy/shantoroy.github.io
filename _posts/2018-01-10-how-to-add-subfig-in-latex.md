@@ -19,7 +19,6 @@ toc_label: "Table of Contents"
 toc_icon: "heart" 
 redirect_from:
   - "/latex/add-subfig-in-latex/"
-  - "/latex/how-to-add-subfig-in-latex/"
   - "/latex/Add-subfigure-in-latex/"
   - "/latex/add-subfigure-in-latex/"
   - "/latex/how-to-add-subfigure-in-latex/"
