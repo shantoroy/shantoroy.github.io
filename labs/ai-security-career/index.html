@@ -1,7 +1,7 @@
 ---
 layout: null
 title: "AI Security Career Lab"
-description: "AI security career roadmap: rate your skills on 50 topics, check readiness for 6 AI security roles, then get a transition plan, projects and a routine."
+description: "AI security career roadmap: answer two questions or start from your resume to see your strengths, top gaps and first project for 6 AI security roles."
 permalink: /labs/ai-security-career/
 redirect_from:
   - /ai-sec-hub/career/
@@ -16,7 +16,7 @@ redirect_from:
   <meta name="description" content="{{ page.description }}">
   <link rel="canonical" href="{{ '/labs/ai-security-career/' | absolute_url }}">
   <meta property="og:title" content="AI Security Career Lab: roadmap, skills assessment and project ideas">
-  <meta property="og:description" content="Rate your AI security skills, see your readiness for AI security roles, and get a roadmap from SRE, security, dev, ML or GRC into AI security.">
+  <meta property="og:description" content="Answer two questions or start from your resume to see your gaps and first project, with a roadmap from SRE, security, dev, ML or GRC into AI security.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{ '/labs/ai-security-career/' | absolute_url }}">
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
@@ -260,6 +260,46 @@ redirect_from:
       .heat { grid-template-columns: 64px repeat(3, minmax(0, 1fr)); gap: 4px; } .heat .rh { font-size: .68rem; flex-direction: column; align-items: flex-start; gap: 0; word-break: break-word; } .heat .hh { font-size: .62rem; letter-spacing: .02em; } .cell { font-size: .68rem; padding: 6px; overflow-wrap: anywhere; }
       .trow { grid-template-columns: 1fr; } .gantt .gr { grid-template-columns: 96px 1fr 58px; }
     }
+    /* start and result */
+    #start { padding-top: 28px; }
+    .startc { padding: 22px 24px; }
+    .tabs { display: flex; gap: 22px; border-bottom: 1px solid var(--border); margin-bottom: 18px; }
+    .tabs button { font: inherit; font-weight: 700; color: var(--muted); background: none; border: 0; border-bottom: 3px solid transparent; padding: 4px 2px 10px; cursor: pointer; margin-bottom: -1px; }
+    .tabs button[aria-selected="true"] { color: var(--text); border-color: var(--accent); }
+    .q { font-size: 1.05rem; margin: 4px 0 10px; }
+    .startc .chip { padding: 9px 15px; }
+    .priv { margin-bottom: 14px; max-width: 70ch; }
+    .drop { display: flex; flex-direction: column; align-items: center; gap: 2px; border: 2px dashed var(--border); border-radius: 14px; padding: 26px; text-align: center; cursor: pointer; }
+    .drop span { color: var(--muted); font-size: .86rem; }
+    .drop:hover, .drop.over, .drop:focus-within { border-color: var(--accent); }
+    .drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .paste { margin: 14px 0 10px; } .paste summary { cursor: pointer; font-weight: 600; font-size: .92rem; }
+    .paste textarea { width: 100%; margin: 10px 0; font: inherit; font-size: .9rem; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .linkb { font: inherit; color: var(--accent); background: none; border: 0; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    #cvMsg { font-weight: 600; min-height: 1.4em; }
+    #result { margin-top: 34px; outline: none; }
+    .resgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .resgrid h3, .found h3 { font-size: 1rem; margin-bottom: 8px; }
+    .resgrid ul, .resgrid ol { list-style: none; } .resgrid li { padding: 7px 0; border-top: 1px solid var(--border); font-size: .94rem; } .resgrid li:first-child { border-top: 0; }
+    .resgrid li small { display: block; color: var(--muted); font-size: .82rem; }
+    .resgrid .first b, .resgrid .bigt { display: block; font-size: 1.25rem; font-weight: 800; letter-spacing: -.01em; margin-bottom: 4px; }
+    .resgrid p { color: var(--muted); font-size: .92rem; margin-bottom: 6px; }
+    .found { margin-top: 16px; } .found .trow small b { display: inline; font-size: inherit; color: var(--text); }
+    .resnav { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    .more { margin-top: 44px; padding-top: 32px; border-top: 2px solid var(--border); }
+    .pick { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 6px; } .pick select { display: block; width: 100%; margin-top: 4px; }
+    @media (max-width: 720px) { .pick { grid-template-columns: 1fr; } }
+    .more + section, .more .sub { padding-top: 0; margin-bottom: 0; } .more + section { padding-top: 24px; }
+    .dcard summary { cursor: pointer; list-style: none; } .dcard summary::-webkit-details-marker { display: none; }
+    .dcard summary .dbar { margin: 10px 0 0; } .dcard .ddesc { margin-top: 10px; }
+    .dcard summary h3::after { content: "+"; color: var(--muted); font-weight: 700; } .dcard[open] summary h3::after { content: "\2212"; }
+    .dcard summary h3 span { margin-left: auto; } .dlist { align-items: start; }
+    button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+    @media (max-width: 720px) {
+      #start { padding-top: 16px; } .startc { padding: 16px; } .hero.band { padding-top: 24px; padding-bottom: 18px; }
+      .resgrid { grid-template-columns: 1fr; } .tabs { gap: 16px; } .tabs button { font-size: .92rem; } .startc .chip { padding: 10px 13px; }
+      .found .trow { grid-template-columns: 1fr; }
+    }
   </style>
   {% include favicon.html %}
   {% include theme.html %}
@@ -269,12 +309,13 @@ redirect_from:
 <div class="glow"></div>
 {% capture subnav %}
   <div class="subnav"><div class="wrap" id="subnav">
-    <a href="#assess"><b>1</b>Assess</a>
-    <a href="#target"><b>2</b>Target role</a>
-    <a href="#roadmap"><b>3</b>Roadmap</a>
-    <a href="#projects"><b>4</b>Projects</a>
-    <a href="#plan"><b>5</b>Time plan</a>
-    <a href="#routine"><b>6</b>Routine</a>
+    <a href="#start">Start</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#projects">Projects</a>
+    <a href="#assess">Rate topics</a>
+    <a href="#target">Compare roles</a>
+    <a href="#plan">Time plan</a>
+    <a href="#routine">Routine</a>
     <a href="#guide">Skill guide</a>
   </div></div>
 {% endcapture %}
@@ -284,60 +325,60 @@ redirect_from:
   <div class="wrap hero band">
     <div class="eyebrow"><a href="/labs/">Labs</a> › AI Security Career Lab · No sign-up</div>
     <h1>AI Security <span class="grad">Career Lab</span></h1>
-    <p class="lede">Find out where you stand in AI security and what to do next. Rate yourself on {{ C.domains.size | times: 5 }} topics, see how ready you are for {{ C.roles.size }} AI security roles, follow a roadmap from your current job, and pick projects that close your biggest gaps.</p>
-  {% include course-link.html %}
-    <div class="steps">
-      <div><b>1. Map what you know</b>Click topics on the mind map or rate them in the list. Takes about 5 minutes.</div>
-      <div><b>2. Pick a target</b>Compare yourself with a role, see your top gaps and the resources to close them.</div>
-      <div><b>3. Build and repeat</b>Follow your roadmap, ship projects, keep a daily routine and re-rate every month.</div>
-    </div>
+    <p class="lede">See what you already bring to AI security, what's missing, and what to do first.</p>
     <div class="banner" id="shared">👀 You're viewing a shared assessment. Changes won't be saved unless you keep it.
       <button class="btn primary" id="keepShared">Keep it as mine</button><button class="btn" id="dropShared">Back to my own</button></div>
   </div>
 
-  <!-- 1. ASSESS -->
-  <section id="assess"><div class="wrap">
-    <h2><span class="n">01</span>Map your AI security knowledge</h2>
-    <p class="sub">Rate each topic honestly: <b>Aware</b> means you can explain it, <b>Practiced</b> means you've done it hands-on, <b>Expert</b> means you could design it or teach it. On the mind map, click a dot to step through the levels. Everything is saved in your browser only.</p>
-    <div class="kpis">
-      <div class="card kpi"><b id="kOverall">0%</b><span>AI security knowledge</span></div>
-      <div class="card kpi"><b id="kReady">0%</b><span>Ready for <span id="kRole">target role</span></span></div>
-      <div class="card kpi"><b id="kRated">0/50</b><span>Topics rated above “New”</span></div>
-      <div class="card kpi"><b id="kStrong">–</b><span>Strongest domain</span></div>
-    </div>
-    <div class="toolbar">
-      <div class="grp">
-        <button class="chip" data-view="map">🕸️ Mind map</button>
-        <button class="chip" data-view="list">☰ List</button>
+  <!-- START -->
+  <section id="start"><div class="wrap">
+    <div class="card startc">
+      <div class="tabs" role="tablist" aria-label="How to start">
+        <button role="tab" id="tabQ" aria-controls="paneQ" aria-selected="true">Answer 2 questions</button>
+        <button role="tab" id="tabR" aria-controls="paneR" aria-selected="false">Start from my resume</button>
       </div>
-      <div class="legend"><span><i class="c0"></i>New</span><span><i class="c1"></i>Aware</span><span><i class="c2"></i>Practiced</span><span><i class="c3"></i>Expert</span></div>
-      <div class="grp">
-        <button class="btn" id="share">🔗 Copy share link</button>
-        <button class="btn" id="snap">📌 Save progress snapshot</button>
-        <button class="btn" id="reset">Reset</button>
+      <div id="paneQ" role="tabpanel" aria-labelledby="tabQ">
+        <h3 class="q">What do you do now?</h3>
+        <div class="chips" id="qBg" role="group" aria-label="What do you do now?"></div>
+        <h3 class="q">What role do you want?</h3>
+        <div class="chips" id="qRole" role="group" aria-label="What role do you want?"></div>
+        <p class="muted small" id="qHint">Pick one of each to see your result.</p>
+      </div>
+      <div id="paneR" role="tabpanel" aria-labelledby="tabR" hidden>
+        <p class="priv"><b>Your resume stays on your device.</b> This page reads it in your browser. Nothing is uploaded, and the text is gone when you close the page.</p>
+        <label class="drop" id="drop"><input type="file" id="file" accept="application/pdf,.pdf,.txt,text/plain"><b>Choose a PDF or text file</b><span>or drop it here</span></label>
+        <details class="paste" id="pasteBox"><summary>Paste the text instead</summary>
+          <textarea id="cv" rows="7" aria-label="Resume text" placeholder="Paste your resume here"></textarea>
+          <button class="btn primary" id="readCv">Read this text</button></details>
+        <p class="small"><button class="linkb" id="sample">Try it with a sample resume</button></p>
+        <p class="small" id="cvMsg" role="status"></p>
       </div>
     </div>
-    <div class="card mapwrap" id="mapView"><svg id="mindmap" viewBox="-75 -75 1250 1250" role="img" aria-label="AI security skill mind map"></svg></div>
-    <div class="grid dlist" id="listView" hidden></div>
+
+    <p class="small" id="hello" hidden>Welcome back. <a class="linkb" href="#assess">Your saved ratings</a> are further down.</p>
+    {% include course-link.html %}
+
+    <div id="result" hidden tabindex="-1">
+      <h2 id="resTitle"></h2>
+      <p class="sub" id="resNote"></p>
+      <div class="resgrid">
+        <div class="card"><h3>You already bring</h3><ul id="resHave"></ul></div>
+        <div class="card"><h3>Your top 3 gaps</h3><ol id="resGaps"></ol></div>
+        <div class="card first"><h3>Start with this project</h3><div id="resProj"></div></div>
+        <div class="card"><h3 id="resTimeH">Rough time to hire-ready</h3><div id="resTime"></div></div>
+      </div>
+      <div class="card found" id="found" hidden>
+        <h3>What we found in your resume</h3>
+        <p class="muted small" id="foundNote"></p>
+        <div id="foundList"></div>
+      </div>
+      <div class="resnav"><a class="btn primary" href="#roadmap">See my full roadmap</a><a class="btn" href="#more">Make it more accurate</a><button class="btn" id="undo" hidden>Put my earlier ratings back</button></div>
+    </div>
   </div></section>
 
-  <!-- 2. TARGET -->
-  <section id="target"><div class="wrap">
-    <h2><span class="n">02</span>Choose a target role and find your gaps</h2>
-    <p class="sub">Each role needs a different mix of skills. The dashed orange line is the level the role typically needs (choose hire-ready or senior); the blue area is you. Readiness counts how much of that target you already cover.</p>
-    <div class="chips" id="roleChips"></div>
-    <div class="chips" id="aimChips"><span class="muted small" style="align-self:center">Aim for:</span><button class="chip" data-aim="hire">Hire-ready (Practiced is enough)</button><button class="chip" data-aim="senior">Senior (Expert where the role needs it)</button></div>
-    <div class="grid tgt">
-      <div class="card gauge"><svg viewBox="0 0 200 200" id="gauge"></svg><div class="rdesc" id="roleDesc"></div></div>
-      <div class="card radar"><svg viewBox="-95 -35 590 470" id="radar"></svg>
-        <div class="legend" style="justify-content:center"><span><i style="background:var(--accent2)"></i>You</span><span><i style="background:var(--high)"></i>Role target</span></div></div>
-      <div class="card gaps"><h3>Your top gaps for this role</h3><div id="gapList"></div></div>
-    </div>
-  </div></section>
-
-  <!-- 3. ROADMAP -->
+  <!-- ROADMAP -->
   <section id="roadmap"><div class="wrap">
-    <h2><span class="n">03</span>Your roadmap into AI security</h2>
+    <h2>Your roadmap, phase by phase</h2>
     <p class="sub">Pick where you're coming from. Each roadmap starts from the strengths you already have and moves through four phases. Tick milestones as you finish them; your progress is saved.</p>
     <div class="chips" id="bgChips">
       {%- for b in C.backgrounds %}<button class="chip" data-bg="{{ b.id }}">{{ b.icon }} {{ b.name }}</button>{% endfor -%}
@@ -371,9 +412,9 @@ redirect_from:
     {%- endfor %}
   </div></section>
 
-  <!-- 4. PROJECTS -->
+  <!-- PROJECTS -->
   <section id="projects"><div class="wrap">
-    <h2><span class="n">04</span>Project idea heatmap</h2>
+    <h2>Projects that fit you</h2>
     <p class="sub">Projects prove skills better than certificates. Hotter cells are better next projects <em>for you</em>: they hit a domain where you have a gap for your target role, at a difficulty one step above your current level. ★ marks your top three.</p>
     <div class="grid heatgrid">
       <div>
@@ -384,9 +425,52 @@ redirect_from:
     </div>
   </div></section>
 
-  <!-- 5. PLAN -->
+  <!-- everything below is optional detail -->
+  <div class="wrap more" id="more"><h2>Make it more accurate</h2><p class="sub">Optional. Your result above is an estimate. Rate your own topics, compare roles and adjust your weekly hours here.</p></div>
+
+  <!-- ASSESS -->
+  <section id="assess"><div class="wrap">
+    <h2>Rate your topics</h2>
+    <p class="sub">If you used the start above, its estimates are filled in. Correct any that are wrong and the whole page updates. <b>Aware</b> means you can explain it, <b>Practiced</b> means you've done it hands-on, <b>Expert</b> means you could design it or teach it. On the mind map, click a dot to step through the levels. Everything is saved in your browser only.</p>
+    <div class="kpis" id="kpis">
+      <div class="card kpi"><b id="kOverall">0%</b><span>AI security knowledge</span></div>
+      <div class="card kpi"><b id="kReady">0%</b><span>Ready for <span id="kRole">target role</span></span></div>
+      <div class="card kpi"><b id="kRated">0/50</b><span>Topics rated above “New”</span></div>
+      <div class="card kpi"><b id="kStrong">–</b><span>Strongest domain</span></div>
+    </div>
+    <div class="toolbar">
+      <div class="grp">
+        <button class="chip" data-view="map">🕸️ Mind map</button>
+        <button class="chip" data-view="list">☰ List</button>
+      </div>
+      <div class="legend"><span><i class="c0"></i>New</span><span><i class="c1"></i>Aware</span><span><i class="c2"></i>Practiced</span><span><i class="c3"></i>Expert</span></div>
+      <div class="grp">
+        <button class="btn" id="share">🔗 Copy share link</button>
+        <button class="btn" id="snap">📌 Save progress snapshot</button>
+        <button class="btn" id="reset">Reset</button>
+      </div>
+    </div>
+    <div class="card mapwrap" id="mapView"><svg id="mindmap" viewBox="-75 -75 1250 1250" role="img" aria-label="AI security skill mind map"></svg></div>
+    <div class="grid dlist" id="listView" hidden></div>
+  </div></section>
+
+  <!-- TARGET -->
+  <section id="target"><div class="wrap">
+    <h2>Compare yourself with a role</h2>
+    <p class="sub">Each role needs a different mix of skills. The dashed orange line is the level the role typically needs (choose hire-ready or senior); the blue area is you. Readiness counts how much of that target you already cover.</p>
+    <div class="chips" id="roleChips"></div>
+    <div class="chips" id="aimChips"><span class="muted small" style="align-self:center">Aim for:</span><button class="chip" data-aim="hire">Hire-ready (Practiced is enough)</button><button class="chip" data-aim="senior">Senior (Expert where the role needs it)</button></div>
+    <div class="grid tgt">
+      <div class="card gauge"><svg viewBox="0 0 200 200" id="gauge"></svg><div class="rdesc" id="roleDesc"></div></div>
+      <div class="card radar"><svg viewBox="-95 -35 590 470" id="radar"></svg>
+        <div class="legend" style="justify-content:center"><span><i style="background:var(--accent2)"></i>You</span><span><i style="background:var(--high)"></i>Role target</span></div></div>
+      <div class="card gaps"><h3>Your top gaps for this role</h3><div id="gapList"></div></div>
+    </div>
+  </div></section>
+
+  <!-- PLAN -->
   <section id="plan"><div class="wrap">
-    <h2><span class="n">05</span>Time-to-target calculator</h2>
+    <h2>Time-to-target calculator</h2>
     <p class="sub">A rough estimate of the study and practice hours between your ratings and your target role, laid out foundations first. Assumes about 3 hours to become aware of a topic, 10 more to practice it hands-on and 25 more to master it. Adjust your weekly hours to see the effect.</p>
     <div class="grid plan">
       <div class="card">
@@ -398,9 +482,9 @@ redirect_from:
     </div>
   </div></section>
 
-  <!-- 6. ROUTINE -->
+  <!-- ROUTINE -->
   <section id="routine"><div class="wrap">
-    <h2><span class="n">06</span>Keep getting better: a routine that compounds</h2>
+    <h2>Keep a routine</h2>
     <p class="sub">AI security changes every week. Fifteen minutes each morning keeps you current, and small weekly and monthly habits turn reading into skills. Checklists reset on their own each day, week and month.</p>
     <div class="grid routine" id="routineGrid"></div>
     <div class="streak">
@@ -436,6 +520,7 @@ redirect_from:
     <details><summary>What skills does an AI security engineer need?</summary><p>Strong security fundamentals, LLM application security (prompt injection, data leakage, output handling), agent and MCP security, guardrails and AI gateways, monitoring and response, and enough ML and engineering to understand and build the systems being secured.</p></details>
     <details><summary>Can I move from SRE or DevOps into AI security?</summary><p>Yes. Operations, observability, infrastructure as code and incident response transfer directly to AI platform security: AI gateways, AI telemetry, least privilege for agents and AI incident runbooks. The main gaps are LLM internals and adversarial thinking.</p></details>
     <details><summary>How long does it take to become an AI security engineer?</summary><p>It depends on your starting point and how many hours a week you study. The <a href="#plan">calculator</a> estimates it from your own skill ratings, your target role and your weekly hours. Treat the result as a rough planning number, not a promise.</p></details>
+    <details><summary>Is my resume uploaded?</summary><p>No. The page reads it inside your browser and looks for words that match the topics. The file and its text are never sent to a server or saved. Only the ratings it suggests are kept, in your own browser.</p></details>
     <details><summary>Is my assessment data stored anywhere?</summary><p>Your ratings, checklists and snapshots are saved only in your own browser's local storage. They are not sent to any server. A share link puts your ratings in the link itself, so share it only with people you want to see them.</p></details>
   </div></section>
 </main>
@@ -449,6 +534,7 @@ redirect_from:
 </footer>
 <div class="toast" id="toast"></div>
 
+<script src="/labs/ai-security-career/match.js?v=1"></script>
 <script>
 (function () {
   var root = document.documentElement;
@@ -467,7 +553,7 @@ redirect_from:
   // effective role: hire-ready caps every target at Practiced (2)
   function roleById(id) { var r = roleRaw(id); return { id: r.id, name: r.name, desc: r.desc, target: r.target.map(function (t) { return S.aim === 'senior' ? t : Math.min(t, 2); }) }; }
 
-  function blank() { return { lv: new Array(N).fill(0), role: ROLES[0].id, bg: D.backgrounds[0].id, hrs: 6, aim: 'hire', view: 'map', steps: {}, chk: {}, snaps: [], streak: { n: 0, last: '' } }; }
+  function blank() { return { lv: new Array(N).fill(0), role: ROLES[0].id, bg: D.backgrounds[0].id, hrs: 6, aim: 'hire', view: 'map', steps: {}, chk: {}, snaps: [], streak: { n: 0, last: '' }, q: null, own: 1, prev: null }; }
   function load() {
     var s = blank(), got = null;
     try { got = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
@@ -500,18 +586,20 @@ redirect_from:
   }
 
   /* ---------- 1. assessment ---------- */
+  var openD = {};
+  $('listView').addEventListener('toggle', function (e) { openD[e.target.dataset.dom] = e.target.open; }, true);
   function renderList() {
     var h = '';
     DOM.forEach(function (d, di) {
       var a = dAvg(di);
-      h += '<div class="card dcard"><h3>' + d.icon + ' ' + esc(d.name) + '<span>' + pct(a / 3) + '</span></h3><div class="dbar"><i style="width:' + (a / 3 * 100) + '%"></i></div><p class="ddesc">' + esc(d.desc) + '</p>';
+      h += '<details class="card dcard" data-dom="' + di + '"' + (openD[di] ? ' open' : '') + '><summary><h3>' + d.icon + ' ' + esc(d.name) + '<span>' + pct(a / 3) + '</span></h3><div class="dbar"><i style="width:' + (a / 3 * 100) + '%"></i></div></summary><p class="ddesc">' + esc(d.desc) + '</p>';
       TOP.forEach(function (t, i) {
         if (t.d !== di) return;
         h += '<div class="trow"><div><b>' + esc(t.name) + '</b><small>' + esc(t.desc) + '</small></div><div class="seg" role="group" aria-label="' + esc(t.name) + ' level">';
         for (var v = 0; v < 4; v++) h += '<button data-i="' + i + '" data-v="' + v + '" class="' + (S.lv[i] === v ? 'on' : '') + '" aria-pressed="' + (S.lv[i] === v) + '">' + LV[v] + '</button>';
         h += '</div></div>';
       });
-      h += '</div>';
+      h += '</details>';
     });
     $('listView').innerHTML = h;
   }
@@ -565,6 +653,7 @@ redirect_from:
     $('kReady').textContent = pct(readiness(role));
     $('kRole').textContent = role.name + (S.aim === 'senior' ? ' (senior)' : '');
     $('kRated').textContent = S.lv.filter(Boolean).length + '/' + N;
+    $('kpis').hidden = !S.lv.some(Boolean);
     $('kStrong').textContent = best > 0 ? DOM[bi].icon + ' ' + DOM[bi].short : '–';
   }
 
@@ -787,8 +876,125 @@ redirect_from:
     var role = roleById(S.role);
     renderMap(); renderList(); renderKpis(); renderGauge(role); renderRadar(role); renderGaps(role); renderHeat(role); renderPlan(role);
   }
-  if (window.matchMedia('(max-width: 720px)').matches && !localStorage.getItem(KEY)) S.view = 'list';
+  if (!localStorage.getItem(KEY)) S.view = 'list';
   setView(S.view); renderRoleChips(); renderAim(); setBg(S.bg); roadProgress(); renderAll(); renderRoutine(); renderSpark();
+
+  /* ---------- quick start ---------- */
+  // S.q = {bg, role, mode} is the last start; S.own = ratings the visitor set by hand; S.prev = ratings a start replaced
+  var SAMPLE = 'SAMPLE RESUME\nSite Reliability Engineer, 5 years\n\nExperience\n- Run Kubernetes clusters on AWS with Terraform, Helm and GitHub Actions\n- Own on-call and incident response; wrote 30 runbooks\n- Built dashboards in Grafana and Prometheus, moved services to OpenTelemetry\n- Set up least privilege IAM roles and Vault for secrets management\n- Added Trivy image scans to CI/CD\n- Built an internal help bot with Bedrock and a RAG pipeline\n\nSkills: Python, Bash, Docker, network segmentation, WAF';
+  var qs = { bg: '', role: '', mode: 'q', hits: [] }, filled = '', counted = {};
+  function track(name, p) { if (typeof window.gtag === 'function' && !counted[name + p.method]) { counted[name + p.method] = 1; window.gtag('event', name, p); } }
+
+  function domOf(id) { return DOM.findIndex(function (d) { return d.id === id; }); }
+  function chipsHtml(list, on) { return list.map(function (x) { return '<button class="chip' + (x.id === on ? ' on' : '') + '" data-id="' + x.id + '" aria-pressed="' + (x.id === on) + '">' + (x.icon ? x.icon + ' ' : '') + esc(x.name) + '</button>'; }).join(''); }
+  function drawQ() {
+    $('qBg').innerHTML = chipsHtml(D.backgrounds, qs.bg); $('qRole').innerHTML = chipsHtml(ROLES, qs.role);
+    $('qHint').textContent = qs.bg && qs.role ? 'Your result is below. Change an answer any time.' : qs.bg ? 'Now pick the role you want.' : qs.role ? 'Now pick what you do today.' : 'Pick one of each to see your result.';
+  }
+  function tab(r) {
+    $('tabQ').setAttribute('aria-selected', !r); $('tabR').setAttribute('aria-selected', !!r); $('paneQ').hidden = !!r; $('paneR').hidden = !r;
+  }
+  $('tabQ').onclick = function () { tab(0); }; $('tabR').onclick = function () { tab(1); };
+  $('tabQ').onkeydown = $('tabR').onkeydown = function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var r = this.id === 'tabQ'; tab(r); $(r ? 'tabR' : 'tabQ').focus(); } };
+
+  // new estimates replace the ratings, but ratings set by hand are kept so they can be put back
+  function fill(lv) {
+    if (sharedMode) { sharedMode = false; $('shared').classList.remove('show'); history.replaceState(null, '', location.pathname); S = load(); }
+    if (S.own && S.lv.some(Boolean)) S.prev = { lv: S.lv, role: S.role };
+    S.lv = lv; S.own = 0;
+  }
+  $('undo').onclick = function () {
+    var back = S.prev; S.lv = back.lv; S.own = 1; S.prev = null; S.q = null; qs = { bg: '', role: '', mode: 'q', hits: [] }; filled = '';
+    $('result').hidden = true; drawQ(); say(''); setRole(back.role); welcome(); toast('Your ratings are back');
+  };
+
+  function answer(k, id) {
+    track('career_start', { method: 'questions' });
+    qs[k] = id; qs.mode = 'q'; drawQ();
+    var box = $(k === 'bg' ? 'qBg' : 'qRole').querySelector('[data-id="' + id + '"]'); if (box) box.focus({ preventScroll: true });
+    if (!qs.bg || !qs.role) return;
+    if (filled !== qs.bg) {
+      var lv = new Array(N).fill(0), b = CareerMatch.BASE[qs.bg];
+      DOM.forEach(function (d, di) { if (!b[d.id]) return; var j = 0; TOP.forEach(function (t, i) { if (t.d === di) lv[i] = +b[d.id][j++]; }); });
+      fill(lv); filled = qs.bg;
+    }
+    show(true); track('career_result', { method: 'questions' });
+  }
+  $('qBg').onclick = function (e) { var b = e.target.closest('[data-id]'); if (b) answer('bg', b.dataset.id); };
+  $('qRole').onclick = function (e) { var b = e.target.closest('[data-id]'); if (b) answer('role', b.dataset.id); };
+
+  function show(scroll) {
+    S.q = { bg: qs.bg, role: qs.role, mode: qs.mode }; S.role = qs.role; selProj = -1; setBg(qs.bg); renderRoleChips(); changed(); drawResult();
+    $('result').hidden = false;
+    if (scroll) $('result').scrollIntoView({ block: 'start' });
+  }
+  function drawResult() {
+    var role = roleById(S.role), bg = D.backgrounds.find(function (b) { return b.id === qs.bg; }), cv = qs.mode === 'cv';
+    $('resTitle').textContent = bg.name + ' to ' + role.name;
+    $('resNote').textContent = cv ? 'An estimate from words in your resume. A keyword shows you\'ve met a topic, not how well you know it, so please check ' + (qs.hits.length ? 'the list below.' : 'your ratings further down.') : 'An estimate based on what people in your job usually know. You can correct it further down.';
+    var have = cv ? S.lv.map(function (v, i) { return [v, i]; }).filter(function (x) { return x[0]; }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, 4).map(function (x) { return '<li>' + esc(TOP[x[1]].name) + '<small>' + LV[x[0]] + '</small></li>'; }) : bg.strengths.slice(0, 4).map(function (s) { return '<li>' + esc(s) + '</li>'; });
+    $('resHave').innerHTML = have.join('') || '<li>We didn\'t find any of the topics yet. That\'s common, so start with the project here.</li>';
+    $('resGaps').innerHTML = gapsFor(role).slice(0, 3).map(function (g) {
+      var weak = TOP.filter(function (t, i) { return t.d === g.di && S.lv[i] < role.target[g.di]; }).slice(0, 3).map(function (t) { return t.name; });
+      return '<li>' + DOM[g.di].icon + ' ' + esc(DOM[g.di].name) + '<small>Learn: ' + esc(weak.join(', ')) + '</small></li>';
+    }).join('') || '<li>No gaps against this role\'s hire-ready level.</li>';
+    var sc = projScores(role), p = PROJ[sc.indexOf(Math.max.apply(null, sc))];
+    $('resProj').innerHTML = '<b>' + esc(p.t) + '</b><p>' + esc(p.x) + '</p><p>You\'ll have: ' + esc(p.p) + '</p>';
+    $('resTimeH').textContent = 'Rough time to ' + (S.aim === 'senior' ? 'senior level' : 'hire-ready');
+    $('resTime').innerHTML = '<span class="bigt">' + esc($('estTime').textContent) + '</span><p>At ' + S.hrs + ' hours a week, if you learned every topic the role uses. You don\'t need all of it to start applying. <a class="linkb" href="#plan">Change the hours</a></p>';
+    $('found').hidden = !cv || !qs.hits.length; if (cv) drawFound(); $('undo').hidden = !S.prev; $('hello').hidden = true;
+  }
+  function drawFound() {
+    $('foundNote').textContent = 'We matched ' + qs.hits.length + ' of ' + N + ' topics. Fix any level that\'s wrong. Topics we didn\'t find stay at New.';
+    $('foundList').innerHTML = qs.hits.map(function (x) {
+      return '<div class="trow"><div><b>' + esc(TOP[x.i].name) + '</b><small>Found: ' + esc(x.w.slice(0, 4).join(', ')) + '</small></div><div class="seg" role="group" aria-label="' + esc(TOP[x.i].name) + ' level">' +
+        LV.map(function (n, v) { return '<button data-i="' + x.i + '" data-v="' + v + '" class="' + (S.lv[x.i] === v ? 'on' : '') + '" aria-pressed="' + (S.lv[x.i] === v) + '">' + n + '</button>'; }).join('') + '</div></div>';
+    }).join('');
+  }
+  $('foundList').onclick = function (e) {
+    var b = e.target.closest('button[data-i]'); if (!b) return; var i = b.dataset.i, v = b.dataset.v;
+    S.lv[+i] = +v; S.own = 1; selProj = -1; changed(); drawResult(); $('foundList').querySelector('[data-i="' + i + '"][data-v="' + v + '"]').focus({ preventScroll: true });
+  };
+  // ratings changed lower down: keep the result in step
+  ['listView', 'mindmap'].forEach(function (id) { $(id).addEventListener('click', function (e) { if (e.target.closest('[data-i]')) { S.own = 1; save(); } }); });
+  ['listView', 'mindmap', 'planRole', 'roleChips', 'hrs', 'aimChips', 'reset'].forEach(function (id) { ['click', 'change'].forEach(function (ev) { $(id).addEventListener(ev, function () { if (!$('result').hidden) { qs.role = S.role; drawQ(); drawResult(); } }); }); });
+
+  function readResume(text, sample) {
+    var m = CareerMatch.match(text, TOP.map(function (t) { return t.name; }));
+    if (!m) { say('There isn\'t enough text to read. If your PDF is a scan, paste the text instead.'); $('pasteBox').open = true; return; }
+    var lv = new Array(N).fill(0); m.hits.forEach(function (h) { lv[h.i] = h.v; });
+    fill(lv); filled = '';
+    qs = { bg: m.bg, role: qs.role || D.backgrounds.find(function (b) { return b.id === m.bg; }).targets[0], mode: 'cv', hits: m.hits };
+    drawQ(); drawPick(); show(true); track('career_result', { method: sample ? 'sample' : 'resume' });
+  }
+  function drawPick() {
+    var opt = function (l, on) { return l.map(function (x) { return '<option value="' + x.id + '"' + (x.id === on ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join(''); };
+    $('cvMsg').innerHTML = '<span class="pick"><label>We think you work in <select id="cvBg">' + opt(D.backgrounds, qs.bg) + '</select></label><label>Role you want <select id="cvRole">' + opt(ROLES, qs.role) + '</select></label></span>';
+    $('cvBg').onchange = function () { qs.bg = this.value; drawQ(); show(); }; $('cvRole').onchange = function () { qs.role = this.value; drawQ(); show(); };
+  }
+  function say(m) { $('cvMsg').textContent = m; }
+  // PDF reader (Mozilla pdf.js), hosted here and loaded only when someone picks a PDF
+  function loadPdf() {
+    var at = '/labs/ai-security-career/pdf/';
+    return import(at + 'pdf.min.js').then(function (lib) { lib.GlobalWorkerOptions.workerSrc = at + 'pdf.worker.min.js'; return lib; });
+  }
+  function takeFile(f) {
+    if (!f) return; if (f.size > 8e6) return say('That file is over 8 MB. Try a smaller one or paste the text.');
+    say('Reading your resume…'); track('career_start', { method: 'resume' });
+    if (!/pdf$/i.test(f.type || f.name)) return f.text().then(readResume);
+    Promise.all([loadPdf(), f.arrayBuffer()]).then(function (x) { return x[0].getDocument({ data: x[1], isEvalSupported: false }).promise; }).then(function (doc) {
+      var ps = []; for (var i = 1; i <= Math.min(doc.numPages, 8); i++) ps.push(doc.getPage(i).then(function (p) { return p.getTextContent(); }).then(function (c) { return c.items.map(function (t) { return t.str + (t.hasEOL ? '\n' : ''); }).join(' '); }));
+      return Promise.all(ps);
+    }).then(function (t) { readResume(t.join('\n')); }).catch(function () { say('We couldn\'t read that PDF. Paste the text instead.'); $('pasteBox').open = true; });
+  }
+  $('file').onchange = function () { takeFile(this.files[0]); this.value = ''; };
+  ['dragover', 'dragleave', 'drop'].forEach(function (n) { $('drop').addEventListener(n, function (e) { e.preventDefault(); $('drop').classList.toggle('over', n === 'dragover'); if (n === 'drop') takeFile(e.dataTransfer.files[0]); }); });
+  $('readCv').onclick = function () { track('career_start', { method: 'resume' }); readResume($('cv').value); };
+  $('sample').onclick = function () { readResume(SAMPLE, true); };
+  function welcome() { $('hello').hidden = !S.lv.some(Boolean) || !$('result').hidden; }
+  // coming back: show the last result again
+  if (S.q && !sharedMode && CareerMatch.BASE[S.q.bg] && ROLES.some(function (r) { return r.id === S.role; })) { qs.bg = filled = S.q.bg; qs.role = S.role; qs.mode = S.q.mode; if (qs.mode === 'cv') filled = ''; show(); }
+  drawQ(); welcome();
 
   // highlight current section in the sub-nav
   var links = document.querySelectorAll('#subnav a'), secs = Array.prototype.map.call(links, function (a) { return document.querySelector(a.getAttribute('href')); });
