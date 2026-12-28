@@ -1,6 +1,8 @@
 <!-- Global site tag (gtag.js) - Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.analytics.google.tracking_id }}"></script>
 <script>
+  // previews on a computer or home network are not visits
+  if (/^$|^localhost$|\.local(host)?$|^127\.|^10\.|^192\.168\.|^\[::1\]$/.test(location.hostname)) window['ga-disable-{{ site.analytics.google.tracking_id }}'] = true;
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
