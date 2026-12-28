@@ -60,6 +60,10 @@ redirect_from:
     .btns { display: flex; flex-wrap: wrap; gap: 12px; }
     .btn { padding: 12px 22px; border-radius: 12px; font-weight: 600; font-size: .95rem; border: 1px solid var(--line); background: var(--card); transition: border-color .2s; } .btn:hover { border-color: var(--accent); }
     .fresh-note { margin-top: 24px; font-size: .88rem; color: var(--muted); }
+    .tour-link { display: inline-block; margin-top: 18px; padding: 4px 0; font-weight: 600; font-size: .95rem; color: var(--accent2); } .tour-link:hover { text-decoration: underline; }
+    #tour { width: min(1100px, 100vw - 32px, (100vh - 120px) * 16 / 9); margin: auto; padding: 0; border: 0; background: none; color: #fff; } #tour::backdrop { background: rgba(6,10,40,.82); }
+    #tour video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; background: #0a1033; }
+    #tour button { display: block; margin: 0 0 10px auto; padding: 8px 16px; font: 600 .9rem Inter, system-ui, sans-serif; color: #fff; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.4); border-radius: 10px; cursor: pointer; } #tour button:hover { background: rgba(255,255,255,.24); } #tour :focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
     .quiz { background: var(--bg2); color: var(--text); border: 1px solid var(--border); border-radius: 18px; padding: 24px; box-shadow: 0 18px 44px rgba(6,14,70,.22); }
     .quiz .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; font-size: .85rem; color: var(--muted); } .quiz .top b { color: var(--accent2); }
     .quiz h2 { font-size: 1.12rem; line-height: 1.4; letter-spacing: -.01em; font-weight: 700; margin: 10px 0 14px; }
@@ -104,7 +108,7 @@ redirect_from:
 
     /* Cobalt look: blue opening (the rest is in /assets/css/cobalt.css) */
     [data-look="cobalt"] .hero { color: #fff; background: radial-gradient(rgba(255,255,255,.16) 1px, transparent 1.4px) 0 0 / 16px 16px, #1f3df0; }
-    [data-look="cobalt"] h1 span { color: var(--lime); } [data-look="cobalt"] .hero :is(.lede, .fresh-note) { color: #e6eaff; }
+    [data-look="cobalt"] :is(h1 span, .tour-link) { color: var(--lime); } [data-look="cobalt"] .hero :is(.lede, .fresh-note) { color: #e6eaff; }
     [data-look="cobalt"] .hero .btn { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.4); } [data-look="cobalt"] .hero .btn:hover { border-color: var(--lime); } [data-look="cobalt"] .hero .btn:focus-visible { outline-color: var(--lime); }
 
     @media (max-width: 960px) { .goals { grid-template-columns: 1fr; } .today { grid-template-columns: 1fr 1fr; } .brief { grid-column: 1 / -1; } }
@@ -125,6 +129,7 @@ redirect_from:
         <h1>Learn AI security. <span>Keep up with it daily.</span></h1>
         <p class="lede">A video course, hands-on labs, cheat sheets and interview practice, next to dashboards that follow new threats, breaches and research every day.</p>
         <div class="btns"><a class="btn" href="#course">Start learning</a><a class="btn" href="#today">See today's news</a></div>
+        <a class="tour-link" id="tour-open" href="/assets/tour/site-tour.mp4">▶ New here? Take the 45-second tour</a>
         <p class="fresh-note" id="fresh">New AI security news every day</p>
       </div>
       <div class="quiz" id="quiz">
@@ -249,6 +254,7 @@ redirect_from:
       </div>
     </div>
   </section>
+<dialog id="tour" aria-label="45-second tour of the site"><button type="button">Close ✕</button><video controls playsinline preload="none"></video></dialog>
 </main>
 <footer><div class="wrap">© {{ site.time | date: "%Y" }} Shanto Roy · <a href="/portfolio/">Portfolio</a> · <a href="/resources/">Resources</a> · <a href="/labs/">Labs</a> · <a href="/blog/">Blog</a> · <a href="/portfolio/#contact">Contact</a></div></footer>
 <script src="/assets/js/progress.js?v=1"></script>
@@ -258,6 +264,15 @@ redirect_from:
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, text, cls) { var n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; }
   function day(date) { return new Date(date + 'T00:00Z').toLocaleDateString('en', { month: 'long', day: 'numeric', timeZone: 'UTC' }); }
+  // site tour: the link opens the video file itself where <dialog> is missing; nothing downloads before the click
+  var tour = $('tour'), film = tour.querySelector('video');
+  if (tour.showModal) $('tour-open').onclick = function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); if (!film.src) { film.poster = '/assets/tour/site-tour.jpg'; film.src = this.href; }
+    tour.showModal(); film.focus(); film.play().catch(function () {});
+  };
+  tour.onclick = function (e) { if (e.target === tour || e.target.closest('button')) tour.close(); };
+  tour.onclose = function () { film.pause(); };
   // the built-in text stays if a file is missing or old
   function load(path, use) { fetch('/assets/data/' + path).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(use).catch(function () {}); }
 
