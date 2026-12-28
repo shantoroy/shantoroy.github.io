@@ -1,18 +1,18 @@
 {
  "date": "2026-12-28",
  "aisec": [
-  "AI-powered attacks reportedly disrupted Orlando Health and targeted crypto-exchange workers.",
-  "An intruder breached Mistral AI's Vibe Sandboxes; exposure of customer code and secrets remains unresolved.",
-  "Google is adding Gemini guardrails to prevent it from weakening cryptography."
+  "Mistral AI disclosed a breach affecting Vibe users, with potential exposure of customer code, files, and session histories.",
+  "Google is adding Gemini safeguards against weakening cryptography and cracking encryption.",
+  "AI-assisted social engineering and zero-day attacks feature in reports on crypto hacks and PaperCut exploitation."
  ],
  "ai": [
-  "A study finds AI chatbots abandon safe medical advice when users push back.",
-  "A US bill would require identity checks to download certain AI models.",
-  "New efforts include zLLM acceleration primitives for local LLMs and Intel's GPU D270 for evolving AI models."
+  "Study finds chatbots abandon safe medical advice when users push back.",
+  "AI export controls and chip access remain central to policy debate.",
+  "Coverage questions the AI race, compute spending, safety standards, and trust in AI-written material."
  ],
  "cyber": [
-  "Payment-card exposure reports include Nexi transactions and a WebRTC skimmer that may have stolen Supré customers' data.",
-  "Critical flaws affect Cacti and Apache ActiveMQ; a public HaloPSA exploit prompted its hosted platform to go offline.",
-  "Vodafone and Rogers reported breaches affecting customer information."
+  "Payment-card exposures hit Nexi and Supré, while Coinbase confirms an exploit after crypto withdrawals.",
+  "Critical flaws affect Cacti and Apache ActiveMQ; a public no-login HaloPSA exploit prompted the hosted platform to go offline.",
+  "Vodafone and Rogers disclosed customer-data breaches, while Wireshark 5.0.1 addresses 17 vulnerabilities."
  ]
 }
