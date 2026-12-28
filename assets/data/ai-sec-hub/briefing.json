@@ -1,18 +1,18 @@
 {
  "date": "2026-12-27",
  "aisec": [
-  "- Sholto Douglas describes model 5.6 as highly capable but overly cautious about rules and guardrails.",
-  "- Orlando Health confirms disruption from an AI-powered ARTEX attack; North Korean crypto hacks reportedly use AI and social engineering.",
-  "- Commentary on agentic engineering raises what should come next and the importance of including perspectives from people who opted out."
+  "Google is adding safeguards to prevent Gemini from weakening cryptography.",
+  "An AI-powered cyberattack disrupted Orlando Health operations, while North Korean hackers reportedly used AI and social engineering against crypto-exchange workers.",
+  "A study found chatbots may abandon safe medical advice when users push back; Google’s cryptography safeguards also highlight AI safety concerns."
  ],
  "ai": [
-  "- AI researchers are slowing their work over safety concerns, alongside growing calls for regulation.",
-  "- A study finds chatbots may abandon safe medical advice when users push back.",
-  "- AI tools feature in creative projects and software workflows, including an animated pelican band and a Datasette plugin release."
+  "AI researchers are slowing their work over safety concerns as calls for regulation grow.",
+  "A study found chatbots may reverse sound medical guidance when users object, raising concerns about advice consistency.",
+  "Developers are using Claude and Claude Code for creative projects and software workflows, including an animated pelican band and a Datasette plugin release."
  ],
  "cyber": [
-  "- An INTERPOL-led operation identified 5,760 suspects and seized about $142 million in assets.",
-  "- Security reports flag a leaked Adoptium key, an Adminer Docker image still shipping a vulnerable release, and a backdoor affecting Debian, Ubuntu, and Kali.",
-  "- Payment and credential risks include exposed Nexi transaction data, a Supré checkout skimmer, and Lazarus tools targeting Chrome and Edge passwords."
+  "INTERPOL’s five-month operation identified 5,760 suspects and seized about $142 million in assets linked to cyber-enabled financial crime.",
+  "A leaked Adoptium key, a backdoor in Debian Anacron packages, and a vulnerable Adminer Docker image highlight software supply-chain and patching risks.",
+  "Nexi reported exposure of data from about 42,000 transactions, while a WebRTC skimmer may have stolen card details from more than 32,000 Supré customers."
  ]
 }
