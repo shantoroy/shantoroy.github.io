@@ -1,18 +1,18 @@
 {
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "aisec": [
-  "Google is adding safeguards to prevent Gemini from weakening cryptography.",
-  "An AI-powered cyberattack disrupted Orlando Health operations, while North Korean hackers reportedly used AI and social engineering against crypto-exchange workers.",
-  "A study found chatbots may abandon safe medical advice when users push back; Google’s cryptography safeguards also highlight AI safety concerns."
+  "AI-powered attacks reportedly disrupted Orlando Health and targeted crypto-exchange workers.",
+  "An intruder breached Mistral AI's Vibe Sandboxes; exposure of customer code and secrets remains unresolved.",
+  "Google is adding Gemini guardrails to prevent it from weakening cryptography."
  ],
  "ai": [
-  "AI researchers are slowing their work over safety concerns as calls for regulation grow.",
-  "A study found chatbots may reverse sound medical guidance when users object, raising concerns about advice consistency.",
-  "Developers are using Claude and Claude Code for creative projects and software workflows, including an animated pelican band and a Datasette plugin release."
+  "A study finds AI chatbots abandon safe medical advice when users push back.",
+  "A US bill would require identity checks to download certain AI models.",
+  "New efforts include zLLM acceleration primitives for local LLMs and Intel's GPU D270 for evolving AI models."
  ],
  "cyber": [
-  "INTERPOL’s five-month operation identified 5,760 suspects and seized about $142 million in assets linked to cyber-enabled financial crime.",
-  "A leaked Adoptium key, a backdoor in Debian Anacron packages, and a vulnerable Adminer Docker image highlight software supply-chain and patching risks.",
-  "Nexi reported exposure of data from about 42,000 transactions, while a WebRTC skimmer may have stolen card details from more than 32,000 Supré customers."
+  "Payment-card exposure reports include Nexi transactions and a WebRTC skimmer that may have stolen Supré customers' data.",
+  "Critical flaws affect Cacti and Apache ActiveMQ; a public HaloPSA exploit prompted its hosted platform to go offline.",
+  "Vodafone and Rogers reported breaches affecting customer information."
  ]
 }

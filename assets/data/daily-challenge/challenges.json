@@ -1,5 +1,37 @@
 [
  {
+  "date": "2026-12-28",
+  "story": "An intruder accessed a limited number of Mistral AI coding sandboxes. Potential exposure of customer code and secrets remained unresolved.",
+  "question": "When an AI coding assistant runs in a cloud workspace, which design choice best limits damage if that workspace is compromised?",
+  "why": "Isolation limits access between tasks, and short-lived credentials scoped to a task reduce the damage if a workspace is compromised. In practice, provide only the access a task needs and revoke credentials promptly when exposure is suspected.",
+  "options": [
+   "Rely on the workspace's temporary lifetime to prevent secret exposure.",
+   "Keep shared credentials in the workspace so tasks can resume reliably.",
+   "Give each task an isolated workspace and only short-lived, task-scoped credentials.",
+   "Allow broad access, but log every file and credential the assistant uses."
+  ],
+  "notes": [
+   "A temporary workspace can still expose secrets before it is removed.",
+   "Shared credentials can expose access beyond one task or workspace.",
+   "",
+   "Logs can help investigate, but they do not limit what an intruder can access."
+  ],
+  "answer": 2,
+  "source": {
+   "title": "Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved",
+   "source": "The Hacker News",
+   "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html"
+  },
+  "sheet": {
+   "name": "Agentic AI",
+   "url": "/resources/cheatsheets/agentic-ai/"
+  },
+  "lab": {
+   "name": "Agentic System Design Lab",
+   "url": "/labs/agentic-system-design/"
+  }
+ },
+ {
   "date": "2026-12-27",
   "story": "Adminer 6.3.4 fixes an unauthenticated code-execution flaw, but its official Docker image still contains the vulnerable release.",
   "question": "A vendor patches software, but its official container image still has the vulnerable release. What should a team do before treating its deployment as fixed?",
