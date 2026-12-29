@@ -94,10 +94,10 @@ export function placeAt(x, z) { let best = null, b = 1; for (const p of PLACES) 
 
 export class World {
   constructor(heights, extra) { this.h = heights; Object.assign(this, extra); this.index(); }
-  // Height of the land, metres; below 0 is under water.
+  // Height of the land, metres; below 0 is under water. Each 8 m square is two flat triangles, exactly as land.js draws it.
   height(x, z) {
     const u = clamp((x - X0) / CELL, 0, NX - 1.001), v = clamp((z - Z0) / CELL, 0, NZ - 1.001), i = u | 0, j = v | 0, k = j * NX + i, h = this.h, fx = u - i, fz = v - j;
-    return mix(mix(h[k], h[k + 1], fx), mix(h[k + NX], h[k + NX + 1], fx), fz);
+    const b = h[k + 1], c = h[k + NX]; if (fx + fz <= 1) return h[k] + (b - h[k]) * fx + (c - h[k]) * fz; const d = h[k + NX + 1]; return d + (c - d) * (1 - fx) + (b - d) * (1 - fz);
   }
   slope(x, z, e = 8) { return [(this.height(x + e, z) - this.height(x - e, z)) / (2 * e), (this.height(x, z + e) - this.height(x, z - e)) / (2 * e)]; }
   solid(x, z, R, lo, hi) { // something standing that nothing can pass through, filed under every 256 m square it touches

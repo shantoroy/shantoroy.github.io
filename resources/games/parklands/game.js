@@ -125,7 +125,8 @@ function follow(dt) {
   let best = 0, most = -1; for (const l of [0, .2, .4, .6, .8, 1]) { const f = free(clamp(base + l, -.35, 1.4)); if (f > most + .08) { most = f; best = l; } if (f === 1) break; }
   lifted += (best - lifted) * Math.min(1, dt * 3); const a = clamp(base + lifted, -.35, 1.4), f = Math.max(.14, free(a)); reach = f < reach ? f : Math.min(f, reach + dt * .9);
   const c = Math.cos(a) * far * reach, y = aim.y + Math.sin(a) * far * reach, x = aim.x - Math.sin(yaw) * c, z = aim.z - Math.cos(yaw) * c;
-  camera.position.set(x, Math.max(y, Math.max(0, world.height(x, z)) + .4), z); camera.lookAt(aim.x, aim.y + .35, aim.z); if (s.mode === 'fly') camera.rotateZ(-s.roll * .3);
+  let low = Math.max(0, world.height(x, z)); for (let i = 0; i < 8; i++) low = Math.max(low, world.height(x + Math.cos(i * .785) * .6, z + Math.sin(i * .785) * .6)); // on a steep slope the edges of the picture must stay clear of the ground too
+  camera.position.set(x, Math.max(y, low + .4), z); camera.lookAt(aim.x, aim.y + .35, aim.z); if (s.mode === 'fly') camera.rotateZ(-s.roll * .3);
   own[s.mode].body.visible = camera.position.distanceTo(aim) > .9; // squeezed against a wall: do not look from inside the head
 }
 // A soft shadow under you, laid over the ground

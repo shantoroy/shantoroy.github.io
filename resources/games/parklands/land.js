@@ -79,7 +79,8 @@ export const MAP = `
 uniform highp sampler2D tH; uniform sampler2D tN, tG, tC, tW, tR, tNoise; uniform float time;
 vec2 mapUv(vec2 p){ return (p - MAPO) / MAPS + vec2(.5/${NX}., .5/${NZ}.); }
 float landAt(vec2 p){ vec2 q = clamp((p - MAPO) / ${CELL}., vec2(0.), vec2(${NX - 1}.001, ${NZ - 1}.001) - 1.); ivec2 i = ivec2(q); vec2 f = q - vec2(i);
-  return mix(mix(texelFetch(tH, i, 0).r, texelFetch(tH, i + ivec2(1,0), 0).r, f.x), mix(texelFetch(tH, i + ivec2(0,1), 0).r, texelFetch(tH, i + ivec2(1,1), 0).r, f.x), f.y); }
+  float b = texelFetch(tH, i + ivec2(1,0), 0).r, c = texelFetch(tH, i + ivec2(0,1), 0).r; bool near = f.x + f.y <= 1.; float a = texelFetch(tH, near ? i : i + ivec2(1), 0).r; if (!near) f = 1. - f.yx;
+  return a + (b - a) * f.x + (c - a) * f.y; } // the same two triangles as the ground
 // rock layers: x how light, y how much the layer sticks out
 vec2 layers(vec3 p){ float w = texture2D(tNoise, p.xz * .0011).r * 26.; float y = p.y + w; float a = texture2D(tNoise, vec2(p.x * .00013 + .3, y * .0068)).r, b = texture2D(tNoise, vec2(p.z * .0002 + .7, y * .031)).g; return vec2(a * 2.7 + b * .5 - 1.6, b - .5); }
 float grain(vec3 p, vec3 n, float s){ vec3 a = abs(n); a /= a.x + a.y + a.z; return dot(vec3(texture2D(tNoise, p.zy * s).g, texture2D(tNoise, p.xz * s).g, texture2D(tNoise, p.xy * s).g), a) - .5; }
