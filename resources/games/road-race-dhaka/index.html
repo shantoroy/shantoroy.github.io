@@ -6,7 +6,9 @@
   <title>Road Race Dhaka: a free motorbike game in Dhaka traffic | Shanto Roy</title>
   <meta name="description" content="A free browser game: ride a motorbike through Dhaka traffic. Dodge buses, rickshaws, CNGs and everyone crossing the road, and reach the office before the boss.">
   <link rel="canonical" href="https://shantoroy.com/resources/games/road-race-dhaka/">
-  <link rel="icon" href="/assets/images/sroy.png">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:title" content="Road Race Dhaka: can you survive the traffic?">
   <meta property="og:description" content="Buses block your view, rickshaws cut across, nobody follows the rules. Reach the office before the boss.">
   <meta property="og:type" content="website">
@@ -100,10 +102,11 @@
   <dl class="keys keys-only"><dt>↑ ↓ or W S</dt><dd>Gas and brake. Keep holding brake to go backwards.</dd><dt>← → or A D</dt><dd>Steer</dd><dt>Space</dt><dd>Horn. Some people even listen.</dd></dl>
   <dl class="keys touch-only"><dt>◀ ▶</dt><dd>Steer</dd><dt>Brake</dt><dd>Keep holding to go backwards. The gas is always on.</dd><dt>Horn</dt><dd>Some people even listen</dd></dl>
   <p>Tight gaps score points, collisions lose them. Stuck? The footpath and the oncoming road are open too, but they drain points, and crashes there cost triple.</p>
+  <p id="problem" role="alert" hidden></p>
   <div class="row"><button id="start" type="button" disabled>Loading</button></div>
   <p><a href="/resources/games/">More from shantoroy.com</a></p>
 </main></div>
-<div id="paused" class="sheet" hidden><div class="card"><h2>Paused</h2><p>The traffic is not moving anyway.</p><div class="row"><button id="resume" type="button">Keep riding</button></div></div></div>
+<div id="paused" class="sheet" hidden><div class="card"><h2>Paused</h2><p id="pausedNote">The traffic is not moving anyway.</p><div class="row"><button id="resume" type="button">Keep riding</button></div></div></div>
 <div id="end" class="sheet" hidden><div class="card"><h2 id="endTitle"></h2><p id="endNote"></p>
   <div id="licence"><div><b id="licScore"></b><span> / 100</span></div><small id="licName"></small><strong id="licTitle"></strong></div>
   <p id="joke"></p><p id="goal"></p>
@@ -111,6 +114,30 @@
   <h3 id="hitsTitle"></h3><ul id="hits"></ul>
   <h3>For the real road</h3><p id="tip"></p>
   <dl id="endStats"></dl></div></div>
-<script type="module" src="game.js"></script>
+<script>
+// Starts the game, and recovers when it cannot start: no connection or no graphics yet, often just after a computer wakes up.
+(() => {
+  const start = document.getElementById('start'), note = document.getElementById('problem'), began = Date.now();
+  let ready = false, failed = false, tick = began;
+  const tries = n => { try { if (n === undefined) return +sessionStorage.roadRaceTries || 0; sessionStorage.roadRaceTries = n; return n; } catch { return 9; } }; // no storage: never reload by itself
+  const reload = () => location.reload();
+  const again = wait => { if (tries() < 2) { tries(tries() + 1); setTimeout(() => { if (!ready) reload(); }, wait); return true; } return false; };
+  const show = text => { note.textContent = text; note.hidden = false; start.textContent = 'Try again'; start.disabled = false; start.onclick = reload; };
+  window.gameProblem = show;
+  import('./game.js').then(() => { ready = true; note.hidden = true; tries(0); clearInterval(timer); }, err => {
+    failed = true; console.error(err);
+    const graphics = /webgl/i.test(err?.message);
+    show(graphics ? 'Your browser could not start 3D graphics. If trying again does not help, restart the browser.' : 'The game could not load. Check your connection and try again.');
+    if (again(3000)) start.textContent = 'Trying again';
+  });
+  const timer = setInterval(() => {
+    const now = Date.now(), slept = now - tick > 15000; tick = now;
+    if (ready || failed) return;
+    if (slept && again(1500)) return; // downloads that were running when the computer went to sleep may never finish
+    if (now - began > 20000 && note.hidden) show('This is taking longer than usual. You can wait or try again.');
+  }, 1000);
+  addEventListener('online', () => { if (failed && !ready) reload(); });
+})();
+</script>
 </body>
 </html>

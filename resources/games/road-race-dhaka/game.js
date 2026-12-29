@@ -296,6 +296,18 @@ function toggleMute() {
   muted = !muted; if (muted) { current = null; synth?.cancel(); } if (master) master.gain.value = muted ? 0 : .5;
   $('mute').textContent = muted ? 'Sound off' : 'Sound on'; $('mute').setAttribute('aria-pressed', muted);
 }
+// The computer can take the graphics away, for example during sleep. They normally come back by themselves; if not, offer a reload.
+let lostTimer = 0;
+$('view').addEventListener('webglcontextlost', () => {
+  setPaused(true);
+  clearTimeout(lostTimer);
+  lostTimer = setTimeout(() => {
+    const text = 'Your browser stopped the 3D graphics. Reload the page to start them again. Finished rides are saved.';
+    if (!playing) return window.gameProblem?.(text);
+    $('pausedNote').textContent = text; $('resume').textContent = 'Reload'; $('resume').onclick = () => location.reload();
+  }, 4000);
+});
+$('view').addEventListener('webglcontextrestored', () => clearTimeout(lostTimer));
 document.addEventListener('visibilitychange', () => { if (document.hidden && playing) setPaused(true); });
 
 const clock = t => `${Math.floor(Math.max(0, t) / 60)}:${String(Math.floor(Math.max(0, t) % 60)).padStart(2, '0')}`;
