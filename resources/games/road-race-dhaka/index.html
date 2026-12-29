@@ -127,7 +127,7 @@
   import('./game.js').then(() => { ready = true; note.hidden = true; tries(0); clearInterval(timer); }, err => {
     failed = true; console.error(err);
     const graphics = /webgl/i.test(err?.message);
-    show(graphics ? 'Your browser could not start 3D graphics. If trying again does not help, restart the browser.' : 'The game could not load. Check your connection and try again.');
+    show(graphics ? 'Your browser has 3D graphics turned off, and this game needs them. Quit the browser completely (on a Mac, press Cmd+Q), open it again and come back. If that does not help, turn on hardware or graphics acceleration in the browser’s settings.' : 'The game could not load. Check your connection and try again.');
     if (again(3000)) start.textContent = 'Trying again';
   });
   const timer = setInterval(() => {

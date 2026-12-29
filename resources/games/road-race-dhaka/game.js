@@ -302,7 +302,7 @@ $('view').addEventListener('webglcontextlost', () => {
   setPaused(true);
   clearTimeout(lostTimer);
   lostTimer = setTimeout(() => {
-    const text = 'Your browser stopped the 3D graphics. Reload the page to start them again. Finished rides are saved.';
+    const text = 'Your browser stopped the 3D graphics. Reload the page. If the game still does not start, quit the browser completely and open it again. Finished rides are saved.';
     if (!playing) return window.gameProblem?.(text);
     $('pausedNote').textContent = text; $('resume').textContent = 'Reload'; $('resume').onclick = () => location.reload();
   }, 4000);
