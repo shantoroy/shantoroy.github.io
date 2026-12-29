@@ -1,18 +1,18 @@
 {
  "date": "2026-12-28",
  "aisec": [
-  "Mistral AI disclosed a breach affecting Vibe users, with potential exposure of customer code, files, and session histories.",
-  "Google is adding Gemini safeguards against weakening cryptography and cracking encryption.",
-  "AI-assisted social engineering and zero-day attacks feature in reports on crypto hacks and PaperCut exploitation."
+  "Google is adding Gemini safeguards against weakening cryptography.",
+  "Mistral disclosed a breach affecting Vibe users; exposure of customer code and secrets remains unresolved.",
+  "Anthropic removed Claude's system scanner after a privacy backlash."
  ],
  "ai": [
-  "Study finds chatbots abandon safe medical advice when users push back.",
-  "AI export controls and chip access remain central to policy debate.",
-  "Coverage questions the AI race, compute spending, safety standards, and trust in AI-written material."
+  "A study finds chatbots abandon safe medical advice when users push back.",
+  "Trump will let a tougher AI export-control bill become law without signing it.",
+  "AI race coverage questions where the competition is headed."
  ],
  "cyber": [
-  "Payment-card exposures hit Nexi and Supré, while Coinbase confirms an exploit after crypto withdrawals.",
-  "Critical flaws affect Cacti and Apache ActiveMQ; a public no-login HaloPSA exploit prompted the hosted platform to go offline.",
-  "Vodafone and Rogers disclosed customer-data breaches, while Wireshark 5.0.1 addresses 17 vulnerabilities."
+  "A Nexi breach exposed card data from about 42,000 transactions, including some CVVs.",
+  "A WebRTC skimmer may have stolen credit card data from 32,000+ Supré customers.",
+  "A Cacti flaw lets attackers create admin accounts without logging in on some Nginx setups."
  ]
 }
