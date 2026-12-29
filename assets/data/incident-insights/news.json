@@ -1,8 +1,486 @@
 {
  "coverage_start": "2026-11-18",
- "updated": "2026-12-29T02:05:07.442878+00:00",
+ "updated": "2026-12-29T23:53:08.313432+00:00",
  "source_failures": [],
  "incidents": [
+  {
+   "org": "Tomod's",
+   "country": "TW",
+   "sector": "Retail & supermarkets",
+   "type": "Breach",
+   "people": null,
+   "days": null,
+   "loss_usd": null,
+   "ransom_usd": null,
+   "people_note": "",
+   "loss_note": "",
+   "attacker": "",
+   "via": "",
+   "summary": "The retailer's member and shopping-order data were accessed without authorization. Its parent company disabled the affected data interface and said it had found no evidence that actual transaction details were misused.",
+   "date": "2026-12-29",
+   "updated": "2026-12-29",
+   "sources": [
+    {
+     "title": "【資安日報】12月29日，中國逾50家支付業者傳遭入侵，駭客操控銀行與企業直連介面，盜走數百萬元人民幣",
+     "source": "iThome",
+     "url": "https://www.ithome.com.tw/news/181764",
+     "date": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "org": "State of Wyoming",
+   "country": "US",
+   "sector": "Government",
+   "type": "Breach",
+   "people": null,
+   "days": null,
+   "loss_usd": null,
+   "ransom_usd": null,
+   "people_note": "",
+   "loss_note": "",
+   "attacker": "",
+   "via": "CGI",
+   "summary": "An attack on Christmas Day exploited web server and application flaws, and officials confirmed that personal information of state employees and residents was stolen.",
+   "date": "2026-12-29",
+   "updated": "2026-12-29",
+   "sources": [
+    {
+     "title": "Wyoming declares state of emergency after flood of cyberattacks",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/",
+     "date": "2026-12-29"
+    },
+    {
+     "title": "Wyoming latest state to declare state of emergency after series of cyber intrusions",
+     "source": "The Record",
+     "url": "https://therecord.media/wyoming-state-government-cyberattacks",
+     "date": "2026-12-29"
+    },
+    {
+     "title": "Wyoming Governor Gordon declares state of emergency in response to cyberattacks",
+     "source": "DataBreaches.net",
+     "url": "https://databreaches.net/2026/12/29/wyoming-governor-gordon-declares-state-of-emergency-in-response-to-cyberattacks/",
+     "date": "2026-12-29"
+    },
+    {
+     "title": "美國懷俄明州接連遭網攻宣布進入緊急狀態，證實部分個資遭竊",
+     "source": "iThome",
+     "url": "https://www.ithome.com.tw/news/181785",
+     "date": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "org": "Singapore Pools",
+   "country": "SG",
+   "sector": "Media & gaming",
+   "type": "Breach",
+   "people": 494000,
+   "days": null,
+   "loss_usd": null,
+   "ransom_usd": null,
+   "people_note": "",
+   "loss_note": "",
+   "attacker": "",
+   "via": "",
+   "summary": "A cybersecurity incident compromised the personal data of about 494,000 Singapore Pools users. The affected system was used to verify identities when opening or reactivating accounts.",
+   "date": "2026-12-29",
+   "updated": "2026-12-29",
+   "sources": [
+    {
+     "title": "SG: About 494,000 Singapore Pools users’ data compromised in cybersecurity incident",
+     "source": "DataBreaches.net",
+     "url": "https://databreaches.net/2026/12/29/sg-about-494000-singapore-pools-users-data-compromised-in-cybersecurity-incident/",
+     "date": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "org": "Santos Port Authority",
+   "country": "BR",
+   "sector": "Transport & travel",
+   "type": "Outage",
+   "people": null,
+   "days": null,
+   "loss_usd": null,
+   "ransom_usd": null,
+   "people_note": "",
+   "loss_note": "",
+   "attacker": "",
+   "via": "",
+   "summary": "A cyberattack affected configuration files on shared storage used by approximately 170 virtual servers and 42 critical applications. The authority reported that more than 90% of systems were restored by December 12, while port operations continued and no data was lost or leaked.",
+   "date": "2026-12-29",
+   "updated": "2026-12-29",
+   "sources": [
+    {
+     "title": "Cenário da cibersegurança no Brasil em 2026: onde estamos e para onde vamos",
+     "source": "Minuto da Segurança",
+     "url": "https://minutodaseguranca.blog.br/cenario-ciberseguranca-brasil-2026/",
+     "date": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "org": "Phoenix Contact",
+   "country": "DE",
+   "sector": "Manufacturing",
+   "type": "Breach",
+   "people": null,
+   "days": null,
+   "loss_usd": null,
+   "ransom_usd": null,
+   "people_note": "",
+   "loss_note": "",
+   "attacker": "",
+   "via": "",
+   "summary": "A cyberattack led to data theft and business disruption at Phoenix Contact. The company took some IT systems offline and said the attack pattern might indicate preparations for ransomware.",
+   "date": "2026-12-29",
+   "updated": "2026-12-29",
+   "sources": [
+    {
+     "title": "Industrial Automation Giant Phoenix Contact Hit by Cyberattack",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/industrial-automation-giant-phoenix-contact-hit-by-cyberattack/",
+     "date": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "org": "Naver Cloud",
+   "country": "KR",
+   "sector": "Technology",
+   "type": "Breach",
+   "people": null,
+   "days": null,
+   "loss_usd": null,
+   "ransom_usd": null,
+   "people_note": "About 200 public-sector customer organizations were affected; some administrators' email addresses and phone numbers were exposed.",
+   "loss_note": "",
+   "attacker": "",
+   "via": "",
+   "summary": "Unauthorized access to Naver Cloud's managed Kubernetes service exposed contact details for some administrators at public-sector customers. Naver Cloud blocked external access and disabled affected API credentials.",
+   "date": "2026-12-29",
+   "updated": "2026-12-29",
+   "sources": [
+    {
+     "title": "韓國Naver Cloud代管Kubernetes服務遭網攻，約200家公部門客戶受影響，部分管理員資訊外洩",
+     "source": "iThome",
+     "url": "https://www.ithome.com.tw/news/181747",
+     "date": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "org": "MyData",
+   "country": "TW",
+   "sector": "Government",
+   "type": "Breach",
+   "people": null,
+   "days": null,
+   "loss_usd": null,
+   "ransom_usd": null,
+   "people_note": "Up to 458,986 households' records may have been improperly downloaded.",
+   "loss_note": "",
+   "attacker": "",
+   "via": "",
+   "summary": "An attacker reportedly bypassed MyData's identity verification and used its API to access household-registration and identity-card data. The government said MyData and the household-registration system were not directly breached.",
+   "date": "2026-12-29",
+   "updated": "2026-12-29",
+   "sources": [
+    {
+     "title": "MyData近46萬戶戶籍資料疑外洩，多次資安檢測未能發現弱點，數發部將強化API安全",
+     "source": "iThome",
+     "url": "https://www.ithome.com.tw/news/181788",
+     "date": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "org": "Mercuries Home Shopping",
+   "country": "TW",
+   "sector": "Retail & supermarkets",
+   "type": "Breach",
+   "people": null,
+   "days": null,
+   "loss_usd": null,
+   "ransom_usd": null,
+   "people_note": "",
+   "loss_note": "",
+   "attacker": "",
+   "via": "",
+   "summary": "Mercuries Home Shopping detected unauthorized password-reset activity affecting some member accounts. It notified members and updated API keys and access credentials.",
+   "date": "2026-12-29",
+   "updated": "2026-12-29",
+   "sources": [
+    {
+     "title": "【資安日報】12月29日，中國逾50家支付業者傳遭入侵，駭客操控銀行與企業直連介面，盜走數百萬元人民幣",
+     "source": "iThome",
+     "url": "https://www.ithome.com.tw/news/181764",
+     "date": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "org": "Matilda International Hospital",
+   "country": "HK",
+   "sector": "Healthcare",
+   "type": "Breach",
+   "people": null,
+   "days": null,
+   "loss_usd": null,
+   "ransom_usd": null,
+   "people_note": "",
+   "loss_note": "",
+   "attacker": "",
+   "via": "",
+   "summary": "A data breach involving a system maintained by a third-party service provider may have exposed patients’ personal details and information about their spouses. Hong Kong health authorities are investigating.",
+   "date": "2026-12-29",
+   "updated": "2026-12-29",
+   "sources": [
+    {
+     "title": "HK: Matilda hospital hit by data breach, investigation under way",
+     "source": "DataBreaches.net",
+     "url": "https://databreaches.net/2026/12/29/hk-matilda-hospital-hit-by-data-breach-investigation-under-way/",
+     "date": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "org": "Hong Su",
+   "country": "TW",
+   "sector": "Manufacturing",
+   "type": "Ransomware",
+   "people": null,
+   "days": null,
+   "loss_usd": null,
+   "ransom_usd": null,
+   "people_note": "",
+   "loss_note": "",
+   "attacker": "",
+   "via": "",
+   "summary": "An attacker maliciously encrypted files on some of the manufacturer's servers, affecting non-core internal systems. The company isolated the affected hosts and restored data from backups; production and shipments continued normally.",
+   "date": "2026-12-29",
+   "updated": "2026-12-29",
+   "sources": [
+    {
+     "title": "【資安日報】12月29日，中國逾50家支付業者傳遭入侵，駭客操控銀行與企業直連介面，盜走數百萬元人民幣",
+     "source": "iThome",
+     "url": "https://www.ithome.com.tw/news/181764",
+     "date": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "org": "Google",
+   "country": "US",
+   "sector": "Technology",
+   "type": "Breach",
+   "people": null,
+   "days": null,
+   "loss_usd": null,
+   "ransom_usd": null,
+   "people_note": "",
+   "loss_note": "",
+   "attacker": "",
+   "via": "",
+   "summary": "An attacker exploited a flaw involving an employee credential to breach a cloud testing environment and steal code for the Gemini 4 Hydrogen and Carbon models. Google said there was no evidence of access to customer, user, or training data.",
+   "date": "2026-12-29",
+   "updated": "2026-12-29",
+   "sources": [
+    {
+     "title": "Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack",
+     "source": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
+     "date": "2026-12-29"
+    },
+    {
+     "title": "Google confirms hackers stole Gemini 4 AI model code in breach",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
+     "date": "2026-12-29"
+    },
+    {
+     "title": "Google Working to Identify Hacker Who Stole Gemini AI Code",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/google-working-to-identify-hacker-who-stole-gemini-ai-code/",
+     "date": "2026-12-29"
+    },
+    {
+     "title": "Hackers Breach Google Testing Environment and Steal Gemini Code",
+     "source": "Security Affairs",
+     "url": "https://securityaffairs.com/206852/ai/hackers-breach-google-testing-environment-and-steal-gemini-code.html",
+     "date": "2026-12-29"
+    },
+    {
+     "title": "Google Gemini Hacked: Code for Two AI Models Stolen Over Christmas",
+     "source": "The Cyber Express",
+     "url": "https://thecyberexpress.com/google-gemini-breach-hacker-steals-code/",
+     "date": "2026-12-29"
+    },
+    {
+     "title": "Gemini : du code de Google dérobé lors d’une cyberattaque",
+     "source": "ZATAZ",
+     "url": "https://www.zataz.com/google-du-code-de-gemini-derobe-lors-dune-cyberattaque/",
+     "date": "2026-12-29"
+    },
+    {
+     "title": "Google says hacker stole code from 2 Gemini AI models in data breach",
+     "source": "SCMP Tech",
+     "url": "https://www.scmp.com/news/world/united-states-canada/article/3379731/google-says-hacker-stole-code-two-gemini-ai-models-data-breach",
+     "date": "2026-12-29"
+    },
+    {
+     "title": "Google says hacker stole code of two Gemini AI models",
+     "source": "iTnews",
+     "url": "https://www.itnews.com.au/news/google-says-hacker-stole-code-of-two-gemini-ai-models-631291?utm_source=feed&utm_medium=rss&utm_campaign=iTnews+",
+     "date": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "org": "French Directorate General of Public Finances (DGFiP)",
+   "country": "FR",
+   "sector": "Government",
+   "type": "Breach",
+   "people": null,
+   "days": null,
+   "loss_usd": null,
+   "ransom_usd": null,
+   "people_note": "The seller claimed 81,019,006 cadastral records and 524,902 user accounts were stolen; the volumes have not been verified.",
+   "loss_note": "",
+   "attacker": "",
+   "via": "",
+   "summary": "An intrusion into France's online cadastral service led to confirmed data theft. The service was taken offline, and the DGFiP said its investigation was ongoing.",
+   "date": "2026-12-29",
+   "updated": "2026-12-29",
+   "sources": [
+    {
+     "title": "Cadastre piraté : 81 millions de lignes de données en vente",
+     "source": "ZATAZ",
+     "url": "https://www.zataz.com/cadastre-pirate-81-millions-de-lignes-de-donnees-en-vente/",
+     "date": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "org": "France Alumni",
+   "country": "FR",
+   "sector": "Education",
+   "type": "Breach",
+   "people": null,
+   "days": null,
+   "loss_usd": null,
+   "ransom_usd": null,
+   "people_note": "",
+   "loss_note": "",
+   "attacker": "",
+   "via": "",
+   "summary": "An intrusion through the platform's technical provider exposed France Alumni members' personal and professional information, including hashed passwords. The platform was temporarily taken offline and later restored; the number of people affected was not reported.",
+   "date": "2026-12-29",
+   "updated": "2026-12-29",
+   "sources": [
+    {
+     "title": "France Alumni victime d’un vol de données personnelles",
+     "source": "ZATAZ",
+     "url": "https://www.zataz.com/france-alumni-victime-dun-vol-de-donnees-personnelles/",
+     "date": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "org": "Costco Taiwan",
+   "country": "TW",
+   "sector": "Retail & supermarkets",
+   "type": "Breach",
+   "people": null,
+   "days": null,
+   "loss_usd": null,
+   "ransom_usd": null,
+   "people_note": "870 membership records were affected: 511 included personal details and 359 contained only membership card numbers.",
+   "loss_note": "",
+   "attacker": "",
+   "via": "",
+   "summary": "An attacker used compromised member accounts to access Costco Taiwan's systems and view membership data. The company blocked suspicious accounts, fixed the relevant code, and said passwords and full payment-card details were not involved.",
+   "date": "2026-12-29",
+   "updated": "2026-12-29",
+   "sources": [
+    {
+     "title": "【資安日報】12月29日，中國逾50家支付業者傳遭入侵，駭客操控銀行與企業直連介面，盜走數百萬元人民幣",
+     "source": "iThome",
+     "url": "https://www.ithome.com.tw/news/181764",
+     "date": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "org": "Citrix",
+   "country": "US",
+   "sector": "Technology",
+   "type": "Breach",
+   "people": null,
+   "days": null,
+   "loss_usd": null,
+   "ransom_usd": null,
+   "people_note": "",
+   "loss_note": "",
+   "attacker": "",
+   "via": "",
+   "summary": "An attacker accessed Citrix Endpoint Management's cloud production environment on December 24 and copied customer data, including credentials, API keys, device details, and configuration information. Citrix rebuilt the environment and notified affected customers.",
+   "date": "2026-12-29",
+   "updated": "2026-12-29",
+   "sources": [
+    {
+     "title": "Citrix discloses breach, urges customers to rotate credentials",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
+     "date": "2026-12-29"
+    },
+    {
+     "title": "Citrix Cloud Service Hacked via Known Apache Vulnerability",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/citrix-cloud-service-hacked-via-known-apache-vulnerability/",
+     "date": "2026-12-29"
+    },
+    {
+     "title": "Citrix says breach exposed customers’ device management credentials",
+     "source": "The Record",
+     "url": "https://therecord.media/citrix-cyberattack-breach-cloud",
+     "date": "2026-12-29"
+    },
+    {
+     "title": "Citrix Endpoint Management sofre invasão e clientes devem trocar credenciais",
+     "source": "Minuto da Segurança",
+     "url": "https://minutodaseguranca.blog.br/citrix-endpoint-management-incidente-rotacao-credenciais/",
+     "date": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "org": "Action for AIDS Singapore",
+   "country": "SG",
+   "sector": "Healthcare",
+   "type": "Breach",
+   "people": null,
+   "days": null,
+   "loss_usd": null,
+   "ransom_usd": null,
+   "people_note": "",
+   "loss_note": "",
+   "attacker": "",
+   "via": "",
+   "summary": "Action for AIDS Singapore warned that clients’ personal data may have been compromised. Test results and sexual history were reportedly offered for sale online.",
+   "date": "2026-12-29",
+   "updated": "2026-12-29",
+   "sources": [
+    {
+     "title": "Action for AIDS Singapore warns of data breach; Test results, sexual history offered for sale online",
+     "source": "DataBreaches.net",
+     "url": "https://databreaches.net/2026/12/29/action-for-aids-singapore-warns-of-data-breach-test-results-sexual-history-offered-for-sale-online/",
+     "date": "2026-12-29"
+    }
+   ]
+  },
   {
    "org": "Winbond Electronics",
    "country": "TW",
@@ -65,14 +543,14 @@
    "sector": "Education",
    "type": "Outage",
    "people": null,
-   "days": null,
+   "days": 5,
    "loss_usd": null,
    "ransom_usd": null,
    "people_note": "",
    "loss_note": "",
    "attacker": "",
    "via": "",
-   "summary": "A cyberattack led the University of Arizona to shut down most campus systems, including Microsoft 365 and campus Wi-Fi. Winter session classes were delayed while the university worked to restore access.",
+   "summary": "The university took systems requiring a university login offline after a cyberattack on December 24. The disruption entered its fifth day, affecting campus Wi-Fi and delaying winter classes.",
    "date": "2026-12-28",
    "updated": "2026-12-28",
    "sources": [
@@ -80,6 +558,12 @@
      "title": "University of Arizona delays classes after cyberattack",
      "source": "The Record",
      "url": "https://therecord.media/arizona-cyberattack-university-ai",
+     "date": "2026-12-28"
+    },
+    {
+     "title": "Christmas Eve Cyberattack Takes University of Arizona Offline, Delays Winter Classes",
+     "source": "The Cyber Express",
+     "url": "https://thecyberexpress.com/university-of-arizona-cyberattack/",
      "date": "2026-12-28"
     }
    ]
@@ -149,13 +633,19 @@
    "via": "A supplier's stolen security certificate",
    "summary": "Hackers reportedly used a security certificate stolen from a supplier to access the company's chip division. They took more than 1,600 phone numbers and 145 staff names, according to a South Korean lawmaker citing the national cybersecurity agency.",
    "date": "2026-12-28",
-   "updated": "2026-12-28",
+   "updated": "2026-12-29",
    "sources": [
     {
      "title": "Christmas hack roundup: 16 incidents reported in 11 countries",
      "source": "TechCentral",
      "url": "https://techcentral.co.za/christmas-hack-roundup/289881/",
      "date": "2026-12-28"
+    },
+    {
+     "title": "Hackers Breached Samsung Through a Vendor, South Korean Lawmaker Says",
+     "source": "Security Affairs",
+     "url": "https://securityaffairs.com/206805/security/hackers-breached-samsung-through-a-vendor-south-korean-lawmaker-says.html",
+     "date": "2026-12-29"
     }
    ]
   },
@@ -347,21 +837,27 @@
    "type": "Breach",
    "people": null,
    "days": null,
-   "loss_usd": null,
+   "loss_usd": 4330000,
    "ransom_usd": null,
    "people_note": "",
-   "loss_note": "",
+   "loss_note": "Combined losses across four banks and Nagad; BDT 540 million.",
    "attacker": "",
    "via": "",
-   "summary": "Nagad was among the mobile financial service providers reported to have suffered unauthorized transfers. The article does not disclose Nagad's individual loss.",
+   "summary": "Nagad was among the financial institutions affected by unauthorized transfers. The combined theft across four banks and Nagad was reported as BDT 540 million, with some of the funds recovered.",
    "date": "2026-12-28",
-   "updated": "2026-12-28",
+   "updated": "2026-12-29",
    "sources": [
     {
      "title": "孟加拉金融業接連遭網攻，近半銀行一度暫停線上服務，傳出5家金融機構遭盜轉約433萬美元",
      "source": "iThome",
      "url": "https://www.ithome.com.tw/news/181722",
      "date": "2026-12-28"
+    },
+    {
+     "title": "【資安日報】12月29日，中國逾50家支付業者傳遭入侵，駭客操控銀行與企業直連介面，盜走數百萬元人民幣",
+     "source": "iThome",
+     "url": "https://www.ithome.com.tw/news/181764",
+     "date": "2026-12-29"
     }
    ]
   },
@@ -380,13 +876,19 @@
    "via": "",
    "summary": "NRB Bank was reported to have suffered nearly 400 unauthorized debit transactions totaling 210 million taka. A bank representative said attackers may have obtained remote access to its system.",
    "date": "2026-12-28",
-   "updated": "2026-12-28",
+   "updated": "2026-12-29",
    "sources": [
     {
      "title": "孟加拉金融業接連遭網攻，近半銀行一度暫停線上服務，傳出5家金融機構遭盜轉約433萬美元",
      "source": "iThome",
      "url": "https://www.ithome.com.tw/news/181722",
      "date": "2026-12-28"
+    },
+    {
+     "title": "【資安日報】12月29日，中國逾50家支付業者傳遭入侵，駭客操控銀行與企業直連介面，盜走數百萬元人民幣",
+     "source": "iThome",
+     "url": "https://www.ithome.com.tw/news/181764",
+     "date": "2026-12-29"
     }
    ]
   },
@@ -405,7 +907,7 @@
    "via": "",
    "summary": "An unidentified third party accessed a limited number of Mistral AI Vibe sandboxes created on November 3 and 4. Potentially exposed data included source code, uploaded files, session history, and credentials; the company contained the access and decommissioned the affected sandboxes.",
    "date": "2026-12-28",
-   "updated": "2026-12-28",
+   "updated": "2026-12-29",
    "sources": [
     {
      "title": "Mistral AI discloses breach, asks users to rotate credentials",
@@ -424,6 +926,12 @@
      "source": "TechCentral",
      "url": "https://techcentral.co.za/christmas-hack-roundup/289881/",
      "date": "2026-12-28"
+    },
+    {
+     "title": "Mistral Vibe沙箱遭未授權存取，使用者原始碼與存取憑證恐外洩",
+     "source": "iThome",
+     "url": "https://www.ithome.com.tw/news/181782",
+     "date": "2026-12-29"
     }
    ]
   },
@@ -457,17 +965,17 @@
    "country": "SG",
    "sector": "Banking & finance",
    "type": "Breach",
-   "people": 138,
+   "people": 1160,
    "days": null,
    "loss_usd": null,
    "ransom_usd": null,
-   "people_note": "",
+   "people_note": "138 customers had funds stolen.",
    "loss_note": "227,000 Singapore dollars transferred without authorization",
    "attacker": "",
    "via": "",
    "summary": "An incident affecting Maybank2u SG's web banking service affected about 1,160 customers, with unauthorized transfers from 138 customers' accounts. Maybank suspended web banking and said it would compensate customers for the stolen funds.",
    "date": "2026-12-28",
-   "updated": "2026-12-28",
+   "updated": "2026-12-29",
    "sources": [
     {
      "title": "新加坡網銀發生資安事件，138名客戶資金遭盜轉",
@@ -480,6 +988,12 @@
      "source": "TechCentral",
      "url": "https://techcentral.co.za/christmas-hack-roundup/289881/",
      "date": "2026-12-28"
+    },
+    {
+     "title": "【資安日報】12月29日，中國逾50家支付業者傳遭入侵，駭客操控銀行與企業直連介面，盜走數百萬元人民幣",
+     "source": "iThome",
+     "url": "https://www.ithome.com.tw/news/181764",
+     "date": "2026-12-29"
     }
    ]
   },
@@ -535,6 +1049,31 @@
      "title": "【資安日報】12月28日，ARTEX遭人用於攻擊美國政府及其供應鏈，AI代理冒用軍官身分竊取敏感資料",
      "source": "iThome",
      "url": "https://www.ithome.com.tw/news/181707",
+     "date": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "org": "Krakow City Hall",
+   "country": "PL",
+   "sector": "Government",
+   "type": "Outage",
+   "people": null,
+   "days": null,
+   "loss_usd": null,
+   "ransom_usd": null,
+   "people_note": "",
+   "loss_note": "",
+   "attacker": "",
+   "via": "",
+   "summary": "After a cyberattack on its IT infrastructure, Krakow City Hall disconnected its systems from the internet, disrupting electronic services and limiting phone and email contact. Officials said they could not rule out that residents’ personal data was affected.",
+   "date": "2026-12-28",
+   "updated": "2026-12-28",
+   "sources": [
+    {
+     "title": "Poland’s Second-Largest City Goes Offline After Cyberattack on City Hall",
+     "source": "The Cyber Express",
+     "url": "https://thecyberexpress.com/krakow-cyberattack-takes-services-offline/",
      "date": "2026-12-28"
     }
    ]
@@ -666,13 +1205,19 @@
    "via": "",
    "summary": "A malicious script on five Australian online stores may have captured card and contact details of about 18,000 customers. The exposure may have begun on September 1.",
    "date": "2026-12-28",
-   "updated": "2026-12-28",
+   "updated": "2026-12-29",
    "sources": [
     {
      "title": "Christmas hack roundup: 16 incidents reported in 11 countries",
      "source": "TechCentral",
      "url": "https://techcentral.co.za/christmas-hack-roundup/289881/",
      "date": "2026-12-28"
+    },
+    {
+     "title": "伊萊克斯澳洲零售網站被植入惡意Script，近1.8萬名客戶信用卡資訊恐外洩",
+     "source": "iThome",
+     "url": "https://www.ithome.com.tw/news/181738",
+     "date": "2026-12-29"
     }
    ]
   },
@@ -920,6 +1465,55 @@
    ]
   },
   {
+   "org": "Ansible Galaxy",
+   "country": null,
+   "sector": "Technology",
+   "type": "Breach",
+   "people": 38215,
+   "days": null,
+   "loss_usd": null,
+   "ransom_usd": null,
+   "people_note": "user accounts",
+   "loss_note": "",
+   "attacker": "",
+   "via": "",
+   "summary": "Attackers exploited a zero-day flaw in Ansible Galaxy's import worker to compromise production infrastructure and expose credentials, tokens, and user account data. Red Hat took the registry offline while investigating.",
+   "date": "2026-12-28",
+   "updated": "2026-12-29",
+   "sources": [
+    {
+     "title": "Hackers Breached Ansible Galaxy and Planted Code Targeting Users’ GitHub OAuth Tokens",
+     "source": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html",
+     "date": "2026-12-28"
+    },
+    {
+     "title": "Red Hat takes Ansible Galaxy offline following security breach",
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/",
+     "date": "2026-12-29"
+    },
+    {
+     "title": "Red Hat Investigating Ansible Galaxy Hack",
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/red-hat-investigating-ansible-galaxy-hack/",
+     "date": "2026-12-29"
+    },
+    {
+     "title": "【資安日報】12月29日，中國逾50家支付業者傳遭入侵，駭客操控銀行與企業直連介面，盜走數百萬元人民幣",
+     "source": "iThome",
+     "url": "https://www.ithome.com.tw/news/181764",
+     "date": "2026-12-29"
+    },
+    {
+     "title": "Ansible Galaxy遭零時差漏洞攻擊，官方緊急關閉套件分享平臺",
+     "source": "iThome",
+     "url": "https://www.ithome.com.tw/news/181739",
+     "date": "2026-12-29"
+    }
+   ]
+  },
+  {
    "org": "AEON Retail",
    "country": "JP",
    "sector": "Retail & supermarkets",
@@ -1027,7 +1621,7 @@
    "via": "",
    "summary": "A cyberattack prompted Springer Nature to take multiple systems and platforms offline, disrupting access to scientific journals and research-submission and peer-review services. Four days after detection, access remained unavailable, with phased restoration planned.",
    "date": "2026-12-27",
-   "updated": "2026-12-28",
+   "updated": "2026-12-29",
    "sources": [
     {
      "title": "Cyberattack disrupts access to Springer Nature publications worldwide",
@@ -1052,6 +1646,12 @@
      "source": "iThome",
      "url": "https://www.ithome.com.tw/news/181715",
      "date": "2026-12-28"
+    },
+    {
+     "title": "【資安日報】12月29日，中國逾50家支付業者傳遭入侵，駭客操控銀行與企業直連介面，盜走數百萬元人民幣",
+     "source": "iThome",
+     "url": "https://www.ithome.com.tw/news/181764",
+     "date": "2026-12-29"
     }
    ]
   },
@@ -1167,16 +1767,16 @@
    "sector": "Healthcare",
    "type": "Outage",
    "people": null,
-   "days": null,
+   "days": 8,
    "loss_usd": null,
    "ransom_usd": null,
    "people_note": "",
    "loss_note": "",
    "attacker": "",
    "via": "",
-   "summary": "An ARTEX cyberattack led Orlando Health to take select IT systems offline on December 20, disrupting services and requiring some staff to use paper records. The health system said it believed the attack was contained and was working to restore affected systems.",
+   "summary": "A cyberattack led Orlando Health to take some IT systems offline beginning December 20, restricting access to Epic patient records. Recovery was underway by December 28, while emergency rooms and patient care remained open.",
    "date": "2026-12-26",
-   "updated": "2026-12-28",
+   "updated": "2026-12-29",
    "sources": [
     {
      "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
@@ -1201,6 +1801,12 @@
      "source": "iThome",
      "url": "https://www.ithome.com.tw/news/181708",
      "date": "2026-12-28"
+    },
+    {
+     "title": "Orlando Health Cyberattack Disrupts Epic Patient Records, Recovery Underway",
+     "source": "The Cyber Express",
+     "url": "https://thecyberexpress.com/orlando-health-cyberattack-epic-recovery/",
+     "date": "2026-12-29"
     }
    ]
   },
@@ -1260,16 +1866,16 @@
    "sector": "Technology",
    "type": "Outage",
    "people": null,
-   "days": null,
+   "days": 1.67,
    "loss_usd": null,
    "ransom_usd": null,
    "people_note": "",
    "loss_note": "",
    "attacker": "",
    "via": "",
-   "summary": "Blackboard took its learning platform offline worldwide while investigating a security incident, cutting universities off from course materials stored in the system.",
+   "summary": "Blackboard took its global learning platform offline after unauthorized access linked to a single sign-on configuration issue. The shutdown lasted about 40 hours, disrupting access to learning services and course submissions.",
    "date": "2026-12-26",
-   "updated": "2026-12-28",
+   "updated": "2026-12-29",
    "sources": [
     {
      "title": "Blackboard takes its learning platform offline worldwide over security incident, cutting off universities",
@@ -1288,6 +1894,12 @@
      "source": "SecurityWeek",
      "url": "https://www.securityweek.com/blackboard-breach-triggers-global-learning-platform-outage/",
      "date": "2026-12-28"
+    },
+    {
+     "title": "【資安日報】12月29日，中國逾50家支付業者傳遭入侵，駭客操控銀行與企業直連介面，盜走數百萬元人民幣",
+     "source": "iThome",
+     "url": "https://www.ithome.com.tw/news/181764",
+     "date": "2026-12-29"
     }
    ]
   },
@@ -8379,11 +8991,18 @@
   "https://databreaches.net/2026/12/27/rajasthan-more-than-120-government-websites-shut-over-cyber-attack-threat/",
   "https://databreaches.net/2026/12/27/research-data-at-several-chinese-universities-lost-forever-to-ransomware-emergency-campus-notice-says/",
   "https://databreaches.net/2026/12/28/national-anti-corruption-bureau-of-ukraine-reported-a-data-breach-involving-detectives-and-threats-against-their-families/",
+  "https://databreaches.net/2026/12/29/action-for-aids-singapore-warns-of-data-breach-test-results-sexual-history-offered-for-sale-online/",
+  "https://databreaches.net/2026/12/29/attorney-general-james-secures-7-million-from-yale-new-haven-health-for-failing-to-protect-patients-data-settlement-requires-security-improvements/",
+  "https://databreaches.net/2026/12/29/hk-matilda-hospital-hit-by-data-breach-investigation-under-way/",
+  "https://databreaches.net/2026/12/29/sg-about-494000-singapore-pools-users-data-compromised-in-cybersecurity-incident/",
+  "https://databreaches.net/2026/12/29/wyoming-governor-gordon-declares-state-of-emergency-in-response-to-cyberattacks/",
   "https://krebsonsecurity.com/2026/11/attackers-used-optimizely-to-a-b-test-malware-on-top-websites/",
   "https://krebsonsecurity.com/2026/11/cto-of-ransomwarehelp-indicted-for-wire-fraud/",
   "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
   "https://krebsonsecurity.com/2026/12/alleged-shinyhunters-members-indicted-as-murder-for-hire-details-emerge/",
   "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/",
+  "https://minutodaseguranca.blog.br/cenario-ciberseguranca-brasil-2026/",
+  "https://minutodaseguranca.blog.br/citrix-endpoint-management-incidente-rotacao-credenciais/",
   "https://minutodaseguranca.blog.br/ia-na-defesa-cibernetica/",
   "https://minutodaseguranca.blog.br/ivanti-itsm-nuvem-incidente-credenciais/",
   "https://minutodaseguranca.blog.br/w3c-invasao-validador-html-senhas/",
@@ -8399,7 +9018,10 @@
   "https://securityaffairs.com/206556/ai/orlando-health-confirms-artex-ai-cyberattack-behind-hospital-it-outage.html",
   "https://securityaffairs.com/206695/hacking/eztv-hacked-hundreds-of-tv-downloads-swapped-for-windows-malware.html",
   "https://securityaffairs.com/206713/cyber-crime/cyberattacks-put-banks-on-alert-as-ai-accelerates-threats-against-financial-institutions.html",
+  "https://securityaffairs.com/206805/security/hackers-breached-samsung-through-a-vendor-south-korean-lawmaker-says.html",
+  "https://securityaffairs.com/206852/ai/hackers-breach-google-testing-environment-and-steal-gemini-code.html",
   "https://securitymiddleeastmag.com/critical-infrastructure/saudi-arabia-upgrades-security-operations-with-new-digital-systems/",
+  "https://securitymiddleeastmag.com/cybersecurity/94-of-uae-organisations-report-agentic-ai-security-incidents/",
   "https://techcentral.co.za/christmas-hack-roundup/289881/",
   "https://techcrunch.com/2026/12/08/teamviewer-urges-immediate-software-update-after-new-bug-allows-hackers-to-take-control-of-users-devices/",
   "https://techcrunch.com/2026/12/10/allstates-website-is-down-again-while-agents-complain-of-continued-outages/",
@@ -8419,9 +9041,13 @@
   "https://techcrunch.com/2026/12/27/vodafone-says-cyberattack-affected-limited-information-about-some-customers/",
   "https://thecyberexpress.com/coinbase-cyberattack-corporate-funds-stolen/",
   "https://thecyberexpress.com/eurostar-data-breach-exposes-traveller-booking/",
+  "https://thecyberexpress.com/google-gemini-breach-hacker-steals-code/",
   "https://thecyberexpress.com/ikea-data-breach-customer-reviews/",
+  "https://thecyberexpress.com/krakow-cyberattack-takes-services-offline/",
+  "https://thecyberexpress.com/orlando-health-cyberattack-epic-recovery/",
   "https://thecyberexpress.com/shinyhunters-members-behind-breachforums/",
   "https://thecyberexpress.com/tce-weekly-roundup/",
+  "https://thecyberexpress.com/university-of-arizona-cyberattack/",
   "https://thecyberexpress.com/weekly-roundup-eurostar-ikea-breaches/",
   "https://thehackernews.com/2026/11/1password-hacked-customer-data-and.html",
   "https://thehackernews.com/2026/11/com-affiliated-hackers-hijack-cloud.html",
@@ -8439,6 +9065,7 @@
   "https://thehackernews.com/2026/11/us-treasurys-fincen-takes-some-systems.html",
   "https://thehackernews.com/2026/11/wordpress-blocks-six-backdoored-wp.html",
   "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html",
+  "https://thehackernews.com/2026/12/a-defensive-framework-to-mitigate.html",
   "https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html",
   "https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html",
   "https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html",
@@ -8447,6 +9074,7 @@
   "https://thehackernews.com/2026/12/fortra-revokes-all-current-cobalt.html",
   "https://thehackernews.com/2026/12/github-commit-history-exposes-80409.html",
   "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html",
+  "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
   "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
   "https://thehackernews.com/2026/12/hackers-abuse-jsdelivr-and-lowes-cdns.html",
   "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html",
@@ -8454,11 +9082,13 @@
   "https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html",
   "https://thehackernews.com/2026/12/hackers-breach-julia-programming.html",
   "https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html",
+  "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html",
   "https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html",
   "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
   "https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html",
   "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html",
   "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html",
+  "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html",
   "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
   "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html",
   "https://thehackernews.com/2026/12/hackers-poison-wordpress-plugin.html",
@@ -8489,6 +9119,7 @@
   "https://therecord.media/british-brands-report-wave-of-christmas-breaches",
   "https://therecord.media/british-tax-agency-hacked-and-never-told-victims",
   "https://therecord.media/canada-alberta-cyberattack-data",
+  "https://therecord.media/citrix-cyberattack-breach-cloud",
   "https://therecord.media/coinbase-crypto-theft-cyberattack",
   "https://therecord.media/crypto-thefts-hit-record-ten-billion",
   "https://therecord.media/cyberattack-college-board-ai",
@@ -8537,12 +9168,14 @@
   "https://therecord.media/sap-germany-cyberattack-github",
   "https://therecord.media/social-security-cuts-links-to-state-systems-unemployment",
   "https://therecord.media/south-africa-port-operator-declares-force-majeure-cyberattack",
+  "https://therecord.media/starlink-hack-vienna-students",
   "https://therecord.media/texas-bank-cyberattack-ransomware",
   "https://therecord.media/texas-cyberattack-environmental-outage",
   "https://therecord.media/treasury-fincen-takes-systems-offline-after-cyber-incident",
   "https://therecord.media/uk-department-work-pensions-cyber-incident",
   "https://therecord.media/uk-national-cyber-action-plan",
   "https://therecord.media/unhcr-says-660000-impacted-data-breach-refugees",
+  "https://therecord.media/wyoming-state-government-cyberattacks",
   "https://www.bleepingcomputer.com/news/security/1password-customer-data-stolen-after-employee-github-account-breach/",
   "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/",
   "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/",
@@ -8561,6 +9194,7 @@
   "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
   "https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-patch-critical-hfs-flaw-exploited-in-attacks-by-thursday/",
   "https://www.bleepingcomputer.com/news/security/cisa-warns-of-hackers-using-ai-tools-to-target-federal-agencies/",
+  "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
   "https://www.bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data/",
   "https://www.bleepingcomputer.com/news/security/coinbase-data-breach-exposes-customer-kyc-verification-information/",
   "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
@@ -8585,10 +9219,12 @@
   "https://www.bleepingcomputer.com/news/security/german-drugstore-dm-discloses-bazaarvoice-customer-data-breach/",
   "https://www.bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident/",
   "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/",
+  "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
   "https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/",
   "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
   "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/",
   "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
+  "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
   "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/",
   "https://www.bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/",
   "https://www.bleepingcomputer.com/news/security/hackers-now-exploit-critical-drupal-rce-flaw-to-hijack-sites/",
@@ -8633,6 +9269,7 @@
   "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
   "https://www.bleepingcomputer.com/news/security/rackspace-shuts-down-spot-cloud-platform-after-security-breach/",
   "https://www.bleepingcomputer.com/news/security/radware-discloses-breach-exposing-customer-cloud-access-keys/",
+  "https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/",
   "https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/",
   "https://www.bleepingcomputer.com/news/security/resy-dining-reservation-service-taken-offline-after-security-incident/",
   "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
@@ -8655,6 +9292,7 @@
   "https://www.bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians/",
   "https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks/",
   "https://www.bleepingcomputer.com/news/security/woolworths-shuts-down-website-online-shopping-after-new-breach/",
+  "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/",
   "https://www.bleepingcomputer.com/news/technology/logitech-harmony-cloud-outage-leaves-tv-remotes-unusable-for-days/",
   "https://www.computerweekly.com/news/366655588/More-UK-retailers-swamped-by-wave-of-breaches",
   "https://www.computerweekly.com/news/366655726/Top-10-cyber-crime-stories-of-2026",
@@ -8761,7 +9399,18 @@
   "https://www.ithome.com.tw/news/181721",
   "https://www.ithome.com.tw/news/181722",
   "https://www.ithome.com.tw/news/181725",
+  "https://www.ithome.com.tw/news/181738",
+  "https://www.ithome.com.tw/news/181739",
+  "https://www.ithome.com.tw/news/181740",
+  "https://www.ithome.com.tw/news/181747",
+  "https://www.ithome.com.tw/news/181750",
+  "https://www.ithome.com.tw/news/181754",
+  "https://www.ithome.com.tw/news/181764",
+  "https://www.ithome.com.tw/news/181782",
+  "https://www.ithome.com.tw/news/181785",
+  "https://www.ithome.com.tw/news/181788",
   "https://www.itnews.com.au/news/amp-bank-home-loan-customers-caught-in-data-breach-631200?utm_source=feed&utm_medium=rss&utm_campaign=iTnews+",
+  "https://www.itnews.com.au/news/google-says-hacker-stole-code-of-two-gemini-ai-models-631291?utm_source=feed&utm_medium=rss&utm_campaign=iTnews+",
   "https://www.itnews.com.au/news/home-affairs-non-core-online-services-hit-by-cyber-attack-631218?utm_source=feed&utm_medium=rss&utm_campaign=iTnews+",
   "https://www.itnews.com.au/news/kmart-and-aldi-australia-disclose-cyberattacks-631219?utm_source=feed&utm_medium=rss&utm_campaign=iTnews+",
   "https://www.itnews.com.au/news/nib-breach-hits-internal-document-storage-system-631240?utm_source=feed&utm_medium=rss&utm_campaign=iTnews+",
@@ -8772,10 +9421,12 @@
   "https://www.rappler.com/technology/online-banking-services-outage-december-15-2026/",
   "https://www.scmp.com/business/banking-finance/article/3378945/hong-kong-finance-staff-scrap-christmas-holidays-amid-cyberattack-fears-sources-say",
   "https://www.scmp.com/economy/policy/article/3379536/unplug-internet-chinese-firms-scramble-halt-cyberattacks-bank-payment-links",
+  "https://www.scmp.com/news/world/united-states-canada/article/3379731/google-says-hacker-stole-code-two-gemini-ai-models-data-breach",
   "https://www.scmp.com/tech/big-tech/article/3378518/eu-slaps-tiktok-record-us2-billion-fine-over-alleged-addictive-design",
   "https://www.scmp.com/tech/big-tech/article/3378975/deepseeks-new-open-weight-ai-model-beats-rivals-able-hack-systems-23-us-cents",
   "https://www.scmp.com/tech/tech-trends/article/3378983/hong-kong-hit-45m-times-30-days-how-are-asian-firms-handling-ai-era-cyberattacks",
   "https://www.scmp.com/tech/tech-trends/article/3379453/ai-hacks-target-chinese-corporate-payment-links-banks-causing-millions-losses-report",
+  "https://www.scmp.com/tech/tech-trends/article/3379695/minimax-overhauls-cybersecurity-after-ai-systems-repeatedly-breach-its-defences",
   "https://www.security-next.com/193765",
   "https://www.security-next.com/194269",
   "https://www.security-next.com/194336",
@@ -8812,6 +9463,7 @@
   "https://www.securityweek.com/british-tax-agency-data-breach-impacts-8-5-million/",
   "https://www.securityweek.com/canada-confirms-government-data-stolen-in-cyberattack-as-carney-warns-of-ai-threat/",
   "https://www.securityweek.com/canadian-government-detects-suspected-ai-assisted-cyberattack-warns-some-services-may-go-offline/",
+  "https://www.securityweek.com/citrix-cloud-service-hacked-via-known-apache-vulnerability/",
   "https://www.securityweek.com/cobalt-strike-licenses-revoked-after-mysterious-fortra-security-incident/",
   "https://www.securityweek.com/cyberattack-leaves-shelves-empty-and-halts-online-shopping-at-australias-woolworths-grocery-stores/",
   "https://www.securityweek.com/cyberattack-wave-hits-us-insurers-as-metlife-athene-allstate-come-forward/",
@@ -8826,6 +9478,7 @@
   "https://www.securityweek.com/five-european-airlines-disclose-customer-data-breaches/",
   "https://www.securityweek.com/foxconn-confirms-server-hack-amid-15-million-extortion-attempt/",
   "https://www.securityweek.com/github-confirms-customer-data-stolen-in-may-cyberattack/",
+  "https://www.securityweek.com/google-working-to-identify-hacker-who-stole-gemini-ai-code/",
   "https://www.securityweek.com/guitar-center-data-breach-hits-nearly-4-4-million-people/",
   "https://www.securityweek.com/hack-of-fbi-jobs-portal-compromised-personal-information-on-at-least-100000-people-lawmaker-says/",
   "https://www.securityweek.com/hackers-exfiltrate-data-from-japanese-power-giant-jera/",
@@ -8837,6 +9490,7 @@
   "https://www.securityweek.com/in-other-news-deloitte-breach-affects-390k-googles-gemini-titanium-record-crypto-theft/",
   "https://www.securityweek.com/in-other-news-rsa-quantum-research-polish-energy-firms-hacked-unpatched-windows-smb-flaw/",
   "https://www.securityweek.com/in-other-news-tanker-cyberattacks-eu-quantum-act-new-virustotal-capabilities/",
+  "https://www.securityweek.com/industrial-automation-giant-phoenix-contact-hit-by-cyberattack/",
   "https://www.securityweek.com/konami-data-breach-may-affect-2-2-million-records/",
   "https://www.securityweek.com/medcom-solutions-data-breach-affects-500000-people/",
   "https://www.securityweek.com/microsoft-security-scan-triggered-major-azure-outage/",
@@ -8850,6 +9504,7 @@
   "https://www.securityweek.com/proliance-surgeons-omni-insurance-data-breaches-each-affect-over-1-million/",
   "https://www.securityweek.com/quest-diagnostics-data-breach-impacts-2-45-million-people/",
   "https://www.securityweek.com/recently-patched-fortiweb-vulnerability-comes-under-attack/",
+  "https://www.securityweek.com/red-hat-investigating-ansible-galaxy-hack/",
   "https://www.securityweek.com/redis-development-systems-hacked-customer-data-exposed/",
   "https://www.securityweek.com/sap-confirms-cyberattack-source-code-reportedly-compromised/",
   "https://www.securityweek.com/sat-administrator-college-board-breached-in-ai-assisted-attack/",
@@ -8881,9 +9536,14 @@
   "https://www.theregister.com/security/2026/12/24/hacker-couple-stole-ceos-business-phone-number-by-sweet-talking-the-carriers-customer-service-agent/5318323",
   "https://www.theregister.com/security/2026/12/28/hollywood-style-cyberattacks-became-a-reality-in-2026-thanks-to-ai/5318335",
   "https://www.zataz.com/alphatango/",
+  "https://www.zataz.com/cadastre-pirate-81-millions-de-lignes-de-donnees-en-vente/",
   "https://www.zataz.com/carte-de-presse-une-fuite-menace-les-journalistes/",
   "https://www.zataz.com/coinbase-pirate-45-millions-de-donnees-a-vendre/",
   "https://www.zataz.com/cyberattaque-les-aeroports-de-la-cote-dazur-touches/",
+  "https://www.zataz.com/cyberattaques-bancaires-zataz-lance-son-observatoire/",
+  "https://www.zataz.com/france-alumni-victime-dun-vol-de-donnees-personnelles/",
+  "https://www.zataz.com/google-du-code-de-gemini-derobe-lors-dune-cyberattaque/",
+  "https://www.zataz.com/grand-orient-de-france-le-pirate-presume-face-aux-juges/",
   "https://www.zataz.com/maquestionmedicale-une-fuite-de-donnees-revendiquee/",
   "https://www.zataz.com/piratage-du-credit-mutuel-arkea-neuf-mises-en-examen/",
   "https://www.zataz.com/shinyhunters-deux-francais-inculpes-aux-etats-unis/",
@@ -9000,23 +9660,23 @@
   "7": {
    "from": "2026-12-23",
    "to": "2026-12-29",
-   "incidents": 119,
+   "incidents": 137,
    "points": [
-    "The busiest day, Wednesday, December 23, had 36 of 119 reported incidents.",
-    "Technology led sectors at 16%, just ahead of Banking & finance and Media & gaming at 15% each.",
-    "One incident accounted for 71% of the 7.6 million people affected; Retail & supermarkets accounted for 81%.",
-    "No reported incidents disclosed costs; attackers were named in 4%, and affected-person counts in 8%."
+    "Reported incidents affected 8.1 million people, with 67% tied to the largest single incident and 76% in retail.",
+    "Attackers were named in 4% of reported incidents, while costs were disclosed in 1% and the number of people in 7%.",
+    "Reported incidents spanned 25 countries; the United States led at 18%, while Taiwan and Japan each accounted for 15%.",
+    "Only 9 disruptions had known durations: the median was 2 days, while the longest lasted 8 days."
    ]
   },
   "30": {
    "from": "2026-11-30",
    "to": "2026-12-29",
-   "incidents": 264,
+   "incidents": 282,
    "points": [
-    "The 77 million people affected had a median of 474,741 per incident, while the largest incident accounted for 19%.",
-    "The United States accounted for 26% of reported incidents, followed by Japan at 11%; incidents spanned 34 countries.",
-    "Banking & finance led sectors at 17%, followed by Technology at 16% and Government at 14%.",
-    "Among 21 disruptions with known duration, the median was 2 days, while the longest lasted 23 days."
+    "Reported incidents affected 77.5 million people; the largest incident accounted for 19%, and retail for 32%.",
+    "Of 24 disruptions with known durations, the median was 2.5 days, while the longest lasted 23 days.",
+    "Reported incidents spanned 36 countries; the United States accounted for 25%, ahead of Japan at 11%.",
+    "14% came through a third party; attackers were named in 8%, and costs were disclosed in 2%."
    ]
   }
  }
