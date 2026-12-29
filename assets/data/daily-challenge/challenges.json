@@ -1,5 +1,34 @@
 [
  {
+  "date": "2026-12-29",
+  "story": "Anthropic removed a Claude Desktop module that silently gathered some device information after users raised privacy concerns.",
+  "question": "An AI desktop app needs device information for a feature. Which design best limits privacy risk?",
+  "why": "Collecting only what a feature needs reduces the impact of misuse or exposure. Explain the collection clearly and give users control over it.",
+  "options": [
+   "Collect a broad device inventory so future features can use it.",
+   "Collect data by default and rely on a privacy policy to explain it.",
+   "Collect only the device information needed for the feature the user chose to use.",
+   "Collect the same information continuously but keep it on the device."
+  ],
+  "notes": [
+   "Gathering data without a current need increases privacy risk.",
+   "A policy alone does not make unexpected collection transparent or limited.",
+   "",
+   "Local storage may reduce exposure, but it does not prevent unnecessary collection."
+  ],
+  "answer": 2,
+  "source": {
+   "title": "Anthropic removes Claude feature that silently scanned your devices",
+   "source": "The Verge",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
+  },
+  "sheet": {
+   "name": "AI Security",
+   "url": "/resources/cheatsheets/ai-security/"
+  },
+  "lab": null
+ },
+ {
   "date": "2026-12-28",
   "story": "An intruder accessed a limited number of Mistral AI coding sandboxes. Potential exposure of customer code and secrets remained unresolved.",
   "question": "When an AI coding assistant runs in a cloud workspace, which design choice best limits damage if that workspace is compromised?",

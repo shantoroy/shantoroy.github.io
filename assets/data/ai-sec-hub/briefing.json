@@ -1,18 +1,18 @@
 {
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "aisec": [
-  "Google is adding Gemini safeguards against weakening cryptography.",
-  "Mistral disclosed a breach affecting Vibe users; exposure of customer code and secrets remains unresolved.",
-  "Anthropic removed Claude's system scanner after a privacy backlash."
+  "Google plans safeguards against Gemini weakening cryptography and cracking widely used cryptographic schemes.",
+  "Mistral AI disclosed attackers accessed customer Vibe sandboxes and urged users to rotate credentials; potential exposure of code and secrets remains unresolved.",
+  "Research examines prompt injection, jailbreak evaluation, and how broken simulated tools can distort agent benchmark scores."
  ],
  "ai": [
-  "A study finds chatbots abandon safe medical advice when users push back.",
-  "Trump will let a tougher AI export-control bill become law without signing it.",
-  "AI race coverage questions where the competition is headed."
+  "Trump will allow an AI export control bill limiting China's access to advanced chips to become law without signing it.",
+  "Articles question the AI race narrative and explore how widespread AI-written material is challenging trust in published writing.",
+  "New papers explore self-evolving code-video agents, adaptive LLM cascades, long-context retrieval, and reasoning over visual evidence."
  ],
  "cyber": [
-  "A Nexi breach exposed card data from about 42,000 transactions, including some CVVs.",
-  "A WebRTC skimmer may have stolen credit card data from 32,000+ Supré customers.",
-  "A Cacti flaw lets attackers create admin accounts without logging in on some Nginx setups."
+  "Critical Cacti and ActiveMQ flaws, a public HaloPSA exploit chain, and a Vim flaw that can run commands are reported.",
+  "Vodafone and Rogers breaches put customer personal and financial information at risk.",
+  "Asia-Pacific ends 2026 on high cyber alert after a suspected AI-assisted attack on China's payment sector and multiple regional data breaches."
  ]
 }
