@@ -33,9 +33,10 @@ function strike(s, nx, nz, bounce, dt) {
 // Trunks, boulders, rock towers and walls, each [x, z, radius, bottom, top], filed by 256 m square
 function bump(s, world, ahead, r, tall, bounce, dt) {
   const px = s.x + Math.sin(s.yaw) * ahead, pz = s.z + Math.cos(s.yaw) * ahead, a0 = Math.floor((px - 9) / 256), a1 = Math.floor((px + 9) / 256), b0 = Math.floor((pz - 9) / 256), b1 = Math.floor((pz + 9) / 256);
-  for (const set of [world.things, world.fixed]) for (let a = a0; a <= a1; a++) for (let b = b0; b <= b1; b++) for (const [x, z, R, lo, hi] of set.get(a + ',' + b) || []) {
+  const near = [world.movers || []]; for (const set of [world.things, world.fixed]) for (let a = a0; a <= a1; a++) for (let b = b0; b <= b1; b++) near.push(set.get(a + ',' + b) || []);
+  for (const set of near) for (const [x, z, R, lo, hi, who] of set) {
     const dx = px - x, dz = pz - z, m = R + r; if (dx > m || dx < -m || dz > m || dz < -m || s.y > hi || s.y + tall < lo) continue;
-    const d = Math.hypot(dx, dz) || .01; if (d >= m) continue; const nx = dx / d, nz = dz / d; s.x += nx * (m - d); s.z += nz * (m - d); strike(s, nx, nz, bounce, dt);
+    const d = Math.hypot(dx, dz) || .01; if (d >= m) continue; const nx = dx / d, nz = dz / d; s.x += nx * (m - d); s.z += nz * (m - d); if (strike(s, nx, nz, bounce, dt) > 1 && who) who.hurt = 1.5; // someone else: they stop too
   }
 }
 
@@ -52,6 +53,7 @@ export function cruise(s, world) {
   const e = r.dx * f[0] + r.dz * f[1] < 0 ? -1 : 1, tx = r.x - r.dz * e * 2.1, tz = r.z + r.dx * e * 2.1, d = Math.atan2(tx - s.x, tz - s.z) - s.yaw, a = Math.atan2(Math.sin(d), Math.cos(d));
   const line = world.roads[r.a], last = e > 0 ? line.length - 1 : 0; let top = 25 - Math.min(16, Math.abs(a) * 34);
   if (world.dead.has(r.a + ',' + last)) top = Math.min(top, Math.max(0, Math.hypot(line[last][0] - s.x, line[last][2] - s.z) - 9) * .55); // stop where the road ends
+  for (const [x, z, , lo, hi] of world.movers || []) { const a = (x - s.x) * f[0] + (z - s.z) * f[1], b = (x - s.x) * -f[1] + (z - s.z) * f[0]; if (a > 0 && a < 12 + s.v * 2 && Math.abs(b) < 1.9 + a * .02 && s.y > lo - 3 && s.y < hi + 3) top = Math.min(top, Math.max(0, a - 6.5) * .75); } // keep behind slower cars
   return { steer: clamp(-a * 3.2, -1, 1), gas: top < .5 ? (s.v > .3 ? -1 : 0) : s.v < top ? 1 : s.v > top + (top < 9 ? 1 : 4) ? -.5 : 0 };
 }
 

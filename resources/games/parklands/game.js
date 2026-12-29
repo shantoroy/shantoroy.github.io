@@ -5,6 +5,8 @@ import * as S from './scenery.js';
 import * as sim from './sim.js';
 import { rides, spray } from './rides.js';
 import { sound } from './sound.js';
+import { others } from './others.js';
+import { crowd } from './crowd.js';
 
 const $ = id => document.getElementById(id), local = /^localhost$|^127\./.test(location.hostname);
 const renderer = new THREE.WebGLRenderer({ canvas: $('view'), antialias: true, powerPreference: 'high-performance' });
@@ -17,11 +19,11 @@ const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0xffffff, 1, 2);
 const camera = new THREE.PerspectiveCamera(66, 1, .28, 26000); camera.layers.enable(1);
 const sun = new THREE.DirectionalLight('#ffe2b8', 3.6), glow = new THREE.HemisphereLight('#a9c8f0', '#8a6a4c', 1.35); sun.layers.enable(1); glow.layers.enable(1);
 sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -150, right: 150, top: 150, bottom: -150, near: 10, far: 900 }); sun.shadow.bias = -.0006; sun.shadow.normalBias = .5; scene.add(sun, sun.target, glow);
-const land = L.ground(world, maps), sea = L.water(maps), woods = S.forest(world, maps), marks = S.landmarks(world, maps), balloons = S.stops(world), tufts = S.grass(maps), flock = S.birds(), foam = spray(), dust = spray(true), own = rides(), seat = new THREE.Group(), parked = own.drive.body.clone();
-seat.rotation.order = 'YXZ'; for (const k in own) seat.add(own[k].g); parked.getObjectByName('driver').removeFromParent(); parked.visible = false; parked.rotation.order = 'YXZ'; scene.add(L.sky(maps), land, sea, woods, marks, balloons, tufts, flock, foam, dust, parked, seat);
+const land = L.ground(world, maps), sea = L.water(maps), woods = S.forest(world, maps), marks = S.landmarks(world, maps), balloons = S.stops(world), tufts = S.grass(maps), flock = S.birds(), foam = spray(), dust = spray(true), own = rides(), seat = new THREE.Group(), parked = own.drive.body.clone(), company = others(world), folk = crowd();
+seat.rotation.order = 'YXZ'; for (const k in own) seat.add(own[k].g); parked.getObjectByName('driver').removeFromParent(); parked.visible = false; parked.rotation.order = 'YXZ'; scene.add(L.sky(maps), land, sea, woods, marks, balloons, tufts, flock, foam, dust, parked, seat, folk);
 
 let s = sim.depart(world.stops[0], 'drive', world), playing = false, audio = null, cruising = false, detail = 1, sharp = Math.min(devicePixelRatio, 1.75), stop = null, place = null, lookX = 0, lookY = 0, lookAt = 0, mapOpen = false, chosen = null, hintUntil = 0;
-let worn = '', behind = true, camYaw = 0, reach = 1, lifted = 0, shake = 0, stepAt = 0, topped = 0; const keys = {}, store = (() => { try { return JSON.parse(localStorage.parklands || '{}'); } catch { return {}; } })(), seen = new Set(store.seen || []); behind = store.behind ?? true; const save = () => { try { localStorage.parklands = JSON.stringify({ seen: [...seen], behind }); } catch { /* private window */ } };
+let worn = '', behind = true, camYaw = 0, reach = 1, lifted = 0, shake = 0, stepAt = 0, topped = 0; const keys = {}, store = (() => { try { return JSON.parse(localStorage.parklands || '{}'); } catch { return {}; } })(), seen = new Set(store.seen || []); behind = store.behind ?? true; company.on = store.traffic ?? true; if (company.on) folk.ready(); const save = () => { try { localStorage.parklands = JSON.stringify({ seen: [...seen], behind, traffic: company.on }); } catch { /* private window */ } };
 
 // ---- the map: one picture, used large and small
 const chart = document.createElement('canvas'); {
@@ -42,7 +44,8 @@ function pick(p) { chosen = p; pins.forEach((b, i) => b.setAttribute('aria-press
 function showMap(on) {
   mapOpen = on; $('map').hidden = !on; for (const k in keys) keys[k] = false; if (!on) { $('view').focus?.(); return; }
   const mx = clamp((s.x - X0) / SX, 0, 1), mz = clamp((s.z - Z0) / SZ, 0, 1), here = placeAt(s.x, s.z); you.style.cssText = `left:clamp(20px,${mx * 100}%,calc(100% - 20px));top:clamp(20px,${mz * 100}%,calc(100% - 20px))`; you.firstChild.style.transform = `rotate(${180 - s.yaw * 180 / Math.PI}deg)`;
-  you.className = (mz < .1 || (mz < .9 && Math.cos(s.yaw) < 0) ? 'low ' : '') + (mx < .16 ? 'left' : mx > .84 ? 'right' : ''); $('here').textContent = here ? `You are in ${here.name}, ${here.area}.` : 'You are in open country.'; // the label stays inside the map and off the beam PLACES.forEach((p, i) => labels[i].classList.toggle('seen', seen.has(p.id))); $('seen').textContent = `You have visited ${seen.size} of ${PLACES.length} places.`;
+  you.className = (mz < .1 || (mz < .9 && Math.cos(s.yaw) < 0) ? 'low ' : '') + (mx < .16 ? 'left' : mx > .84 ? 'right' : ''); $('here').textContent = here ? `You are in ${here.name}, ${here.area}.` : 'You are in open country.'; // the label stays inside the map and off the beam
+  PLACES.forEach((p, i) => labels[i].classList.toggle('seen', seen.has(p.id))); $('seen').textContent = `You have visited ${seen.size} of ${PLACES.length} places.`;
   chosen = null; $('pick').textContent = 'Choose a balloon to travel there.'; $('pickWays').replaceChildren(); pins.forEach(b => b.setAttribute('aria-pressed', false)); $('closeMap').focus();
 }
 const small = $('mini').firstElementChild.getContext('2d');
@@ -55,14 +58,14 @@ function mini() {
 // ---- travelling
 const TIPS = { drive: 'You can leave the road anywhere. Press C to follow it by itself, E to get out.', fly: 'Hold Space to go up, Q to go down. Near the ground, press E to land.', walk: 'Hold Shift to run.', boat: 'Every river on the map is connected, all the way to the sea.' }, TOUCH = { drive: 'You can leave the road anywhere. Tap Cruise to follow it by itself.', fly: 'Hold Rise to go up, Sink to go down. Near the ground, tap Land here.', walk: 'Use the arrows to walk.', boat: TIPS.boat }, coarse = matchMedia('(pointer:coarse)').matches;
 function hint(text, sec = 7) { $('hint').textContent = text; hintUntil = performance.now() + sec * 1000; }
-function board(state) { s = state; cruising = false; lookX = lookY = 0; camYaw = s.yaw; lifted = shake = 0; reach = 1; dress(); woods.update(seat.position.set(s.x, s.y, s.z), detail, true); stop = null; }
+function board(state) { company.gather(state, Math.hypot(state.x - s.x, state.z - s.z) < 300); s = state; cruising = false; lookX = lookY = 0; camYaw = s.yaw; lifted = shake = 0; reach = 1; dress(); woods.update(seat.position.set(s.x, s.y, s.z), detail, true); stop = null; }
 // Show the right body for the way you travel and the view you chose
 function dress() {
   worn = s.mode; const r = own[worn]; for (const k in own) own[k].g.visible = k === worn; r.mine.visible = !behind; r.body.visible = behind; camera.fov = behind ? CHASE[worn][4] : r.fov; camera.updateProjectionMatrix(); $('viewer').textContent = behind ? 'Eye view' : 'Back view';
   parked.visible = !!s.car; if (s.car) { parked.position.set(s.car.x, s.car.y, s.car.z); parked.rotation.set(s.car.pitch, s.car.yaw + Math.PI, -s.car.roll); }
   if (worn !== 'drive') cruising = false; $('padRise').textContent = worn === 'drive' ? 'Cruise' : worn === 'walk' ? s.from === 'fly' ? 'Take off' : 'Jump' : 'Rise'; $('padRise').hidden = worn === 'boat'; $('padSink').hidden = worn !== 'fly'; hint(worn === 'walk' && s.from === 'fly' ? coarse ? 'You landed. Walk around, then tap Take off.' : 'You landed. Walk around, hold Shift to run, press Space to take off.' : (coarse ? TOUCH : TIPS)[worn]);
 }
-function changeView() { behind = !behind; camYaw = s.yaw; dress(); hintUntil = 0; save(); }
+function changeView() { behind = !behind; camYaw = s.yaw; dress(); hintUntil = performance.now(); save(); }
 // The one thing you can do here besides moving
 function offer() {
   if (s.mode === 'fly') return s.landing ? ['Landing', null] : sim.canLand(s, world) ? ['Land here', () => sim.land(s, world)] : null;
@@ -73,7 +76,7 @@ function offer() {
 function act() { offer()?.[1]?.(); if (s.mode !== worn) dress(); }
 function toRoad() { if (s.mode !== 'drive' || s.on) return; $('fade').classList.add('on'); setTimeout(() => { board(sim.rescue(s, world)); setTimeout(() => $('fade').classList.remove('on'), 120); }, 360); }
 function travel(p, mode) { $('fade').classList.add('on'); showMap(false); setTimeout(() => { board(sim.depart(p, mode, world)); seat.position.set(s.x, s.y, s.z); setTimeout(() => $('fade').classList.remove('on'), 120); }, 360); }
-function begin(mode, from = world.stops[0]) { topped = 0; s = sim.depart(from, mode, world); playing = true; $('menu').hidden = true; $('hud').hidden = false; try { audio ||= sound(world); audio.pause(false); } catch (e) { console.warn('No sound', e); } travel(from, mode); }
+function begin(mode, from = world.stops[0]) { topped = 0; s = sim.depart(from, mode, world); company.gather(s); playing = true; $('menu').hidden = true; $('hud').hidden = false; try { audio ||= sound(world); audio.pause(false); } catch (e) { console.warn('No sound', e); } travel(from, mode); }
 document.querySelectorAll('[data-way]').forEach(b => { b.disabled = false; b.onclick = () => begin(b.dataset.way, world.stops.find(p => p.id === b.dataset.from)); });
 $('act').onclick = act; $('back').onclick = toRoad; $('viewer').onclick = () => { changeView(); $('viewer').blur(); };
 let held = false;
@@ -83,11 +86,16 @@ $('restart').onclick = () => { playing = false; hold(false); for (const k in own
 $('openMap').onclick = $('mini').onclick = () => showMap(true); $('closeMap').onclick = () => showMap(false);
 for (const [id, name] of [['music', 'Music'], ['nature', 'Nature']]) { const set = on => { $(id).setAttribute('aria-pressed', on); $(id).textContent = `${name} ${on ? 'on' : 'off'}`; audio?.mute(id, !on); }; $(id).onclick = () => { set($(id).getAttribute('aria-pressed') !== 'true'); $(id).blur(); }; }
 
+// Other people: on for company, off to have the parks to yourself
+function traffic(on) { company.on = on; if (on) { folk.ready(); if (playing) company.gather(s); } folk.follow(company.list); save(); trafficText(); }
+function trafficText() { for (const b of document.querySelectorAll('.traffic')) { b.textContent = `Traffic ${company.on ? 'on' : 'off'}`; b.setAttribute('aria-pressed', company.on); } }
+document.querySelectorAll('.traffic').forEach(b => b.onclick = () => { traffic(!company.on); if (!held) b.blur(); }); trafficText();
+
 const MAPK = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', Space: 'rise', KeyQ: 'sink', ShiftLeft: 'run', ShiftRight: 'run' };
 addEventListener('keydown', e => {
   if (!playing || e.metaKey || e.ctrlKey || e.altKey) return; if (e.code === 'KeyP' || (e.code === 'Escape' && !mapOpen)) { if (!e.repeat && !mapOpen) hold(!held); return; } if (held) return; if (e.code === 'KeyM' || (e.code === 'Escape' && mapOpen)) { if (!e.repeat) showMap(!mapOpen); return; } if (mapOpen) return;
   const k = MAPK[e.code]; if (k) { if (e.target instanceof HTMLButtonElement) e.target.blur(); keys[k] = true; e.preventDefault(); } if (e.repeat) return;
-  if (e.code === 'KeyC' && s.mode === 'drive') toggleCruise(); if (e.code === 'KeyE') act(); if (e.code === 'KeyR') toRoad(); if (e.code === 'KeyV') changeView(); const n = +e.key - 1; if (stop && sim.choices(stop)[n]) travel(stop, sim.choices(stop)[n]);
+  if (e.code === 'KeyC' && s.mode === 'drive') toggleCruise(); if (e.code === 'KeyE') act(); if (e.code === 'KeyR') toRoad(); if (e.code === 'KeyV') changeView(); if (e.code === 'KeyT') traffic(!company.on); const n = +e.key - 1; if (stop && sim.choices(stop)[n]) travel(stop, sim.choices(stop)[n]);
 });
 addEventListener('keyup', e => { if (MAPK[e.code]) keys[MAPK[e.code]] = false; }); addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
 function toggleCruise() { const r = world.road(s.x, s.z); if (!cruising && !(r && r.d < 30)) return hint('Get closer to a road first.', 3); cruising = !cruising; hint(cruising ? 'Following the road. Steer or brake to take over.' : 'You have the wheel.', 3.5); }
@@ -106,7 +114,7 @@ function draw(dt) { // world around the camera
   if (shadowAt.distanceTo(at) > 22) { shadowAt.copy(at); const d = camera.getWorldDirection(new THREE.Vector3()).multiplyScalar(85); sun.target.position.set(at.x + d.x, Math.max(0, world.height(at.x + d.x, at.z + d.z)), at.z + d.z); sun.position.copy(sun.target.position).addScaledVector(L.SUN, 420); renderer.shadowMap.needsUpdate = true; }
   renderer.render(scene, camera);
 }
-function advance(dt, k) { sim.step(s, k, dt, world); }
+function advance(dt, k) { company.update(dt, s); sim.step(s, k, dt, world); }
 // The view from behind: how far back, how far up, how far to the right, the height it looks at, and the lens
 const CHASE = { drive: [7.4, 2.5, 0, 1.45, 60], fly: [12.5, 3, 0, 1.6, 66], boat: [10.5, 3, 0, 1.3, 60], walk: [3.5, .75, .5, 1.5, 62] }, aim = new THREE.Vector3(), q1 = new THREE.Quaternion(), e1 = new THREE.Euler();
 function follow(dt) {
@@ -139,7 +147,7 @@ function frame(now) {
   if (cruising) { if (k.steer || k.gas < 0) cruising = false; else k = sim.cruise(s, world) || k; }
   if (!mapOpen && !held) for (let left = dt; left > 1e-4; left -= 1 / 60) advance(Math.min(left, 1 / 60), k);
   if (s.mode !== worn) dress(); if (s.mode === 'walk' && !s.air && Math.abs(s.far - stepAt) > .75 + Math.abs(s.v) * .06) { stepAt = s.far; audio?.foot(); }
-  own[s.mode].update(s, k); pose(dt); foam.update(s, dt); dust.update(s, dt); audio?.update(s, k);
+  own[s.mode].update(s, k); pose(dt); foam.update(s, dt); dust.update(s, dt); audio?.update(s, k, company.near(s)); folk.follow(company.list);
   if (now - shown > 120) { shown = now; interfaceUpdate(now); }
   flock.update(nearColumns); draw(dt);
   // Slower computer: draw fewer pixels first, then a shorter forest
@@ -154,7 +162,8 @@ function interfaceUpdate(now) {
   const say = (name, note) => { clearTimeout(interfaceUpdate.t); $('cardName').textContent = name; $('cardNote').textContent = note; $('card').classList.add('on'); interfaceUpdate.t = setTimeout(() => $('card').classList.remove('on'), 7000); }, near = Math.hypot(s.x - top.x, s.z - top.z);
   if (topped < 2 && s.mode === 'walk' && near < 60 && s.y > top.y + 11) { topped = 2; say('The very top', 'You are standing on Pikes Peak. The real one is 14,115 feet high.'); } else if (!topped && s.mode === 'drive' && near < 25 && Math.abs(s.y - top.y) < 5) { topped = 1; say('Summit road’s end', 'Get out and walk the last few steps to the very top.'); }
   const q = sim.stopAt(s, world.stops); if (q !== stop) { stop = q; if (q) { $('stopName').textContent = `${nameOf(q.id)} balloon stop. Change how you travel:`; wayButtons($('stopWays'), q, true); } }
+  if (s.mode === 'fly' && !s.landing && !stop && !held && !mapOpen && now > hintUntil + 35000) hint(coarse ? 'Rise: go up. Sink: go down.' : 'Space: go up. Q: go down.', 5); // a reminder now and then
   $('stop').hidden = !stop; $('hint').hidden = !!stop || now > hintUntil;
 }
-if (local) window.parklands = { get audio() { return audio; }, world, sim, THREE, scene, camera, renderer, own, sun, get s() { return s; }, get info() { return { sharp, detail, calls: renderer.info.render.calls, tri: renderer.info.render.triangles }; }, board: (...a) => { playing = true; $('menu').hidden = true; $('hud').hidden = false; board(sim.start(...a)); }, set behind(v) { behind = v; dress(); }, look(x, y) { lookX = x; lookY = y; lookAt = 1e12; }, act, offer, tick(n = 1, k = { steer: 0, gas: 0 }) { for (let i = 0; i < n; i++) sim.step(s, k, 1 / 60, world); if (s.mode !== worn) dress(); own[s.mode].update(s, k); for (let i = 0; i < Math.min(n, 60); i++) pose(1 / 60); dust.update(s, 1 / 60); foam.update(s, 1 / 60); interfaceUpdate(performance.now()); shadowAt.x = 1e9; camera.updateWorldMatrix(true, false); draw(1 / 60); }, begin, sheet(list, cols = 3) { const c = $('proof') || document.body.appendChild(Object.assign(document.createElement('canvas'), { id: 'proof' })), w = 600, h = 350; c.style.cssText = 'position:fixed;inset:0;z-index:9;width:100vw;height:auto'; c.width = w * cols; c.height = h * Math.ceil(list.length / cols); const x = c.getContext('2d'); $('hud').hidden = true; list.forEach((v, i) => { const [m, X, Z, yaw, up = 0, lx = 0, ly = 0] = v; board(sim.start(m, X, m === 'boat' ? 0 : Math.max(0, world.height(X, Z)) + up, Z, yaw)); lookX = lx; lookY = ly; lookAt = 1e12; this.tick(3); x.drawImage(renderer.domElement, i % cols * w, (i / cols | 0) * h, w, h); }); playing = false; } };
+if (local) window.parklands = { company, folk, get audio() { return audio; }, world, sim, THREE, scene, camera, renderer, own, sun, get s() { return s; }, get info() { return { sharp, detail, calls: renderer.info.render.calls, tri: renderer.info.render.triangles }; }, board: (...a) => { playing = true; $('menu').hidden = true; $('hud').hidden = false; board(sim.start(...a)); }, set behind(v) { behind = v; dress(); }, look(x, y) { lookX = x; lookY = y; lookAt = 1e12; }, act, offer, tick(n = 1, k = { steer: 0, gas: 0 }) { for (let i = 0; i < n; i++) sim.step(s, k, 1 / 60, world); if (s.mode !== worn) dress(); own[s.mode].update(s, k); for (let i = 0; i < Math.min(n, 60); i++) pose(1 / 60); dust.update(s, 1 / 60); foam.update(s, 1 / 60); interfaceUpdate(performance.now()); shadowAt.x = 1e9; camera.updateWorldMatrix(true, false); draw(1 / 60); }, begin, sheet(list, cols = 3) { const c = $('proof') || document.body.appendChild(Object.assign(document.createElement('canvas'), { id: 'proof' })), w = 600, h = 350; c.style.cssText = 'position:fixed;inset:0;z-index:9;width:100vw;height:auto'; c.width = w * cols; c.height = h * Math.ceil(list.length / cols); const x = c.getContext('2d'); $('hud').hidden = true; list.forEach((v, i) => { const [m, X, Z, yaw, up = 0, lx = 0, ly = 0] = v; board(sim.start(m, X, m === 'boat' ? 0 : Math.max(0, world.height(X, Z)) + up, Z, yaw)); lookX = lx; lookY = ly; lookAt = 1e12; this.tick(3); x.drawImage(renderer.domElement, i % cols * w, (i / cols | 0) * h, w, h); }); playing = false; } };
 requestAnimationFrame(frame);

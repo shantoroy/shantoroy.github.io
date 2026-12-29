@@ -39,8 +39,8 @@ function walker() {
 }
 
 // The open car from outside, wheels on y = 0
-function wagon() {
-  const g = new THREE.Group(), body = M('#2f7f79', { roughness: .35, metalness: .15 }), tan = M('#b98a5a'), rubber = M('#1d1b1a', { roughness: .95 }), black = M('#2a2826', { roughness: .8 }), R = .43, turn = [], roll = [];
+export function wagon(color = '#2f7f79') {
+  const g = new THREE.Group(), body = M(color, { roughness: .35, metalness: .15 }), tan = M('#b98a5a'), rubber = M('#1d1b1a', { roughness: .95 }), black = M('#2a2826', { roughness: .8 }), R = .43, turn = [], roll = [];
   const outline = low => { const p = new THREE.Shape(); p.moveTo(1.92, .5); p.lineTo(1.95, 1.08); p.lineTo(.62, 1.08); p.quadraticCurveTo(.5, .8, .2, .8); p.lineTo(-.2, .8); p.quadraticCurveTo(-.45, .82, -.5, 1.1); if (low) p.lineTo(-.55, .9); p.lineTo(-1.8, low ? .9 : 1.04); p.quadraticCurveTo(-1.94, 1, -1.94, .85); p.lineTo(-1.94, .55); p.lineTo(-1.82, .5); p.absarc(-1.3, .47, .53, Math.PI, 0, true); p.lineTo(.77, .4); p.absarc(1.3, .47, .53, Math.PI, 0, true); p.lineTo(1.92, .5); return p; };
   const slab = (w, x, mat) => add(g, new THREE.ExtrudeGeometry(outline(false), { depth: w, bevelEnabled: true, bevelSize: .015, bevelThickness: .015, bevelSegments: 2, curveSegments: 14 }).rotateY(-Math.PI / 2), mat, x + w, 0, 0);
   slab(.06, .76, body); slab(.06, -.82, body);
@@ -56,7 +56,7 @@ function wagon() {
   const lamp = M('#8e1c14', { emissive: '#ff2a14', emissiveIntensity: .25 }); for (const e of [-1, 1]) add(g, new THREE.BoxGeometry(.13, .15, .04), lamp, e * .68, .86, 1.97);
   const tyre = new THREE.TorusGeometry(R - .105, .125, 10, 26).scale(1, 1, 1.15), hub = new THREE.CylinderGeometry(.24, .24, .2, 20).rotateX(Math.PI / 2), nub = new THREE.BoxGeometry(.075, .19, .27);
   const tire = () => { const w = new THREE.Group(); add(w, tyre, rubber); add(w, hub, tan); for (let i = 0; i < 5; i++) add(w, new THREE.BoxGeometry(.05, .15, .215), black, Math.sin(i * 1.257) * .14, Math.cos(i * 1.257) * .14, 0, 0, 0, -i * 1.257); for (let i = 0; i < 18; i++) add(w, nub, rubber, Math.sin(i * .349) * (R - .085), Math.cos(i * .349) * (R - .085), 0, 0, 0, -i * .349); return w; };
-  for (const x of [-.8, .8]) for (const z of [-1.3, 1.3]) { const t = new THREE.Group(), w = tire(); w.rotation.y = Math.PI / 2; w.rotation.order = 'YXZ'; t.position.set(x, R, z); t.add(w); g.add(t); roll.push(w); if (z < 0) turn.push(t); }
+  for (const x of [-.8, .8]) for (const z of [-1.3, 1.3]) { const t = new THREE.Group(), w = tire(); w.rotation.y = Math.PI / 2; w.rotation.order = 'YXZ'; t.position.set(x, R, z); t.add(w); t.userData.wheel = true; g.add(t); roll.push(w); if (z < 0) turn.push(t); }
   const spare = tire(); spare.position.set(.12, 1, 2.1); g.add(spare); add(g, new THREE.CapsuleGeometry(.13, .5, 4, 10), pack, -.35, 1.13, 1.62, 0, 0, Math.PI / 2);
   const w = wheel(.19, dark, [0, Math.PI, -Math.PI / 2]), tilt = new THREE.Group(); tilt.position.set(-.38, 1.16, -.24); tilt.rotation.x = -.5; tilt.add(w); g.add(tilt);
   const p = person(); p.g.position.set(-.38, -.1, .3); p.g.name = 'driver'; p.pose(-.1, [[1.05, .55, .02], [1.05, .55, .02]], [[1.35, 1.0], [1.35, 1.0]]); g.add(p.g);
@@ -81,8 +81,8 @@ function jeep() {
   return { g: all, mine: g, body: out.g, eye: 1.72, out: 0, fov: 66, update(s, k) { out.update(s, k); w.rotation.z = -s.turn * 1.5; needle.rotation.z = 2 - Math.abs(s.v) * .095; } };
 }
 
-function glider() {
-  const mine = new THREE.Group(), g = new THREE.Group(), top = new THREE.Group(), cells = 24, span = 9.4, colours = ['#e4572e', '#f3b13c', '#f6ead2', '#1f7a78'].map(c => M(c, { side: THREE.DoubleSide, emissive: c, emissiveIntensity: .28 })), line = new THREE.LineBasicMaterial({ color: '#2a2a2a', transparent: true, opacity: .55, fog: false }), pts = [];
+export function glider(palette = ['#e4572e', '#f3b13c', '#f6ead2', '#1f7a78']) {
+  const mine = new THREE.Group(), g = new THREE.Group(), top = new THREE.Group(), cells = 24, span = 9.4, colours = palette.map(c => M(c, { side: THREE.DoubleSide, emissive: c, emissiveIntensity: .28 })), line = new THREE.LineBasicMaterial({ color: '#2a2a2a', transparent: true, opacity: .55, fog: false }), pts = [];
   const at = (i, c) => { const a = (i / cells - .5) * 2, y = 6.9 - a * a * 2.7, chord = 2.7 * Math.sqrt(1 - a * a * .72); return [a * span * .5 * (1 - a * a * .06), y + Math.sin(c * Math.PI) * .22, -1.3 + (c - .38) * chord]; };
   for (let i = 0; i < cells; i++) { const rows = [0, .12, .35, .7, 1].map(c => [at(i, c), at(i + 1, c)]); const q = i < 2 || i > 21 ? 0 : i % 6 === 0 || i % 6 === 5 ? 1 : i > 8 && i < 15 ? 2 : i > 5 && i < 18 ? 3 : 0; surface(rows, colours[q], top); }
   for (let i = 0; i <= cells; i += 2) for (const c of [.08, .45, .85]) { const a = at(i, c), s = i < cells / 2 ? -1 : i > cells / 2 ? 1 : (c > .4 ? 1 : -1); pts.push(new THREE.Vector3(...a), new THREE.Vector3(s * .27, .62, -.12 + c * .08)); }
@@ -98,9 +98,9 @@ function glider() {
 }
 
 // A modern speedboat. The helm is on the right, so through your own eyes the boat sits a little to the left.
-function speedboat() {
+export function speedboat(band = '#12507a', trim = '#f07a24') {
   const mine = new THREE.Group(), back = new THREE.Group(), g = new THREE.Group(), H = .45, B = 1.2, BOW = -5.4;
-  const white = M('#f4f5f2', { roughness: .22, metalness: .05 }), blue = M('#12507a', { roughness: .25, metalness: .15 }), orange = M('#f07a24', { roughness: .3 }), grey = M('#c3c9ca', { roughness: .9 }), black = M('#17191b', { roughness: .55 }), smoke = M('#0c1216', { roughness: .12, metalness: .3 }), hide = M('#eee9df', { roughness: .7 });
+  const white = M('#f4f5f2', { roughness: .22, metalness: .05 }), blue = M(band, { roughness: .25, metalness: .15 }), orange = M(trim, { roughness: .3 }), grey = M('#c3c9ca', { roughness: .9 }), black = M('#17191b', { roughness: .55 }), smoke = M('#0c1216', { roughness: .12, metalness: .3 }), hide = M('#eee9df', { roughness: .7 });
   const T = z => clamp((-2 - z) / (-2 - BOW), 0, 1), beam = z => Math.max(.012, B * (1 - T(z) ** 2.3) * (z > 0 ? 1 - z * .025 : 1)), sheer = z => -.62 + T(z) * .2, deckY = (z, a) => sheer(z) + (1 - a * a) * .13 * (1 - T(z) * .55);
   const span = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n), across = [-1, -.8, -.55, -.28, 0, .28, .55, .8, 1], fore = span(-1.3, BOW, 22), lay = (zs, as, mat, up) => surface(zs.map(z => as.map(a => [a * beam(z), deckY(z, a) + up, z])), mat, g);
   // foredeck: white, with grip panels, two stripes running to the point and a smoked hatch

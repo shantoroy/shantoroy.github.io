@@ -59,6 +59,7 @@
       #mini { bottom:auto; top:64px; width:104px; height:104px; } .tr { left:14px; justify-content:flex-end; } .bl { bottom:auto; top:112px; } #speed { font-size:1.9rem; } .pads button { width:min(66px,15.5vw); height:min(66px,15.5vw); } .pads div { gap:8px; } .pads:has(#padSink:not([hidden])) button { width:min(66px,13.6vw); height:min(66px,13.6vw); } .pads:has(#padSink:not([hidden])) div { gap:5px; } #low { bottom:112px; } #card { top:32%; } .keys-only { display:none; } }
     @media (max-width:900px) { .ways { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media (max-width:760px) { #map { grid-template-columns:1fr; place-content:start center; } #sheet { height:auto; width:min(92vw,460px); } .tl { top:58px; } }
+    @media (max-width:560px) { .tr .traffic { display:none; } } /* no room: it is also under Pause */
     @media (max-width:380px) { .tr { gap:5px; } .tr button { font-size:.78rem; padding:8px; } }
     @media (max-width:900px) and (pointer:fine) { #low { bottom:182px; } }
     @media (prefers-reduced-motion:reduce) { #card, #fade { transition:none; } }
@@ -80,7 +81,7 @@
 <canvas id="view" aria-label="View of the parks"></canvas>
 <div id="hud" hidden>
   <div class="corner tl"><div id="where" class="poster"></div><div id="area"></div></div>
-  <div class="corner tr"><button id="viewer" type="button">Eye view</button><button id="openMap" type="button">Map</button><button id="music" type="button" aria-pressed="true">Music on</button><button id="nature" type="button" aria-pressed="true">Nature on</button><button id="pause" type="button">Pause</button></div>
+  <div class="corner tr"><button id="viewer" type="button">Eye view</button><button id="openMap" type="button">Map</button><button id="music" type="button" aria-pressed="true">Music on</button><button id="nature" type="button" aria-pressed="true">Nature on</button><button class="traffic" type="button" title="Other cars, boats and paragliders (T)">Traffic on</button><button id="pause" type="button">Pause</button></div>
   <div class="corner bl"><b id="speed" class="poster"></b><span>mph</span><div id="more"></div></div>
   <div id="card" role="status"><b id="cardName" class="poster"></b><span id="cardNote"></span></div>
   <div id="low">
@@ -100,7 +101,7 @@
     <button type="button" data-way="fly" disabled><b>Paraglide</b><small>Fly the canyons, land on a peak and walk</small></button>
     <button type="button" data-way="boat" disabled><b>Speedboat</b><small>Follow the river between the cliffs</small></button>
   </div>
-  <p class="keys-only"><kbd>↑ ↓ ← →</kbd> or <kbd>W A S D</kbd> to move, drag to look around, <kbd>V</kbd> to change the view, <kbd>M</kbd> for the map. Change how you travel at the hot-air balloons.</p>
+  <p class="keys-only"><kbd>↑ ↓ ← →</kbd> or <kbd>W A S D</kbd> to move, drag to look around, <kbd>V</kbd> to change the view, <kbd>M</kbd> for the map, <kbd>T</kbd> to turn other cars, boats and paragliders on or off. Change how you travel at the hot-air balloons.</p>
   <p id="problem" role="alert" hidden></p>
   <p class="foot"><button id="start" type="button" disabled>Loading</button> <a href="/resources/games/">Back to all games</a></p>
   <p class="foot"><small>Park shapes: 3DEP, SRTM and GMTED2010 terrain data courtesy of the U.S. Geological Survey, scaled down and adapted.</small></p>
@@ -109,7 +110,7 @@
   <div id="sheet"></div>
   <aside><h2>The map</h2><p id="here"></p><p id="seen"></p><p><span class="dot"></span>Balloon stop by the water: drive, paraglide or speedboat<br><span class="dot dry"></span>Balloon stop on high ground: drive or paraglide</p><p id="pick">Choose a balloon to travel there.</p><div id="pickWays"></div><button id="closeMap" type="button">Back to the view</button></aside>
 </div>
-<div id="paused" hidden role="dialog" aria-label="Paused"><h2>Paused</h2><button id="resume" type="button">Keep exploring</button><button id="restart" type="button">Restart from Zion</button><a href="/resources/games/">Quit to all games</a></div>
+<div id="paused" hidden role="dialog" aria-label="Paused"><h2>Paused</h2><button id="resume" type="button">Keep exploring</button><button class="traffic" type="button">Traffic on</button><button id="restart" type="button">Restart from Zion</button><a href="/resources/games/">Quit to all games</a></div>
 <div id="fade"></div>
 <script>
 // Starts the game, and recovers when it cannot start: no connection or no graphics yet, often just after a computer wakes up.

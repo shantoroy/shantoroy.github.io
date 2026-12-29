@@ -20,7 +20,7 @@ export function sound(world) {
   const filter = (type, f, q = .7) => { const x = c.createBiquadFilter(); x.type = type; x.frequency.value = f; x.Q.value = q; return x; };
   const channel = (round, type, f, q) => { const s = loop(round), x = filter(type, f, q), g = G(0, nature); s.connect(x).connect(g); return { f: x.frequency, g: g.gain }; };
   const air = channel(false, 'bandpass', 400, .5), hush = channel(false, 'bandpass', 1500, .8), river = channel(false, 'bandpass', 700, .6), deep = channel(true, 'lowpass', 260), fall = channel(false, 'lowpass', 1800, .3), blow = channel(false, 'bandpass', 320, .8), howl = channel(false, 'bandpass', 560, 11);
-  const motor = (() => { const g = G(0, nature), f = filter('lowpass', 220), a = c.createOscillator(), b = c.createOscillator(); a.type = 'triangle'; b.type = 'sawtooth'; const h = G(.22, f); a.connect(f); b.connect(h); f.connect(g); a.start(); b.start(); return { a: a.frequency, b: b.frequency, f: f.frequency, g: g.gain }; })();
+  const engine = () => { const g = G(0, nature), f = filter('lowpass', 220), a = c.createOscillator(), b = c.createOscillator(); a.type = 'triangle'; b.type = 'sawtooth'; const h = G(.22, f); a.connect(f); b.connect(h); f.connect(g); a.start(); b.start(); return { a: a.frequency, b: b.frequency, f: f.frequency, g: g.gain }; }, motor = engine(), passing = engine();
 
   function pad(n, at, len, vol) { const g = G(0, music), f = filter('lowpass', 420, .4), w = G(.75, hall); f.frequency.setValueAtTime(300, at); f.frequency.linearRampToValueAtTime(820, at + len * .5); f.frequency.linearRampToValueAtTime(300, at + len); g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(vol, at + len * .38); g.gain.setValueAtTime(vol, at + len * .6); g.gain.linearRampToValueAtTime(0, at + len); f.connect(g); f.connect(w); w.gain.setValueAtTime(0, at); w.gain.linearRampToValueAtTime(vol, at + len * .4); w.gain.linearRampToValueAtTime(0, at + len);
     for (const d of [-5, 4]) { const o = c.createOscillator(), p = c.createStereoPanner(); o.type = n < 50 ? 'sine' : 'triangle'; o.frequency.value = hz(n); o.detune.value = d; p.pan.value = d / 9; o.connect(p).connect(f); o.start(at); o.stop(at + len + .1); } }
@@ -47,7 +47,7 @@ export function sound(world) {
     context: c, out: limit,
     mute(kind, off) { go((kind === 'music' ? music : nature).gain, off ? 0 : kind === 'music' ? .8 : 1.4, .25); },
     pause(off) { off ? c.suspend() : c.resume(); },
-    update(s, k) {
+    update(s, k, near = 0) {
       const now = c.currentTime, M = MOODS[moodAt(s.x, s.z)], low = smooth(260, 10, s.y - Math.max(0, world.height(s.x, s.z)));
       if (now > chord - 1) { const len = 15; M.chords[turn++ % M.chords.length].forEach((n, i) => pad(n, chord, len, i ? .042 : .075)); chord += 10; }
       if (now > tune - .5) { const many = 1 + Math.random() * 4 | 0; let t = tune; for (let i = 0; i < many; i++) { at = clamp(at + (Math.random() * 5 | 0) - 2, 0, M.notes.length - 1); note(M.notes[at], t, M.voice, .05 + Math.random() * .025); t += [.9, 1.3, 1.8, 2.4][Math.random() * 4 | 0]; } tune = t + 3 + Math.random() * 7; }
@@ -57,7 +57,7 @@ export function sound(world) {
       go(air.g, (s.mode === 'fly' ? .07 + v * .003 : .03 + v * .0032) * waver); go(air.f, 260 + v * 13 + (s.vy || 0) * 9); go(hush.g, (s.mode === 'fly' ? .02 : .016) * waver * (1 + trees));
       go(river.g, wet * low * (s.mode === 'boat' ? .1 + v * .004 : .15)); go(river.f, s.mode === 'boat' ? 520 + v * 22 : 760); go(deep.g, wet * low * .16 * (.8 + .2 * Math.sin(now * .5)));
       let d = 1e9; for (const f of world.falls || []) d = Math.min(d, Math.hypot(s.x - f[0], s.y - f[1], s.z - f[2])); go(fall.g, .34 * smooth(420, 20, d)); go(fall.f, mix(2600, 500, smooth(20, 420, d)));
-      const on = s.mode === 'fly' || s.mode === 'walk' ? 0 : s.mode === 'drive' ? .035 + (k.gas > 0 ? .02 : 0) : .045 + (k.gas > 0 ? .02 : 0), f = s.mode === 'boat' ? 42 + v * 1.5 : 38 + (v % 13) * 2.1 + v * .7; go(motor.g, on); go(motor.a, f, .15); go(motor.b, f * 2.01, .15); go(motor.f, 150 + v * 7);
+      const on = s.mode === 'fly' || s.mode === 'walk' ? 0 : s.mode === 'drive' ? .035 + (k.gas > 0 ? .02 : 0) : .045 + (k.gas > 0 ? .02 : 0), f = s.mode === 'boat' ? 42 + v * 1.5 : 38 + (v % 13) * 2.1 + v * .7; go(motor.g, on); go(motor.a, f, .15); go(motor.b, f * 2.01, .15); go(motor.f, 150 + v * 7); go(passing.g, near * .06, .3); go(passing.a, 46 + near * 16, .4); go(passing.b, 93 + near * 32, .4); go(passing.f, 160 + near * 160);
       if (now > windy) { const power = s.mode === 'fly' ? 1.5 + Math.random() * .8 : (s.mode === 'walk' ? .9 : .4) * open * (.6 + Math.random() * .4), len = 5 + Math.random() * 6; if (power > .12) gust(power, len); windy = now + (power > .12 ? len + 3 + Math.random() * 12 : 2); }
       if (now > sing) { if (low > .2 && Math.random() < trees) bird(now + .05, low); sing = now + 1.2 + Math.random() * 5; } if (wet * low > .2 && Math.random() < .12) drip(now + Math.random() * .1);
     },
