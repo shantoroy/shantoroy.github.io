@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Road Race Dhaka: a free motorbike game in Dhaka traffic | Shanto Roy</title>
+  <meta name="description" content="A free browser game: ride a motorbike through Dhaka traffic. Dodge buses, rickshaws, CNGs and everyone crossing the road, and reach the office before the boss.">
+  <link rel="canonical" href="https://shantoroy.com/resources/games/road-race-dhaka/">
+  <link rel="icon" href="/assets/images/sroy.png">
+  <meta property="og:title" content="Road Race Dhaka: can you survive the traffic?">
+  <meta property="og:description" content="Buses block your view, rickshaws cut across, nobody follows the rules. Reach the office before the boss.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://shantoroy.com/resources/games/road-race-dhaka/">
+  <meta name="theme-color" content="#d61f69">
+  <style>
+    :root { --pink:#d61f69; --sun:#ffd43a; --ink:#1a1210; --paper:#fff6e3; }
+    * { box-sizing:border-box; } [hidden] { display:none !important; }
+    html, body { margin:0; height:100%; overflow:hidden; background:#d9c8a8; color:var(--ink); font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; overscroll-behavior:none; }
+    body.playing { touch-action:none; user-select:none; -webkit-user-select:none; }
+    #view { position:fixed; inset:0; width:100%; height:100%; display:block; }
+    button { font:inherit; font-weight:700; color:var(--ink); background:var(--sun); border:0; border-radius:10px; padding:13px 22px; cursor:pointer; }
+    button:disabled { opacity:.6; } button.quiet { background:transparent; box-shadow:inset 0 0 0 2px var(--ink); }
+    :focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
+
+    .sheet { position:fixed; inset:0; display:grid; place-items:safe center; padding:16px; overflow:auto; background:#1a121066; }
+    .card { width:min(520px,100%); background:var(--paper); border-radius:16px; border:6px solid var(--pink); outline:3px solid var(--sun); outline-offset:-9px; padding:30px 32px; }
+    h1, h2 { margin:0; line-height:1.1; } h1 { font-size:clamp(2.3rem,9vw,3.4rem); color:var(--pink); } h1 + p { font-weight:700; margin:4px 0 16px; } h2 { font-size:1.7rem; }
+    .card p { margin:10px 0; } .row { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; align-items:center; }
+    .keys { display:grid; grid-template-columns:auto 1fr; gap:6px 14px; margin:16px 0 0; } .keys dt { font-weight:700; } .keys dd { margin:0; }
+    #endStats { display:grid; grid-template-columns:1fr 1fr; gap:12px 20px; margin:18px 0 0; } #endStats dt { font-size:.85rem; } #endStats dd { margin:0; font-size:1.5rem; font-weight:700; font-variant-numeric:tabular-nums; }
+    #licence { display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:2px 12px; border-radius:14px; padding:14px 18px 16px; margin:14px 0; } #licScore { font-size:3rem; line-height:1; font-variant-numeric:tabular-nums; } #licName { font-weight:700; font-size:1rem; } #licTitle { grid-column:1/-1; font-size:1.25rem; line-height:1.25; }
+    #joke { font-size:1.1rem; } #goal { font-weight:700; } h3 { margin:26px 0 8px; font-size:1.1rem; }
+    #hits { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:4px 10px; } #hits li { display:grid; grid-template-columns:52px auto 1fr; gap:8px; align-items:center; line-height:1.2; } #hits canvas { width:52px; height:52px; } #hits b { font-size:1.3rem; font-variant-numeric:tabular-nums; } #hits .wide { grid-column:1/-1; } #hits .off { grid-column:1/-1; display:block; padding:6px 0; }
+    #grid button { position:relative; } #grid i { position:absolute; inset:auto 8px 5px; height:6px; border-radius:3px; box-shadow:0 0 0 1.5px var(--ink); }
+    .card a { color:#a3144e; }
+
+    #hud { position:fixed; inset:0; pointer-events:none; color:#fff; padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left)); }
+    .top { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:18px; align-items:center; background:#1a1210cc; border-radius:12px; padding:8px 14px; }
+    .fig { display:flex; gap:16px; font-variant-numeric:tabular-nums; } .fig div { line-height:1.15; } .fig small { display:block; font-size:.72rem; color:#e6d8bd; } .fig b { font-size:1.25rem; }
+    .low { color:#ff8a70; } #route { position:relative; height:6px; border-radius:3px; background:#ffffff40; margin:4px 8px 6px; }
+    #route i { position:absolute; top:-2px; width:10px; height:10px; margin-left:-5px; border-radius:50%; background:var(--paper); } #me { position:absolute; top:-5px; width:16px; height:16px; margin-left:-8px; border-radius:50%; background:var(--sun); border:3px solid var(--pink); z-index:1; }
+    #next { font-size:.82rem; text-align:center; } .health { height:6px; border-radius:3px; background:#ffffff40; margin-top:5px; overflow:hidden; } #hp { display:block; height:100%; background:#5fd17a; } #hp.low { background:#ff5a36; }
+    .tools { position:absolute; right:14px; margin-top:8px; display:flex; gap:8px; } .tools button { pointer-events:auto; padding:7px 12px; font-size:.82rem; background:#1a1210cc; color:#fff; }
+    #shout { position:absolute; left:50%; top:34%; transform:translateX(-50%); text-align:center; opacity:0; width:max-content; max-width:92vw; text-shadow:0 2px 0 #1a1210,0 0 12px #1a1210aa; }
+    #shout b { display:block; font-size:clamp(1.6rem,5vw,2.6rem); line-height:1.25; } #shout span { font-weight:600; } #shout.chipa b, #shout.stop b { color:var(--sun); } #shout.ped b, #shout.crash b, #shout.scrape b { color:#ff9c86; }
+    #shout.on { animation:shout 1.4s ease-out; } @keyframes shout { 0% { opacity:0; transform:translateX(-50%) scale(.7); } 12%, 70% { opacity:1; transform:translateX(-50%); } 100% { opacity:0; transform:translate(-50%,-14px); } }
+    #grid { display:grid; grid-template-columns:repeat(10,1fr); gap:6px; margin-top:16px; } #grid button { padding:10px 0; background:#f3e3bd; border-radius:8px; } #grid button[aria-pressed=true] { background:var(--pink); color:#fff; } #grid button:disabled { opacity:.4; cursor:not-allowed; }
+    .lv b, .lv span { display:block; } .lv { min-height:4.4em; }
+    #zone { position:absolute; left:14px; margin-top:8px; padding:7px 12px; border-radius:10px; background:#8c1717e6; font-size:.82rem; font-weight:700; max-width:46vw; }
+    #talk { position:absolute; left:50%; top:max(116px,15%); transform:translateX(-50%); width:max-content; max-width:min(92vw,620px); padding:8px 16px 10px; border-radius:12px; background:#1a1210d9; text-align:center; opacity:0; filter:opacity(var(--near, 1)); }
+    #talk small { display:block; font-size:.78rem; color:var(--sun); } #talk b { display:block; font-size:clamp(1.1rem,3.6vw,1.5rem); line-height:1.35; } #talk span { font-size:.92rem; } #talk.rage { background:#8c1717e6; }
+    #talk.on { animation:talk 2.5s linear; } @keyframes talk { 0%, 100% { opacity:0; } 6%, 92% { opacity:1; } }
+    #hit { position:absolute; inset:0; opacity:0; box-shadow:inset 0 0 120px 30px #c51d12; } #hit.left { box-shadow:inset 110px 0 90px -40px #e0241a; } #hit.right { box-shadow:inset -110px 0 90px -40px #e0241a; } #hit.behind { box-shadow:inset 0 -110px 90px -40px #e0241a; }
+    #hit.on { animation:hit .7s; } @keyframes hit { 0%, 25% { opacity:.95; } }
+    .pads { display:none; } .touch-only { display:none; }
+    @media (pointer:coarse) {
+      .pads { position:absolute; inset:auto 14px max(18px,env(safe-area-inset-bottom)); display:flex; justify-content:space-between; align-items:flex-end; } .pads div { display:flex; gap:10px; }
+      .pads button { pointer-events:auto; touch-action:none; width:74px; height:74px; padding:0; border-radius:50%; background:#1a121099; color:#fff; box-shadow:inset 0 0 0 2px #ffffff80; -webkit-touch-callout:none; } .pads .arrow { font-size:1.7rem; }
+      .keys-only { display:none; } .touch-only { display:grid; }
+    }
+    @media (max-width:640px) { #grid { grid-template-columns:repeat(5,1fr); } .top { gap:10px; padding:7px 10px; } .fig { gap:11px; } .fig b { font-size:1.02rem; } .card { padding:26px 22px; } }
+    @media (prefers-reduced-motion:reduce) { #hit.on { animation:none; } }
+  </style>
+  <!-- shortcut: three.js comes from a CDN, copy it into assets/js if jsDelivr ever becomes a problem -->
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="View over the handlebars of a motorbike in Dhaka traffic"></canvas>
+
+<div id="hud" hidden>
+  <div id="hit"></div>
+  <div class="top">
+    <div class="fig"><div><small>Time left</small><b id="time"></b></div><div><small>Place</small><b id="rank"></b></div></div>
+    <div><div id="route"><span id="me"></span></div><div id="next"></div></div>
+    <div class="fig"><div><small>Score</small><b id="score"></b></div><div style="width:64px"><small>Bike</small><div class="health"><span id="hp"></span></div></div></div>
+  </div>
+  <div class="tools"><button id="mute" type="button" aria-pressed="false">Sound on</button><button id="pause" type="button">Pause</button></div>
+  <div id="zone" hidden></div>
+  <div id="talk" role="status"><small id="talkWho"></small><b id="talkBn" lang="bn"></b><span id="talkEn"></span></div>
+  <div id="shout"></div>
+  <div class="pads"><div><button class="arrow" data-key="left" aria-label="Steer left">◀</button><button class="arrow" data-key="right" aria-label="Steer right">▶</button></div>
+    <div><button data-key="horn">Horn</button><button data-key="brake">Brake</button></div></div>
+</div>
+
+<div id="menu" class="sheet"><main class="card">
+  <h1>Road Race Dhaka</h1><p><span lang="bn">সাইড দেন, মামা!</span> (Side den, mama! “Let me through, uncle!”)</p>
+  <p>Ten colleagues left Uttara for the same office in Motijheel. Get there before the boss, in 5th place or better, to open the next level.</p>
+  <div id="grid" role="group" aria-label="Level"></div>
+  <p class="lv"><b id="levelName"></b><span id="levelNote"></span></p>
+  <dl class="keys keys-only"><dt>↑ ↓ or W S</dt><dd>Gas and brake. Keep holding brake to go backwards.</dd><dt>← → or A D</dt><dd>Steer</dd><dt>Space</dt><dd>Horn. Some people even listen.</dd></dl>
+  <dl class="keys touch-only"><dt>◀ ▶</dt><dd>Steer</dd><dt>Brake</dt><dd>Keep holding to go backwards. The gas is always on.</dd><dt>Horn</dt><dd>Some people even listen</dd></dl>
+  <p>Tight gaps score points, collisions lose them. Stuck? The footpath and the oncoming road are open too, but they drain points, and crashes there cost triple.</p>
+  <div class="row"><button id="start" type="button" disabled>Loading</button></div>
+  <p><a href="/resources/games/">More from shantoroy.com</a></p>
+</main></div>
+<div id="paused" class="sheet" hidden><div class="card"><h2>Paused</h2><p>The traffic is not moving anyway.</p><div class="row"><button id="resume" type="button">Keep riding</button></div></div></div>
+<div id="end" class="sheet" hidden><div class="card"><h2 id="endTitle"></h2><p id="endNote"></p>
+  <div id="licence"><div><b id="licScore"></b><span> / 100</span></div><small id="licName"></small><strong id="licTitle"></strong></div>
+  <p id="joke"></p><p id="goal"></p>
+  <div class="row"><button id="next10" type="button">Next level</button><button id="again" type="button">Try for a better licence</button><button id="share" class="quiet" type="button">Share my licence</button><button id="levels" class="quiet" type="button">Levels</button></div>
+  <h3 id="hitsTitle"></h3><ul id="hits"></ul>
+  <h3>For the real road</h3><p id="tip"></p>
+  <dl id="endStats"></dl></div></div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
