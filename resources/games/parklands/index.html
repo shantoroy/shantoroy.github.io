@@ -50,6 +50,7 @@
     @media (pointer:coarse) { .pads { position:absolute; inset:auto 14px max(18px,env(safe-area-inset-bottom)); display:flex; justify-content:space-between; align-items:flex-end; } .pads div { display:flex; gap:10px; } .pads button { border-radius:50%; padding:0; touch-action:none; font-size:1.3rem; -webkit-touch-callout:none; } .pads button.word { font-size:.86rem; }
       #mini { bottom:auto; top:64px; width:104px; height:104px; } .tr { left:14px; justify-content:flex-end; } .bl { bottom:auto; top:112px; } #speed { font-size:1.9rem; } .pads button { width:min(66px,15.5vw); height:min(66px,15.5vw); } .pads div { gap:8px; } #stop, #hint { bottom:112px; } .keys-only { display:none; } }
     @media (max-width:760px) { .ways { grid-template-columns:1fr; } #map { grid-template-columns:1fr; place-content:start center; } #sheet { height:auto; width:min(92vw,460px); } .tl { top:58px; } }
+    @media (max-width:900px) and (pointer:fine) { #stop, #hint { bottom:182px; } }
     @media (prefers-reduced-motion:reduce) { #card, #fade { transition:none; } }
   </style>
   <!-- shortcut: three.js comes from a CDN, copy it into assets/js if jsDelivr ever becomes a problem -->
