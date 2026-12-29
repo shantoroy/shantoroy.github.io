@@ -418,7 +418,7 @@ $('share').onclick = async () => {
     $('share').textContent = shareFile ? 'Picture saved, text copied' : 'Text copied';
   } catch (e) { if (e.name !== 'AbortError') $('share').textContent = shareFile && !touch ? 'Picture saved' : 'Could not share'; }
 };
-$('start').onclick = $('again').onclick = start;
+$('start').onclick = $('again').onclick = $('restart').onclick = start;
 $('next10').onclick = () => { level++; start(); };
 $('levels').onclick = () => { $('end').hidden = true; $('menu').hidden = false; drawLevels(); $('start').focus(); };
 function drawLevels() {

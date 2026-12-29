@@ -58,12 +58,16 @@ function board(state) { s = state; cruising = false; lookX = lookY = 0; for (con
 function travel(p, mode) { $('fade').classList.add('on'); showMap(false); setTimeout(() => { board(sim.depart(p, mode, world)); seat.position.set(s.x, s.y, s.z); setTimeout(() => $('fade').classList.remove('on'), 120); }, 360); }
 function begin(mode) { playing = true; $('menu').hidden = true; $('hud').hidden = false; try { audio ||= sound(world); audio.pause(false); } catch (e) { console.warn('No sound', e); } travel(world.stops[0], mode); }
 document.querySelectorAll('[data-way]').forEach(b => { b.disabled = false; b.onclick = () => begin(b.dataset.way); });
+let held = false;
+function hold(on) { held = on; $('paused').hidden = !on; for (const k in keys) keys[k] = false; audio?.pause(on || !playing || document.hidden); if (on) $('resume').focus(); }
+$('pause').onclick = () => hold(true); $('resume').onclick = () => hold(false);
+$('restart').onclick = () => { playing = false; hold(false); for (const k in own) own[k].g.visible = false; $('card').classList.remove('on'); place = null; $('hud').hidden = true; $('menu').hidden = false; document.querySelector('[data-way]').focus(); };
 $('openMap').onclick = $('mini').onclick = () => showMap(true); $('closeMap').onclick = () => showMap(false);
 for (const [id, name] of [['music', 'Music'], ['nature', 'Nature']]) { const set = on => { $(id).setAttribute('aria-pressed', on); $(id).textContent = `${name} ${on ? 'on' : 'off'}`; audio?.mute(id, !on); }; $(id).onclick = () => { set($(id).getAttribute('aria-pressed') !== 'true'); $(id).blur(); }; }
 
 const MAPK = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', Space: 'rise' };
 addEventListener('keydown', e => {
-  if (!playing || e.metaKey || e.ctrlKey || e.altKey) return; if (e.code === 'KeyM' || (e.code === 'Escape' && mapOpen)) { if (!e.repeat) showMap(!mapOpen); return; } if (mapOpen) return;
+  if (!playing || e.metaKey || e.ctrlKey || e.altKey) return; if (e.code === 'KeyP' || (e.code === 'Escape' && !mapOpen)) { if (!e.repeat && !mapOpen) hold(!held); return; } if (held) return; if (e.code === 'KeyM' || (e.code === 'Escape' && mapOpen)) { if (!e.repeat) showMap(!mapOpen); return; } if (mapOpen) return;
   const k = MAPK[e.code]; if (k) { if (e.target instanceof HTMLButtonElement) e.target.blur(); keys[k] = true; e.preventDefault(); } if (e.repeat) return;
   if (e.code === 'KeyC' && s.mode === 'drive') toggleCruise(); const n = +e.key - 1; if (stop && sim.choices(stop)[n]) travel(stop, sim.choices(stop)[n]);
 });
@@ -73,7 +77,7 @@ document.querySelectorAll('[data-key]').forEach(b => { const k = b.dataset.key, 
 $('view').onpointerdown = e => { $('view').setPointerCapture(e.pointerId); }; $('view').onpointermove = e => { if (!playing || !e.buttons) return; lookX = clamp(lookX - e.movementX * .0042, -2.6, 2.6); lookY = clamp(lookY - e.movementY * .0034, -.9, 1.1); lookAt = performance.now(); };
 
 function resize() { const w = innerWidth, h = innerHeight; renderer.setPixelRatio(sharp); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); sea.size(Math.round(w * sharp * .5), Math.round(h * sharp * .5)); } addEventListener('resize', resize); resize();
-document.addEventListener('visibilitychange', () => { audio?.pause(document.hidden); last = performance.now(); frames = 0; });
+document.addEventListener('visibilitychange', () => { audio?.pause(document.hidden || held || !playing); last = performance.now(); frames = 0; });
 $('view').addEventListener('webglcontextlost', e => { e.preventDefault(); setTimeout(() => { if (renderer.getContext().isContextLost()) { $('hud').hidden = true; $('menu').hidden = false; $('start').hidden = false; window.gameProblem?.('The graphics stopped, which can happen after a computer sleeps. Try again to reload.'); } }, 4000); });
 
 // ---- every frame
@@ -95,7 +99,7 @@ function frame(now) {
   camera.position.set(0, 0, 0);
   let k = { steer: (keys.right ? 1 : 0) - (keys.left ? 1 : 0), gas: (keys.up ? 1 : 0) - (keys.down ? 1 : 0), rise: !!keys.rise };
   if (cruising) { if (k.steer || k.gas < 0) cruising = false; else k = sim.cruise(s, world) || k; }
-  if (!mapOpen) for (let left = dt; left > 1e-4; left -= 1 / 60) advance(Math.min(left, 1 / 60), k);
+  if (!mapOpen && !held) for (let left = dt; left > 1e-4; left -= 1 / 60) advance(Math.min(left, 1 / 60), k);
   own[s.mode].update(s, k); pose(dt); foam.update(s, dt); audio?.update(s, k);
   if (now - shown > 120) { shown = now; interfaceUpdate(now); }
   flock.update(nearColumns); draw(dt);

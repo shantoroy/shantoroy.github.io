@@ -31,7 +31,7 @@
     .foot { font-size:.88rem; } .foot a { color:var(--sun); } #problem { background:var(--clay); border-radius:10px; padding:12px 14px; }
     #hud { position:fixed; inset:0; pointer-events:none; text-shadow:0 1px 6px #0009; } #hud button { pointer-events:auto; text-shadow:none; }
     .corner { position:absolute; } .tl { left:max(18px,env(safe-area-inset-left)); top:max(14px,env(safe-area-inset-top)); } .tr { right:max(14px,env(safe-area-inset-right)); top:max(14px,env(safe-area-inset-top)); display:flex; gap:8px; } .bl { left:max(18px,env(safe-area-inset-left)); bottom:max(16px,env(safe-area-inset-bottom)); }
-    .tr button { font-size:.86rem; padding:8px 12px; } #where { font-size:clamp(1.3rem,2.6vw,1.9rem); } #area { font-size:.88rem; }
+    .tr button { font-size:.86rem; padding:8px 12px; white-space:nowrap; } #where { font-size:clamp(1.3rem,2.6vw,1.9rem); } #area { font-size:.88rem; }
     #speed { font-size:2.6rem; font-variant-numeric:tabular-nums; } #speed + span { margin-left:6px; } #more { font-size:.92rem; font-variant-numeric:tabular-nums; min-height:1.4em; }
     #mini { position:absolute; right:max(16px,env(safe-area-inset-right)); bottom:max(16px,env(safe-area-inset-bottom)); width:150px; height:150px; border-radius:50%; border:3px solid var(--cream); padding:0; overflow:hidden; background:var(--pine); } #mini canvas { width:100%; height:100%; display:block; }
     #card { position:absolute; left:50%; top:17%; transform:translateX(-50%); text-align:center; opacity:0; transition:opacity 1.2s; width:min(92vw,900px); } #card.on { opacity:1; } #card b { display:block; font-size:clamp(2.6rem,8vw,5.4rem); } #card span { font-size:1.1rem; }
@@ -47,9 +47,12 @@
     #map aside > * { margin:0 0 14px; } #map aside h2 { font-size:2.4rem; } .dot { display:inline-block; width:14px; height:14px; border-radius:50%; background:var(--clay); border:2px solid var(--cream); vertical-align:-2px; margin-right:6px; } .dot.dry { background:var(--pine); }
     #map aside div { display:flex; flex-wrap:wrap; gap:8px; } #map aside div button { background:var(--cream); color:var(--pine); } #map aside div button:hover { background:var(--sun); }
     .pads { display:none; }
+    #paused { position:fixed; inset:0; display:grid; place-content:center; gap:12px; padding:20px; text-align:center; background:#10231fd9; } #paused h2 { font-size:clamp(2.6rem,9vw,4.4rem); margin-bottom:8px; }
+    #paused button, #paused a { padding:13px 26px; border-radius:10px; font-weight:700; text-decoration:none; color:var(--cream); background:var(--pine); box-shadow:inset 0 0 0 2px var(--cream); } #paused #resume { background:var(--cream); color:var(--pine); } #paused button:hover, #paused a:hover { background:var(--sun); color:var(--pine); }
     @media (pointer:coarse) { .pads { position:absolute; inset:auto 14px max(18px,env(safe-area-inset-bottom)); display:flex; justify-content:space-between; align-items:flex-end; } .pads div { display:flex; gap:10px; } .pads button { border-radius:50%; padding:0; touch-action:none; font-size:1.3rem; -webkit-touch-callout:none; } .pads button.word { font-size:.86rem; }
       #mini { bottom:auto; top:64px; width:104px; height:104px; } .tr { left:14px; justify-content:flex-end; } .bl { bottom:auto; top:112px; } #speed { font-size:1.9rem; } .pads button { width:min(66px,15.5vw); height:min(66px,15.5vw); } .pads div { gap:8px; } #stop, #hint { bottom:112px; } .keys-only { display:none; } }
     @media (max-width:760px) { .ways { grid-template-columns:1fr; } #map { grid-template-columns:1fr; place-content:start center; } #sheet { height:auto; width:min(92vw,460px); } .tl { top:58px; } }
+    @media (max-width:380px) { .tr { gap:5px; } .tr button { font-size:.78rem; padding:8px; } }
     @media (max-width:900px) and (pointer:fine) { #stop, #hint { bottom:182px; } }
     @media (prefers-reduced-motion:reduce) { #card, #fade { transition:none; } }
   </style>
@@ -70,7 +73,7 @@
 <canvas id="view" aria-label="First-person view of the parks"></canvas>
 <div id="hud" hidden>
   <div class="corner tl"><div id="where" class="poster"></div><div id="area"></div></div>
-  <div class="corner tr"><button id="openMap" type="button">Map</button><button id="music" type="button" aria-pressed="true">Music on</button><button id="nature" type="button" aria-pressed="true">Nature on</button></div>
+  <div class="corner tr"><button id="openMap" type="button">Map</button><button id="music" type="button" aria-pressed="true">Music on</button><button id="nature" type="button" aria-pressed="true">Nature on</button><button id="pause" type="button">Pause</button></div>
   <div class="corner bl"><b id="speed" class="poster"></b><span>mph</span><div id="more"></div></div>
   <div id="card" role="status"><b id="cardName" class="poster"></b><span id="cardNote"></span></div>
   <div id="hint" role="status" hidden></div>
@@ -88,13 +91,14 @@
   </div>
   <p class="keys-only"><kbd>↑ ↓ ← →</kbd> or <kbd>W A S D</kbd> to move, drag to look around, <kbd>M</kbd> for the map. Change how you travel at the hot-air balloons.</p>
   <p id="problem" role="alert" hidden></p>
-  <p class="foot"><button id="start" type="button" disabled>Loading</button> <a href="/resources/games/">More from shantoroy.com</a></p>
+  <p class="foot"><button id="start" type="button" disabled>Loading</button> <a href="/resources/games/">Back to all games</a></p>
   <p class="foot"><small>Park shapes: 3DEP, SRTM and GMTED2010 terrain data courtesy of the U.S. Geological Survey, scaled down and adapted.</small></p>
 </main>
 <div id="map" hidden role="dialog" aria-label="Map of the parks">
   <div id="sheet"></div>
   <aside><h2>The map</h2><p id="seen"></p><p><span class="dot"></span>Balloon stop by the water: drive, paraglide or speedboat<br><span class="dot dry"></span>Balloon stop on high ground: drive or paraglide</p><p id="pick">Choose a balloon to travel there.</p><div id="pickWays"></div><button id="closeMap" type="button">Back to the view</button></aside>
 </div>
+<div id="paused" hidden role="dialog" aria-label="Paused"><h2>Paused</h2><button id="resume" type="button">Keep exploring</button><button id="restart" type="button">Restart from Zion</button><a href="/resources/games/">Quit to all games</a></div>
 <div id="fade"></div>
 <script>
 // Starts the game, and recovers when it cannot start: no connection or no graphics yet, often just after a computer wakes up.

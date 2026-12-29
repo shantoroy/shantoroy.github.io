@@ -34,7 +34,7 @@
     #joke { font-size:1.1rem; } #goal { font-weight:700; } h3 { margin:26px 0 8px; font-size:1.1rem; }
     #hits { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:4px 10px; } #hits li { display:grid; grid-template-columns:52px auto 1fr; gap:8px; align-items:center; line-height:1.2; } #hits canvas { width:52px; height:52px; } #hits b { font-size:1.3rem; font-variant-numeric:tabular-nums; } #hits .wide { grid-column:1/-1; } #hits .off { grid-column:1/-1; display:block; padding:6px 0; }
     #grid button { position:relative; } #grid i { position:absolute; inset:auto 8px 5px; height:6px; border-radius:3px; box-shadow:0 0 0 1.5px var(--ink); }
-    .card a { color:#a3144e; }
+    .card a { color:#a3144e; } .card a.quit { font-weight:700; padding:13px 6px; }
 
     #hud { position:fixed; inset:0; pointer-events:none; color:#fff; padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left)); }
     .top { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:18px; align-items:center; background:#1a1210cc; border-radius:12px; padding:8px 14px; }
@@ -104,9 +104,9 @@
   <p>Tight gaps score points, collisions lose them. Stuck? The footpath and the oncoming road are open too, but they drain points, and crashes there cost triple.</p>
   <p id="problem" role="alert" hidden></p>
   <div class="row"><button id="start" type="button" disabled>Loading</button></div>
-  <p><a href="/resources/games/">More from shantoroy.com</a></p>
+  <p><a href="/resources/games/">Back to all games</a></p>
 </main></div>
-<div id="paused" class="sheet" hidden><div class="card"><h2>Paused</h2><p id="pausedNote">The traffic is not moving anyway.</p><div class="row"><button id="resume" type="button">Keep riding</button></div></div></div>
+<div id="paused" class="sheet" hidden><div class="card"><h2>Paused</h2><p id="pausedNote">The traffic is not moving anyway.</p><div class="row"><button id="resume" type="button">Keep riding</button><button id="restart" class="quiet" type="button">Restart level</button><a class="quit" href="/resources/games/">Quit to all games</a></div></div></div>
 <div id="end" class="sheet" hidden><div class="card"><h2 id="endTitle"></h2><p id="endNote"></p>
   <div id="licence"><div><b id="licScore"></b><span> / 100</span></div><small id="licName"></small><strong id="licTitle"></strong></div>
   <p id="joke"></p><p id="goal"></p>
