@@ -34,7 +34,10 @@ export function sound(world) {
 
   let chord = c.currentTime + .3, turn = 0, tune = c.currentTime + 7, at = 3, sing = c.currentTime + 3, wet = 0, trees = 0, tick = 0;
   const go = (p, v, t = .5) => p.setTargetAtTime(v, c.currentTime, t);
+  // a knock (land or rock) and a footstep: a short burst of the round or the airy noise
+  const burst = (round, f, vol, len) => { const b = loop(round), x = filter('lowpass', f), g = G(0, nature), t = c.currentTime; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + len); b.connect(x).connect(g); b.stop(t + len); };
   return {
+    knock(v) { burst(true, 180 + v * 14, Math.min(.9, .12 + v * .035), .35); }, foot() { burst(false, 900 + Math.random() * 500, .11, .09); },
     context: c, out: limit,
     mute(kind, off) { go((kind === 'music' ? music : nature).gain, off ? 0 : kind === 'music' ? .8 : 1.4, .25); },
     pause(off) { off ? c.suspend() : c.resume(); },
@@ -47,7 +50,7 @@ export function sound(world) {
       go(air.g, (s.mode === 'fly' ? .12 + v * .0035 : .03 + v * .0032) * gust); go(air.f, 260 + v * 13 + (s.vy || 0) * 9); go(hush.g, (s.mode === 'fly' ? .02 : .016) * gust * (1 + trees));
       go(river.g, wet * low * (s.mode === 'boat' ? .1 + v * .004 : .15)); go(river.f, s.mode === 'boat' ? 520 + v * 22 : 760); go(deep.g, wet * low * .16 * (.8 + .2 * Math.sin(now * .5)));
       let d = 1e9; for (const f of world.falls || []) d = Math.min(d, Math.hypot(s.x - f[0], s.y - f[1], s.z - f[2])); go(fall.g, .34 * smooth(420, 20, d)); go(fall.f, mix(2600, 500, smooth(20, 420, d)));
-      const on = s.mode === 'fly' ? 0 : s.mode === 'drive' ? .035 + (k.gas > 0 ? .02 : 0) : .045 + (k.gas > 0 ? .02 : 0), f = s.mode === 'boat' ? 42 + v * 1.5 : 38 + (v % 13) * 2.1 + v * .7; go(motor.g, on); go(motor.a, f, .15); go(motor.b, f * 2.01, .15); go(motor.f, 150 + v * 7);
+      const on = s.mode === 'fly' || s.mode === 'walk' ? 0 : s.mode === 'drive' ? .035 + (k.gas > 0 ? .02 : 0) : .045 + (k.gas > 0 ? .02 : 0), f = s.mode === 'boat' ? 42 + v * 1.5 : 38 + (v % 13) * 2.1 + v * .7; go(motor.g, on); go(motor.a, f, .15); go(motor.b, f * 2.01, .15); go(motor.f, 150 + v * 7);
       if (now > sing) { if (low > .2 && Math.random() < trees) bird(now + .05, low); sing = now + 1.2 + Math.random() * 5; } if (wet * low > .2 && Math.random() < .12) drip(now + Math.random() * .1);
     },
   };

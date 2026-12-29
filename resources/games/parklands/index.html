@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
   <title>Parklands: drive, paraglide and boat through great parks | Shanto Roy</title>
-  <meta name="description" content="A free, calm browser game: drive, paraglide and speedboat through eighteen great landscapes, from Zion and Yosemite to Machu Picchu and Patagonia, on one map.">
+  <meta name="description" content="A free, calm browser game: drive, paraglide and speedboat through nineteen great landscapes, from Zion and Yosemite to Machu Picchu and Patagonia, on one map.">
   <link rel="canonical" href="https://shantoroy.com/resources/games/parklands/">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:title" content="Parklands: drive, paraglide and boat through great parks">
-  <meta property="og:description" content="Eighteen great landscapes on one map. No score, no timer, just the view.">
+  <meta property="og:description" content="Nineteen great landscapes on one map. No score, no timer, just the view.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://shantoroy.com/resources/games/parklands/">
   <meta name="theme-color" content="#1d3b36">
@@ -26,7 +26,7 @@
     kbd { font:inherit; font-weight:700; color:var(--sun); }
     #menu { position:fixed; inset:0; display:flex; flex-direction:column; justify-content:flex-end; padding:clamp(20px,5vw,64px); overflow:auto; background:linear-gradient(transparent 20%, #10231fe0 88%); }
     #menu h1 { font-size:clamp(3.6rem,13vw,9rem); text-shadow:0 2px 24px #10231f66; margin-top:auto; } #menu p { margin:12px 0 0; max-width:56ch; }
-    .ways { display:grid; grid-template-columns:repeat(3,minmax(0,250px)); gap:12px; margin-top:22px; }
+    .ways { display:grid; grid-template-columns:repeat(4,minmax(0,235px)); gap:12px; margin-top:22px; }
     .ways button { text-align:left; background:var(--cream); color:var(--pine); padding:14px 16px; } .ways button:hover { background:var(--sun); } .ways b { display:block; font-size:1.25rem; } .ways small { font-weight:500; display:block; }
     .foot { font-size:.88rem; } .foot a { color:var(--sun); } #problem { background:var(--clay); border-radius:10px; padding:12px 14px; }
     #hud { position:fixed; inset:0; pointer-events:none; text-shadow:0 1px 6px #0009; } #hud button { pointer-events:auto; text-shadow:none; }
@@ -35,8 +35,9 @@
     #speed { font-size:2.6rem; font-variant-numeric:tabular-nums; } #speed + span { margin-left:6px; } #more { font-size:.92rem; font-variant-numeric:tabular-nums; min-height:1.4em; }
     #mini { position:absolute; right:max(16px,env(safe-area-inset-right)); bottom:max(16px,env(safe-area-inset-bottom)); width:150px; height:150px; border-radius:50%; border:3px solid var(--cream); padding:0; overflow:hidden; background:var(--pine); } #mini canvas { width:100%; height:100%; display:block; }
     #card { position:absolute; left:50%; top:17%; transform:translateX(-50%); text-align:center; opacity:0; transition:opacity 1.2s; width:min(92vw,900px); } #card.on { opacity:1; } #card b { display:block; font-size:clamp(2.6rem,8vw,5.4rem); } #card span { font-size:1.1rem; }
-    #stop, #hint { position:absolute; left:50%; bottom:max(22px,env(safe-area-inset-bottom)); transform:translateX(-50%); text-align:center; }
+    #low { position:absolute; left:50%; bottom:max(22px,env(safe-area-inset-bottom)); transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:12px; text-align:center; width:max-content; max-width:92vw; }
     #stop { background:var(--veil); border-radius:14px; padding:12px 14px; text-shadow:none; } #stop p { margin:0 0 9px; } #stop div { display:flex; gap:8px; } #stop button { background:var(--cream); color:var(--pine); white-space:nowrap; } #stop button:hover { background:var(--sun); } #stop kbd { color:var(--clay); margin-right:5px; }
+    #acts { display:flex; gap:8px; } #acts button { white-space:nowrap; } #act { background:var(--cream); color:var(--pine); } #act:hover { background:var(--sun); } #acts kbd { margin-right:7px; } #act kbd { color:var(--clay); }
     #hint { width:max-content; max-width:min(64vw,620px); padding:8px 14px; border-radius:10px; background:var(--veil); text-shadow:none; }
     #fade { position:fixed; inset:0; background:var(--cream); opacity:0; pointer-events:none; transition:opacity .35s; } #fade.on { opacity:1; }
     #map { position:fixed; inset:0; background:#10231ff2; display:grid; grid-template-columns:auto minmax(200px,300px); gap:26px; place-content:center; align-items:center; padding:16px; overflow:auto; }
@@ -50,10 +51,11 @@
     #paused { position:fixed; inset:0; display:grid; place-content:center; gap:12px; padding:20px; text-align:center; background:#10231fd9; } #paused h2 { font-size:clamp(2.6rem,9vw,4.4rem); margin-bottom:8px; }
     #paused button, #paused a { padding:13px 26px; border-radius:10px; font-weight:700; text-decoration:none; color:var(--cream); background:var(--pine); box-shadow:inset 0 0 0 2px var(--cream); } #paused #resume { background:var(--cream); color:var(--pine); } #paused button:hover, #paused a:hover { background:var(--sun); color:var(--pine); }
     @media (pointer:coarse) { .pads { position:absolute; inset:auto 14px max(18px,env(safe-area-inset-bottom)); display:flex; justify-content:space-between; align-items:flex-end; } .pads div { display:flex; gap:10px; } .pads button { border-radius:50%; padding:0; touch-action:none; font-size:1.3rem; -webkit-touch-callout:none; } .pads button.word { font-size:.86rem; }
-      #mini { bottom:auto; top:64px; width:104px; height:104px; } .tr { left:14px; justify-content:flex-end; } .bl { bottom:auto; top:112px; } #speed { font-size:1.9rem; } .pads button { width:min(66px,15.5vw); height:min(66px,15.5vw); } .pads div { gap:8px; } #stop, #hint { bottom:112px; } .keys-only { display:none; } }
-    @media (max-width:760px) { .ways { grid-template-columns:1fr; } #map { grid-template-columns:1fr; place-content:start center; } #sheet { height:auto; width:min(92vw,460px); } .tl { top:58px; } }
+      #mini { bottom:auto; top:64px; width:104px; height:104px; } .tr { left:14px; justify-content:flex-end; } .bl { bottom:auto; top:112px; } #speed { font-size:1.9rem; } .pads button { width:min(66px,15.5vw); height:min(66px,15.5vw); } .pads div { gap:8px; } #low { bottom:112px; } #card { top:32%; } .keys-only { display:none; } }
+    @media (max-width:900px) { .ways { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:760px) { #map { grid-template-columns:1fr; place-content:start center; } #sheet { height:auto; width:min(92vw,460px); } .tl { top:58px; } }
     @media (max-width:380px) { .tr { gap:5px; } .tr button { font-size:.78rem; padding:8px; } }
-    @media (max-width:900px) and (pointer:fine) { #stop, #hint { bottom:182px; } }
+    @media (max-width:900px) and (pointer:fine) { #low { bottom:182px; } }
     @media (prefers-reduced-motion:reduce) { #card, #fade { transition:none; } }
   </style>
   <!-- shortcut: three.js comes from a CDN, copy it into assets/js if jsDelivr ever becomes a problem -->
@@ -70,26 +72,30 @@
   </script>
 </head>
 <body>
-<canvas id="view" aria-label="First-person view of the parks"></canvas>
+<canvas id="view" aria-label="View of the parks"></canvas>
 <div id="hud" hidden>
   <div class="corner tl"><div id="where" class="poster"></div><div id="area"></div></div>
-  <div class="corner tr"><button id="openMap" type="button">Map</button><button id="music" type="button" aria-pressed="true">Music on</button><button id="nature" type="button" aria-pressed="true">Nature on</button><button id="pause" type="button">Pause</button></div>
+  <div class="corner tr"><button id="viewer" type="button">Eye view</button><button id="openMap" type="button">Map</button><button id="music" type="button" aria-pressed="true">Music on</button><button id="nature" type="button" aria-pressed="true">Nature on</button><button id="pause" type="button">Pause</button></div>
   <div class="corner bl"><b id="speed" class="poster"></b><span>mph</span><div id="more"></div></div>
   <div id="card" role="status"><b id="cardName" class="poster"></b><span id="cardNote"></span></div>
+  <div id="low">
+  <div id="acts"><button id="act" type="button" hidden><kbd class="keys-only">E</kbd><span></span></button><button id="back" type="button" hidden><kbd class="keys-only">R</kbd><span>Back to the road</span></button></div>
   <div id="hint" role="status" hidden></div>
   <div id="stop" hidden><p id="stopName"></p><div id="stopWays"></div></div>
+  </div>
   <button id="mini" type="button" aria-label="Open the map"><canvas width="300" height="300"></canvas></button>
   <div class="pads"><div><button data-key="left" aria-label="Steer left">◀</button><button data-key="right" aria-label="Steer right">▶</button></div><div><button class="word" data-key="rise" id="padRise">Rise</button><button data-key="down" aria-label="Slower">▼</button><button data-key="up" aria-label="Faster">▲</button></div></div>
 </div>
 <main id="menu">
   <h1>Parklands</h1>
-  <p>Eighteen great landscapes on one map: Utah’s five, California, Washington, the Grand Canyon, Peru and Patagonia. No score and no timer.</p>
+  <p>Nineteen great landscapes on one map: Utah’s five, Pikes Peak, California, Washington, the Grand Canyon, Peru and Patagonia. No score and no timer.</p>
   <div class="ways">
-    <button type="button" data-way="drive" disabled><b>Drive</b><small>An open car on the road through Zion</small></button>
-    <button type="button" data-way="fly" disabled><b>Paraglide</b><small>Lift off above the canyon walls</small></button>
+    <button type="button" data-way="drive" disabled><b>Drive</b><small>An open car, on the road or off it, from Zion</small></button>
+    <button type="button" data-way="drive" data-from="pikes" disabled><b>Climb a peak</b><small>Drive the Pikes Peak road to the summit</small></button>
+    <button type="button" data-way="fly" disabled><b>Paraglide</b><small>Fly the canyons, land on a peak and walk</small></button>
     <button type="button" data-way="boat" disabled><b>Speedboat</b><small>Follow the river between the cliffs</small></button>
   </div>
-  <p class="keys-only"><kbd>↑ ↓ ← →</kbd> or <kbd>W A S D</kbd> to move, drag to look around, <kbd>M</kbd> for the map. Change how you travel at the hot-air balloons.</p>
+  <p class="keys-only"><kbd>↑ ↓ ← →</kbd> or <kbd>W A S D</kbd> to move, drag to look around, <kbd>V</kbd> to change the view, <kbd>M</kbd> for the map. Change how you travel at the hot-air balloons.</p>
   <p id="problem" role="alert" hidden></p>
   <p class="foot"><button id="start" type="button" disabled>Loading</button> <a href="/resources/games/">Back to all games</a></p>
   <p class="foot"><small>Park shapes: 3DEP, SRTM and GMTED2010 terrain data courtesy of the U.S. Geological Survey, scaled down and adapted.</small></p>
