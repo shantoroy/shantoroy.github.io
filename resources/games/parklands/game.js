@@ -36,12 +36,13 @@ const pct = (x, z) => `left:${(x - X0) / SX * 100}%;top:${(z - Z0) / SZ * 100}%`
 { const big = Object.assign(document.createElement('canvas'), { width: chart.width, height: chart.height }); big.getContext('2d').drawImage(chart, 0, 0); sheet.append(big); }
 const labels = PLACES.map(p => { const e = document.createElement('span'), q = world.stops.find(a => a.id === p.id); e.className = 'lab'; e.style.cssText = q ? pct(q.x, q.z) + `;transform:translate(-50%,${p.id === 'torres' || p.id === 'olympic' ? 'calc(-100% - 13px)' : '13px'})` : pct(p.x, p.z); e.textContent = p.name; sheet.append(e); return e; });
 world.stops.forEach(p => { const b = document.createElement('button'); b.type = 'button'; b.className = p.gap < 220 ? '' : 'dry'; b.style.cssText = pct(p.x, p.z); b.title = nameOf(p.id); b.setAttribute('aria-label', 'Balloon stop, ' + nameOf(p.id)); b.onclick = () => pick(p); sheet.append(b); pins.push(b); });
-const you = document.createElement('i'); you.id = 'you'; sheet.append(you);
+const you = document.createElement('div'); you.id = 'you'; you.innerHTML = '<i class="beam"></i><i class="ring"></i><i class="spot"></i><b>You are here</b>'; sheet.append(you);
 const wayButtons = (box, p, keysToo) => { box.replaceChildren(...sim.choices(p).map((m, i) => { const b = document.createElement('button'); b.type = 'button'; if (keysToo) { const k = document.createElement('kbd'); k.textContent = i + 1; k.className = 'keys-only'; b.append(k); } b.append(sim.MODES[m]); b.onclick = () => travel(p, m); return b; })); };
 function pick(p) { chosen = p; pins.forEach((b, i) => b.setAttribute('aria-pressed', world.stops[i] === p)); $('pick').textContent = `Start again from ${nameOf(p.id)}:`; wayButtons($('pickWays'), p); }
 function showMap(on) {
   mapOpen = on; $('map').hidden = !on; for (const k in keys) keys[k] = false; if (!on) { $('view').focus?.(); return; }
-  you.style.cssText = pct(s.x, s.z) + `;transform:rotate(${180 - s.yaw * 180 / Math.PI}deg)`; PLACES.forEach((p, i) => labels[i].classList.toggle('seen', seen.has(p.id))); $('seen').textContent = `You have visited ${seen.size} of ${PLACES.length} places.`;
+  const mx = clamp((s.x - X0) / SX, 0, 1), mz = clamp((s.z - Z0) / SZ, 0, 1), here = placeAt(s.x, s.z); you.style.cssText = `left:clamp(20px,${mx * 100}%,calc(100% - 20px));top:clamp(20px,${mz * 100}%,calc(100% - 20px))`; you.firstChild.style.transform = `rotate(${180 - s.yaw * 180 / Math.PI}deg)`;
+  you.className = (mz < .1 || (mz < .9 && Math.cos(s.yaw) < 0) ? 'low ' : '') + (mx < .16 ? 'left' : mx > .84 ? 'right' : ''); $('here').textContent = here ? `You are in ${here.name}, ${here.area}.` : 'You are in open country.'; // the label stays inside the map and off the beam PLACES.forEach((p, i) => labels[i].classList.toggle('seen', seen.has(p.id))); $('seen').textContent = `You have visited ${seen.size} of ${PLACES.length} places.`;
   chosen = null; $('pick').textContent = 'Choose a balloon to travel there.'; $('pickWays').replaceChildren(); pins.forEach(b => b.setAttribute('aria-pressed', false)); $('closeMap').focus();
 }
 const small = $('mini').firstElementChild.getContext('2d');

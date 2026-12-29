@@ -44,7 +44,12 @@
     #sheet { position:relative; height:min(calc(100vh - 32px),1100px); aspect-ratio:3/4; border:4px solid var(--cream); border-radius:6px; overflow:hidden; container-type:inline-size; } #sheet canvas { width:100%; height:100%; display:block; }
     #sheet .lab { position:absolute; transform:translate(-50%,-50%); font-size:max(9px,1.75cqw); line-height:1.05; font-weight:700; text-align:center; text-shadow:0 0 4px #10231f,0 0 4px #10231f,0 0 6px #10231f; pointer-events:none; width:max-content; max-width:15cqw; } .lab.seen { color:var(--sun); }
     #sheet button { position:absolute; width:20px; height:20px; margin:-10px; padding:0; border-radius:50%; background:var(--clay); border:3px solid var(--cream); } #sheet button.dry { background:var(--pine); } #sheet button[aria-pressed=true] { background:var(--sun); }
-    #you { position:absolute; width:0; height:0; border:8px solid transparent; border-bottom:20px solid var(--sun); margin:-16px 0 0 -8px; filter:drop-shadow(0 0 3px #000); transform-origin:50% 60%; pointer-events:none; }
+    #you { --gps:#2b8cff; position:absolute; width:0; height:0; z-index:2; pointer-events:none; } #you i { position:absolute; border-radius:50%; }
+    #you .spot { width:18px; height:18px; margin:-9px; background:var(--gps); border:3px solid #fff; box-shadow:0 1px 5px #000a; } #you .ring { width:18px; height:18px; margin:-9px; background:var(--gps); animation:ping 1.8s ease-out infinite; }
+    #you .beam { left:-30px; top:-52px; width:60px; height:52px; border-radius:0; transform-origin:50% 100%; clip-path:polygon(50% 100%,0 0,100% 0); background:radial-gradient(circle at 50% 100%,#7fc0ff 20%,#7fc0ffb0 60%,#7fc0ff00 100%); }
+    #you b { position:absolute; bottom:18px; left:0; transform:translateX(-50%); white-space:nowrap; font-size:.86rem; line-height:1; padding:7px 10px; border-radius:8px; background:#fff; color:#10231f; box-shadow:0 2px 8px #0008; } #you b::after { content:''; position:absolute; left:50%; top:100%; margin-left:-6px; border:6px solid transparent; border-top-color:#fff; border-bottom:0; }
+    #you.low b { bottom:auto; top:18px; } #you.low b::after { top:auto; bottom:100%; border:6px solid transparent; border-bottom-color:#fff; border-top:0; } #you.left b { transform:translateX(-16px); } #you.left b::after { left:16px; } #you.right b { transform:translateX(calc(-100% + 16px)); } #you.right b::after { left:calc(100% - 16px); }
+    @keyframes ping { from { transform:scale(1); opacity:.7; } to { transform:scale(3.6); opacity:0; } } @media (prefers-reduced-motion:reduce) { #you .ring { animation:none; opacity:0; } }
     #map aside > * { margin:0 0 14px; } #map aside h2 { font-size:2.4rem; } .dot { display:inline-block; width:14px; height:14px; border-radius:50%; background:var(--clay); border:2px solid var(--cream); vertical-align:-2px; margin-right:6px; } .dot.dry { background:var(--pine); }
     #map aside div { display:flex; flex-wrap:wrap; gap:8px; } #map aside div button { background:var(--cream); color:var(--pine); } #map aside div button:hover { background:var(--sun); }
     .pads { display:none; }
@@ -102,7 +107,7 @@
 </main>
 <div id="map" hidden role="dialog" aria-label="Map of the parks">
   <div id="sheet"></div>
-  <aside><h2>The map</h2><p id="seen"></p><p><span class="dot"></span>Balloon stop by the water: drive, paraglide or speedboat<br><span class="dot dry"></span>Balloon stop on high ground: drive or paraglide</p><p id="pick">Choose a balloon to travel there.</p><div id="pickWays"></div><button id="closeMap" type="button">Back to the view</button></aside>
+  <aside><h2>The map</h2><p id="here"></p><p id="seen"></p><p><span class="dot"></span>Balloon stop by the water: drive, paraglide or speedboat<br><span class="dot dry"></span>Balloon stop on high ground: drive or paraglide</p><p id="pick">Choose a balloon to travel there.</p><div id="pickWays"></div><button id="closeMap" type="button">Back to the view</button></aside>
 </div>
 <div id="paused" hidden role="dialog" aria-label="Paused"><h2>Paused</h2><button id="resume" type="button">Keep exploring</button><button id="restart" type="button">Restart from Zion</button><a href="/resources/games/">Quit to all games</a></div>
 <div id="fade"></div>
