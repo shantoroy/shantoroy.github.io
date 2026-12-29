@@ -84,6 +84,10 @@ float landAt(vec2 p){ vec2 q = clamp((p - MAPO) / ${CELL}., vec2(0.), vec2(${NX 
 // rock layers: x how light, y how much the layer sticks out
 vec2 layers(vec3 p){ float w = texture2D(tNoise, p.xz * .0011).r * 26.; float y = p.y + w; float a = texture2D(tNoise, vec2(p.x * .00013 + .3, y * .0068)).r, b = texture2D(tNoise, vec2(p.z * .0002 + .7, y * .031)).g; return vec2(a * 2.7 + b * .5 - 1.6, b - .5); }
 float grain(vec3 p, vec3 n, float s){ vec3 a = abs(n); a /= a.x + a.y + a.z; return dot(vec3(texture2D(tNoise, p.zy * s).g, texture2D(tNoise, p.xz * s).g, texture2D(tNoise, p.xy * s).g), a) - .5; }
+// The same two, exact enough up close for bumps: graphics cards blend textures in 256 coarse steps, and positions far from the middle of the map are rounded. Both showed as dots.
+vec4 blend(vec2 uv){ vec2 q = uv * 256. - .5, i = floor(q), f = q - i; ivec2 a = ivec2(i) & 255, b = (a + 1) & 255; return mix(mix(texelFetch(tNoise, a, 0), texelFetch(tNoise, ivec2(b.x, a.y), 0), f.x), mix(texelFetch(tNoise, ivec2(a.x, b.y), 0), texelFetch(tNoise, b, 0), f.x), f.y); }
+vec2 layersNear(vec3 p){ float y = p.y + blend(p.xz * .0011).r * 26.; float a = texture2D(tNoise, vec2(p.x * .00013 + .3, y * .0068)).r, b = blend(vec2(p.z * .0002 + .7, y * .031)).g; return vec2(a * 2.7 + b * .5 - 1.6, b - .5); }
+vec3 grains(vec3 rel, float s){ vec3 c = fract(cameraPosition * s), p = rel * s; return vec3(texture2D(tNoise, c.zy + p.zy).g, texture2D(tNoise, c.xz + p.xz).g, texture2D(tNoise, c.xy + p.xy).g); }
 `;
 // Baked shadow for a built-in material: multiplies only the sun.
 const sunOnly = '#include <lights_fragment_begin>', withShade = C.lights_fragment_begin.replace('getDirectionalLightInfo( directionalLight, directLight );', 'getDirectionalLightInfo( directionalLight, directLight ); directLight.color *= bakedSun;');
@@ -92,15 +96,15 @@ export function ground(world, maps) {
   const mat = new THREE.MeshLambertMaterial();
   mat.onBeforeCompile = s => {
     Object.assign(s.uniforms, maps);
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;\n' + MAP).replace('#include <begin_vertex>', `
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW, vR;\n' + MAP).replace('#include <begin_vertex>', `
       vec2 wp = (instanceMatrix * vec4(position.x, 0., position.z, 1.)).xz; ivec2 cell = ivec2(clamp((wp - MAPO) / ${CELL}. + .5, vec2(0.), vec2(${NX - 1}., ${NZ - 1}.)));
-      vec3 transformed = vec3(position.x, texelFetch(tH, cell, 0).r - position.y * 40., position.z); vW = vec3(wp.x, transformed.y, wp.y);`);
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;\n' + MAP)
+      vec3 transformed = vec3(position.x, texelFetch(tH, cell, 0).r - position.y * 40., position.z); vW = vec3(wp.x, transformed.y, wp.y); vR = vW - cameraPosition;`);
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW, vR;\n' + MAP)
       .replace('#include <map_fragment>', `
       vec2 uvM = mapUv(vW.xz); vec4 nm = texture2D(tN, uvM); vec3 wn; wn.xz = nm.xy * 2. - 1.004; wn.y = sqrt(max(.0005, 1. - dot(wn.xz, wn.xz)));
-      vec4 g = texture2D(tG, uvM), c = texture2D(tC, uvM); float dist = length(cameraPosition - vW), closeBy = smoothstep(420., 30., dist), mid = smoothstep(2600., 300., dist);
-      float n1 = texture2D(tNoise, vW.xz * .0043).r - .5, n2 = texture2D(tNoise, vW.xz * .021).r - .5, n3 = grain(vW, wn, .045), n4 = grain(vW, wn, .31);
-      vec2 lay = layers(vW); float steep = 1. - wn.y, rock = smoothstep(.13, .34, steep + n2 * .16 + n3 * .10 * mid);
+      vec4 g = texture2D(tG, uvM), c = texture2D(tC, uvM); float dist = length(vR), closeBy = smoothstep(420., 30., dist), mid = smoothstep(2600., 300., dist);
+      float n1 = texture2D(tNoise, vW.xz * .0043).r - .5, n2 = texture2D(tNoise, vW.xz * .021).r - .5, n3, n4; vec3 side = abs(wn), g3 = grains(vR, .045), g4 = grains(vR, .31); side /= side.x + side.y + side.z; n3 = dot(g3, side) - .5; n4 = dot(g4, side) - .5;
+      vec2 lay = dist < 500. ? layersNear(vW) : layers(vW); float steep = 1. - wn.y, rock = smoothstep(.13, .34, steep + n2 * .16 + n3 * .10 * mid);
       vec3 flatC = g.rgb * (1. + n1 * .55 + n2 * .5 + n3 * .45 * mid + n4 * .3 * closeBy); flatC = mix(flatC, flatC * vec3(1.25,1.08,.72), smoothstep(-.05,.25,n1 + n2 * .5) * .5);
       vec3 rockC = c.rgb * (1. + n3 * .45 * mid + n4 * .3 * closeBy + n1 * .5); rockC *= 1. + lay.x * c.a * .95; rockC = mix(rockC, rockC * vec3(1.1,1.12,1.1) + vec3(.13,.10,.07), smoothstep(.05,.45,lay.x) * c.a);
       float streak = texture2D(tNoise, vec2((vW.x + vW.z) * .017, vW.y * .0016)).r - .5; rockC *= 1. + streak * .55 * rock; // water stains down the walls
@@ -110,8 +114,9 @@ export function ground(world, maps) {
       float sn = g.a * 1000., snow = smoothstep(-40., 60., vW.y - sn + n1 * 190. + n2 * 60.) * smoothstep(.50, .30, steep + n3 * .2 - clamp((vW.y - sn) / 1500., 0., .2)); col = mix(col, vec3(.90,.94,1.) * (1. + n3 * .12), snow);
       if (vW.y < .4) col *= mix(1., .55, smoothstep(.4, -.6, vW.y));
       diffuseColor.rgb = max(col, 0.); float bakedSun = nm.b, hollow = nm.a;
-      vec3 bump = vec3(dFdx(vW).x, 0., 0.); float e = n3 * mid * mix(.4, .9, rock) + n4 * closeBy * mix(.05, .11, rock) + lay.y * c.a * rock * mid * 4.;
-      vec3 px = dFdx(vW), py = dFdy(vW), r1 = cross(py, wn), r2 = cross(wn, px); float det = dot(px, r1); vec3 slopeN = sign(det) * (dFdx(e) * r1 + dFdy(e) * r2);
+      vec3 k3 = side * mid * mix(.4, .9, rock), k4 = side * closeBy * mix(.05, .11, rock); float kl = c.a * rock * mid * 4.; // only the texture makes bumps: these blends change in tiny steps, and each step would show as a dot
+      float ex = dot(dFdx(g3), k3) + dot(dFdx(g4), k4) + dFdx(lay.y) * kl, ey = dot(dFdy(g3), k3) + dot(dFdy(g4), k4) + dFdy(lay.y) * kl;
+      vec3 px = dFdx(vR), py = dFdy(vR), r1 = cross(py, wn), r2 = cross(wn, px); float det = dot(px, r1); vec3 slopeN = sign(det) * (ex * r1 + ey * r2);
       wn = normalize(abs(det) * wn - slopeN * mix(1., .35, snow));`)
       .replace('#include <normal_fragment_begin>', 'float faceDirection = 1.; vec3 normal = normalize(mat3(viewMatrix) * wn); vec3 nonPerturbedNormal = normal;')
       .replace(sunOnly, withShade).replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\nreflectedLight.indirectDiffuse *= hollow;');
