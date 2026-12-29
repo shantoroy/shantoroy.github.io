@@ -72,7 +72,7 @@ function offer() {
 function act() { offer()?.[1]?.(); if (s.mode !== worn) dress(); }
 function toRoad() { if (s.mode !== 'drive' || s.on) return; $('fade').classList.add('on'); setTimeout(() => { board(sim.rescue(s, world)); setTimeout(() => $('fade').classList.remove('on'), 120); }, 360); }
 function travel(p, mode) { $('fade').classList.add('on'); showMap(false); setTimeout(() => { board(sim.depart(p, mode, world)); seat.position.set(s.x, s.y, s.z); setTimeout(() => $('fade').classList.remove('on'), 120); }, 360); }
-function begin(mode, from = world.stops[0]) { topped = 0; playing = true; $('menu').hidden = true; $('hud').hidden = false; try { audio ||= sound(world); audio.pause(false); } catch (e) { console.warn('No sound', e); } travel(from, mode); }
+function begin(mode, from = world.stops[0]) { topped = 0; s = sim.depart(from, mode, world); playing = true; $('menu').hidden = true; $('hud').hidden = false; try { audio ||= sound(world); audio.pause(false); } catch (e) { console.warn('No sound', e); } travel(from, mode); }
 document.querySelectorAll('[data-way]').forEach(b => { b.disabled = false; b.onclick = () => begin(b.dataset.way, world.stops.find(p => p.id === b.dataset.from)); });
 $('act').onclick = act; $('back').onclick = toRoad; $('viewer').onclick = () => { changeView(); $('viewer').blur(); };
 let held = false;
