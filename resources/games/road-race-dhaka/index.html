@@ -63,6 +63,16 @@
   </style>
   <!-- shortcut: three.js comes from a CDN, copy it into assets/js if jsDelivr ever becomes a problem -->
   <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+  <!-- Same as _includes/analytics-providers/google-gtag.html; copied because this page is not built by Jekyll -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1X97YRKH1L"></script>
+  <script>
+    // previews on a computer or home network are not visits
+    if (/^$|^localhost$|\.local(host)?$|^127\.|^10\.|^192\.168\.|^\[::1\]$/.test(location.hostname)) window['ga-disable-G-1X97YRKH1L'] = true;
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-1X97YRKH1L', { 'anonymize_ip': false });
+  </script>
 </head>
 <body>
 <canvas id="view" aria-label="View over the handlebars of a motorbike in Dhaka traffic"></canvas>
