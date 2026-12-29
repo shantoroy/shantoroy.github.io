@@ -57,7 +57,7 @@ function hint(text, sec = 7) { $('hint').textContent = text; hintUntil = perform
 function board(state) { s = state; cruising = false; lookX = lookY = 0; camYaw = s.yaw; lifted = shake = 0; reach = 1; dress(); woods.update(seat.position.set(s.x, s.y, s.z), detail, true); stop = null; }
 // Show the right body for the way you travel and the view you chose
 function dress() {
-  worn = s.mode; const r = own[worn]; for (const k in own) own[k].g.visible = k === worn; r.mine.visible = !behind; r.body.visible = behind; camera.fov = behind ? CHASE[worn][4] : r.fov; camera.updateProjectionMatrix(); $('viewer').textContent = behind ? 'Eye view' : 'View from behind';
+  worn = s.mode; const r = own[worn]; for (const k in own) own[k].g.visible = k === worn; r.mine.visible = !behind; r.body.visible = behind; camera.fov = behind ? CHASE[worn][4] : r.fov; camera.updateProjectionMatrix(); $('viewer').textContent = behind ? 'Eye view' : 'Back view';
   parked.visible = !!s.car; if (s.car) { parked.position.set(s.car.x, s.car.y, s.car.z); parked.rotation.set(s.car.pitch, s.car.yaw + Math.PI, -s.car.roll); }
   if (worn !== 'drive') cruising = false; $('padRise').textContent = worn === 'drive' ? 'Cruise' : worn === 'walk' ? s.from === 'fly' ? 'Take off' : 'Jump' : 'Rise'; $('padRise').hidden = worn === 'boat'; hint(worn === 'walk' && s.from === 'fly' ? coarse ? 'You landed. Walk around, then tap Take off.' : 'You landed. Walk around, hold Shift to run, press Space to take off.' : (coarse ? TOUCH : TIPS)[worn]);
 }
@@ -93,7 +93,7 @@ function toggleCruise() { const r = world.road(s.x, s.z); if (!cruising && !(r &
 document.querySelectorAll('[data-key]').forEach(b => { const k = b.dataset.key, off = () => keys[k] = false; b.onpointerdown = e => { e.preventDefault(); b.setPointerCapture(e.pointerId); if (k === 'rise' && s.mode === 'drive') toggleCruise(); else keys[k] = true; }; b.onpointerup = b.onpointercancel = b.onlostpointercapture = off; b.oncontextmenu = e => e.preventDefault(); });
 $('view').onpointerdown = e => { $('view').setPointerCapture(e.pointerId); }; $('view').onpointermove = e => { if (!playing || !e.buttons) return; lookX = clamp(lookX - e.movementX * .0042, -2.6, 2.6); lookY = clamp(lookY - e.movementY * .0034, -.9, 1.1); lookAt = performance.now(); };
 
-function resize() { const w = innerWidth, h = innerHeight; renderer.setPixelRatio(sharp); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); sea.size(Math.round(w * sharp * .5), Math.round(h * sharp * .5)); } addEventListener('resize', resize); resize();
+function resize() { const w = innerWidth, h = innerHeight; renderer.setPixelRatio(sharp); renderer.setSize(w, h, false); camera.aspect = w / h; own.fly.fit(w / h); camera.updateProjectionMatrix(); sea.size(Math.round(w * sharp * .5), Math.round(h * sharp * .5)); } addEventListener('resize', resize); resize();
 document.addEventListener('visibilitychange', () => { audio?.pause(document.hidden || held || !playing); last = performance.now(); frames = 0; });
 $('view').addEventListener('webglcontextlost', e => { e.preventDefault(); setTimeout(() => { if (renderer.getContext().isContextLost()) { $('hud').hidden = true; $('menu').hidden = false; $('start').hidden = false; window.gameProblem?.('The graphics stopped, which can happen after a computer sleeps. Try again to reload.'); } }, 4000); });
 
