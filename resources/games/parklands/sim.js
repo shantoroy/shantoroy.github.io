@@ -112,7 +112,7 @@ function fly(s, k, dt, world) {
   const under = world.height(s.x, s.z), want = 24 + (k.gas > 0 ? k.gas * 14 : k.gas * 12); s.v += (want - s.v) * Math.min(1, dt * .7);
   s.yaw -= s.turn * .62 * dt; s.roll += (s.turn * .5 - s.roll) * Math.min(1, dt * 2.5); s.pitch += ((k.gas > 0 ? -.1 : k.gas < 0 ? .05 : 0) + clamp(s.vy * .012, -.08, .12) - s.pitch) * Math.min(1, dt * 1.2);
   s.lift = rising(world, s.x, s.y, s.z); const top = smooth(1250, 1050, s.y);
-  const vy = ((s.lift > 0 ? s.lift * top : s.lift) + (rise ? 8.5 * top : 0)) - 1.2 - Math.max(0, s.v - 28) * .14 - Math.abs(s.turn) * .5;
+  const vy = ((s.lift > 0 ? s.lift * top : s.lift) + (rise ? 8.5 * top : 0)) - (k.sink && !rise ? 10 * smooth(2, 45, s.y - Math.max(under, 0)) : 0) - 1.2 - Math.max(0, s.v - 28) * .14 - Math.abs(s.turn) * .5;
   s.vy += (vy - s.vy) * Math.min(1, dt * 1.4); s.y += s.vy * dt; s.x += Math.sin(s.yaw) * s.v * dt; s.z += Math.cos(s.yaw) * s.v * dt;
   // a rock face within the wing's reach pushes the glider off; meeting it head-on folds the wing for a moment
   for (let n = 0; n < 5; n++) {

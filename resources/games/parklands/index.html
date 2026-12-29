@@ -56,7 +56,7 @@
     #paused { position:fixed; inset:0; display:grid; place-content:center; gap:12px; padding:20px; text-align:center; background:#10231fd9; } #paused h2 { font-size:clamp(2.6rem,9vw,4.4rem); margin-bottom:8px; }
     #paused button, #paused a { padding:13px 26px; border-radius:10px; font-weight:700; text-decoration:none; color:var(--cream); background:var(--pine); box-shadow:inset 0 0 0 2px var(--cream); } #paused #resume { background:var(--cream); color:var(--pine); } #paused button:hover, #paused a:hover { background:var(--sun); color:var(--pine); }
     @media (pointer:coarse) { .pads { position:absolute; inset:auto 14px max(18px,env(safe-area-inset-bottom)); display:flex; justify-content:space-between; align-items:flex-end; } .pads div { display:flex; gap:10px; } .pads button { border-radius:50%; padding:0; touch-action:none; font-size:1.3rem; -webkit-touch-callout:none; } .pads button.word { font-size:.86rem; }
-      #mini { bottom:auto; top:64px; width:104px; height:104px; } .tr { left:14px; justify-content:flex-end; } .bl { bottom:auto; top:112px; } #speed { font-size:1.9rem; } .pads button { width:min(66px,15.5vw); height:min(66px,15.5vw); } .pads div { gap:8px; } #low { bottom:112px; } #card { top:32%; } .keys-only { display:none; } }
+      #mini { bottom:auto; top:64px; width:104px; height:104px; } .tr { left:14px; justify-content:flex-end; } .bl { bottom:auto; top:112px; } #speed { font-size:1.9rem; } .pads button { width:min(66px,15.5vw); height:min(66px,15.5vw); } .pads div { gap:8px; } .pads:has(#padSink:not([hidden])) button { width:min(66px,13.6vw); height:min(66px,13.6vw); } .pads:has(#padSink:not([hidden])) div { gap:5px; } #low { bottom:112px; } #card { top:32%; } .keys-only { display:none; } }
     @media (max-width:900px) { .ways { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media (max-width:760px) { #map { grid-template-columns:1fr; place-content:start center; } #sheet { height:auto; width:min(92vw,460px); } .tl { top:58px; } }
     @media (max-width:380px) { .tr { gap:5px; } .tr button { font-size:.78rem; padding:8px; } }
@@ -89,7 +89,7 @@
   <div id="stop" hidden><p id="stopName"></p><div id="stopWays"></div></div>
   </div>
   <button id="mini" type="button" aria-label="Open the map"><canvas width="300" height="300"></canvas></button>
-  <div class="pads"><div><button data-key="left" aria-label="Steer left">◀</button><button data-key="right" aria-label="Steer right">▶</button></div><div><button class="word" data-key="rise" id="padRise">Rise</button><button data-key="down" aria-label="Slower">▼</button><button data-key="up" aria-label="Faster">▲</button></div></div>
+  <div class="pads"><div><button data-key="left" aria-label="Steer left">◀</button><button data-key="right" aria-label="Steer right">▶</button></div><div><button class="word" data-key="rise" id="padRise">Rise</button><button class="word" data-key="sink" id="padSink" hidden>Sink</button><button data-key="down" aria-label="Slower">▼</button><button data-key="up" aria-label="Faster">▲</button></div></div>
 </div>
 <main id="menu">
   <h1>Parklands</h1>

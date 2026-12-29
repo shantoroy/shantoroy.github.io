@@ -53,14 +53,14 @@ function mini() {
 }
 
 // ---- travelling
-const TIPS = { drive: 'You can leave the road anywhere. Press C to follow it by itself, E to get out.', fly: 'Hold Space to rise. Come close to the ground and press E to land.', walk: 'Hold Shift to run.', boat: 'Every river on the map is connected, all the way to the sea.' }, TOUCH = { drive: 'You can leave the road anywhere. Tap Cruise to follow it by itself.', fly: 'Hold Rise to climb. Come close to the ground to land.', walk: 'Use the arrows to walk.', boat: TIPS.boat }, coarse = matchMedia('(pointer:coarse)').matches;
+const TIPS = { drive: 'You can leave the road anywhere. Press C to follow it by itself, E to get out.', fly: 'Hold Space to go up, Q to go down. Near the ground, press E to land.', walk: 'Hold Shift to run.', boat: 'Every river on the map is connected, all the way to the sea.' }, TOUCH = { drive: 'You can leave the road anywhere. Tap Cruise to follow it by itself.', fly: 'Hold Rise to go up, Sink to go down. Near the ground, tap Land here.', walk: 'Use the arrows to walk.', boat: TIPS.boat }, coarse = matchMedia('(pointer:coarse)').matches;
 function hint(text, sec = 7) { $('hint').textContent = text; hintUntil = performance.now() + sec * 1000; }
 function board(state) { s = state; cruising = false; lookX = lookY = 0; camYaw = s.yaw; lifted = shake = 0; reach = 1; dress(); woods.update(seat.position.set(s.x, s.y, s.z), detail, true); stop = null; }
 // Show the right body for the way you travel and the view you chose
 function dress() {
   worn = s.mode; const r = own[worn]; for (const k in own) own[k].g.visible = k === worn; r.mine.visible = !behind; r.body.visible = behind; camera.fov = behind ? CHASE[worn][4] : r.fov; camera.updateProjectionMatrix(); $('viewer').textContent = behind ? 'Eye view' : 'Back view';
   parked.visible = !!s.car; if (s.car) { parked.position.set(s.car.x, s.car.y, s.car.z); parked.rotation.set(s.car.pitch, s.car.yaw + Math.PI, -s.car.roll); }
-  if (worn !== 'drive') cruising = false; $('padRise').textContent = worn === 'drive' ? 'Cruise' : worn === 'walk' ? s.from === 'fly' ? 'Take off' : 'Jump' : 'Rise'; $('padRise').hidden = worn === 'boat'; hint(worn === 'walk' && s.from === 'fly' ? coarse ? 'You landed. Walk around, then tap Take off.' : 'You landed. Walk around, hold Shift to run, press Space to take off.' : (coarse ? TOUCH : TIPS)[worn]);
+  if (worn !== 'drive') cruising = false; $('padRise').textContent = worn === 'drive' ? 'Cruise' : worn === 'walk' ? s.from === 'fly' ? 'Take off' : 'Jump' : 'Rise'; $('padRise').hidden = worn === 'boat'; $('padSink').hidden = worn !== 'fly'; hint(worn === 'walk' && s.from === 'fly' ? coarse ? 'You landed. Walk around, then tap Take off.' : 'You landed. Walk around, hold Shift to run, press Space to take off.' : (coarse ? TOUCH : TIPS)[worn]);
 }
 function changeView() { behind = !behind; camYaw = s.yaw; dress(); hintUntil = 0; save(); }
 // The one thing you can do here besides moving
@@ -83,7 +83,7 @@ $('restart').onclick = () => { playing = false; hold(false); for (const k in own
 $('openMap').onclick = $('mini').onclick = () => showMap(true); $('closeMap').onclick = () => showMap(false);
 for (const [id, name] of [['music', 'Music'], ['nature', 'Nature']]) { const set = on => { $(id).setAttribute('aria-pressed', on); $(id).textContent = `${name} ${on ? 'on' : 'off'}`; audio?.mute(id, !on); }; $(id).onclick = () => { set($(id).getAttribute('aria-pressed') !== 'true'); $(id).blur(); }; }
 
-const MAPK = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', Space: 'rise', ShiftLeft: 'run', ShiftRight: 'run' };
+const MAPK = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', Space: 'rise', KeyQ: 'sink', ShiftLeft: 'run', ShiftRight: 'run' };
 addEventListener('keydown', e => {
   if (!playing || e.metaKey || e.ctrlKey || e.altKey) return; if (e.code === 'KeyP' || (e.code === 'Escape' && !mapOpen)) { if (!e.repeat && !mapOpen) hold(!held); return; } if (held) return; if (e.code === 'KeyM' || (e.code === 'Escape' && mapOpen)) { if (!e.repeat) showMap(!mapOpen); return; } if (mapOpen) return;
   const k = MAPK[e.code]; if (k) { if (e.target instanceof HTMLButtonElement) e.target.blur(); keys[k] = true; e.preventDefault(); } if (e.repeat) return;
@@ -135,7 +135,7 @@ function pose(dt) {
 function frame(now) {
   requestAnimationFrame(frame); const dt = Math.min(.05, (now - last) / 1000), real = now - last; last = now; L.time.value += dt; balloons.update();
   if (!playing) { const t = L.time.value * .012, x = 640 + Math.sin(t) * 30, z = 90; blob.visible = false; camera.position.set(x, world.height(x, z) + 26, z); camera.lookAt(610, 105, -600); draw(dt); return; }
-  let k = { steer: (keys.right ? 1 : 0) - (keys.left ? 1 : 0), gas: (keys.up ? 1 : 0) - (keys.down ? 1 : 0), rise: !!keys.rise, run: coarse || !!keys.run };
+  let k = { steer: (keys.right ? 1 : 0) - (keys.left ? 1 : 0), gas: (keys.up ? 1 : 0) - (keys.down ? 1 : 0), rise: !!keys.rise, sink: !!keys.sink, run: coarse || !!keys.run };
   if (cruising) { if (k.steer || k.gas < 0) cruising = false; else k = sim.cruise(s, world) || k; }
   if (!mapOpen && !held) for (let left = dt; left > 1e-4; left -= 1 / 60) advance(Math.min(left, 1 / 60), k);
   if (s.mode !== worn) dress(); if (s.mode === 'walk' && !s.air && Math.abs(s.far - stepAt) > .75 + Math.abs(s.v) * .06) { stepAt = s.far; audio?.foot(); }
