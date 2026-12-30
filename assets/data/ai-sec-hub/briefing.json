@@ -1,18 +1,18 @@
 {
  "date": "2026-12-30",
  "aisec": [
-  "- Mistral AI discloses a security breach affecting Vibe users.",
-  "- Nine AdalFlow releases on PyPI were backdoored with a stealer that can survive uninstallation.",
-  "- AgentBounds targets out-of-scope actions by AI agents."
+  "- Mistral disclosed a breach affecting Vibe users, while Anthropic removed Claude’s system scanner after privacy backlash.",
+  "- Headlines spotlight agent security: authorization boundaries, autonomous red-team evaluation, agentic SOCs, and poisoning of agent memory.",
+  "- AI-related threats include stolen LiteLLM credentials, malicious AdalFlow releases, AI-assisted PaperCut attacks, and safeguards against cracking encryption."
  ],
  "ai": [
-  "- Trump will let an AI export control bill become law without signing it.",
-  "- AI could get cheaper to use and pricier to build in 2027.",
-  "- Claude’s office suite puts document creation beside its chatbot."
+  "- AI policy and competition are in focus, from export controls and congressional plans to startup strategies amid OpenAI and Anthropic expansion.",
+  "- Headlines question AI’s impact on trust, work, and safety, alongside discussion of inbox automation and AI office tools.",
+  "- Industry headlines cover Nvidia’s startup bets, forecasts of cheaper AI use but costlier development, and humanoid-robot ambitions."
  ],
  "cyber": [
-  "- A Dutch court bans sales of Meta glasses over privacy concerns.",
-  "- Microsoft plans to disable Exchange Online basic authentication by default in January.",
-  "- A cyberattack hit Springer Nature, disrupting access to hundreds of scientific journals."
+  "- Cyberattacks disrupted Springer Nature journal access, Blackboard services, and University of Arizona campus systems.",
+  "- Headlines flag zero-days, malicious npm packages, persistent credential-stealing malware, and stolen cloud-service credentials.",
+  "- Privacy concerns prompted a Dutch court ban on Meta glasses, while Microsoft announced changes to Exchange authentication and Teams file controls."
  ]
 }
