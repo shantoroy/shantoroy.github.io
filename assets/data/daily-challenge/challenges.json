@@ -1,5 +1,34 @@
 [
  {
+  "date": "2026-12-30",
+  "story": "A zero-day in Ansible Galaxy let an attacker run code during collection imports and expose API tokens, GitHub tokens, and admin credentials in public logs.",
+  "question": "An automation tool imports community collections. Which design best limits damage if an imported collection is malicious?",
+  "why": "Imported code can execute with the permissions of the process that runs it. Use a separate identity with narrowly scoped access, and avoid giving import steps long-lived or unnecessary secrets.",
+  "options": [
+   "Verify signed collections, then reuse a shared administrator token for deployments.",
+   "Give imports a dedicated identity with only the permissions that job requires.",
+   "Trust approved publishers and let imports use the deployment identity.",
+   "Scan collections first, then run them with the standard automation credentials."
+  ],
+  "notes": [
+   "A signature helps verify origin, but it does not make code safe or justify a shared administrator token.",
+   "",
+   "An approved publisher could be compromised, and the deployment identity may have excessive access.",
+   "Scans can miss malicious code, and standard credentials expose more access than the import needs."
+  ],
+  "answer": 1,
+  "source": {
+   "title": "Red Hat Investigating Ansible Galaxy Hack",
+   "source": "SecurityWeek",
+   "url": "https://www.securityweek.com/red-hat-investigating-ansible-galaxy-hack/"
+  },
+  "sheet": {
+   "name": "Authentication & Authorization",
+   "url": "/resources/cheatsheets/authentication-authorization/"
+  },
+  "lab": null
+ },
+ {
   "date": "2026-12-29",
   "story": "Anthropic removed a Claude Desktop module that silently gathered some device information after users raised privacy concerns.",
   "question": "An AI desktop app needs device information for a feature. Which design best limits privacy risk?",

@@ -1,18 +1,18 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "aisec": [
-  "Google adds Gemini guardrails to prevent weakening cryptography.",
-  "Mistral AI discloses a Vibe sandbox breach; exposure of customer code and secrets remains unresolved.",
-  "New studies examine prompt-injection defenses and the reliability of jailbreak and agent-benchmark evaluations."
+  "- Mistral AI discloses a security breach affecting Vibe users.",
+  "- Nine AdalFlow releases on PyPI were backdoored with a stealer that can survive uninstallation.",
+  "- AgentBounds targets out-of-scope actions by AI agents."
  ],
  "ai": [
-  "Trump will let an AI export-control bill limiting China’s access to advanced chips become law.",
-  "AI-written material is challenging trust in published writing.",
-  "New research explores self-evolving code-video agents, adaptive LLM cascades, and long-context retrieval."
+  "- Trump will let an AI export control bill become law without signing it.",
+  "- AI could get cheaper to use and pricier to build in 2027.",
+  "- Claude’s office suite puts document creation beside its chatbot."
  ],
  "cyber": [
-  "Vodafone and Rogers disclose breaches involving customer information.",
-  "Critical flaws affect Cacti, Apache ActiveMQ, HaloPSA, and Vim.",
-  "Wireshark 5.0.1 addresses 17 vulnerabilities and 8 bugs."
+  "- A Dutch court bans sales of Meta glasses over privacy concerns.",
+  "- Microsoft plans to disable Exchange Online basic authentication by default in January.",
+  "- A cyberattack hit Springer Nature, disrupting access to hundreds of scientific journals."
  ]
 }
