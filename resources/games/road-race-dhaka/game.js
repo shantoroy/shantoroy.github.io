@@ -582,7 +582,7 @@ function hud() {
 function frame(now) {
   requestAnimationFrame(frame);
   let dt = Math.min(.1, (now - last) / 1000); last = now;
-  if (paused) return;
+  if (paused || (!playing && $('demoBox').open)) return; // leave the graphics to the demo video
   if (playing) {
     const input = { gas: keys.has('gas') || (touch && !keys.has('brake')), brake: keys.has('brake'), steer: keys.has('right') - keys.has('left'), horn: keys.has('horn') };
     for (let t = dt; t > 1e-4 && !sim.result; t -= 1 / 30) sim.step(Math.min(t, 1 / 30), input);

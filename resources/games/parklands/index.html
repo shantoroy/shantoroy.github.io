@@ -28,6 +28,8 @@
     #menu h1 { font-size:clamp(3.6rem,13vw,9rem); text-shadow:0 2px 24px #10231f66; margin-top:auto; } #menu p { margin:12px 0 0; max-width:56ch; }
     .ways { display:grid; grid-template-columns:repeat(4,minmax(0,235px)); gap:12px; margin-top:22px; }
     .ways button { text-align:left; background:var(--cream); color:var(--pine); padding:14px 16px; } .ways button:hover { background:var(--sun); } .ways b { display:block; font-size:1.25rem; } .ways small { font-weight:500; display:block; }
+    #demo { box-shadow:inset 0 0 0 2px var(--cream); }
+    #demoBox { border:0; padding:0; background:none; max-width:none; max-height:none; width:min(94vw,1100px,calc((100dvh - 110px)*16/9)); } #demoBox[open] { display:grid; gap:12px; justify-items:center; } #demoBox::backdrop { background:#000c; } #demoBox video { display:block; width:100%; aspect-ratio:16/9; border-radius:12px; background:#000; }
     .foot { font-size:.88rem; } .foot a { color:var(--sun); } #problem { background:var(--clay); border-radius:10px; padding:12px 14px; }
     #hud { position:fixed; inset:0; pointer-events:none; text-shadow:0 1px 6px #0009; } #hud button { pointer-events:auto; text-shadow:none; }
     .corner { position:absolute; } .tl { left:max(18px,env(safe-area-inset-left)); top:max(14px,env(safe-area-inset-top)); } .tr { right:max(14px,env(safe-area-inset-right)); top:max(14px,env(safe-area-inset-top)); display:flex; gap:8px; } .bl { left:max(18px,env(safe-area-inset-left)); bottom:max(16px,env(safe-area-inset-bottom)); }
@@ -101,6 +103,7 @@
     <button type="button" data-way="fly" disabled><b>Paraglide</b><small>Fly the canyons, land on a peak and walk</small></button>
     <button type="button" data-way="boat" disabled><b>Speedboat</b><small>Follow the river between the cliffs</small></button>
   </div>
+  <p><button id="demo" type="button">▶ See demo</button></p>
   <p class="keys-only"><kbd>↑ ↓ ← →</kbd> or <kbd>W A S D</kbd> to move, drag to look around, <kbd>V</kbd> to change the view, <kbd>M</kbd> for the map, <kbd>T</kbd> to turn other cars, boats and paragliders on or off. Change how you travel at the hot-air balloons.</p>
   <p id="problem" role="alert" hidden></p>
   <p class="foot"><button id="start" type="button" disabled>Loading</button> <a href="/resources/games/">Back to all games</a></p>
@@ -112,6 +115,17 @@
 </div>
 <div id="paused" hidden role="dialog" aria-label="Paused"><h2>Paused</h2><button id="resume" type="button">Keep exploring</button><button class="traffic" type="button">Traffic on</button><button id="restart" type="button">Restart from Zion</button><a href="/resources/games/">Quit to all games</a></div>
 <div id="fade"></div>
+<dialog id="demoBox" aria-label="Demo video"><video controls playsinline preload="none" poster="demo.jpg" src="demo.mp4"></video><button id="demoClose" type="button">Close demo</button></dialog>
+<script>
+// The demo is only downloaded when someone asks for it
+(() => {
+  const box = document.getElementById('demoBox'), film = box.querySelector('video');
+  document.getElementById('demo').onclick = () => { box.showModal(); film.play().catch(() => {}); }; // if it may not start by itself, the controls are there
+  document.getElementById('demoClose').onclick = () => box.close();
+  box.onclick = e => { if (e.target === box) box.close(); }; // a click beside the video
+  box.onclose = () => { film.pause(); film.currentTime = 0; };
+})();
+</script>
 <script>
 // Starts the game, and recovers when it cannot start: no connection or no graphics yet, often just after a computer wakes up.
 (() => {

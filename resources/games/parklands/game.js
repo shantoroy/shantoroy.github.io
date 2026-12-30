@@ -143,6 +143,7 @@ function pose(dt) {
 }
 function frame(now) {
   requestAnimationFrame(frame); const dt = Math.min(.05, (now - last) / 1000), real = now - last; last = now; L.time.value += dt; balloons.update();
+  if (!playing && $('demoBox').open) return; // leave the graphics to the video
   if (!playing) { const t = L.time.value * .012, x = 640 + Math.sin(t) * 30, z = 90; blob.visible = false; camera.position.set(x, world.height(x, z) + 26, z); camera.lookAt(610, 105, -600); draw(dt); return; }
   let k = { steer: (keys.right ? 1 : 0) - (keys.left ? 1 : 0), gas: (keys.up ? 1 : 0) - (keys.down ? 1 : 0), rise: !!keys.rise, sink: !!keys.sink, run: coarse || !!keys.run };
   if (cruising) { if (k.steer || k.gas < 0) cruising = false; else k = sim.cruise(s, world) || k; }

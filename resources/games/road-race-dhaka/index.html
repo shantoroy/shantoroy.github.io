@@ -36,6 +36,8 @@
     #grid button { position:relative; } #grid i { position:absolute; inset:auto 8px 5px; height:6px; border-radius:3px; box-shadow:0 0 0 1.5px var(--ink); }
     .card a { color:#a3144e; } .card a.quit { font-weight:700; padding:13px 6px; }
 
+    #demoBox { border:0; padding:0; background:none; max-width:none; max-height:none; width:min(94vw,1100px,calc((100dvh - 110px)*16/9)); } #demoBox[open] { display:grid; gap:12px; justify-items:center; } #demoBox::backdrop { background:#000c; } #demoBox video { display:block; width:100%; aspect-ratio:16/9; border-radius:12px; background:#000; }
+
     #hud { position:fixed; inset:0; pointer-events:none; color:#fff; padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left)); }
     .top { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:18px; align-items:center; background:#1a1210cc; border-radius:12px; padding:8px 14px; }
     .fig { display:flex; gap:16px; font-variant-numeric:tabular-nums; } .fig div { line-height:1.15; } .fig small { display:block; font-size:.72rem; color:#e6d8bd; } .fig b { font-size:1.25rem; }
@@ -103,7 +105,7 @@
   <dl class="keys touch-only"><dt>◀ ▶</dt><dd>Steer</dd><dt>Brake</dt><dd>Keep holding to go backwards. The gas is always on.</dd><dt>Horn</dt><dd>Some people even listen</dd></dl>
   <p>Tight gaps score points, collisions lose them. Stuck? The footpath and the oncoming road are open too, but they drain points, and crashes there cost triple.</p>
   <p id="problem" role="alert" hidden></p>
-  <div class="row"><button id="start" type="button" disabled>Loading</button></div>
+  <div class="row"><button id="start" type="button" disabled>Loading</button><button id="demo" class="quiet" type="button">▶ See demo</button></div>
   <p><a href="/resources/games/">Back to all games</a></p>
 </main></div>
 <div id="paused" class="sheet" hidden><div class="card"><h2>Paused</h2><p id="pausedNote">The traffic is not moving anyway.</p><div class="row"><button id="resume" type="button">Keep riding</button><button id="restart" class="quiet" type="button">Restart level</button><a class="quit" href="/resources/games/">Quit to all games</a></div></div></div>
@@ -114,6 +116,18 @@
   <h3 id="hitsTitle"></h3><ul id="hits"></ul>
   <h3>For the real road</h3><p id="tip"></p>
   <dl id="endStats"></dl></div></div>
+<dialog id="demoBox" aria-label="Demo video"><video controls playsinline preload="none" poster="demo.jpg" src="demo.mp4"></video><button id="demoClose" type="button">Close demo</button></dialog>
+<script>
+// The demo is only downloaded when someone asks for it
+(() => {
+  const box = document.getElementById('demoBox'), film = box.querySelector('video');
+  document.getElementById('demo').onclick = () => { box.showModal(); film.play().catch(() => {}); }; // if it may not start by itself, the controls are there
+  document.getElementById('demoClose').onclick = () => box.close();
+  box.onclick = e => { if (e.target === box) box.close(); }; // a click beside the video
+  box.onkeydown = e => e.stopPropagation(); // M mutes the video, not the game
+  box.onclose = () => { film.pause(); film.currentTime = 0; };
+})();
+</script>
 <script>
 // Starts the game, and recovers when it cannot start: no connection or no graphics yet, often just after a computer wakes up.
 (() => {
