@@ -183,7 +183,7 @@ export function water(maps, size) {
     fragmentShader: `uniform sampler2D tDiffuse; uniform float mirror; varying vec4 vUv; varying vec3 vW; ${MAP} ${SKY}
     vec2 rip(vec2 p){ return texture2D(tNoise, p).ba - .502; }
     void main(){ vec3 ray = vW - cameraPosition; float d = length(ray); vec3 v = ray / d; vec2 q = clamp(mapUv(vW.xz), 0., 1.); bool inside = q == mapUv(vW.xz);
-      float depth = inside ? -landAt(vW.xz) : 30.; if (depth < -.6) discard;
+      float depth = inside ? -landAt(vW.xz) : 30.; float wide = clamp(fwidth(depth), .02, 6.); if (depth < -.6 - wide) discard;
       float calm = 1. / (1. + d * .004), sea = smoothstep(-3300., -4000., vW.x) + (inside ? 0. : 1.);
       vec2 r = rip(vW.xz * .012 + time * vec2(.004,.007)) * .55 + rip(vW.xz * .043 - time * vec2(.011,.006)) * .4 + rip(vW.xz * .17 + time * vec2(.02,-.03)) * .3 * calm;
       vec3 n = normalize(vec3(r.x * (.34 + sea * .4), 1., r.y * (.34 + sea * .4)));
@@ -193,11 +193,14 @@ export function water(maps, size) {
       vec3 c = mix(body * 1.5 + vec3(.05,.07,.05), body * .62, deep) * (.42 + .62 * sun); c = mix(c, refl, f);
       vec3 hv = normalize(vec3(${SUN.toArray().map(v => v.toFixed(4))}) - v); c += vec3(1.6,1.25,.8) * pow(max(dot(n, hv), 0.), 260.) * sun * 1.6;
       float lap = texture2D(tNoise, vW.xz * .06 + time * .012).g, edge = smoothstep(1.1, .1, depth + sin(time * .9 + lap * 9.) * .22) * smoothstep(.42, .62, lap); c = mix(c, vec3(.9,.95,.95) * (.5 + .5 * sun), edge * .7 * smoothstep(900., 200., d));
-      gl_FragColor = vec4(addAir(c, ray, cameraPosition.y), mix(smoothstep(-.5, 1.3, depth), 1., smoothstep(300., 1500., d)));
+      gl_FragColor = vec4(addAir(c, ray, cameraPosition.y), mix(smoothstep(-.5, 1.3, depth), smoothstep(-wide, wide, depth), smoothstep(300., 1500., d)));
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
     }` } });
-  Object.assign(w.material.uniforms, maps); w.material.transparent = true; w.material.extensions = {};
+  Object.assign(w.material.uniforms, maps); w.material.transparent = true;
+  // From high up, depth is too coarse to tell water from the bank, so the edge flickered. The water wins by a hair and the shader above draws the shoreline instead.
+  Object.assign(w.material, { polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -40 });
+  w.material.extensions = {};
   w.rotation.x = -Math.PI / 2; const draw = w.onBeforeRender; let last = -1;
   w.frame = 0; w.onBeforeRender = (r, s, c) => { if (w.material.uniforms.mirror.value && w.frame !== last) { last = w.frame; draw(r, s, c); } };
   w.size = (a, b) => w.getRenderTarget().setSize(a, b);
