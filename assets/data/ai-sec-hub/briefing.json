@@ -1,18 +1,18 @@
 {
  "date": "2026-12-31",
  "aisec": [
-  "- A defensive framework targets attacks where AI agents autonomously scan, use hacking tools, assess results, and retry.",
-  "- Attackers are exploiting a critical ByteDance UI-TARS flaw that can enable unauthenticated command execution.",
-  "- Hidden Claude device-fingerprinting raised privacy and transparency concerns; Anthropic removed the module and plans to remove similar mobile code."
+  "- Defenses need to adapt as AI agents autonomously scan, use hacking tools, assess results, and retry.",
+  "- Attackers are exploiting an unpatched, maximum-severity UI-TARS flaw that could enable arbitrary commands.",
+  "- Device fingerprinting, AI-training data reuse, and stolen Gemini code raise privacy and AI-infrastructure security concerns."
  ],
  "ai": [
-  "- Investors and founders foresee cheaper AI services alongside rising development costs in 2027.",
-  "- Nvidia has invested in more than 100 AI startups, while its backed AI compute providers face uncertain prospects.",
-  "- XPeng’s CEO predicts its humanoid robotics business could out-earn its automotive business within three to four years."
+  "- Investors foresee cheaper AI services alongside rising development costs, while major data-center plans highlight growing energy and infrastructure demands.",
+  "- Nvidia’s startup bets span AI labs and robotics, while some AI-backed companies face uncertain prospects.",
+  "- AI adoption is reshaping workplace tools and software development, alongside questions about output quality and the social consequences of increasingly capable systems."
  ],
  "cyber": [
-  "- CISA warned of active attacks exploiting flaws in SonicWall, Movable Type, and Rocket Software products.",
-  "- Red Hat took Ansible Galaxy offline while investigating a breach involving code execution and exposed credentials.",
-  "- Citrix urged customers to rotate credentials after attackers reportedly stole credentials and API keys from its Endpoint Management cloud service."
+  "- CISA warns of active attacks on SonicWall, Movable Type, and Rocket Software flaws, underscoring the need to prioritize remediation.",
+  "- Breaches affecting Ansible Galaxy and Citrix highlight risks to automation supply chains, customer data, credentials, and API keys.",
+  "- Critical and exploited vulnerabilities in Linux, Laravel Livewire, HaloPSA, and PaperCut make patch status important for administrators."
  ]
 }
