@@ -1,18 +1,18 @@
 {
  "date": "2026-12-30",
  "aisec": [
-  "- Mistral disclosed a breach affecting Vibe users, while Anthropic removed Claude’s system scanner after privacy backlash.",
-  "- Headlines spotlight agent security: authorization boundaries, autonomous red-team evaluation, agentic SOCs, and poisoning of agent memory.",
-  "- AI-related threats include stolen LiteLLM credentials, malicious AdalFlow releases, AI-assisted PaperCut attacks, and safeguards against cracking encryption."
+  "- Mistral disclosed a breach affecting Vibe sandboxes and urged users to rotate credentials.",
+  "- Research examines agent guardrails, autonomous red-team capabilities, and poisoning risks in agent memory.",
+  "- Google is adding Gemini safeguards against cracking widely used cryptographic schemes."
  ],
  "ai": [
-  "- AI policy and competition are in focus, from export controls and congressional plans to startup strategies amid OpenAI and Anthropic expansion.",
-  "- Headlines question AI’s impact on trust, work, and safety, alongside discussion of inbox automation and AI office tools.",
-  "- Industry headlines cover Nvidia’s startup bets, forecasts of cheaper AI use but costlier development, and humanoid-robot ambitions."
+  "- Trump will allow an AI export control bill limiting China’s access to advanced chips to become law.",
+  "- Investors and founders foresee cheaper AI services alongside rising development costs in 2027.",
+  "- Nvidia has invested in more than 100 AI startups, while the prospects of its AI neoclouds remain uncertain."
  ],
  "cyber": [
-  "- Cyberattacks disrupted Springer Nature journal access, Blackboard services, and University of Arizona campus systems.",
-  "- Headlines flag zero-days, malicious npm packages, persistent credential-stealing malware, and stolen cloud-service credentials.",
-  "- Privacy concerns prompted a Dutch court ban on Meta glasses, while Microsoft announced changes to Exchange authentication and Teams file controls."
+  "- PaperCut NG/MF zero-days are reportedly being used in AI-assisted attacks; PaperCut recommends disconnecting servers until patches arrive.",
+  "- Malicious AdalFlow releases on PyPI delivered a credential stealer that can persist after removal.",
+  "- Cyberattacks disrupted Springer Nature services, Blackboard, Vodafone’s digital business, and University of Arizona operations."
  ]
 }
