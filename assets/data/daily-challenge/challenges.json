@@ -1,5 +1,34 @@
 [
  {
+  "date": "2026-12-31",
+  "story": "A vulnerability in Vim lets a specially crafted text file run operating-system commands when opened. The report warns users who handle untrusted files.",
+  "question": "A file appears to be plain text, but an editor may process it in ways that trigger commands. Which practice best limits the risk of opening files from untrusted sources?",
+  "why": "Editors can parse files using complex features, and a flaw in that processing can turn opening a file into command execution. Keep editors patched, but use an isolated, least-privileged environment for untrusted files to limit the impact of a flaw.",
+  "options": [
+   "Open untrusted files in an isolated editor with limited access to the system.",
+   "Install editor updates, since a patched version makes every unknown file safe to open.",
+   "Trust a plain-text extension, since text files cannot contain behavior that runs commands.",
+   "Rely on antivirus scanning, since detection will catch a crafted file before it opens."
+  ],
+  "notes": [
+   "",
+   "Patching reduces known risks but cannot make every untrusted file safe.",
+   "A file extension does not guarantee that its contents are safe to process.",
+   "Scanning can help, but it may miss a file that exploits an editor flaw."
+  ],
+  "answer": 0,
+  "source": {
+   "title": "Vim flaw lets a crafted text file run commands when opened",
+   "source": "BleepingComputer",
+   "url": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/"
+  },
+  "sheet": {
+   "name": "Threat Modeling",
+   "url": "/resources/cheatsheets/threat-modeling/"
+  },
+  "lab": null
+ },
+ {
   "date": "2026-12-30",
   "story": "A zero-day in Ansible Galaxy let an attacker run code during collection imports and expose API tokens, GitHub tokens, and admin credentials in public logs.",
   "question": "An automation tool imports community collections. Which design best limits damage if an imported collection is malicious?",
