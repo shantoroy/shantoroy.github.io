@@ -2,7 +2,7 @@
 layout: null
 title: "Games"
 permalink: /resources/games/
-description: "Free browser games by Shanto Roy. Race a motorbike through Dhaka traffic and reach the office before the boss, or drive, paraglide and boat through great parks."
+description: "Free browser games by Shanto Roy. Visit islands full of dinosaurs, drive, paraglide and boat through great parks, or race a motorbike through Dhaka traffic."
 ---
 <!DOCTYPE html>
 <html lang="en" data-theme="light" data-look="cobalt">
@@ -25,9 +25,9 @@ description: "Free browser games by Shanto Roy. Race a motorbike through Dhaka t
   {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Games", "url": "{{ '/resources/games/' | absolute_url }}", "description": {{ page.description | jsonify }},
    "author": {"@type": "Person", "name": "Shanto Roy", "url": "https://shantoroy.com/"},
    "mainEntity": {"@type": "ItemList", "itemListElement": [
-     {"@type": "ListItem", "position": 1, "name": "Road Race Dhaka", "url": "{{ '/resources/games/road-race-dhaka/' | absolute_url }}"},
+     {"@type": "ListItem", "position": 1, "name": "Jurassic Safari", "url": "{{ '/resources/games/jurassic-safari/' | absolute_url }}"},
      {"@type": "ListItem", "position": 2, "name": "Parklands", "url": "{{ '/resources/games/parklands/' | absolute_url }}"},
-     {"@type": "ListItem", "position": 3, "name": "Jurassic Safari", "url": "{{ '/resources/games/jurassic-safari/' | absolute_url }}"}]}}
+     {"@type": "ListItem", "position": 3, "name": "Road Race Dhaka", "url": "{{ '/resources/games/road-race-dhaka/' | absolute_url }}"}]}}
   </script>
   <style>
     :root { --bg: #0b1020; --bg2: #0f1630; --card: rgba(255,255,255,.04); --border: rgba(255,255,255,.09); --text: #e6e9f5; --muted: #99a1be; --accent: #7c8cff; --accent2: #22d3ee; --accent3: #a78bfa; --grad: linear-gradient(120deg, var(--accent2), var(--accent) 50%, var(--accent3)); }
@@ -62,9 +62,10 @@ description: "Free browser games by Shanto Roy. Race a motorbike through Dhaka t
   <p class="lede">Free to play in your browser, on a computer or a phone. Nothing to install.</p>
   </div>
   <div class="grid">
-    <a class="card" href="/resources/games/road-race-dhaka/"><span class="i">🏍️</span><h2>Road Race Dhaka</h2><span class="n">10 levels</span><p>Race nine colleagues to the office through buses, rickshaws, CNGs and everyone crossing the road. Then see what kind of driving licence you deserve.</p><span class="go">Start riding →</span></a>
-    <a class="card" href="/resources/games/parklands/"><span class="i">🏞️</span><h2>Parklands</h2><span class="n">19 places</span><p>Drive, paraglide or take a speedboat through Zion, Yosemite, the Grand Canyon, Machu Picchu, Patagonia and more, all on one map. No score and no timer, just the view.</p><span class="go">Start exploring →</span></a>
+    {%- comment %} Newest game first {% endcomment %}
     <a class="card" href="/resources/games/jurassic-safari/"><span class="i">🦖</span><h2>Jurassic Safari</h2><span class="n">103 species</span><p>Fly a helicopter to five islands, one for each age of the dinosaurs, then drive, paraglide, boat or walk among them. You are safe in a vehicle. On foot, you are food.</p><span class="go">Start the safari →</span></a>
+    <a class="card" href="/resources/games/parklands/"><span class="i">🏞️</span><h2>Parklands</h2><span class="n">19 places</span><p>Drive, paraglide or take a speedboat through Zion, Yosemite, the Grand Canyon, Machu Picchu, Patagonia and more, all on one map. No score and no timer, just the view.</p><span class="go">Start exploring →</span></a>
+    <a class="card" href="/resources/games/road-race-dhaka/"><span class="i">🏍️</span><h2>Road Race Dhaka</h2><span class="n">10 levels</span><p>Race nine colleagues to the office through buses, rickshaws, CNGs and everyone crossing the road. Then see what kind of driving licence you deserve.</p><span class="go">Start riding →</span></a>
   </div>
 </main>
 <div class="wrap" style="padding:0 20px 32px">{% include support.html %}</div>
