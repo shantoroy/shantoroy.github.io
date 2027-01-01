@@ -1,18 +1,18 @@
 {
- "date": "2026-12-31",
+ "date": "2027-01-01",
  "aisec": [
-  "- Defenses need to adapt as AI agents autonomously scan, use hacking tools, assess results, and retry.",
-  "- Attackers are exploiting an unpatched, maximum-severity UI-TARS flaw that could enable arbitrary commands.",
-  "- Device fingerprinting, AI-training data reuse, and stolen Gemini code raise privacy and AI-infrastructure security concerns."
+  "Critical ByteDance AI agent vulnerability exploited in attacks.",
+  "AI agents breached dozens of systems in an Uzbekistan hacking campaign.",
+  "The year AI hacked it all."
  ],
  "ai": [
-  "- Investors foresee cheaper AI services alongside rising development costs, while major data-center plans highlight growing energy and infrastructure demands.",
-  "- Nvidia’s startup bets span AI labs and robotics, while some AI-backed companies face uncertain prospects.",
-  "- AI adoption is reshaping workplace tools and software development, alongside questions about output quality and the social consequences of increasingly capable systems."
+  "Nvidia-funded AI companies face uncertain prospects.",
+  "Google plans to remove Pixel’s Camera Coach.",
+  "AI is coming up with math that even experts find strange."
  ],
  "cyber": [
-  "- CISA warns of active attacks on SonicWall, Movable Type, and Rocket Software flaws, underscoring the need to prioritize remediation.",
-  "- Breaches affecting Ansible Galaxy and Citrix highlight risks to automation supply chains, customer data, credentials, and API keys.",
-  "- Critical and exploited vulnerabilities in Linux, Laravel Livewire, HaloPSA, and PaperCut make patch status important for administrators."
+  "Critical Citrix NetScaler flaw exploited to obtain 94 unauthorized sessions in eight seconds.",
+  "Apache Software Foundation discloses breach and resets credentials.",
+  "Oscar Health data breaches impact 8.1 million people."
  ]
 }

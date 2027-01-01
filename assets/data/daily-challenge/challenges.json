@@ -1,5 +1,37 @@
 [
  {
+  "date": "2027-01-01",
+  "story": "CISA added flaws affecting Trellix HX Console, VMware vCenter, and PaperCut to its Known Exploited Vulnerabilities catalog, citing evidence that attackers were exploiting them.",
+  "question": "When a flaw is listed as actively exploited, how should defenders use that signal in a patch queue?",
+  "why": "Evidence of active exploitation means attackers are already using a flaw, so delaying remediation can increase risk. Use that signal alongside exposure and business impact to set priority, and apply mitigations if a fix cannot be deployed promptly.",
+  "options": [
+   "Prioritize known-exploited flaws, then consider whether affected systems are exposed and important.",
+   "Patch every flaw in the affected product at once, regardless of exposure or impact.",
+   "Wait for evidence that attackers targeted your organization before moving the flaw up.",
+   "Rank flaws by severity score alone, without considering evidence of exploitation."
+  ],
+  "notes": [
+   "",
+   "Treating all flaws equally can divert effort from the most urgent risks.",
+   "Waiting for local attack evidence can leave exposed systems at risk.",
+   "Severity scores help compare flaws but can miss the urgency of active attacks."
+  ],
+  "answer": 0,
+  "source": {
+   "title": "CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut",
+   "source": "The Hacker News",
+   "url": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html"
+  },
+  "sheet": {
+   "name": "Cloud Security",
+   "url": "/resources/cheatsheets/cloud-security/"
+  },
+  "lab": {
+   "name": "KEV Triage Lab",
+   "url": "/labs/kev-triage/"
+  }
+ },
+ {
   "date": "2026-12-31",
   "story": "A vulnerability in Vim lets a specially crafted text file run operating-system commands when opened. The report warns users who handle untrusted files.",
   "question": "A file appears to be plain text, but an editor may process it in ways that trigger commands. Which practice best limits the risk of opening files from untrusted sources?",
