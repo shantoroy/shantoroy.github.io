@@ -43,7 +43,7 @@ function bump(s, world, ahead, r, tall, bounce, dt) {
 export function step(s, k, dt, world) {
   s.touch = Math.max(0, s.touch - dt * 2); s.turn += (k.steer - s.turn) * Math.min(1, dt * (s.mode === 'fly' ? 2.2 : 6)); s.time = (s.time || 0) + dt;
   if (s.mode === 'drive') drive(s, k, dt, world); else if (s.mode === 'fly') fly(s, k, dt, world); else if (s.mode === 'walk') walk(s, k, dt, world); else boat(s, k, dt, world);
-  if (Math.abs(s.x) > LIMIT[0] || Math.abs(s.z) > LIMIT[1]) { s.x = clamp(s.x, -LIMIT[0], LIMIT[0]); s.z = clamp(s.z, -LIMIT[1], LIMIT[1]); const home = Math.atan2(-s.x, -s.z); s.yaw += Math.atan2(Math.sin(home - s.yaw), Math.cos(home - s.yaw)) * dt; }
+  const [LX, LZ] = world.limit || LIMIT; if (Math.abs(s.x) > LX || Math.abs(s.z) > LZ) { s.x = clamp(s.x, -LX, LX); s.z = clamp(s.z, -LZ, LZ); const home = Math.atan2(-s.x, -s.z); s.yaw += Math.atan2(Math.sin(home - s.yaw), Math.cos(home - s.yaw)) * dt; }
   return s;
 }
 

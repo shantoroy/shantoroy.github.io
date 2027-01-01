@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Jurassic Safari: fly, drive and run among dinosaurs | Shanto Roy</title>
+  <meta name="description" content="A free browser game: fly a helicopter to five islands, one for each age of the dinosaurs, then drive, paraglide, boat or walk among them. Some of them hunt.">
+  <link rel="canonical" href="https://shantoroy.com/resources/games/jurassic-safari/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:title" content="Jurassic Safari: fly, drive and run among dinosaurs">
+  <meta property="og:description" content="Five islands, one for each age of the dinosaurs. You are safe in a vehicle. On foot, you are food.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://shantoroy.com/resources/games/jurassic-safari/">
+  <meta name="theme-color" content="#1f2a1c">
+  <style>
+    :root { --pine:#1f2a1c; --cream:#f6ecd6; --sun:#ffb02e; --clay:#c93f22; --veil:#1f2a1cdd; }
+    * { box-sizing:border-box; } [hidden] { display:none !important; }
+    html, body { margin:0; height:100%; overflow:hidden; background:#b7c9cf; color:var(--cream); font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; overscroll-behavior:none; }
+    body { touch-action:none; user-select:none; -webkit-user-select:none; }
+    #view { position:fixed; inset:0; width:100%; height:100%; display:block; }
+    h1, h2, .poster { font-family:"Avenir Next Condensed","Futura","Oswald","Arial Narrow",sans-serif; font-weight:800; line-height:.95; margin:0; text-wrap:balance; }
+    button { font:inherit; font-weight:700; color:var(--cream); background:var(--veil); border:0; border-radius:10px; padding:10px 14px; cursor:pointer; touch-action:manipulation; }
+    button:hover { background:var(--pine); } button:disabled { opacity:.55; cursor:default; } :focus-visible { outline:3px solid var(--sun); outline-offset:2px; }
+    kbd { font:inherit; font-weight:700; color:var(--sun); }
+    #menu { position:fixed; inset:0; display:flex; flex-direction:column; padding:clamp(20px,4vw,52px); overflow:auto; background:linear-gradient(#141c1240, #141c1266 35%, #141c12e0 88%); }
+    #menu h1 { font-size:clamp(3.6rem,min(13vw,17vh),9rem); text-shadow:0 2px 24px #141c1266; margin-top:auto; } #menu p { margin:12px 0 0; max-width:56ch; text-shadow:0 1px 8px #141c12cc, 0 0 2px #141c1299; }
+    .ways { display:grid; grid-template-columns:repeat(5,minmax(0,225px)); gap:12px; margin-top:22px; }
+    .ways button { text-align:left; background:var(--cream); color:var(--pine); padding:14px 16px; } .ways button:hover { background:var(--sun); } .ways b { display:block; font-size:1.25rem; } .ways small { font-weight:500; display:block; margin-top:6px; line-height:1.35; } .ways em { font-style:normal; font-size:.86rem; }
+    .foot { font-size:.88rem; } .foot a { color:var(--sun); } #problem { background:var(--clay); border-radius:10px; padding:12px 14px; }
+    #hud { position:fixed; inset:0; pointer-events:none; text-shadow:0 1px 6px #0009; } #hud button { pointer-events:auto; text-shadow:none; }
+    .corner { position:absolute; } .tl { left:max(18px,env(safe-area-inset-left)); top:max(14px,env(safe-area-inset-top)); } .tr { right:max(14px,env(safe-area-inset-right)); top:max(14px,env(safe-area-inset-top)); display:flex; gap:8px; } .bl { left:max(18px,env(safe-area-inset-left)); bottom:max(16px,env(safe-area-inset-bottom)); }
+    .tr button { font-size:.86rem; padding:8px 12px; white-space:nowrap; } #where { font-size:clamp(1.3rem,2.6vw,1.9rem); } #area { font-size:.88rem; }
+    #speed { font-size:2.6rem; font-variant-numeric:tabular-nums; } #speed + span { margin-left:6px; } #more { font-size:.92rem; font-variant-numeric:tabular-nums; min-height:1.4em; }
+    #mini { position:absolute; right:max(16px,env(safe-area-inset-right)); bottom:max(16px,env(safe-area-inset-bottom)); width:150px; height:150px; border-radius:50%; border:3px solid var(--cream); padding:0; overflow:hidden; background:var(--pine); } #mini canvas { width:100%; height:100%; display:block; }
+    #card { position:absolute; left:50%; top:17%; transform:translateX(-50%); text-align:center; opacity:0; transition:opacity 1.2s; width:min(92vw,900px); } #card.on { opacity:1; } #card b { display:block; font-size:clamp(2.6rem,8vw,5.4rem); } #card span { font-size:1.1rem; }
+    #low { position:absolute; left:50%; bottom:max(22px,env(safe-area-inset-bottom)); transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:12px; text-align:center; width:max-content; max-width:92vw; }
+    #stop { background:var(--veil); border-radius:14px; padding:12px 14px; text-shadow:none; } #stop p { margin:0 0 9px; } #stop div { display:flex; gap:8px; } #stop button { background:var(--cream); color:var(--pine); white-space:nowrap; } #stop button:hover { background:var(--sun); } #stop kbd { color:var(--clay); margin-right:5px; }
+    #acts { display:flex; gap:8px; } #acts button { white-space:nowrap; } #act { background:var(--cream); color:var(--pine); } #act:hover { background:var(--sun); } #acts kbd { margin-right:7px; } #act kbd { color:var(--clay); }
+    #hint { width:max-content; max-width:min(64vw,620px); padding:8px 14px; border-radius:10px; background:var(--veil); text-shadow:none; }
+    #fade { position:fixed; inset:0; background:var(--cream); opacity:0; pointer-events:none; transition:opacity .35s; } #fade.on { opacity:1; }
+    #map { position:fixed; inset:0; background:#141c12f2; display:grid; grid-template-columns:auto minmax(200px,300px); gap:26px; place-content:center; align-items:center; padding:16px; overflow:auto; }
+    #sheet { position:relative; height:min(calc(100vh - 32px),1100px); aspect-ratio:1; max-width:calc(100vw - 32px); border:4px solid var(--cream); border-radius:6px; overflow:hidden; container-type:inline-size; } #sheet canvas { width:100%; height:100%; display:block; }
+    #sheet .lab { position:absolute; transform:translate(-50%,-50%); font-size:max(9px,1.75cqw); line-height:1.05; font-weight:700; text-align:center; text-shadow:0 0 4px #141c12,0 0 4px #141c12,0 0 6px #141c12; pointer-events:none; width:max-content; max-width:15cqw; } .lab.seen { color:var(--sun); }
+    #sheet button { position:absolute; width:20px; height:20px; margin:-10px; padding:0; border-radius:50%; background:var(--clay); border:3px solid var(--cream); } #sheet button.dry { background:var(--pine); } #sheet button[aria-pressed=true] { background:var(--sun); }
+    #you { --gps:#2b8cff; position:absolute; width:0; height:0; z-index:2; pointer-events:none; } #you i { position:absolute; border-radius:50%; }
+    #you .spot { width:18px; height:18px; margin:-9px; background:var(--gps); border:3px solid #fff; box-shadow:0 1px 5px #000a; } #you .ring { width:18px; height:18px; margin:-9px; background:var(--gps); animation:ping 1.8s ease-out infinite; }
+    #you .beam { left:-30px; top:-52px; width:60px; height:52px; border-radius:0; transform-origin:50% 100%; clip-path:polygon(50% 100%,0 0,100% 0); background:radial-gradient(circle at 50% 100%,#7fc0ff 20%,#7fc0ffb0 60%,#7fc0ff00 100%); }
+    #you b { position:absolute; bottom:18px; left:0; transform:translateX(-50%); white-space:nowrap; font-size:.86rem; line-height:1; padding:7px 10px; border-radius:8px; background:#fff; color:#141c12; box-shadow:0 2px 8px #0008; } #you b::after { content:''; position:absolute; left:50%; top:100%; margin-left:-6px; border:6px solid transparent; border-top-color:#fff; border-bottom:0; }
+    #you.low b { bottom:auto; top:18px; } #you.low b::after { top:auto; bottom:100%; border:6px solid transparent; border-bottom-color:#fff; border-top:0; } #you.left b { transform:translateX(-16px); } #you.left b::after { left:16px; } #you.right b { transform:translateX(calc(-100% + 16px)); } #you.right b::after { left:calc(100% - 16px); }
+    @keyframes ping { from { transform:scale(1); opacity:.7; } to { transform:scale(3.6); opacity:0; } } @media (prefers-reduced-motion:reduce) { #you .ring { animation:none; opacity:0; } }
+    #map aside > * { margin:0 0 14px; } #map aside h2 { font-size:2.4rem; } .dot { display:inline-block; width:14px; height:14px; border-radius:50%; background:var(--clay); border:2px solid var(--cream); vertical-align:-2px; margin-right:6px; } .dot.dry { background:var(--pine); }
+    #map aside div { display:flex; flex-wrap:wrap; gap:8px; } #map aside div button { background:var(--cream); color:var(--pine); } #map aside div button:hover { background:var(--sun); }
+    #sheet button { width:26px; height:26px; margin:-13px; font-size:.8rem; line-height:1; background:var(--sun); color:var(--pine); } #sheet button[aria-pressed=true] { background:#fff; } #sheet .lab { font-size:max(11px,2.3cqw); max-width:22cqw; } .lab small { display:block; font-size:.72em; font-weight:600; }
+    #who { list-style:none; padding:2px; font-size:.9rem; max-height:min(38vh,330px); overflow:auto; touch-action:pan-y; } #who li { opacity:.72; margin:0 0 3px; } #who li.met::before { content:'✓ '; color:var(--sun); } #who li.met { opacity:1; font-weight:700; } #who small { font-weight:400; margin-left:7px; opacity:.85; }
+    #edge { position:fixed; inset:0; pointer-events:none; opacity:0; background:radial-gradient(ellipse at center,#0000 45%,#a3160a99 82%,#7a0d05e6 100%); }
+    #danger { position:absolute; left:50%; top:max(64px,calc(env(safe-area-inset-top) + 58px)); transform:translateX(-50%); width:max-content; max-width:min(92vw,760px); text-align:center; font-weight:700; padding:9px 16px; border-radius:10px; background:var(--veil); text-shadow:none; visibility:hidden; } #danger.on { visibility:visible; } #danger.foot { background:#b3240fed; color:#fff; font-size:1.12rem; }
+    #caught { position:absolute; inset:0; display:grid; place-content:end center; padding-bottom:max(9vh,40px) !important; z-index:2; justify-items:center; gap:12px; text-align:center; padding:20px; pointer-events:auto; } #caught h2 { font-size:clamp(2.6rem,9vw,5.6rem); } #caught p { margin:0 0 6px; max-width:46ch; font-size:1.1rem; } #hud #again { background:var(--cream); color:var(--pine); padding:13px 26px; } #hud #again:hover { background:var(--sun); }
+    #card.side { left:max(18px,env(safe-area-inset-left)); top:96px; transform:none; width:min(360px,88vw); text-align:left; padding:12px 16px; border-radius:12px; background:var(--veil); text-shadow:none; } #card.side b { font-size:clamp(1.7rem,3vw,2.3rem); } #card.side span { font-size:1rem; display:block; margin-top:4px; }
+    #cardScale { width:100%; margin-top:8px; display:block; } #foundScale { width:min(100%,330px); display:block; margin:6px auto 0; } canvas[hidden] { display:none !important; }
+    #glass::after { content:''; position:absolute; inset:0; background:#080b07; opacity:0; animation:raise .45s ease-out; pointer-events:none; } @keyframes raise { from { opacity:1; } to { opacity:0; } }
+    #rear { position:absolute; left:50%; top:max(122px,calc(env(safe-area-inset-top) + 116px)); transform:translateX(-50%); width:min(440px,74vw); aspect-ratio:2.3; max-height:30vh; border:5px solid #11170f; border-radius:9px; box-shadow:0 4px 18px #0008; } #rear b { position:absolute; left:8px; bottom:5px; font-size:.78rem; } #rear b::before { content:''; display:inline-block; width:8px; height:8px; margin-right:6px; border-radius:50%; background:#ff3b1f; }
+    @media (max-width:1240px) { #hud:has(#rear:not([hidden])) #card { display:none; } }
+    #card i { display:block; font-style:normal; font-size:.95rem; font-weight:700; color:var(--sun); margin-top:4px; }
+    .ways button { display:flex; flex-direction:column; align-items:flex-start; } #stop div { flex-wrap:wrap; justify-content:center; } #hud:has(#caught:not([hidden])) .pads, #hud:has(#caught:not([hidden])) :is(#mini,#low,.bl,#card) { display:none; }
+    .pads { display:none; }
+    #paused { position:fixed; inset:0; display:grid; place-content:center; gap:12px; padding:20px; text-align:center; background:#141c12d9; } #paused h2 { font-size:clamp(2.6rem,9vw,4.4rem); margin-bottom:8px; }
+    #paused button, #paused a { padding:13px 26px; border-radius:10px; font-weight:700; text-decoration:none; color:var(--cream); background:var(--pine); box-shadow:inset 0 0 0 2px var(--cream); } #paused #resume { background:var(--cream); color:var(--pine); } #paused button:hover, #paused a:hover { background:var(--sun); color:var(--pine); }
+    .ways .names { font-size:.78rem; opacity:.86; line-height:1.4; } .ways button { justify-content:flex-start; }
+    #glass { position:absolute; inset:0; text-shadow:0 1px 6px #000; } #glass svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; } #found { width:min(88vw,620px); padding:10px 14px; border-radius:12px; background:#080b07b0; } #hud:not(.glassed) #found { display:none; } #found b { display:block; font-size:clamp(1.9rem,5vw,3.1rem); } #power { position:absolute; left:50%; top:max(16px,env(safe-area-inset-top)); transform:translateX(-50%); font-weight:700; }
+    @media (orientation:portrait) { #glass .left, #glass .right { cx:100px; r:97px; } #power { top:max(74px,8.8vh); } #hud.glassed #low { left:0; right:0; margin:auto; transform:none; } #hud.glassed #found { position:fixed; left:50%; top:max(100px,12vh); transform:translateX(-50%); padding:6px 12px; } #foundScale { display:none; } }
+    #hud.glassed :is(#mini,.tl,.bl,#card,#stop,#hint,#act) { display:none !important; } #hud.glassed .corner, #hud.glassed #low, #hud.glassed #danger, #hud.glassed .pads { z-index:1; }
+    #radio { width:max-content; max-width:min(88vw,640px); padding:8px 14px; border-radius:10px; background:var(--veil); text-shadow:none; } #radio b { color:var(--sun); margin-right:5px; } #sounds { display:flex; gap:8px; } #paused #sounds { flex-wrap:wrap; justify-content:center; } #paused #sounds button { padding:10px 14px; font-size:.9rem; }
+    @media (pointer:coarse) { .pads { position:absolute; inset:auto 14px max(18px,env(safe-area-inset-bottom)); display:flex; justify-content:space-between; align-items:flex-end; } .pads div { display:flex; gap:10px; } .pads button { border-radius:50%; padding:0; touch-action:none; font-size:1.3rem; -webkit-touch-callout:none; } .pads button.word { font-size:.86rem; }
+      #mini { bottom:auto; top:64px; width:104px; height:104px; } .tr { left:14px; justify-content:flex-end; } .bl { bottom:auto; top:112px; } #speed { font-size:1.9rem; } .pads button { width:min(66px,15.5vw); height:min(66px,15.5vw); } .pads div { gap:8px; } .pads:has(#padSink:not([hidden])) button { width:min(66px,13.6vw); height:min(66px,13.6vw); } .pads:has(#padSink:not([hidden])) div { gap:5px; } #low { bottom:112px; } #card { top:32%; } #card.side { top:200px; } #rear { top:max(178px,calc(env(safe-area-inset-top) + 172px)); } .keys-only { display:none; } }
+    @media (max-width:900px) { .ways { grid-template-columns:repeat(2,minmax(0,1fr)); } .ways .names { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:5; overflow:hidden; } }
+    @media (max-width:760px) { #map { grid-template-columns:1fr; place-content:start center; } #sheet { height:auto; width:min(92vw,460px); } #map aside p { margin-bottom:6px; } #who { max-height:max(120px,calc(100vh - min(92vw,460px) - 300px)); } .tl { top:58px; } }
+        @media (max-width:560px) { .ways { grid-template-columns:1fr; gap:8px; } .ways button { padding:10px 14px; } .ways small:not(.names) { display:none; } .ways .names { -webkit-line-clamp:3; margin-top:4px; } .ways em { font-weight:500; } #stop button { padding:10px 12px; } #menu { background:linear-gradient(#141c1266, #141c12e0 70%); } }
+    @media (pointer:coarse) and (orientation:portrait) { #danger { top:178px; } #rear { top:256px; } #hud:has(#danger.on) #card { display:none; } }
+    @media (max-width:380px) { .tr { gap:5px; } .tr button { font-size:.78rem; padding:8px; } }
+    @media (max-width:900px) and (pointer:fine) { #low { bottom:182px; } }
+    @media (prefers-reduced-motion:reduce) { #card, #fade { transition:none; } }
+  </style>
+  <!-- shortcut: three.js comes from a CDN, copy it into assets/js if jsDelivr ever becomes a problem -->
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+  <!-- Same as _includes/analytics-providers/google-gtag.html; copied because this page is not built by Jekyll -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1X97YRKH1L"></script>
+  <script>
+    // previews on a computer or home network are not visits
+    if (/^$|^localhost$|\.local(host)?$|^127\.|^10\.|^192\.168\.|^\[::1\]$/.test(location.hostname)) window['ga-disable-G-1X97YRKH1L'] = true;
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-1X97YRKH1L', { 'anonymize_ip': false });
+  </script>
+</head>
+<body>
+<canvas id="view" aria-label="View of the islands"></canvas>
+<div id="hud" hidden>
+  <div id="edge"></div>
+  <div id="glass" hidden><svg viewBox="0 0 200 100" aria-hidden="true"><defs><filter id="soft"><feGaussianBlur stdDeviation=".7"/></filter><mask id="eyes" maskUnits="userSpaceOnUse" x="-600" y="-600" width="1400" height="1300"><rect x="-600" y="-600" width="1400" height="1300" fill="#fff"/><g filter="url(#soft)"><circle class="left" cx="66" cy="50" r="48"/><circle class="right" cx="134" cy="50" r="48"/></g></mask></defs><rect x="-600" y="-600" width="1400" height="1300" fill="#080b07" mask="url(#eyes)"/></svg><div id="power"></div></div>
+  <div class="corner tl"><div id="where" class="poster"></div><div id="area"></div></div>
+  <div class="corner tr"><button id="viewer" type="button">Eye view</button><button id="openMap" type="button">Map</button><span id="sounds"><button id="music" type="button" aria-pressed="true">Music on</button><button id="nature" type="button" aria-pressed="true">Sounds on</button><button id="guide" type="button" aria-pressed="true">Guide on</button></span><button id="pause" type="button">Pause</button></div>
+  <div class="corner bl"><b id="speed" class="poster"></b><span>mph</span><div id="more"></div></div>
+  <div id="card" role="status"><b id="cardName" class="poster"></b><span id="cardNote"></span><canvas id="cardScale" width="656" height="220" role="img" hidden></canvas><i id="cardMore"></i></div>
+  <div id="danger" role="alert"></div>
+  <div id="rear" hidden><b>Rear camera</b></div>
+  <div id="low">
+  <div id="found" hidden><b id="foundName" class="poster"></b><span id="foundNote"></span><canvas id="foundScale" width="660" height="150" role="img" hidden></canvas></div>
+  <div id="radio" hidden><b>Radio</b> <span id="radioText"></span></div>
+  <div id="acts"><button id="binos" type="button"><kbd class="keys-only">B</kbd><span>Binoculars</span></button><button id="act" type="button" hidden><kbd class="keys-only">E</kbd><span></span></button></div>
+  <div id="hint" role="status" hidden></div>
+  <div id="stop" hidden><p id="stopName"></p><div id="stopWays"></div></div>
+  </div>
+  <button id="mini" type="button" aria-label="Open the map"><canvas width="300" height="300"></canvas></button>
+  <div id="caught" hidden role="dialog" aria-label="You were caught"><h2 id="caughtBy"></h2><p id="caughtNote"></p><button id="again" type="button">Back to the helipad</button></div>
+  <div class="pads"><div><button data-key="left" aria-label="Steer left">◀</button><button data-key="right" aria-label="Steer right">▶</button></div><div><button class="word" data-key="rise" id="padRise">Rise</button><button class="word" data-key="sink" id="padSink" hidden>Sink</button><button data-key="down" aria-label="Slower">▼</button><button data-key="up" aria-label="Faster">▲</button></div></div>
+</div>
+<main id="menu">
+  <h1>Jurassic Safari</h1>
+  <p>Five islands, one for each age of the dinosaurs, with 103 kinds of animal at their real size. Choose one and fly in. You are safe in a vehicle. On foot, you are food.</p>
+  <div class="ways" id="islands"></div>
+  <p class="keys-only"><kbd>↑ ↓ ← →</kbd> or <kbd>W A S D</kbd> to move, <kbd>Space</kbd> up, <kbd>Q</kbd> down, <kbd>E</kbd> to get in and out, drag to look around, <kbd>B</kbd> for binoculars, <kbd>V</kbd> to change the view, <kbd>M</kbd> for the map. At a helipad you can switch to a car, paraglider, speedboat or your own feet.</p>
+  <p id="problem" role="alert" hidden></p>
+  <p class="foot"><button id="start" type="button" disabled>Loading</button> <a href="/resources/games/">Back to all games</a></p>
+</main>
+<div id="map" hidden role="dialog" aria-label="Map of the islands">
+  <div id="sheet"></div>
+  <aside><h2>The map</h2><p id="here"></p><p id="seen"></p><p id="pick">Choose a helipad to go there.</p><div id="pickWays"></div><ul id="who"></ul><button id="closeMap" type="button">Back to the view</button></aside>
+</div>
+<div id="paused" hidden role="dialog" aria-label="Paused"><h2>Paused</h2><button id="resume" type="button">Keep exploring</button><button id="restart" type="button">Choose another island</button><a href="/resources/games/">Quit to all games</a></div>
+<div id="fade"></div>
+<script>
+// Starts the game, and recovers when it cannot start: no connection or no graphics yet, often just after a computer wakes up.
+(() => {
+  const start = document.getElementById('start'), note = document.getElementById('problem'), began = Date.now();
+  let ready = false, failed = false, tick = began;
+  const tries = n => { try { if (n === undefined) return +sessionStorage.dinosaurTries || 0; sessionStorage.dinosaurTries = n; return n; } catch { return 9; } }; // no storage: never reload by itself
+  const reload = () => location.reload();
+  const again = wait => { if (tries() < 2) { tries(tries() + 1); setTimeout(() => { if (!ready) reload(); }, wait); return true; } return false; };
+  const show = text => { note.textContent = text; note.hidden = false; start.textContent = 'Try again'; start.disabled = false; start.onclick = reload; };
+  window.gameProblem = show;
+  import('./game.js').then(() => { ready = true; start.hidden = true; note.hidden = true; tries(0); clearInterval(timer); }, err => {
+    failed = true; console.error(err);
+    const graphics = /webgl/i.test(err?.message);
+    show(graphics ? 'Your browser has 3D graphics turned off, and this game needs them. Quit the browser completely (on a Mac, press Cmd+Q), open it again and come back. If that does not help, turn on hardware or graphics acceleration in the browser’s settings.' : 'The game could not load. Check your connection and try again.');
+    if (again(3000)) start.textContent = 'Trying again';
+  });
+  const timer = setInterval(() => {
+    const now = Date.now(), slept = now - tick > 15000; tick = now;
+    if (ready || failed) return;
+    if (slept && again(1500)) return; // downloads that were running when the computer went to sleep may never finish
+    if (now - began > 20000 && note.hidden) show('This is taking longer than usual. You can wait or try again.');
+  }, 1000);
+  addEventListener('online', () => { if (failed && !ready) reload(); });
+})();
+</script>
+</body>
+</html>
