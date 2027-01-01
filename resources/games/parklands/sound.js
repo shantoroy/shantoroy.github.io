@@ -19,7 +19,7 @@ export function sound(world) {
   const noises = {}, noiseOf = round => { const n = c.sampleRate * 7, f = c.sampleRate / 2 | 0, b = c.createBuffer(2, n, c.sampleRate); for (let k = 0; k < 2; k++) { const d = new Float32Array(n + f); let p = 0, q = 0, r = 0; for (let i = 0; i < n + f; i++) { const w = Math.random() * 2 - 1; p = .997 * p + w * .029; q = .963 * q + w * .075; r = .57 * r + w * .3; d[i] = round ? p * 2.2 : (p + q + r) * .8; } const o = b.getChannelData(k); for (let i = 0; i < n; i++) o[i] = i < f ? d[i] * (i / f) + d[n + i] * (1 - i / f) : d[i]; } return b; }, loop = round => { const s = c.createBufferSource(); s.buffer = noises[round] ||= noiseOf(round); s.loop = true; s.start(0, Math.random() * 5); return s; };
   const filter = (type, f, q = .7) => { const x = c.createBiquadFilter(); x.type = type; x.frequency.value = f; x.Q.value = q; return x; };
   const channel = (round, type, f, q) => { const s = loop(round), x = filter(type, f, q), g = G(0, nature); s.connect(x).connect(g); return { f: x.frequency, g: g.gain }; };
-  const air = channel(false, 'bandpass', 400, .5), hush = channel(false, 'bandpass', 1500, .8), river = channel(false, 'bandpass', 700, .6), deep = channel(true, 'lowpass', 260), fall = channel(false, 'lowpass', 1800, .3), blow = channel(false, 'bandpass', 320, .8), howl = channel(false, 'bandpass', 560, 11);
+  const air = channel(false, 'bandpass', 400, .5), hush = channel(false, 'bandpass', 1500, .8), river = channel(false, 'bandpass', 700, .6), deep = channel(true, 'lowpass', 260), fall = channel(false, 'lowpass', 1800, .3), blow = channel(false, 'bandpass', 320, .8);
   const engine = () => { const g = G(0, nature), f = filter('lowpass', 220), a = c.createOscillator(), b = c.createOscillator(); a.type = 'triangle'; b.type = 'sawtooth'; const h = G(.22, f); a.connect(f); b.connect(h); f.connect(g); a.start(); b.start(); return { a: a.frequency, b: b.frequency, f: f.frequency, g: g.gain }; }, motor = engine(), passing = engine();
 
   function pad(n, at, len, vol) { const g = G(0, music), f = filter('lowpass', 420, .4), w = G(.75, hall); f.frequency.setValueAtTime(300, at); f.frequency.linearRampToValueAtTime(820, at + len * .5); f.frequency.linearRampToValueAtTime(300, at + len); g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(vol, at + len * .38); g.gain.setValueAtTime(vol, at + len * .6); g.gain.linearRampToValueAtTime(0, at + len); f.connect(g); f.connect(w); w.gain.setValueAtTime(0, at); w.gain.linearRampToValueAtTime(vol, at + len * .4); w.gain.linearRampToValueAtTime(0, at + len);
@@ -34,10 +34,10 @@ export function sound(world) {
 
   let chord = c.currentTime + .3, turn = 0, tune = c.currentTime + 7, at = 3, sing = c.currentTime + 3, wet = 0, trees = 0, tick = 0, open = 0, windy = c.currentTime + 4;
   const go = (p, v, t = .5) => p.setTargetAtTime(v, c.currentTime, t);
-  // One gust of wind: it swells, wavers and dies away, with a faint howl that rises and falls with it
+  // One gust of wind: it swells, wavers and dies away. Soft air only: a whistle in it sounded like a mosquito
   function gust(power, len) {
-    const t = c.currentTime, top = 480 + Math.random() * 260; for (const p of [blow.g, blow.f, howl.g, howl.f]) p.cancelScheduledValues(t);
-    for (const [ch, vol, lo, hi] of [[blow, .3, 240, 520], [howl, .42, top * .72, top]]) { ch.g.setTargetAtTime(vol * power, t, len * .16); ch.g.setTargetAtTime(vol * power * .55, t + len * .42, len * .07); ch.g.setTargetAtTime(vol * power * .85, t + len * .55, len * .07); ch.g.setTargetAtTime(0, t + len * .72, len * .16); ch.f.setTargetAtTime(hi, t, len * .2); ch.f.setTargetAtTime(lo, t + len * .6, len * .2); }
+    const t = c.currentTime; for (const p of [blow.g, blow.f]) p.cancelScheduledValues(t);
+    for (const [ch, vol, lo, hi] of [[blow, .3, 240, 520]]) { ch.g.setTargetAtTime(vol * power, t, len * .16); ch.g.setTargetAtTime(vol * power * .55, t + len * .42, len * .07); ch.g.setTargetAtTime(vol * power * .85, t + len * .55, len * .07); ch.g.setTargetAtTime(0, t + len * .72, len * .16); ch.f.setTargetAtTime(hi, t, len * .2); ch.f.setTargetAtTime(lo, t + len * .6, len * .2); }
   }
   // a knock (land or rock) and a footstep: a short burst of the round or the airy noise
   const burst = (round, f, vol, len) => { const b = loop(round), x = filter('lowpass', f), g = G(0, nature), t = c.currentTime; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + len); b.connect(x).connect(g); b.stop(t + len); };
