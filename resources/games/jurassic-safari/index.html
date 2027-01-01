@@ -28,6 +28,8 @@
     #menu h1 { font-size:clamp(3.6rem,min(13vw,17vh),9rem); text-shadow:0 2px 24px #141c1266; margin-top:auto; } #menu p { margin:12px 0 0; max-width:56ch; text-shadow:0 1px 8px #141c12cc, 0 0 2px #141c1299; }
     .ways { display:grid; grid-template-columns:repeat(5,minmax(0,225px)); gap:12px; margin-top:22px; }
     .ways button { text-align:left; background:var(--cream); color:var(--pine); padding:14px 16px; } .ways button:hover { background:var(--sun); } .ways b { display:block; font-size:1.25rem; } .ways small { font-weight:500; display:block; margin-top:6px; line-height:1.35; } .ways em { font-style:normal; font-size:.86rem; }
+    #demo { box-shadow:inset 0 0 0 2px var(--cream); }
+    #demoBox { border:0; padding:0; background:none; max-width:none; max-height:none; width:min(94vw,1100px,calc((100dvh - 110px)*16/9)); } #demoBox[open] { display:grid; gap:12px; justify-items:center; } #demoBox::backdrop { background:#000c; } #demoBox video { display:block; width:100%; aspect-ratio:16/9; border-radius:12px; background:#000; }
     .foot { font-size:.88rem; } .foot a { color:var(--sun); } #problem { background:var(--clay); border-radius:10px; padding:12px 14px; }
     #hud { position:fixed; inset:0; pointer-events:none; text-shadow:0 1px 6px #0009; } #hud button { pointer-events:auto; text-shadow:none; }
     .corner { position:absolute; } .tl { left:max(18px,env(safe-area-inset-left)); top:max(14px,env(safe-area-inset-top)); } .tr { right:max(14px,env(safe-area-inset-right)); top:max(14px,env(safe-area-inset-top)); display:flex; gap:8px; } .bl { left:max(18px,env(safe-area-inset-left)); bottom:max(16px,env(safe-area-inset-bottom)); }
@@ -122,6 +124,7 @@
 <main id="menu">
   <h1>Jurassic Safari</h1>
   <p>Five islands, one for each age of the dinosaurs, with 103 kinds of animal at their real size. Choose one and fly in. You are safe in a vehicle. On foot, you are food.</p>
+  <p><button id="demo" type="button">▶ See demo</button></p>
   <div class="ways" id="islands"></div>
   <p class="keys-only"><kbd>↑ ↓ ← →</kbd> or <kbd>W A S D</kbd> to move, <kbd>Space</kbd> up, <kbd>Q</kbd> down, <kbd>E</kbd> to get in and out, drag to look around, <kbd>B</kbd> for binoculars, <kbd>V</kbd> to change the view, <kbd>M</kbd> for the map. At a helipad you can switch to a car, paraglider, speedboat or your own feet.</p>
   <p id="problem" role="alert" hidden></p>
@@ -133,6 +136,17 @@
 </div>
 <div id="paused" hidden role="dialog" aria-label="Paused"><h2>Paused</h2><button id="resume" type="button">Keep exploring</button><button id="restart" type="button">Choose another island</button><a href="/resources/games/">Quit to all games</a></div>
 <div id="fade"></div>
+<dialog id="demoBox" aria-label="Demo video"><video controls playsinline preload="none" poster="demo.jpg" src="demo.mp4"></video><button id="demoClose" type="button">Close demo</button></dialog>
+<script>
+// The demo is only downloaded when someone asks for it
+(() => {
+  const box = document.getElementById('demoBox'), film = box.querySelector('video');
+  document.getElementById('demo').onclick = () => { box.showModal(); film.play().catch(() => {}); }; // if it may not start by itself, the controls are there
+  document.getElementById('demoClose').onclick = () => box.close();
+  box.onclick = e => { if (e.target === box) box.close(); }; // a click beside the video
+  box.onclose = () => { film.pause(); film.currentTime = 0; };
+})();
+</script>
 <script>
 // Starts the game, and recovers when it cannot start: no connection or no graphics yet, often just after a computer wakes up.
 (() => {

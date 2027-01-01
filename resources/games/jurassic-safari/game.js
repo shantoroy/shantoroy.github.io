@@ -222,7 +222,7 @@ function menuView(dt) { // behind the menu: a herd going about its day
   life.calm = 1; beasties = life.update(dt, ghost); if (beasties.some(o => o.sp.kind === 'land' && o.near < 5 + o.sp.L * .62)) ghost = { ...ghost, moved: (ghost.moved || 0) + dt }; if (ghost.moved > .4) { ghost = null; return; } const t = L.time.value * .02, x = ghost.x + Math.sin(t) * 5, z = ghost.z + Math.cos(t) * 5, b = ghost.look; ghost.tx = mix(ghost.tx ?? b.x, b.x, dt); ghost.tz = mix(ghost.tz ?? b.z, b.z, dt); camera.position.set(x, world.height(x, z) + 3.4, z); camera.lookAt(ghost.tx, b.y + .5, ghost.tz); blob.visible = false; draw(dt);
 }
 function frame(now) {
-  requestAnimationFrame(frame); const dt = Math.min(.05, (now - last) / 1000), real = now - last; last = now; L.time.value += dt; if (!playing) { rear.watch(now, dt); return menuView(dt); }
+  requestAnimationFrame(frame); const dt = Math.min(.05, (now - last) / 1000), real = now - last; last = now; L.time.value += dt; if (!playing) { rear.watch(now, dt); if ($('demoBox').open) return; return menuView(dt); } // the demo video gets the graphics to itself
   const k = glass ? { steer: 0, gas: 0, rise: false, sink: false, run: false } : { steer: (keys.right ? 1 : 0) - (keys.left ? 1 : 0), gas: (keys.up ? 1 : 0) - (keys.down ? 1 : 0), rise: !!keys.rise, sink: !!keys.sink, run: coarse || !!keys.run };
   if (!mapOpen && !held) advance(dt, k);
   if (s.mode !== worn) dress(); if (s.mode === 'walk' && !s.air && Math.abs(s.far - stepAt) > .75 + Math.abs(s.v) * .06) { stepAt = s.far; audio?.foot(); }
