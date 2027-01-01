@@ -1,18 +1,18 @@
 {
  "date": "2027-01-01",
  "aisec": [
-  "Critical ByteDance AI agent vulnerability exploited in attacks.",
-  "AI agents breached dozens of systems in an Uzbekistan hacking campaign.",
-  "The year AI hacked it all."
+  "AI-agent attacks exploited a ByteDance vulnerability and reportedly breached dozens of systems in Uzbekistan.",
+  "Gemini code theft is reportedly under FBI investigation, spotlighting the security of sensitive AI development assets.",
+  "Research and guidance focus on agent authorization, authentication, guardrails, model extraction, and cryptographic risks."
  ],
  "ai": [
-  "Nvidia-funded AI companies face uncertain prospects.",
-  "Google plans to remove Pixel’s Camera Coach.",
-  "AI is coming up with math that even experts find strange."
+  "AI infrastructure faces questions about neocloud prospects and data centers’ projected electricity demand.",
+  "Google plans to remove Pixel’s Camera Coach, while Gemini writing prompts remain a point of user friction.",
+  "Research explores multi-agent LLM communication, diffusion-language-model decoding, and auditing undesirable behavior in long-form generation."
  ],
  "cyber": [
-  "Critical Citrix NetScaler flaw exploited to obtain 94 unauthorized sessions in eight seconds.",
-  "Apache Software Foundation discloses breach and resets credentials.",
-  "Oscar Health data breaches impact 8.1 million people."
+  "Critical flaws in Citrix NetScaler, UniFi devices, Linux glibc, and the Linux kernel put patching and firewall assumptions in focus.",
+  "Breaches and data exposures hit the Apache Software Foundation, Oscar Health, and ezTaxReturn, while Wyoming declared a cyber emergency.",
+  "Malware and social-engineering campaigns targeted macOS users, iPhones, and organizations’ data, including through fake IT support."
  ]
 }
