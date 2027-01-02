@@ -1,18 +1,18 @@
 {
  "date": "2027-01-01",
  "aisec": [
-  "AI-agent attacks exploited a ByteDance vulnerability and reportedly breached dozens of systems in Uzbekistan.",
-  "Gemini code theft is reportedly under FBI investigation, spotlighting the security of sensitive AI development assets.",
-  "Research and guidance focus on agent authorization, authentication, guardrails, model extraction, and cryptographic risks."
+  "AI-assisted and autonomous campaigns exploited systems, while a critical ByteDance AI-agent vulnerability was exploited after its fix failed to reach NPM.",
+  "Research explores agent authorization and authentication, alongside concerns about prompt guardrails failing to constrain agentic systems.",
+  "AI security research examines data poisoning, model extraction, and watermarking; reports also flag cryptographic risks tied to AI-lab findings."
  ],
  "ai": [
-  "AI infrastructure faces questions about neocloud prospects and data centers’ projected electricity demand.",
-  "Google plans to remove Pixel’s Camera Coach, while Gemini writing prompts remain a point of user friction.",
-  "Research explores multi-agent LLM communication, diffusion-language-model decoding, and auditing undesirable behavior in long-form generation."
+  "AI infrastructure faces questions about compute providers’ prospects and data centers’ projected electricity demand.",
+  "New models and research draw attention, from Grok 5 and River-1-Base to AI-generated mathematical ideas and multi-agent LLM communication.",
+  "AI product and privacy concerns include a removed Pixel feature and reports of Claude chat-title and location data being shared with a third party."
  ],
  "cyber": [
-  "Critical flaws in Citrix NetScaler, UniFi devices, Linux glibc, and the Linux kernel put patching and firewall assumptions in focus.",
-  "Breaches and data exposures hit the Apache Software Foundation, Oscar Health, and ezTaxReturn, while Wyoming declared a cyber emergency.",
-  "Malware and social-engineering campaigns targeted macOS users, iPhones, and organizations’ data, including through fake IT support."
+  "Critical flaws in Citrix NetScaler, UniFi, Linux glibc, and the Linux kernel underscore the urgency of patching exposed systems.",
+  "Major breaches affected millions at Oscar Health and ezTaxReturn, while incidents also hit the Apache Software Foundation and government systems.",
+  "Stealers and fake IT-support campaigns targeted devices, credentials, and organizational data, including rapid transfers to cloud storage."
  ]
 }
