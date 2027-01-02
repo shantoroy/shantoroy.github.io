@@ -1,5 +1,34 @@
 [
  {
+  "date": "2027-01-02",
+  "story": "Anthropic said it unintentionally sent Claude chat, project, and artifact titles to a fraud-prevention firm for more than two years.",
+  "question": "When an AI product shares telemetry with a third-party fraud service, what design best limits privacy impact?",
+  "why": "Data minimization reduces harm if a third party misuses, exposes, or retains information. Define the fraud-prevention purpose, send only the fields required for it, and periodically review the integration.",
+  "options": [
+   "Rely on the vendor’s privacy assurances instead of changing which fields are shared.",
+   "Keep every field but shorten its retention period to reduce long-term exposure.",
+   "Share only the telemetry needed for fraud detection, excluding metadata that serves no purpose.",
+   "Encrypt all telemetry in transit, then send the full set of fields the vendor requests."
+  ],
+  "notes": [
+   "Assurances do not prevent exposure of data the service does not need.",
+   "Shorter retention does not prevent unnecessary data from being shared in the first place.",
+   "",
+   "Encryption protects data in transit but does not limit what the vendor receives."
+  ],
+  "answer": 2,
+  "source": {
+   "title": "Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years",
+   "source": "The Hacker News",
+   "url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html"
+  },
+  "sheet": {
+   "name": "AI Security",
+   "url": "/resources/cheatsheets/ai-security/"
+  },
+  "lab": null
+ },
+ {
   "date": "2027-01-01",
   "story": "CISA added flaws affecting Trellix HX Console, VMware vCenter, and PaperCut to its Known Exploited Vulnerabilities catalog, citing evidence that attackers were exploiting them.",
   "question": "When a flaw is listed as actively exploited, how should defenders use that signal in a patch queue?",

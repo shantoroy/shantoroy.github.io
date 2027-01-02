@@ -1,18 +1,18 @@
 {
  "date": "2027-01-02",
  "aisec": [
-  "Anthropic confirms failed cyberattacks amid Google AI breach.",
-  "Researchers examine whether agent governance layers see the same arguments as the tools they call.",
-  "Long inputs can erase safety rules in local language model programs."
+  "Anthropic faced cyberattacks similar to the breach that led to Google Gemini code theft.",
+  "Research probes whether agent governance layers see the same arguments as tools—and whether long inputs erase safety rules.",
+  "Studies examine RAG document-membership inference and exact router extraction in production mixture-of-experts LLMs."
  ],
  "ai": [
-  "Grok 5 and River-1-Base are among the year-end model releases.",
+  "AI’s power play and a running list of projects and startups that didn’t make it frame industry headlines.",
   "AI is coming up with math that even experts find strange.",
-  "A running list tracks AI projects and startups that didn’t make it."
+  "New research spans world models, robot-coding agents, and adaptation across contexts."
  ],
  "cyber": [
-  "CISA flags actively exploited flaws in Trellix HX, VMware vCenter, and PaperCut; a new Vim flaw allows command execution when opening files.",
-  "Google rolls out post-quantum TLS protection for supported Android devices as U.S. agencies name crypto algorithms at risk.",
-  "Breaches and attacks hit Zoho, Vail Resorts, French state websites, European banks, and the Spanish soccer federation."
+  "CISA flags eight actively exploited flaws in Trellix HX, VMware vCenter, and PaperCut.",
+  "Breaches and attacks hit Zoho, Vail Resorts, ZeroTier, and French state websites.",
+  "Google rolls out post-quantum TLS protection for supported Android devices as U.S. agencies name cryptographic algorithms at risk."
  ]
 }
