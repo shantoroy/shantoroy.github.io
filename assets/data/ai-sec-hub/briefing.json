@@ -1,18 +1,18 @@
 {
- "date": "2027-01-01",
+ "date": "2027-01-02",
  "aisec": [
-  "AI-assisted and autonomous campaigns exploited systems, while a critical ByteDance AI-agent vulnerability was exploited after its fix failed to reach NPM.",
-  "Research explores agent authorization and authentication, alongside concerns about prompt guardrails failing to constrain agentic systems.",
-  "AI security research examines data poisoning, model extraction, and watermarking; reports also flag cryptographic risks tied to AI-lab findings."
+  "Anthropic confirms failed cyberattacks amid Google AI breach.",
+  "Researchers examine whether agent governance layers see the same arguments as the tools they call.",
+  "Long inputs can erase safety rules in local language model programs."
  ],
  "ai": [
-  "AI infrastructure faces questions about compute providers’ prospects and data centers’ projected electricity demand.",
-  "New models and research draw attention, from Grok 5 and River-1-Base to AI-generated mathematical ideas and multi-agent LLM communication.",
-  "AI product and privacy concerns include a removed Pixel feature and reports of Claude chat-title and location data being shared with a third party."
+  "Grok 5 and River-1-Base are among the year-end model releases.",
+  "AI is coming up with math that even experts find strange.",
+  "A running list tracks AI projects and startups that didn’t make it."
  ],
  "cyber": [
-  "Critical flaws in Citrix NetScaler, UniFi, Linux glibc, and the Linux kernel underscore the urgency of patching exposed systems.",
-  "Major breaches affected millions at Oscar Health and ezTaxReturn, while incidents also hit the Apache Software Foundation and government systems.",
-  "Stealers and fake IT-support campaigns targeted devices, credentials, and organizational data, including rapid transfers to cloud storage."
+  "CISA flags actively exploited flaws in Trellix HX, VMware vCenter, and PaperCut; a new Vim flaw allows command execution when opening files.",
+  "Google rolls out post-quantum TLS protection for supported Android devices as U.S. agencies name crypto algorithms at risk.",
+  "Breaches and attacks hit Zoho, Vail Resorts, French state websites, European banks, and the Spanish soccer federation."
  ]
 }
